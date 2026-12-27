@@ -7,10 +7,13 @@
     "node": ">=24"
   },
   "scripts": {
+    "typecheck": "tsc --noEmit",
     "doctor": "expo-doctor",
     "lint": "oxlint --max-warnings 0 && eslint . --max-warnings 0",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test": "jest",
+    "test:coverage": "jest --coverage"
   },
   "dependencies": {
     "expo": "~58.1.5",
@@ -18,12 +21,15 @@
     "react-native": "0.88.2"
   },
   "devDependencies": {
+    "@jest/globals": "~30.5.2",
     "@types/node": "^24.19.5",
     "@types/react": "~19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-expo": "~58.0.4",
     "eslint-plugin-oxlint": "~1.93.0",
     "expo-doctor": "^1.21.9",
+    "jest": "~30.5.2",
+    "jest-expo": "~58.0.18",
     "oxlint": "~1.93.0",
     "prettier": "^3.10.3",
     "typescript": "~6.0.3"
