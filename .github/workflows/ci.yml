@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+  workflow_dispatch:
+
+# A newer push to the same branch or pull request cancels the run in progress.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# The jobs only check out and read the code.
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Lint, types, tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Nothing here pushes: the token is not left in .git/config.
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      # Each check has its own step, so a failure names the check that failed.
+      - name: Lint
+        run: npm run lint
+
+      - name: Format
+        run: npm run format:check
+
+      - name: Dead code
+        run: npm run deadcode
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      # Fails if coverage drops under the floors set in jest.config.js.
+      - name: Tests
+        run: npm run test:coverage -- --ci --coverageReporters=text-summary
+
+      - name: Expo doctor
+        run: npm run doctor
+
+  commit-messages:
+    name: Commit messages
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      # commitlint.config.mjs is the one definition of the format, shared with the commit-msg hook.
+      - name: Check the commit messages
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        # Without `--`, npx takes --from and --verbose as its own options.
+        run: npx --no -- commitlint --from "$BASE" --to "$HEAD" --verbose
+
+  source-branch:
+    name: Release comes from develop
+    if: github.event_name == 'pull_request' && github.base_ref == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    # It reads the event payload only: no token, no checkout.
+    permissions: {}
+    steps:
+      - name: Require develop of this repository as the head branch
+        env:
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        # A fork's own develop passes the branch name alone, so the repository is compared too.
+        run: |
+          if [ "$HEAD_REPO" != "$GITHUB_REPOSITORY" ] || [ "$HEAD_REF" != develop ]; then
+            echo "::error title=Wrong head branch::main only takes pull requests from develop of $GITHUB_REPOSITORY, not from $HEAD_REPO:$HEAD_REF."
+            exit 1
+          fi
