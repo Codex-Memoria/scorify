@@ -34,6 +34,7 @@ par leur numéro (`decision 0008`).
 | [0043](0043-new-games-say-so.md)                 | Un jeu pas encore essayé à une table se dit nouveau                                 |
 | [0044](0044-rules-change-during-a-game.md)       | Les règles d'une partie se changent tant qu'elles ne faussent rien                  |
 | [0047](0047-reserved-font-names.md)              | Une police au nom réservé prend un nom propre à l'app                               |
+| [0048](0048-telemetry-with-consent.md)           | Les erreurs et les statistiques ne partent qu'avec l'accord de la personne          |
 
 ## Les numéros qui manquent
 

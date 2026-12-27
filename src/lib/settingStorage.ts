@@ -9,6 +9,10 @@ export type SettingKey =
   | 'scoringHelp'
   | 'keepScreenOn'
   | 'haptics'
+  | 'consentQuestion'
+  | 'sendErrors'
+  | 'sendUsage'
+  | 'keptErrors'
   | 'quickRules'
   | `round:${string}`
   | `match:${string}`

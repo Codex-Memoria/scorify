@@ -1,5 +1,14 @@
 import { describe, expect, it } from '@jest/globals';
-import { HAPTICS, KEEP_SCREEN_ON, PREFERENCE_KEYS, preferenceValue, ROUND_HIGHLIGHTS, SCORING_HELP } from '@/domain/preferences';
+import {
+  HAPTICS,
+  KEEP_SCREEN_ON,
+  PREFERENCE_KEYS,
+  preferenceValue,
+  ROUND_HIGHLIGHTS,
+  SCORING_HELP,
+  SEND_ERRORS,
+  SEND_USAGE,
+} from '@/domain/preferences';
 
 describe('preferenceValue', () => {
   it('gives the value a preference takes, as it was stored', () => {
@@ -12,6 +21,10 @@ describe('preferenceValue', () => {
     expect(preferenceValue(SCORING_HELP, undefined)).toBe('closed');
   });
 
+  it('sends nothing until the user agrees', () => {
+    expect([SEND_ERRORS, SEND_USAGE].map((preference) => preferenceValue(preference, undefined))).toEqual(['off', 'off']);
+  });
+
   it('gives the fallback for a value the preference does not take', () => {
     expect(preferenceValue(HAPTICS, 'sometimes')).toBe('on');
   });
@@ -19,6 +32,14 @@ describe('preferenceValue', () => {
 
 describe('PREFERENCE_KEYS', () => {
   it('lists the key of every preference once', () => {
-    expect([...PREFERENCE_KEYS].sort()).toEqual(['haptics', 'keepScreenOn', 'roundHighlights', 'scoringHelp']);
+    expect([...PREFERENCE_KEYS].sort()).toEqual([
+      'consentQuestion',
+      'haptics',
+      'keepScreenOn',
+      'roundHighlights',
+      'scoringHelp',
+      'sendErrors',
+      'sendUsage',
+    ]);
   });
 });
