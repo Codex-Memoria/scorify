@@ -13,7 +13,6 @@ import {
   titlesOf,
   titlesOnSave,
   titleTimeline,
-  withBackfilledTitles,
 } from '@/domain/awards/awardTitles';
 import { createResultLog, pastResults } from '@/domain/awards/titleHistory';
 import { titleCollection } from '@/domain/awards/titleCollection';
@@ -21,7 +20,7 @@ import { RARITIES, TITLES } from '@/domain/awards/titleCatalog';
 import type { EarnedTitle, FinishedGame, Game, Rules } from '@/domain/game/types';
 import type { ParticipantId } from '@/domain/game/ids';
 import { toGameId, toParticipantId, toPlayerId, toTemplateId } from '@/domain/game/ids';
-import { asRunning, finishGame, isFinished, playedNewestFirst } from '@/domain/game/lifecycle';
+import { asRunning, finishGame, playedNewestFirst } from '@/domain/game/lifecycle';
 import { aGame } from '@/test/aGame';
 import { aMolkkyGame, aSavedMolkkyGame, molkkyThrow } from '@/test/molkkyGame';
 import { firstOf, required } from '@/test/required';
@@ -942,29 +941,17 @@ describe('backfillTitles', () => {
   const finished = (id: string, endedAt: number): FinishedGame => ({ ...game([{ a: 3, b: 1 }], {}, ['a', 'b']), id: toGameId(id), endedAt });
 
   it('settles finished games without titles, oldest first, and leaves the others', () => {
-    const settled = backfillTitles([
-      finished('late', 9),
-      { ...finished('kept', 5), titles: {} },
-      finished('early', 1),
-      asRunning(finished('live', 3)),
-    ]);
+    const settled = [
+      ...backfillTitles([finished('late', 9), { ...finished('kept', 5), titles: {} }, finished('early', 1), asRunning(finished('live', 3))]),
+    ];
     expect(settled.map((g) => g.id)).toEqual(['early', 'late']);
     expect(settled.map((g) => Object.keys(g.titles ?? {}).length)).toEqual([2, 2]);
   });
 
   it('settles nothing when every finished game holds its titles or has no round', () => {
-    expect(backfillTitles([{ ...finished('kept', 5), titles: {} }, { ...finished('empty', 6), rounds: [] }, asRunning(finished('live', 3))])).toEqual(
-      []
-    );
-  });
-
-  it('gives back every game in its place, the settled ones with their titles', () => {
-    const kept = { ...finished('kept', 5), titles: {} };
-    const games = withBackfilledTitles([finished('late', 9), kept]);
-    expect(games.map((g) => g.id)).toEqual(['late', 'kept']);
-    const [late] = firstOf(games, 1, 'games');
-    expect(isFinished(late) && Object.keys(late.titles ?? {})).toHaveLength(2);
-    expect(games[1]).toBe(kept);
+    expect([
+      ...backfillTitles([{ ...finished('kept', 5), titles: {} }, { ...finished('empty', 6), rounds: [] }, asRunning(finished('live', 3))]),
+    ]).toEqual([]);
   });
 
   it('reads each game against the games settled before it', () => {
@@ -977,7 +964,7 @@ describe('backfillTitles', () => {
     });
     const early = seats(finished('early', 1));
     const late = seats(finished('late', 9));
-    const [settledEarly, settledLate] = firstOf(backfillTitles([late, early]), 2, 'settled games');
+    const [settledEarly, settledLate] = firstOf([...backfillTitles([late, early])], 2, 'settled games');
     expect(settledEarly.titles).toEqual(settleTitles(early, []));
     expect(settledLate.titles).toEqual(settleTitles(late, [settledEarly]));
   });
@@ -992,7 +979,7 @@ describe('backfillTitles', () => {
     });
     const games = [seats(finished('early', 1)), seats(finished('tieA', 5)), seats(finished('tieB', 5))];
 
-    const settled = backfillTitles(games);
+    const settled = [...backfillTitles(games)];
 
     expect(settled.map((g) => g.titles)).toEqual(settled.map((g) => settleTitles(g, settled)));
   });
