@@ -103,6 +103,17 @@ describe('error log', () => {
     expect(again.hasRecorded()).toBe(true);
   });
 
+  it('hands each entry added to its listener once it is on disk, and none from before', () => {
+    createErrorLog().record('error', new Error('earlier'));
+    const log = createErrorLog();
+    const heard: [message: string, isOnDisk: boolean][] = [];
+    log.onRecorded(({ message }) => heard.push([message, mockFiles.get('doc/error-log.jsonl')?.includes(message) === true]));
+
+    log.record('fatal', new Error('boom'));
+
+    expect(heard).toEqual([['Error: boom', true]]);
+  });
+
   it('writes each entry as one line added to the file, not the whole log again', () => {
     const log = createErrorLog();
 

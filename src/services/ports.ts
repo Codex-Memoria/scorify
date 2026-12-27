@@ -74,6 +74,8 @@ export interface ErrorLog {
   count(): number;
   /** Whether an entry was added since the app started, even if the log was emptied after. */
   hasRecorded(): boolean;
+  /** Calls the listener with each entry added from then on, once it is written. */
+  onRecorded(listener: (entry: LogEntry) => void): void;
   /**
    * Deletes every entry.
    * @throws Error `Error log not cleared` when the file cannot be deleted, with the cause.
@@ -128,6 +130,15 @@ export interface ViewRef {
 export interface AppLifecycle {
   /** Calls the listener each time the app comes back to the foreground; returns the unsubscribe. */
   onForeground(listener: () => void): () => void;
+}
+
+/** Whether the server took what was sent: it answered so, or it refused, could not be reached or was too slow. */
+export type Delivery = 'taken' | 'notTaken';
+
+/** The way out to the telemetry server (src/platform/telemetryTransport.ts). */
+export interface TelemetryTransport {
+  /** Sends a JSON `body` to `url`, once. Never rejects nor logs: a failure in the error log would be sent in its turn. */
+  post(url: string, body: string): Promise<Delivery>;
 }
 
 /** Web pages opened outside the app (src/platform/externalLinks.ts). */
