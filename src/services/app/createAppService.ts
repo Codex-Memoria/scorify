@@ -1,0 +1,66 @@
+import type { BackupData } from '@/domain/backup/backup';
+import type { PreferencesService } from '@/services/preferences/createPreferencesService';
+import { saveBackfilledTitles } from './saveBackfilledTitles';
+import type { AppDatabase, DemoDataSource } from '@/services/ports';
+import type { AppStore } from '@/store/store';
+
+/** The app's start: its preferences and database read, the demo data written, and everything loaded into the store. */
+export interface AppService {
+  /** Opens the database and loads it into the store, once; a start that failed can be tried again. */
+  start(): Promise<void>;
+  /** Marks the records left out at start as shown to the user, so they are not announced again. */
+  acknowledgeUnreadableRecords(): void;
+}
+
+/** What the app service is built from. */
+export interface AppServiceDeps {
+  readonly db: Pick<
+    AppDatabase,
+    'openDatabase' | 'getMeta' | 'loadPlayers' | 'loadTemplates' | 'loadGames' | 'skippedRecordCount' | 'runInTransaction'
+  >;
+  readonly store: AppStore;
+  readonly nowMs: () => number;
+  readonly demoData: DemoDataSource;
+  readonly preferences: Pick<PreferencesService, 'load'>;
+}
+
+/** Builds the app service. */
+export function createAppService({ db, store, nowMs, demoData, preferences }: AppServiceDeps): AppService {
+  let started: Promise<void> | null = null;
+
+  const writeDemoData = async (): Promise<void> => {
+    if (!demoData || (await db.getMeta('seeded')) === '1') return;
+    const seed = demoData(nowMs());
+    await db.runInTransaction(async (tx) => {
+      for (const p of seed.players) await tx.savePlayer(p);
+      for (const t of seed.templates) await tx.saveTemplate(t);
+      for (const g of seed.games) await tx.saveGame(g);
+      await tx.setMeta('seeded', '1');
+    });
+  };
+
+  const loadData = async (): Promise<BackupData> => {
+    const [players, templates, loaded] = await Promise.all([db.loadPlayers(), db.loadTemplates(), db.loadGames()]);
+    return { players, templates, games: await saveBackfilledTitles(db, loaded) };
+  };
+
+  const startOnce = async (): Promise<void> => {
+    preferences.load();
+    await db.openDatabase();
+    await writeDemoData();
+    store.getState().hydrate(await loadData());
+    store.getState().setUnreadableRecords(db.skippedRecordCount());
+  };
+
+  return {
+    acknowledgeUnreadableRecords: () => store.getState().setUnreadableRecords(0),
+    // Idempotent: React runs effects twice in development, and the demo data must not be written twice.
+    start: () => {
+      started ??= startOnce().catch((e: unknown) => {
+        started = null;
+        throw e;
+      });
+      return started;
+    },
+  };
+}

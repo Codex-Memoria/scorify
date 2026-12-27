@@ -2,14 +2,14 @@ import { describe, expect, it } from '@jest/globals';
 import React from 'react';
 import { act, renderHook } from '@testing-library/react-native';
 import type { Locale } from '@/lib/format';
-import { fakeSettingStorage } from '@/test/fakeSettingStorage';
+import { createMemoryStorage } from '@/test/fakes';
 import { storedThemePreference } from '@/theme/themePreference';
 import { ThemeProvider, useTheme, useThemeControl } from '@/theme/ThemeProvider';
 import type { ThemeId } from '@/theme/theme.types';
 
 /** The theme hooks inside a provider over a stored preference, which starts on `stored` when given. */
 async function renderThemeControl(stored: ThemeId | undefined, locale: Locale = 'fr') {
-  const themePreference = storedThemePreference(fakeSettingStorage());
+  const themePreference = storedThemePreference(createMemoryStorage());
   if (stored) themePreference.save(stored);
   const wrapper = ({ children }: Readonly<{ children: React.ReactNode }>): React.JSX.Element => (
     <ThemeProvider preference={themePreference} locale={locale}>

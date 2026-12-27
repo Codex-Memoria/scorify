@@ -1,0 +1,128 @@
+import { HAPTICS, preferenceValue } from '@/domain/preferences';
+import type { AppStore } from '@/store/store';
+import type { AppService } from './app/createAppService';
+import { createAppService } from './app/createAppService';
+import type { BackupService } from './backup/createBackupService';
+import { createBackupService } from './backup/createBackupService';
+import type { Device } from './device';
+import { gatedHaptics } from './haptics/gatedHaptics';
+import type { ErrorsService } from './errors/createErrorsService';
+import { createErrorsService } from './errors/createErrorsService';
+import type { ErasureService } from './erasure/createErasureService';
+import { createErasureService } from './erasure/createErasureService';
+import type { GamesService } from './games/createGamesService';
+import { createGamesService } from './games/createGamesService';
+import type { FinishOrderDraftsService } from './drafts/createFinishOrderDraftsService';
+import { createFinishOrderDraftsService } from './drafts/createFinishOrderDraftsService';
+import type { MatchDraftsService } from './drafts/createMatchDraftsService';
+import { createMatchDraftsService } from './drafts/createMatchDraftsService';
+import type { PlayersService } from './players/createPlayersService';
+import { createPlayersService } from './players/createPlayersService';
+import type { PreferencesService } from './preferences/createPreferencesService';
+import { createPreferencesService } from './preferences/createPreferencesService';
+import type {
+  AppDatabase,
+  BackupFiles,
+  DemoDataSource,
+  ErrorLog,
+  ExternalLinks,
+  GameDrafts,
+  Haptics,
+  ImageSharing,
+  AppLifecycle,
+  KeyValueStorage,
+  ScreenWake,
+} from './ports';
+import type { QuickRulesService } from './quickRules/createQuickRulesService';
+import { createQuickRulesService } from './quickRules/createQuickRulesService';
+import type { PointDraftsService } from './drafts/createPointDraftsService';
+import { createPointDraftsService } from './drafts/createPointDraftsService';
+import type { RoundDraftsService } from './drafts/createRoundDraftsService';
+import { createRoundDraftsService } from './drafts/createRoundDraftsService';
+import type { SheetDraftsService } from './drafts/createSheetDraftsService';
+import { createSheetDraftsService } from './drafts/createSheetDraftsService';
+import type { TemplatesService } from './templates/createTemplatesService';
+import { createTemplatesService } from './templates/createTemplatesService';
+
+/** Every use case the views call, one service per domain, and the phone's capabilities beside them (decision 0008). */
+export interface Services {
+  readonly device: Device;
+  readonly app: AppService;
+  readonly players: PlayersService;
+  readonly templates: TemplatesService;
+  readonly games: GamesService;
+  readonly backup: BackupService;
+  readonly erasure: ErasureService;
+  readonly errors: ErrorsService;
+  readonly preferences: PreferencesService;
+  readonly quickRules: QuickRulesService;
+  readonly matchDrafts: MatchDraftsService;
+  readonly roundDrafts: RoundDraftsService;
+  readonly sheetDrafts: SheetDraftsService;
+  readonly finishOrderDrafts: FinishOrderDraftsService;
+  readonly pointDrafts: PointDraftsService;
+}
+
+/** The store and the adapters the services run on: the phone's in the app, fakes in tests. */
+export interface ServicesDeps {
+  readonly store: AppStore;
+  readonly db: AppDatabase;
+  readonly errorLog: ErrorLog;
+  /** The current time, in milliseconds since the epoch. */
+  readonly nowMs: () => number;
+  /** Chance for the draws the user sees, a number in [0, 1). */
+  readonly random: () => number;
+  readonly newId: () => string;
+  readonly demoData: DemoDataSource;
+  readonly screen: ScreenWake;
+  readonly haptics: Haptics;
+  readonly lifecycle: AppLifecycle;
+  readonly links: ExternalLinks;
+  readonly sharing: ImageSharing;
+  readonly backupFiles: BackupFiles;
+  readonly storage: KeyValueStorage;
+  /** The version shown to people. */
+  readonly version: string;
+}
+
+/** Builds every service over the same store and adapters, each service given the others it needs. */
+export function createServices(deps: ServicesDeps): Services {
+  const errors = createErrorsService(deps);
+  const players = createPlayersService(deps);
+  const templates = createTemplatesService(deps);
+  const preferences = createPreferencesService(deps);
+  const matchDrafts = createMatchDraftsService({ ...deps, errors });
+  const finishOrderDrafts = createFinishOrderDraftsService({ ...deps, errors });
+  const pointDrafts = createPointDraftsService({ ...deps, errors });
+  const roundDrafts = createRoundDraftsService({ ...deps, errors });
+  const sheetDrafts = createSheetDraftsService({ ...deps, errors });
+  const drafts: GameDrafts = {
+    clear: (gameId) => {
+      matchDrafts.clear(gameId);
+      roundDrafts.clear(gameId);
+      sheetDrafts.clear(gameId);
+      finishOrderDrafts.clear(gameId);
+      pointDrafts.clear(gameId);
+    },
+  };
+  const games = createGamesService({ ...deps, drafts, players, templates });
+  const { nowMs, random, screen, lifecycle, links, sharing, version } = deps;
+  const haptics = gatedHaptics(deps.haptics, () => preferenceValue(HAPTICS, deps.store.getState().preferences[HAPTICS.key]) === 'on');
+  return {
+    device: { nowMs, random, haptics, screen, lifecycle, links, sharing, version },
+    app: createAppService({ ...deps, preferences }),
+    players,
+    templates,
+    games,
+    backup: createBackupService({ ...deps, drafts, errors }),
+    erasure: createErasureService({ ...deps, drafts }),
+    errors,
+    preferences,
+    quickRules: createQuickRulesService({ ...deps, errors }),
+    matchDrafts,
+    roundDrafts,
+    sheetDrafts,
+    finishOrderDrafts,
+    pointDrafts,
+  };
+}

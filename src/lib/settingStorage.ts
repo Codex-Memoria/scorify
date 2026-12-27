@@ -1,5 +1,20 @@
-/** The name of everything kept in the settings storage. */
-export type SettingKey = 'locale' | 'theme';
+/**
+ * The name of everything kept in the settings storage, which adds the `scorify.` prefix itself
+ * (decision 0033); a draft's name ends with its game's id.
+ */
+export type SettingKey =
+  | 'theme'
+  | 'locale'
+  | 'roundHighlights'
+  | 'scoringHelp'
+  | 'keepScreenOn'
+  | 'haptics'
+  | 'quickRules'
+  | `round:${string}`
+  | `match:${string}`
+  | `sheet:${string}`
+  | `order:${string}`
+  | `points:${string}`;
 
 /** Small settings kept across launches, read synchronously so the first frame already uses them. */
 export interface SettingStorage {

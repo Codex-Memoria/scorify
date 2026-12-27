@@ -1,0 +1,92 @@
+import type { Services } from '@/services/createServices';
+import { createServices } from '@/services/createServices';
+import type { DemoDataSource } from '@/services/ports';
+import type { AppStore } from '@/store/store';
+import { createAppStore } from '@/store/store';
+import type {
+  MemoryBackupFiles,
+  MemoryErrorLog,
+  MemoryHaptics,
+  MemoryLifecycle,
+  MemoryLinks,
+  MemoryScreenWake,
+  MemorySharing,
+  MemoryStorage,
+} from './fakes';
+import {
+  createMemoryBackupFiles,
+  createMemoryErrorLog,
+  createMemoryHaptics,
+  createMemoryLifecycle,
+  createMemoryLinks,
+  createMemoryScreenWake,
+  createMemorySharing,
+  createMemoryStorage,
+} from './fakes';
+import type { MemoryDatabase } from './memoryDatabase';
+import { createMemoryDatabase } from './memoryDatabase';
+
+/** The in-memory fakes a test app runs on, which a test arranges and reads. */
+export interface TestPorts {
+  readonly db: MemoryDatabase;
+  readonly errorLog: MemoryErrorLog;
+  readonly screen: MemoryScreenWake;
+  readonly haptics: MemoryHaptics;
+  readonly lifecycle: MemoryLifecycle;
+  readonly links: MemoryLinks;
+  readonly sharing: MemorySharing;
+  readonly backupFiles: MemoryBackupFiles;
+  readonly storage: MemoryStorage;
+}
+
+/** A real store and real services over in-memory fakes. */
+export interface TestApp extends TestPorts {
+  readonly store: AppStore;
+  readonly services: Services;
+  /** The time the services read, in milliseconds; a test moves it by hand. */
+  readonly clock: { nowMs: number };
+  /** The chance the services draw, a number in [0, 1); a test sets it by hand. */
+  readonly chance: { value: number };
+}
+
+/** The day test apps start on: 21 September 2026 at noon, in the test runner's time zone. */
+const TEST_DAY_MS = new Date(2026, 8, 21, 12).getTime();
+
+/** How a test app starts. */
+export interface TestAppOptions {
+  /** What the database's meta table holds; by default, demo data already written. */
+  readonly meta?: Record<string, string>;
+  /** The clock's start; by default a fixed day, so dates read the same on every run. */
+  readonly nowMs?: number;
+  /** The demo data a first launch writes; none by default. */
+  readonly demoData?: DemoDataSource;
+}
+
+/** A test app whose store is empty and not ready: `services.app.start()` loads it, as on a phone. */
+export function createTestApp({ meta, nowMs = TEST_DAY_MS, demoData = null }: TestAppOptions = {}): TestApp {
+  const store = createAppStore();
+  const ports: TestPorts = {
+    db: createMemoryDatabase(meta),
+    errorLog: createMemoryErrorLog(),
+    screen: createMemoryScreenWake(),
+    haptics: createMemoryHaptics(),
+    lifecycle: createMemoryLifecycle(),
+    links: createMemoryLinks(),
+    sharing: createMemorySharing(),
+    backupFiles: createMemoryBackupFiles(),
+    storage: createMemoryStorage(),
+  };
+  const clock = { nowMs };
+  const chance = { value: 0.5 };
+  const services = createServices({
+    ...ports,
+    store,
+    nowMs: () => clock.nowMs,
+    random: () => chance.value,
+    newId: ports.db.newId,
+    demoData,
+    version: '1.0.0-test',
+  });
+
+  return { ...ports, store, services, clock, chance };
+}
