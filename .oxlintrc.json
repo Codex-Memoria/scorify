@@ -5,7 +5,7 @@
     "builtin": true,
     "es2022": true
   },
-  "ignorePatterns": ["android/app/build", "dist/*", "coverage/*", ".expo/*", ".claude/*", "ideas/*"],
+  "ignorePatterns": ["android/app/build", "dist/*", "coverage/*", ".expo/*", "ideas/*"],
   "rules": {
     "jest/no-focused-tests": "error",
     "jest/no-disabled-tests": "error",

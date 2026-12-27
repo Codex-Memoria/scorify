@@ -8,7 +8,7 @@ const layerRules = require('./eslint.layers');
 module.exports = defineConfig([
   expoConfig,
   {
-    ignores: ['dist/*', 'coverage/*', '.expo/*', '.claude/*', 'ideas/*'],
+    ignores: ['dist/*', 'coverage/*', '.expo/*', 'ideas/*'],
   },
   // These files run in Node.
   {
