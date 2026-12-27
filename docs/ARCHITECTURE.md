@@ -129,6 +129,20 @@ flowchart TD
 ESLint refuse tout import qui n'est pas dans la table ([eslint.layers.js](../eslint.layers.js)), et Oxlint refuse les
 cycles. Un dossier absent de la table n'importe aucune couche : l'ajouter est un choix, qui se fait dans la table.
 
+## Le domaine
+
+`domain/` contient les règles, en fonctions pures : une partie entre, une partie sort.
+
+- **`game/`** : la partie et ce qui vaut pour tous les jeux : tours, totaux, classement, fin de partie, sièges, donneur.
+- **`rulesets/`** : un dossier par calculateur. `game/calculators.ts` dit ce qu'est chacun, sous forme de données
+  ([décision 0039](decisions/0039-calculator-table.md)).
+- **`decode/`** : la seule porte d'entrée des données relues. Chaque enregistrement est reconstruit champ par champ, ou
+  refusé avec le nom du champ fautif ([décision 0034](decisions/0034-older-version-newer-data.md)).
+- **`awards/`, `stats/`, `backup/`, `avatars/`** : titres et moments forts, statistiques, sauvegardes, avatars.
+
+Les tours sont la source, le reste s'en déduit : supprimer un lancer de Mölkky fait rejouer tous les suivants (`withRounds`).
+Un changement de table passe par `withTable`, qui garde le donneur du tour à venir.
+
 ## Invariants
 
 Ce qui n'arrive jamais. « Vérifié » nomme l'outil qui le refuse ; le reste tient à la relecture.
