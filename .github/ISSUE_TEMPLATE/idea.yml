@@ -1,0 +1,16 @@
+name: Proposer une idée
+description: Un jeu, une fonctionnalité ou une amélioration
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Le besoin
+      description: Ce que vous cherchez à faire, et ce qui vous gêne aujourd'hui.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Votre idée
+      description: Pour un jeu, indiquez aussi le lien vers les règles de l'éditeur.

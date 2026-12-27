@@ -1,0 +1,20 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "exactOptionalPropertyTypes": true,
+    // TypeScript 6 loads no @types package unless named.
+    "types": ["node"],
+    "noUncheckedIndexedAccess": true,
+    // Hermes (hermes-v260318099.0.5) lacks Array.prototype.toSorted, which Node has: ES2022 typing fails such calls here, not on a phone.
+    // It also hides the ES2023+ APIs not verified on Hermes.
+    "lib": ["DOM", "ES2022"],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx"]
+}

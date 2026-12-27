@@ -1,0 +1,7 @@
+{
+  "expo": {
+    "name": "Scorify",
+    "slug": "scorify",
+    "platforms": ["android", "ios"]
+  }
+}
