@@ -171,6 +171,24 @@ du téléphone.
 
 Un thème ne change que l'apparence ([décision 0016](decisions/0016-themes-are-looks-only.md)).
 
+## L'accès au téléphone
+
+`platform/` est le seul dossier qui touche le téléphone. Chaque fichier réalise un des ports de `services/ports.ts`.
+
+- **`database.ts`** : les joueurs, les jeux et les parties, dans SQLite. Un enregistrement illisible est laissé de côté et noté
+  dans le journal ; il reste dans la base. Une base écrite par une version plus récente n'est ni lue ni modifiée
+  ([décision 0034](decisions/0034-older-version-newer-data.md)).
+- **`kvStorage.ts`** : les réglages et les saisies en cours ([décision 0033](decisions/0033-one-prefix-for-stored-keys.md)).
+- **`errorLog.ts`** : le journal d'erreurs, dans un fichier que l'utilisateur peut partager. Les messages de l'app nomment
+  des identifiants et des étapes, jamais un joueur ni un score.
+- **`backupFile.ts`** : le fichier de sauvegarde, à partager ou à relire.
+
+Un changement du schéma de la base s'ajoute à la fin de la liste des migrations. Une migration déjà livrée ne se modifie jamais :
+des téléphones l'ont déjà exécutée.
+
+Les tests remplacent la base par `test/memoryDatabase.ts`. Un même test de contrat s'exécute sur les deux, pour qu'elles se
+comportent pareil.
+
 ## Invariants
 
 Ce qui n'arrive jamais. « Vérifié » nomme l'outil qui le refuse ; le reste tient à la relecture.
