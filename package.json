@@ -1,0 +1,23 @@
+{
+  "name": "scorify",
+  "version": "1.0.0",
+  "license": "AGPL-3.0-or-later",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "doctor": "expo-doctor"
+  },
+  "dependencies": {
+    "expo": "~58.1.5",
+    "react": "19.3.0",
+    "react-native": "0.88.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/react": "~19.3.0",
+    "expo-doctor": "^1.21.9",
+    "typescript": "~6.0.3"
+  }
+}
