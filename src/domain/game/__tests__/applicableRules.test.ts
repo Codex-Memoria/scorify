@@ -1,4 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
+import { isDeepStrictEqual } from 'util';
+import { CATALOG } from '@/catalog/list';
 import { applicableRules, RESTRICTED_FIELDS } from '@/domain/game/applicableRules';
 import { CALCULATORS } from '@/domain/game/calculators';
 import { DEFAULT_RULES } from '@/domain/game/scoring';
@@ -79,5 +81,11 @@ describe('applicableRules', () => {
     const rules: Rules = { ...DEFAULT_RULES, allowNegative: false, floorAtZero: true };
 
     expect(applicableRules(rules)).toEqual(rules);
+  });
+
+  it('leaves the rules of every catalogue game as they are', () => {
+    const changed = CATALOG.filter(({ rules }) => !isDeepStrictEqual(applicableRules(rules), rules)).map(({ id }) => id);
+
+    expect(changed).toEqual([]);
   });
 });

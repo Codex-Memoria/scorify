@@ -1,4 +1,5 @@
 import { describe, expect, it } from '@jest/globals';
+import { CATALOG } from '@/catalog/list';
 import { canChooseCounting, countingOf, withCounting } from '@/domain/game/counting';
 import { withFloorAtZero, withRoundLimit, withTarget, withTargetEnd } from '@/domain/game/newGame';
 import { canFloorTotals, DEFAULT_RULES, QUICK_RULES } from '@/domain/game/scoring';
@@ -51,6 +52,12 @@ function firstStray(): string | undefined {
 }
 
 describe('the fields a calculator reads', () => {
+  it('hold for every catalogue game', () => {
+    const strays = CATALOG.map(({ id, rules }) => [id, strayFields(rules)] as const).filter(([, stray]) => stray.length > 0);
+
+    expect(strays).toEqual([]);
+  });
+
   it('are found in rules that set a field none of them reads', () => {
     const rules: Rules = { ...DEFAULT_RULES, calculator: 'skyjo', onTarget: 'immediate', floorAtZero: true, darts: {} };
 
