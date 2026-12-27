@@ -159,19 +159,33 @@ Un changement de table passe par `withTable`, qui garde le donneur du tour à ve
 `lib/format.ts` écrit les nombres et les dates de chaque langue sans `Intl` : le résultat ne dépend pas du moteur JavaScript
 du téléphone.
 
+## Les thèmes
+
+`theme/` donne aux composants leurs couleurs, leurs tailles et leurs polices.
+
+- **`themes/`** : un fichier par thème, avec ses couleurs de base. `resolveTheme.ts` en calcule le reste
+  ([décision 0005](decisions/0005-theme-tokens.md)).
+- **`scale.ts`** : les espacements, les tailles et les épaisseurs, les mêmes dans tous les thèmes.
+- **`fonts.ts`** : les polices embarquées. Leur origine et leur licence sont dans
+  [assets/fonts](../assets/fonts/README.md).
+
+Un thème ne change que l'apparence ([décision 0016](decisions/0016-themes-are-looks-only.md)).
+
 ## Invariants
 
 Ce qui n'arrive jamais. « Vérifié » nomme l'outil qui le refuse ; le reste tient à la relecture.
 
-| Règle                                                                                          | Vérifié             |
-| ---------------------------------------------------------------------------------------------- | ------------------- |
-| Le domaine ne connaît ni React, ni Expo, ni les textes. Un libellé lui est passé en paramètre. | ESLint              |
-| Une vue n'importe jamais `platform`. Elle lit par les sélecteurs et agit par les services.     | ESLint              |
-| Une fonctionnalité n'importe jamais une autre fonctionnalité.                                  | ESLint              |
-| Seul `app/_layout.tsx` lit `composition.ts`.                                                   | ESLint              |
-| Aucun export ne reste sans utilisateur.                                                        | knip                |
-| Un service ne produit jamais de texte affiché : une règle enfreinte lève une `DomainError`.    | relecture           |
-| Tout ce qui est relu de la base ou d'une sauvegarde est validé avant usage.                    | relecture           |
-| Un identifiant de partie ne passe jamais pour celui d'un joueur : ils sont typés par entité.   | TypeScript          |
-| Un texte ou une fiche existe dans les huit langues.                                            | TypeScript          |
-| Une décision citée dans le code ou la documentation existe.                                    | `decisions.test.ts` |
+| Règle                                                                                          | Vérifié                |
+| ---------------------------------------------------------------------------------------------- | ---------------------- |
+| Le domaine ne connaît ni React, ni Expo, ni les textes. Un libellé lui est passé en paramètre. | ESLint                 |
+| Une vue n'importe jamais `platform`. Elle lit par les sélecteurs et agit par les services.     | ESLint                 |
+| Une fonctionnalité n'importe jamais une autre fonctionnalité.                                  | ESLint                 |
+| Seul `app/_layout.tsx` lit `composition.ts`.                                                   | ESLint                 |
+| Aucun export ne reste sans utilisateur.                                                        | knip                   |
+| Un service ne produit jamais de texte affiché : une règle enfreinte lève une `DomainError`.    | relecture              |
+| Tout ce qui est relu de la base ou d'une sauvegarde est validé avant usage.                    | relecture              |
+| Un identifiant de partie ne passe jamais pour celui d'un joueur : ils sont typés par entité.   | TypeScript             |
+| Un texte ou une fiche existe dans les huit langues.                                            | TypeScript             |
+| Les textes de chaque thème se lisent sur leur fond (WCAG AA).                                  | `contrast.test.ts`     |
+| Une police embarquée a sa licence, et aucun nom réservé.                                       | `fontLicences.test.ts` |
+| Une décision citée dans le code ou la documentation existe.                                    | `decisions.test.ts`    |
