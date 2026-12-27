@@ -1,0 +1,24 @@
+import { describe, expect, it, jest } from '@jest/globals';
+import { createHaptics } from '@/platform/haptics';
+import { settle } from '@/test/settle';
+
+jest.mock('expo-haptics', () => ({
+  selectionAsync: () => Promise.reject(new Error('no vibrator')),
+  notificationAsync: () => Promise.resolve(),
+  NotificationFeedbackType: { Success: 'success' },
+}));
+
+describe('haptics', () => {
+  it('notes a vibration the phone refuses instead of dropping it', async () => {
+    const recorded: unknown[] = [];
+    const haptics = createHaptics({ record: (_kind, error) => recorded.push(error) });
+
+    haptics.selection();
+    haptics.success();
+    await settle();
+
+    expect(recorded).toEqual([
+      expect.objectContaining({ message: 'Haptic feedback refused', cause: expect.objectContaining({ message: 'no vibrator' }) }),
+    ]);
+  });
+});

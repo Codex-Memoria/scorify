@@ -2,6 +2,14 @@
   "expo": {
     "name": "Scorify",
     "slug": "scorify",
-    "platforms": ["android", "ios"]
+    "platforms": ["android", "ios"],
+    "plugins": [
+      [
+        "expo-localization",
+        {
+          "supportedLocales": ["fr", "en", "de", "es", "it", "pt", "nl", "pl"]
+        }
+      ]
+    ]
   }
 }
