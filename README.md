@@ -12,6 +12,11 @@ L'app a d'abord été développée en privé. Son code arrive ici par lots, relu
 pull request. La liste est dans les [issues](https://github.com/Codex-Memoria/scorify/issues). Aucune version n'est
 encore publiée.
 
+## Lire le code
+
+[L'architecture](docs/ARCHITECTURE.md) donne la carte du projet, et [CONTRIBUTING.md](CONTRIBUTING.md) la façon d'y
+participer.
+
 ## Licence
 
 Le code est sous licence [GNU AGPL v3](LICENSE) ou ultérieure.

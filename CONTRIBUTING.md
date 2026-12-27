@@ -40,6 +40,9 @@ npm run check
 
 ## Écrire le code
 
+Lisez [l'architecture](docs/ARCHITECTURE.md) pour savoir où va un fichier, le [guide de style](docs/STYLE.md) pour l'écrire, et
+les [décisions](docs/decisions/README.md) pour comprendre un choix.
+
 - Le code, les commentaires et les messages de commit sont en anglais. Les issues, les pull requests et la
   documentation sont en français.
 - Un commentaire dit pourquoi, pas quoi.

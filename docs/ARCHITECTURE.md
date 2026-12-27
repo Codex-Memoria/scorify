@@ -1,0 +1,146 @@
+# Architecture
+
+La carte de Scorify pour qui reprend le code : ce que fait chaque dossier, ce qu'il ne fait jamais, et les règles qui
+traversent tout le reste. Le pourquoi d'un choix se lit dans les [décisions](decisions/README.md), la façon d'écrire dans
+le [guide de style](STYLE.md), l'installation dans [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+> Le code arrive par lots ([issues](https://github.com/Codex-Memoria/scorify/issues)). Cette page décrit l'ensemble : un
+> dossier de la carte peut ne pas encore exister. Chaque lot complète la page avec ce qu'il apporte.
+
+## Vue d'ensemble
+
+Scorify compte les points des jeux de société. C'est une application Expo (React Native) pour Android et iOS, qui
+fonctionne **sans compte et hors ligne** : joueurs, jeux et parties vivent dans une base SQLite sur le téléphone, les
+réglages dans un stockage clé-valeur à côté.
+
+Le trajet d'un appui, par exemple valider un tour :
+
+```mermaid
+sequenceDiagram
+  participant V as Écran
+  participant H as Hook d'écran
+  participant S as Service games
+  participant D as Domaine
+  participant P as Port (SQLite)
+  participant St as Store
+  V->>H: appui sur « Valider »
+  H->>S: submitRound(gameId, scores)
+  S->>D: règles pures : tour, fin de partie, titres
+  S->>P: écrit la partie
+  S->>St: putGame(partie)
+  St-->>V: le sélecteur relit, l'écran se redessine
+```
+
+L'écran ne décide rien, le service ne dessine rien, le domaine ne connaît ni l'écran ni la base.
+
+## Vocabulaire
+
+Quelques mots ont plusieurs sens dans la vie courante. Le code en garde un seul par chose.
+
+| Mot                   | Dans le code   | Ce que c'est                                                                                                       |
+| --------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **Partie**            | `Game`         | Une partie jouée, en cours (`RunningGame`) ou terminée (`FinishedGame`). Route `/game/[id]`.                       |
+| **Jeu enregistré**    | `GameTemplate` | Un nom et des règles, que chaque nouvelle partie copie. Route `/games/[id]`, à une lettre de celle d'une partie.   |
+| **Jeu du catalogue**  | `CatalogGame`  | Une fiche livrée avec l'app.                                                                                       |
+| **Joueur**            | `Player`       | Une personne enregistrée.                                                                                          |
+| **Siège**             | `Participant`  | Ce qui marque dans une partie : un joueur, un invité ou une équipe. Quatre joueurs en équipes font deux sièges.    |
+| **Tour**              | `GameRound`    | Ce que l'on saisit en une fois. L'écran le nomme comme le jeu : mène, manche, donne, match.                        |
+| **Calculateur**       | `Calculator`   | Les règles de comptage d'un jeu.                                                                                   |
+| **Feuille de saisie** | `EntrySheet`   | L'écran qui saisit un tour. Plusieurs calculateurs peuvent partager la même.                                       |
+| **Comptage**          | `Counting`     | En points, en victoires ou en ordre d'arrivée.                                                                     |
+| **Final**             | `finalScoring` | Un jeu compté une seule fois, à la fin. À ne pas confondre avec le dernier tour que déclenche un objectif atteint. |
+| **Visite**            | `tour`         | La visite guidée. Dans le code, `tour` ne désigne jamais un tour de jeu, qui est un `round`.                       |
+| **Préférence**        | `Preference`   | Un choix de l'utilisateur, rangé à l'écran sous « Paramètres ».                                                    |
+| **Partie « live »**   | `useLiveGame`  | Une partie avec les couleurs actuelles de ses joueurs, qu'elle soit en cours ou terminée.                          |
+
+## Carte du code
+
+**La racine est partagée, `features/` est spécifique.** Un fichier naît dans la fonctionnalité qui en a besoin ; quand une
+deuxième en a besoin, il descend à la racine. Une fonctionnalité n'en importe jamais une autre
+([décision 0006](decisions/0006-feature-layout.md)).
+
+```text
+src/
+├── app/             routes Expo Router : une ligne par écran, plus les _layout.tsx
+├── features/        home, play, round-entry, new-game, players, library, history, settings, tour
+│   └── <x>/         screens/  components/  hooks/  utils/  __tests__/
+├── components/      composants métier partagés
+├── hooks/           hooks partagés
+├── utils/           fonctions pures de présentation partagées
+├── services/        cas d'usage, un service par ensemble métier ; ports.ts
+├── store/           l'état de l'app (Zustand) : tranches et sélecteurs
+├── domain/          règles pures : parties, calculateurs, titres, statistiques, sauvegardes
+├── platform/        accès au téléphone : SQLite, fichiers, partage, vibrations, journal
+├── catalog/         les jeux du catalogue et leurs fiches traduites
+├── ui/              design system, sans métier
+├── theme/           thèmes, échelles et polices
+├── i18n/            un dictionnaire par langue
+├── lib/             utilitaires purs génériques
+├── test/            faux et outils de test partagés
+├── __tests__/       les règles de ce document, devenues tests
+└── composition.ts   racine de composition
+```
+
+- **`app/`** : un fichier par route, qui rend l'écran de sa fonctionnalité. Les `_layout.tsx` montent les fournisseurs et
+  la navigation. Aucune logique métier.
+- **`features/<x>/`** : les écrans, leurs hooks, leurs composants privés et leurs fonctions pures
+  ([décision 0009](decisions/0009-feature-folders-and-store-slices.md)). La saisie d'un jeu à règles propres a son
+  sous-dossier dans `round-entry/`.
+- **`components/`, `hooks/`, `utils/`** : ce que plusieurs fonctionnalités partagent et qui connaît le métier
+  ([décision 0010](decisions/0010-shared-view-utils.md)).
+- **`services/`** : les cas d'usage, nommés par l'intention (`games.start`, `players.save`). Chacun est construit par une
+  fabrique qui reçoit ses dépendances. `ports.ts` décrit ce qu'ils attendent du téléphone
+  ([décision 0008](decisions/0008-services.md)).
+- **`store/`** : un seul store, avec des setters synchrones seulement ; `selectors.ts` donne les lectures nommées.
+- **`domain/`** : les règles, en fonctions pures, et la validation de tout ce qui est relu.
+- **`platform/`** : les adaptateurs des ports. Aucun autre dossier n'importe un module qui touche le téléphone.
+- **`catalog/`** : un fichier par jeu, ses fiches et la recherche.
+- **`ui/`** : les composants sans métier, un par fichier. Un composant qui connaît une partie, un joueur ou un jeu va dans
+  `components/` ou dans sa fonctionnalité.
+- **`theme/`, `i18n/`, `lib/`** : les jetons visuels, les textes, et les fonctions génériques (listes, égalité, gardes).
+- **`composition.ts`** : construit une seule fois les adaptateurs, le store et les services. `app/_layout.tsx` les fournit
+  aux vues.
+
+## Couches
+
+Une couche n'importe que vers le bas. Seule exception : `platform` implémente les ports, donc importe leurs types depuis
+`services/ports.ts`. Le schéma montre les dépendances principales ; la table complète est dans la
+[décision 0008](decisions/0008-services.md).
+
+```mermaid
+flowchart TD
+  app --> features
+  features --> components & hooks
+  components --> hooks
+  features & components & hooks --> services
+  features & components & hooks -. sélecteurs .-> store
+  features & components & hooks --> utils
+  features & components & hooks --> ui
+  utils --> domain
+  services --> store
+  services --> domain
+  store --> domain
+  ui --> theme & i18n
+  theme & i18n --> lib
+  platform -. implémente les ports .-> services
+  platform --> catalog --> domain --> lib
+```
+
+ESLint refuse tout import qui n'est pas dans la table ([eslint.layers.js](../eslint.layers.js)), et Oxlint refuse les
+cycles. Un dossier absent de la table n'importe aucune couche : l'ajouter est un choix, qui se fait dans la table.
+
+## Invariants
+
+Ce qui n'arrive jamais. « Vérifié » nomme l'outil qui le refuse ; le reste tient à la relecture.
+
+| Règle                                                                                          | Vérifié             |
+| ---------------------------------------------------------------------------------------------- | ------------------- |
+| Le domaine ne connaît ni React, ni Expo, ni les textes. Un libellé lui est passé en paramètre. | ESLint              |
+| Une vue n'importe jamais `platform`. Elle lit par les sélecteurs et agit par les services.     | ESLint              |
+| Une fonctionnalité n'importe jamais une autre fonctionnalité.                                  | ESLint              |
+| Seul `app/_layout.tsx` lit `composition.ts`.                                                   | ESLint              |
+| Aucun export ne reste sans utilisateur.                                                        | knip                |
+| Un service ne produit jamais de texte affiché : une règle enfreinte lève une `DomainError`.    | relecture           |
+| Tout ce qui est relu de la base ou d'une sauvegarde est validé avant usage.                    | relecture           |
+| Un identifiant de partie ne passe jamais pour celui d'un joueur : ils sont typés par entité.   | TypeScript          |
+| Une décision citée dans le code ou la documentation existe.                                    | `decisions.test.ts` |
