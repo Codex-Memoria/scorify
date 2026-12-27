@@ -6,6 +6,7 @@ import type { Locale } from '@/lib/format';
 import { createQueue } from '@/lib/queue';
 import type { AppDatabase, GameDrafts } from '@/services/ports';
 import type { PlayersService } from '@/services/players/createPlayersService';
+import type { UsageReporter } from '@/services/telemetry/createUsageReporter';
 import type { TemplatesService } from '@/services/templates/createTemplatesService';
 import type { AppStore } from '@/store/store';
 import { createGameContext } from './gameContext';
@@ -163,6 +164,7 @@ export interface GamesServiceDeps {
   readonly drafts: GameDrafts;
   readonly players: Pick<PlayersService, 'save'>;
   readonly templates: Pick<TemplatesService, 'ensureCatalogGame'>;
+  readonly usage: Pick<UsageReporter, 'reportGame'>;
   readonly nowMs: () => number;
   readonly newId: () => string;
 }

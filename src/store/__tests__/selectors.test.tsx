@@ -9,6 +9,7 @@ import { QUICK_RULES } from '@/domain/game/scoring';
 import type { Game, GameTemplate, Player, RemovedRound } from '@/domain/game/types';
 import { HAPTICS } from '@/domain/preferences';
 import {
+  useIsConsentNoted,
   useIsReady,
   useLiveGame,
   useLiveGames,
@@ -68,6 +69,17 @@ describe('the state of the app', () => {
     });
 
     expect(result.current).toEqual({ unreadable: 2, haptics: 'off' });
+  });
+});
+
+describe('the note after the consent question', () => {
+  it('shows once the answer is taken, until it is closed', async () => {
+    const { store, result } = await renderWithStore(useIsConsentNoted, []);
+    expect(result.current).toBe(false);
+
+    await act(async () => store.getState().setConsentNoted(true));
+
+    expect(result.current).toBe(true);
   });
 });
 

@@ -32,6 +32,7 @@ import type {
   AppLifecycle,
   KeyValueStorage,
   ScreenWake,
+  TelemetryTransport,
 } from './ports';
 import type { QuickRulesService } from './quickRules/createQuickRulesService';
 import { createQuickRulesService } from './quickRules/createQuickRulesService';
@@ -43,6 +44,11 @@ import type { SheetDraftsService } from './drafts/createSheetDraftsService';
 import { createSheetDraftsService } from './drafts/createSheetDraftsService';
 import type { TemplatesService } from './templates/createTemplatesService';
 import { createTemplatesService } from './templates/createTemplatesService';
+import { createErrorReporter } from './telemetry/createErrorReporter';
+import type { TelemetryService } from './telemetry/createTelemetryService';
+import { createTelemetryService } from './telemetry/createTelemetryService';
+import { createUsageReporter } from './telemetry/createUsageReporter';
+import type { TelemetrySetup } from './telemetry/telemetrySetup';
 
 /** Every use case the views call, one service per domain, and the phone's capabilities beside them (decision 0008). */
 export interface Services {
@@ -56,6 +62,7 @@ export interface Services {
   readonly errors: ErrorsService;
   readonly preferences: PreferencesService;
   readonly quickRules: QuickRulesService;
+  readonly telemetry: TelemetryService;
   readonly matchDrafts: MatchDraftsService;
   readonly roundDrafts: RoundDraftsService;
   readonly sheetDrafts: SheetDraftsService;
@@ -80,6 +87,9 @@ export interface ServicesDeps {
   readonly links: ExternalLinks;
   readonly sharing: ImageSharing;
   readonly backupFiles: BackupFiles;
+  /** Where what the user agrees to send goes: a product setting, not the phone's. */
+  readonly telemetrySetup: TelemetrySetup;
+  readonly transport: TelemetryTransport;
   readonly storage: KeyValueStorage;
   /** The version shown to people. */
   readonly version: string;
@@ -88,9 +98,12 @@ export interface ServicesDeps {
 /** Builds every service over the same store and adapters, each service given the others it needs. */
 export function createServices(deps: ServicesDeps): Services {
   const errors = createErrorsService(deps);
+  const errorReporter = createErrorReporter({ ...deps, errors });
+  const usage = createUsageReporter(deps);
   const players = createPlayersService(deps);
   const templates = createTemplatesService(deps);
   const preferences = createPreferencesService(deps);
+  const telemetry = createTelemetryService({ ...deps, preferences, errorReporter, usage });
   const matchDrafts = createMatchDraftsService({ ...deps, errors });
   const finishOrderDrafts = createFinishOrderDraftsService({ ...deps, errors });
   const pointDrafts = createPointDraftsService({ ...deps, errors });
@@ -105,20 +118,21 @@ export function createServices(deps: ServicesDeps): Services {
       pointDrafts.clear(gameId);
     },
   };
-  const games = createGamesService({ ...deps, drafts, players, templates });
+  const games = createGamesService({ ...deps, drafts, players, templates, usage });
   const { nowMs, random, screen, lifecycle, links, sharing, version } = deps;
   const haptics = gatedHaptics(deps.haptics, () => preferenceValue(HAPTICS, deps.store.getState().preferences[HAPTICS.key]) === 'on');
   return {
     device: { nowMs, random, haptics, screen, lifecycle, links, sharing, version },
-    app: createAppService({ ...deps, preferences }),
+    app: createAppService({ ...deps, preferences, errorReporter, telemetry }),
     players,
     templates,
     games,
-    backup: createBackupService({ ...deps, drafts, errors }),
-    erasure: createErasureService({ ...deps, drafts }),
+    backup: createBackupService({ ...deps, drafts, errors, usage }),
+    erasure: createErasureService({ ...deps, drafts, errorReporter }),
     errors,
     preferences,
     quickRules: createQuickRulesService({ ...deps, errors }),
+    telemetry,
     matchDrafts,
     roundDrafts,
     sheetDrafts,

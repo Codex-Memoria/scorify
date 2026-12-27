@@ -1,5 +1,7 @@
 import type { BackupData } from '@/domain/backup/backup';
 import type { PreferencesService } from '@/services/preferences/createPreferencesService';
+import type { ErrorReporter } from '@/services/telemetry/createErrorReporter';
+import type { TelemetryService } from '@/services/telemetry/createTelemetryService';
 import { saveBackfilledTitles } from './saveBackfilledTitles';
 import type { AppDatabase, DemoDataSource } from '@/services/ports';
 import type { AppStore } from '@/store/store';
@@ -22,10 +24,12 @@ export interface AppServiceDeps {
   readonly nowMs: () => number;
   readonly demoData: DemoDataSource;
   readonly preferences: Pick<PreferencesService, 'load'>;
+  readonly errorReporter: Pick<ErrorReporter, 'sendKept'>;
+  readonly telemetry: Pick<TelemetryService, 'reportOpening'>;
 }
 
 /** Builds the app service. */
-export function createAppService({ db, store, nowMs, demoData, preferences }: AppServiceDeps): AppService {
+export function createAppService({ db, store, nowMs, demoData, preferences, errorReporter, telemetry }: AppServiceDeps): AppService {
   let started: Promise<void> | null = null;
 
   const writeDemoData = async (): Promise<void> => {
@@ -46,10 +50,13 @@ export function createAppService({ db, store, nowMs, demoData, preferences }: Ap
 
   const startOnce = async (): Promise<void> => {
     preferences.load();
+    // Before the database: a start that fails there is an error worth sending, once the preferences say whether to.
+    errorReporter.sendKept();
     await db.openDatabase();
     await writeDemoData();
     store.getState().hydrate(await loadData());
     store.getState().setUnreadableRecords(db.skippedRecordCount());
+    telemetry.reportOpening();
   };
 
   return {

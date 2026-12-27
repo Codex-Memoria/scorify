@@ -1,6 +1,7 @@
 import type { Services } from '@/services/createServices';
 import { createServices } from '@/services/createServices';
 import type { DemoDataSource } from '@/services/ports';
+import type { TelemetrySetup } from '@/services/telemetry/telemetrySetup';
 import type { AppStore } from '@/store/store';
 import { createAppStore } from '@/store/store';
 import type {
@@ -12,6 +13,7 @@ import type {
   MemoryScreenWake,
   MemorySharing,
   MemoryStorage,
+  MemoryTelemetry,
 } from './fakes';
 import {
   createMemoryBackupFiles,
@@ -22,6 +24,7 @@ import {
   createMemoryScreenWake,
   createMemorySharing,
   createMemoryStorage,
+  createMemoryTelemetry,
 } from './fakes';
 import type { MemoryDatabase } from './memoryDatabase';
 import { createMemoryDatabase } from './memoryDatabase';
@@ -36,6 +39,9 @@ export interface TestPorts {
   readonly links: MemoryLinks;
   readonly sharing: MemorySharing;
   readonly backupFiles: MemoryBackupFiles;
+  /** Where what the user agrees to send goes; a test app starts with no server, a test sets one. */
+  readonly telemetrySetup: TelemetrySetup & { url: string | null };
+  readonly transport: MemoryTelemetry;
   readonly storage: MemoryStorage;
 }
 
@@ -74,6 +80,8 @@ export function createTestApp({ meta, nowMs = TEST_DAY_MS, demoData = null }: Te
     links: createMemoryLinks(),
     sharing: createMemorySharing(),
     backupFiles: createMemoryBackupFiles(),
+    telemetrySetup: { url: null, build: { version: '1.0.0-test', update: 'embedded', system: 'android 36' } },
+    transport: createMemoryTelemetry(),
     storage: createMemoryStorage(),
   };
   const clock = { nowMs };
