@@ -1,0 +1,39 @@
+name: Signaler un bug
+description: Quelque chose ne marche pas comme prévu
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Pour une faille de sécurité, suivez plutôt la politique de sécurité, sans ouvrir d'issue publique.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Ce qui se passe
+      description: Ce que vous voyez, et ce que vous attendiez.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Comment le reproduire
+      placeholder: |
+        1. Ouvrir…
+        2. Appuyer sur…
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version de l'app ou commit
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Téléphone et système
+      placeholder: Pixel 8, Android 16
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Captures ou journal
+      description: Retirez d'abord les noms des joueurs et toute autre donnée personnelle.
