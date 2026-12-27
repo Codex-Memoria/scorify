@@ -1,0 +1,67 @@
+import type { ThemeSource } from '@/theme/theme.types';
+import { base } from './base.theme';
+
+/** Black and white with a yellow accent: text and player colours are above WCAG AAA (7:1), the controls above AA. */
+export const contrast: ThemeSource = {
+  ...base,
+  id: 'contrast',
+  // Black, white and the yellow that does the work.
+  preview: { swatches: ['#000000', '#FFFFFF', '#FFE500'] },
+  dark: true,
+  colors: {
+    bg: '#000000',
+    onBg: '#FFFFFF',
+    onBgMuted: '#E6E6E6',
+    surface: '#000000',
+    cardBorder: '#FFFFFF',
+    surfaceAlt: '#1F1F1F',
+    text: '#FFFFFF',
+    textMuted: '#E6E6E6',
+    border: '#969696',
+    inputBorder: '#FFFFFF',
+    // A dark knob: the default light one fades into the white off track and the yellow on track.
+    switchKnob: '#000000',
+    placeholder: '#BFBFBF',
+    primary: '#FFE500',
+    onPrimary: '#000000',
+    primaryRelief: null,
+    primarySoft: '#2E2A00',
+    accent: '#FFE500',
+    accentStrong: '#FFE500',
+    hero: '#000000',
+    onHero: '#FFFFFF',
+    heroMuted: '#E6E6E6',
+    heroSoft: 'rgba(255,255,255,0.18)',
+    heroSegText: '#FFFFFF',
+    backdrop: '#000000',
+    backdropText: '#E6E6E6',
+    track: '#404040',
+    danger: '#FF8A80',
+    warningBg: '#FFE500',
+    warningText: '#000000',
+    success: '#7CFC9A',
+    successText: '#7CFC9A',
+    chipBg: '#1F1F1F',
+    chipText: '#FFFFFF',
+    tabBar: '#000000',
+    tabInactive: '#E6E6E6',
+    tabActive: '#FFE500',
+    // Okabe–Ito colour-blind-safe palette, lightened where needed for 7:1 black text on each colour.
+    medalOnSurface: { gold: '#B07818', silver: '#7A8591', bronze: '#AD6A45' },
+    players: [
+      { bg: '#56B4E9', fg: '#000000' },
+      { bg: '#2FD6A6', fg: '#000000' },
+      { bg: '#EC7429', fg: '#000000' },
+      { bg: '#B39DDB', fg: '#000000' },
+      { bg: '#FF6F61', fg: '#000000' },
+      { bg: '#E69F00', fg: '#000000' },
+      { bg: '#D07DAB', fg: '#000000' },
+      { bg: '#20AA7E', fg: '#000000' },
+      { bg: '#F0E442', fg: '#000000' },
+      { bg: '#FFFFFF', fg: '#000000' },
+    ],
+    guest: { bg: '#000000', fg: '#FFFFFF', border: '#FFFFFF' },
+  },
+  // Outlined cards need no panel shadow.
+  shadow: { raised: '0 0 0 2px #FFFFFF', button: '0 3px 0 #FFFFFF' },
+};
