@@ -201,6 +201,8 @@ d'abord, le store ensuite. Un écran ne montre donc jamais une donnée qui n'est
 - **`services/backup/`** : la sauvegarde. Un import s'écrit en une seule transaction : il passe en entier, ou pas du tout.
 - **`services/titles/`** : les titres des parties qui n'en ont pas encore. Sur un long historique, le calcul rend régulièrement la
   main à l'écran.
+- **`services/telemetry/`** : l'envoi des erreurs et des statistiques, seulement avec l'accord de la personne
+  ([décision 0048](decisions/0048-telemetry-with-consent.md)). Le serveur n'a pas encore d'adresse : rien ne part.
 
 Les tests de services partent de `test/testApp.ts` : le vrai store et les vrais services, sur une base et un téléphone en mémoire.
 
@@ -208,18 +210,19 @@ Les tests de services partent de `test/testApp.ts` : le vrai store et les vrais 
 
 Ce qui n'arrive jamais. « Vérifié » nomme l'outil qui le refuse ; le reste tient à la relecture.
 
-| Règle                                                                                          | Vérifié                |
-| ---------------------------------------------------------------------------------------------- | ---------------------- |
-| Le domaine ne connaît ni React, ni Expo, ni les textes. Un libellé lui est passé en paramètre. | ESLint                 |
-| Une vue n'importe jamais `platform`. Elle lit par les sélecteurs et agit par les services.     | ESLint                 |
-| Une fonctionnalité n'importe jamais une autre fonctionnalité.                                  | ESLint                 |
-| Seul `app/_layout.tsx` lit `composition.ts`.                                                   | ESLint                 |
-| Aucun export ne reste sans utilisateur.                                                        | knip                   |
-| Un service ne produit jamais de texte affiché : une règle enfreinte lève une `DomainError`.    | relecture              |
-| Le store ne montre que ce que la base a enregistré.                                            | relecture              |
-| Tout ce qui est relu de la base ou d'une sauvegarde est validé avant usage.                    | relecture              |
-| Un identifiant de partie ne passe jamais pour celui d'un joueur : ils sont typés par entité.   | TypeScript             |
-| Un texte ou une fiche existe dans les huit langues.                                            | TypeScript             |
-| Les textes de chaque thème se lisent sur leur fond (WCAG AA).                                  | `contrast.test.ts`     |
-| Une police embarquée a sa licence, et aucun nom réservé.                                       | `fontLicences.test.ts` |
-| Une décision citée dans le code ou la documentation existe.                                    | `decisions.test.ts`    |
+| Règle                                                                                          | Vérifié                    |
+| ---------------------------------------------------------------------------------------------- | -------------------------- |
+| Le domaine ne connaît ni React, ni Expo, ni les textes. Un libellé lui est passé en paramètre. | ESLint                     |
+| Une vue n'importe jamais `platform`. Elle lit par les sélecteurs et agit par les services.     | ESLint                     |
+| Une fonctionnalité n'importe jamais une autre fonctionnalité.                                  | ESLint                     |
+| Seul `app/_layout.tsx` lit `composition.ts`.                                                   | ESLint                     |
+| Aucun export ne reste sans utilisateur.                                                        | knip                       |
+| Un service ne produit jamais de texte affiché : une règle enfreinte lève une `DomainError`.    | relecture                  |
+| Le store ne montre que ce que la base a enregistré.                                            | relecture                  |
+| Tout ce qui est relu de la base ou d'une sauvegarde est validé avant usage.                    | relecture                  |
+| Un identifiant de partie ne passe jamais pour celui d'un joueur : ils sont typés par entité.   | TypeScript                 |
+| Un texte ou une fiche existe dans les huit langues.                                            | TypeScript                 |
+| Les textes de chaque thème se lisent sur leur fond (WCAG AA).                                  | `contrast.test.ts`         |
+| Rien de ce qui part du téléphone ne contient un nom ni un score.                               | `telemetryService.test.ts` |
+| Une police embarquée a sa licence, et aucun nom réservé.                                       | `fontLicences.test.ts`     |
+| Une décision citée dans le code ou la documentation existe.                                    | `decisions.test.ts`        |
