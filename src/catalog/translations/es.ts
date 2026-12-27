@@ -1,0 +1,517 @@
+import type { GuideTranslations } from './types';
+
+const es: GuideTranslations = {
+  '10000': {
+    name: '10.000',
+    summary:
+      'Juego de dados de arriesgar o plantarse: se apartan los dados que puntúan y se relanzan los demás, con el riesgo de perderlo todo. Cuando un jugador llega a 10.000, los demás terminan la ronda.',
+    scoringHelp:
+      'Cada 1 vale 100 y cada 5 vale 50. Tres dados iguales valen 100 × su valor (tres 1: 1.000). Una tirada sin ningún dado que puntúe hace perder los puntos del turno.',
+    variants: 'Muchas mesas añaden combinaciones (escalera, tres parejas) o exigen un mínimo para abrir.',
+  },
+  '2-pommes-3-pains': {
+    name: '2 Pommes 3 Pains',
+    summary: 'Se anuncia en voz alta el total de manzanas y luego de panes visibles en tres montones. La partida termina cuando se agota el mazo.',
+    scoringHelp: 'Quien se equivoca se lleva las cartas del centro. Al final, cuenta 1 punto por carta recogida: gana quien tenga menos cartas.',
+  },
+  '6-qui-prend': {
+    name: '¡Toma 6!',
+    summary:
+      'Todos juegan una carta a la vez; se colocan en cuatro filas. Quien pone la sexta carta de una fila se la lleva. La partida termina cuando alguien supera las 66 cabezas de toro; gana el total más bajo.',
+    scoringHelp: 'Cuenta las cabezas de toro de las cartas recogidas durante la ronda: es tu puntuación de la ronda, que se suma.',
+  },
+  '7-wonders-duel': {
+    name: '7 Wonders Duel',
+    summary:
+      '7 Wonders para dos: se toman cartas de una estructura a lo largo de tres eras. Se puede ganar al instante por supremacía militar o científica; si no, se cuentan los puntos al final.',
+    scoringHelp:
+      'Suma: edificios civiles (azules), científicos (verdes), comerciales (amarillos), gremios, maravillas, fichas de progreso, 1 punto por cada 3 monedas y los puntos del track militar.',
+    variants:
+      'Una victoria militar o científica termina la partida en el acto: anótala al terminar la partida. Con la expansión Pantheon: los Grandes Templos sustituyen a los gremios y dan 5, 12 o 21 puntos por 1, 2 o 3 templos; Afrodita vale 9 puntos, Astarté 1 por moneda que quede en su carta. Con la expansión Agora: cada Cámara del Senado que controles vale de 1 a 3 puntos; controlar las seis da la victoria en el acto.',
+  },
+  '7-wonders': {
+    name: '7 Wonders',
+    summary: 'Se desarrolla una civilización a lo largo de tres eras eligiendo cartas. Todo se cuenta al final de la partida.',
+    scoringHelp:
+      'Suma siete categorías: maravilla, tesoro (1 punto por cada 3 monedas), militar (fichas), edificios civiles (azules), comerciales (amarillos), ciencia (verdes: cada símbolo al cuadrado por tipo, más 7 por cada serie de los tres símbolos) y gremios (morados).',
+  },
+  'aventuriers-du-rail': {
+    name: '¡Aventureros al Tren!',
+    summary:
+      'Se toman vagones para unir ciudades y completar los billetes de destino. La partida termina cuando a un jugador casi no le quedan vagones.',
+    scoringHelp:
+      'Cada ruta vale según su longitud: 1, 2, 4, 7, 10 o 15 puntos para 1 a 6 vagones. Al final, un billete completado suma su valor y uno fallido lo resta. El recorrido continuo más largo da 10.',
+  },
+  azul: {
+    name: 'Azul',
+    summary:
+      'Se toman azulejos para decorar el muro. Cada azulejo colocado puntúa según sus vecinos. La partida termina al final de la ronda en la que un jugador completa una fila.',
+    scoringHelp:
+      'Un azulejo aislado vale 1; si no, cuenta los azulejos unidos en fila y en columna. Los azulejos caídos al suelo cuestan −1, −1, −2, −2, −2, −3, −3, sin que el total baje de 0. Al final: 2 por fila, 7 por columna, 10 por color completo.',
+  },
+  belote: {
+    name: 'Belote',
+    summary:
+      'Juego de bazas con 32 cartas, a menudo en dos equipos de dos. Quien elige el triunfo debe hacer más puntos que sus rivales. Gana el primer equipo que llega a 1.000 puntos.',
+    scoringHelp:
+      'Una mano vale 162 puntos (dix de der incluido), más 20 por belote-rebelote. Si quien tomó hace menos que la defensa, queda «dedans»: la defensa se anota los 162 puntos. Capot (todas las bazas): 252 puntos. En caso de empate 81-81 (litige), la defensa se anota sus puntos y los de quien tomó van al equipo que gane la mano siguiente. Los anuncios (tercera 20, cuarta 50, quinta 100, póqueres de 100 a 200) cuentan para superar a la defensa.',
+    variants: 'Muchos juegan a 501 puntos en lugar de 1.000. No todas las mesas juegan con anuncios; los póqueres de sietes y de ochos no cuentan.',
+  },
+  cabanga: {
+    name: 'Cabanga',
+    summary:
+      'Se vacía la mano jugando en los huecos entre los valores colocados; abrir un hueco permite a los demás pasarte cartas. La partida termina cuando un jugador llega a 18.',
+    scoringHelp:
+      'Cada carta que queda en la mano cuesta 1 punto (valores 1–3 y 16–18), 2 puntos (4–6 y 13–15) o 3 puntos (7–12). Gana el total más bajo.',
+  },
+  carcassonne: {
+    name: 'Carcassonne',
+    summary:
+      'Se colocan losetas para formar caminos, ciudades y monasterios, y se ponen seguidores en ellos. Se puntúa durante la partida y al final, cuando se acaban las losetas.',
+    scoringHelp:
+      'Camino terminado: 1 punto por loseta. Ciudad terminada: 2 por loseta y 2 por escudo. Monasterio rodeado: 9. Al final, los elementos sin terminar valen 1 por loseta (y por escudo); cada ciudad terminada da 3 a los granjeros que dominan el prado.',
+  },
+  cartographers: {
+    name: 'Cartógrafos',
+    summary: 'Se dibuja un mapa a lo largo de cuatro estaciones; en cada estación, dos objetivos dan puntos.',
+    scoringHelp:
+      'Al final de cada estación, puntúa los dos objetivos de la estación, suma tus monedas y resta 1 por cada casilla vacía junto a un monstruo. Introduce ese total como ronda de la estación.',
+  },
+  catan: {
+    name: 'Catan',
+    summary:
+      'Se recogen recursos para construir caminos, poblados y ciudades. El primero que llega a 10 puntos de victoria durante su turno gana al instante.',
+    scoringHelp:
+      'Poblado 1 punto, ciudad 2, gran ruta comercial 2, gran ejército 2, carta de punto de victoria 1. Introduce el total de cada uno en cada ronda, o solo al final.',
+  },
+  'chateau-combo': {
+    name: 'Castle Combo',
+    summary: 'Se reclutan personajes para construir un castillo de 3 × 3 cartas cuyos efectos se combinan. Todo se cuenta al final.',
+    scoringHelp:
+      'Cada carta de tu castillo da los puntos que indica su efecto (según su posición, sus vecinas, los escudos…). Una carta boca abajo no da nada. Súmalas todas, más 1 punto por cada llave restante.',
+  },
+  codenames: {
+    name: 'Código Secreto',
+    summary: 'Dos equipos: el jefe de espías de cada equipo hace adivinar sus palabras con una sola pista cada vez, sin dar con el asesino.',
+    scoringHelp: 'El juego no cuenta puntos: introduce 1 punto para el equipo que gana la ronda y jugad las rondas que queráis.',
+  },
+  coinche: {
+    name: 'Coinche',
+    summary:
+      'Belote con subasta, en dos equipos de dos. Los equipos anuncian un contrato (de 80 a 180, o capot); el equipo que lo gana debe cumplirlo. Gana el primer equipo que llega al total fijado.',
+    scoringHelp:
+      'Contrato cumplido: el equipo se anota el valor del contrato más los puntos hechos; la defensa se anota sus puntos. Un capot cumplido, anunciado o no, vale por defecto solo 250; las reglas del juego permiten añadir los puntos hechos. Contrato fallido: la defensa se anota 160 más el valor del contrato. Con coinche, los puntos se doblan; con surcoinche, se cuadruplican. Los anuncios (tercera 20, cuarta 50, quinta 100, póqueres de 100 a 200) ayudan a cumplir el contrato, y el equipo también debe superar a la defensa; nunca se doblan.',
+    variants:
+      'El objetivo varía según la mesa: 1.000, 1.500 o 2.000 puntos. El recuento también: algunas mesas solo anotan el contrato (sin los puntos hechos) o cuentan la coinche de otra forma. Algunas mesas añaden los contratos Sin Triunfo y Todo Triunfo.',
+  },
+  'crack-list': {
+    name: 'Crack List',
+    summary:
+      'Tutti frutti con cartas: se juega una carta de letra diciendo una palabra del tema en menos de 20 segundos. El primero en vaciar la mano gana la ronda.',
+    scoringHelp: 'El juego no cuenta puntos: introduce 1 punto para el ganador de cada ronda.',
+    variants: 'Las fuentes difieren sobre el final: 3 rondas (gana quien gane más) o el primero en ganar 3 rondas.',
+  },
+  'dame-de-pique': {
+    name: 'Corazones',
+    summary:
+      'Juego de bazas en el que se evitan los corazones y la dama de picas. La partida termina cuando alguien llega a 100 puntos; gana el total más bajo.',
+    scoringHelp:
+      'Cada corazón recogido vale 1 punto y la dama de picas 13. Si un jugador recoge todos los corazones y la dama («dispara a la luna»), se anota 0 y cada uno de los demás 26 o, según la mesa, se resta 26 de su total.',
+    variants:
+      'Elige cómo cuenta la luna en las variantes del juego: +26 a cada uno de los demás o −26 para quien la logra. El sentido del pase y cuándo se pueden salir corazones cambian según la mesa sin cambiar el recuento. A 3 o 5 jugadores se quitan algunas cartas bajas para repartir el mazo.',
+  },
+  darts: {
+    name: 'Dardos',
+    summary:
+      'Cada jugador lanza tres dardos por tirada a la diana y resta sus puntos de una puntuación inicial, casi siempre 501. Gana el primero en llegar exactamente a 0.',
+    scoringHelp:
+      'Un sector vale su número, el doble en el anillo exterior, el triple en el anillo central. El bull vale 25, su centro 50. El último dardo debe caer en un doble o en el centro: una tirada que baja de 0, deja 1 o llega a 0 sin un doble no cuenta.',
+    variants:
+      'También se juega desde 301 o 701. Algunas mesas piden abrir con un doble, o dejan cerrar con cualquier dardo, o con un doble o un triple («master»).',
+  },
+  dekal: {
+    name: 'Dekal',
+    summary: 'Se construye una cuadrícula de 4 × 4 cartas deslizando una carta por turno. Todo se cuenta al final.',
+    scoringHelp: 'Dos cartas vecinas (lado a lado, no en diagonal) del mismo valor se anulan; suma las cartas restantes. Gana el total más bajo.',
+    variants: 'Para una partida más larga, encadena rondas hasta que un jugador llegue a 100.',
+  },
+  dixit: {
+    name: 'Dixit',
+    summary:
+      'El narrador da una pista sobre una carta ilustrada; los demás proponen una carta que encaje y luego todos votan. La partida termina cuando un jugador llega a 30 puntos.',
+    scoringHelp:
+      'Si todos o nadie encuentran la carta del narrador: el narrador se anota 0 y los demás 2. Si no: el narrador y quienes la encontraron se anotan 3. Cada uno se anota además 1 por voto recibido en su carta (salvo el narrador).',
+  },
+  dominion: {
+    name: 'Dominion',
+    summary:
+      'Se construye el mazo comprando cartas a lo largo de la partida. La partida termina cuando se agotan las provincias o tres montones; todo se cuenta al final.',
+    scoringHelp:
+      'Cuenta las cartas de victoria de tu mazo: finca 1, ducado 3, provincia 6. Cada maldición vale −1. Algunas cartas de Reino también dan puntos (jardines…).',
+  },
+  'duck-and-cover': {
+    name: 'Duck & Cover',
+    summary: 'Se mueven los patos llamados para cubrir una carta o zambullirse al lado. Tres rondas.',
+    scoringHelp:
+      'Suma las salpicaduras visibles (1 a 5) de tus montones. Si terminas la ronda con un solo montón, ese total pasa a ser negativo. Gana el total más bajo tras 3 rondas.',
+    variants: 'Variantes Competición, Presión (negativos dobles en la 3.ª ronda), Cooperativa.',
+  },
+  'flip-7': {
+    name: 'Flip 7',
+    summary:
+      'Juego de arriesgar o plantarse: se voltean cartas una a una, pero un duplicado hace perderlo todo. La partida termina al final de la ronda en la que alguien llega a 200 puntos.',
+    scoringHelp:
+      'Suma tus cartas de número, dobla si tienes el ×2 y luego añade los modificadores (+2 a +10). Siete números distintos: +15 puntos. Un duplicado: 0 en la ronda.',
+  },
+  gwent: {
+    name: 'Gwent',
+    summary: 'Duelo en tres filas con una mano de diez cartas para toda la partida; se pasa para detener la ronda. Dos rondas ganan la partida.',
+    scoringHelp: 'La ronda es para quien tenga la mayor suma de fuerza en sus cartas jugadas: introduce 1 punto para él.',
+  },
+  harmonies: {
+    name: 'Harmonies',
+    summary:
+      'Se crean paisajes con fichas de colores para acoger animales. La partida termina cuando se agota la reserva o un tablero está casi lleno; todo se cuenta al final.',
+    scoringHelp:
+      'Suma los puntos de tus paisajes (árboles, montañas, campos, edificios, agua, según la ayuda de juego) y los de tus cartas de animales.',
+    variants:
+      'Con la expansión Crescendo: cada Santuario completado da 3 puntos por ficha adyacente de uno de sus dos colores; cada cubo de Susurro, 2 puntos solo en su casilla, 5 con un cubo de animal.',
+  },
+  jungo: {
+    name: 'Jungo',
+    summary:
+      'Nunca se reordena la mano; se supera la combinación jugada con cartas contiguas de la mano. El primero en vaciar la mano gana la ronda.',
+    scoringHelp: 'El juego no cuenta puntos: introduce 1 punto para el ganador de cada ronda.',
+    variants: 'Sin puntos, el primero en vaciar la mano gana la partida.',
+  },
+  kingdomino: {
+    name: 'Kingdomino',
+    summary: 'Se construye un reino de 5 × 5 casillas con dominós. Todo se cuenta al final de la partida.',
+    scoringHelp:
+      'Para cada territorio (casillas unidas del mismo terreno), multiplica el número de casillas por el número de coronas; un territorio sin corona vale 0. Suma todos tus territorios.',
+    variants: 'Reglas avanzadas: +10 si el castillo está en el centro, +5 si el reino está completo.',
+  },
+  'le-baron': {
+    name: 'Le Baron',
+    summary:
+      'Se colocan cartas en cinco filas; la sexta carta, o la sexta cabeza de un mismo color, obliga a llevarse la fila. Todo se cuenta al final.',
+    scoringHelp: '1 punto de penalización por cabeza de toro recogida (las cartas Barón valen 6). Gana el total más bajo.',
+    variants: 'Variante: las cabezas cuentan en positivo y gana el total más alto.',
+  },
+  'les-cinq-rois': {
+    name: 'Les Cinq Rois',
+    summary: 'Rummy de cinco palos: la mano crece una carta en cada mano repartida (de 3 a 13 cartas) y el comodín cambia. Once manos en total.',
+    scoringHelp:
+      'Quien lo coloca todo se anota 0. Los demás cuentan sus cartas restantes: del 3 al 10 por su valor, sota 11, dama 12, rey 13, comodín de la mano 20, comodín 50.',
+    variants: 'Partida exprés: empieza en una mano más avanzada.',
+  },
+  'level-8': {
+    name: 'Level 8',
+    summary: 'Hay que completar ocho combinaciones impuestas, una tras otra. El primero en terminar el nivel 8 gana.',
+    scoringHelp: 'Tu puntuación es tu nivel. En cada ronda: +2 para quien vacía la mano, +1 para quienes han bajado su combinación, 0 si no.',
+  },
+  ligretto: {
+    name: 'Ligretto',
+    summary:
+      'Juego de rapidez: todos colocan a la vez sus cartas en el centro, en escaleras de un color. La ronda termina cuando un jugador vacía su montón Ligretto.',
+    scoringHelp: 'Cada carta colocada en el centro da 1 punto; cada carta que queda en tu montón Ligretto cuesta 2.',
+  },
+  'love-letter': {
+    name: 'Love Letter',
+    summary:
+      'Cada uno tiene una sola carta en la mano: se roba, se juega una y se elimina a los rivales. El último en pie, o quien tenga la carta más alta, gana la ronda.',
+    scoringHelp:
+      'El ganador de la ronda recibe una ficha de favor (introduce 1 punto). En la edición de 2019, la Espía da una ficha más al único jugador que la jugó o descartó.',
+    variants: 'Fichas necesarias según el número de jugadores: 6 a 2, 5 a 3, 4 a 4, 3 a 5 o 6.',
+  },
+  'maudit-mot-dit': {
+    name: 'Maudit Mot Dit',
+    summary: 'Se hace adivinar una palabra con un número exacto de pistas de una sola palabra. Cada uno hace adivinar dos veces.',
+    scoringHelp:
+      'Acertada justo con el número de pistas anunciado: quien adivina y quien hace adivinar se anotan cada uno ese número. Acertada antes: solo se anota quien adivina. Al final, Mal fario −1 y Maldición −4.',
+  },
+  triominos: {
+    name: 'Triominos',
+    summary:
+      'Dominó en triángulo: se colocan las fichas de modo que coincidan los números de los lados comunes. A 2 jugadores cada uno toma 9 fichas; a 3 o 4, 7 fichas. Se suelen jugar varias rondas, hasta 400 puntos.',
+    scoringHelp:
+      'Cada ficha colocada da la suma de sus tres números; puente +40, hexágono +50, doble hexágono +60, triple hexágono +70. Cada ficha robada cuesta 5 puntos, y 10 más si tras 3 robos sigues sin poder jugar; con el pozo vacío, se pasa sin penalización. Quien vacía su atril se anota 25 puntos más los números que quedan en los atriles de los demás; si la partida se bloquea, cada uno resta los números de sus fichas. Anota el total de cada uno al final de la ronda.',
+    variants:
+      'La primera ficha y algunos bonus cambian según la edición (Classic, Deluxe, familiar). Sin puntuación objetivo, una sola ronda decide quién gana.',
+  },
+  'uno-flip': {
+    name: 'Uno Flip',
+    summary:
+      'Uno de dos caras: la carta Flip da la vuelta a todas las cartas, de la cara clara a la cara oscura, mucho más dura. Gana el primero en llegar a 500 puntos.',
+    scoringHelp:
+      'El ganador de la ronda se anota las cartas que les quedan a los demás, contadas en la cara en la que terminó la ronda. Cara clara: números por su valor, +1 10, Cambio de sentido, Salta y Flip 20, comodín 40, comodín +2 50. Cara oscura: +5, Cambio de sentido y Flip 20, Salta a todos 30, comodín 40, comodín roba color 60.',
+    variants:
+      'Variante de la regla: cada uno cuenta las cartas que le quedan en la mano y, cuando alguien llega a 500 puntos, gana el total más bajo (elige «Gana la puntuación más baja»).',
+  },
+  'uno-no-mercy': {
+    name: 'Uno No Mercy',
+    summary:
+      'Uno sin piedad: cartas +6 y +10, penalizaciones que se acumulan, el 7 para cambiar la mano y el 0 para rotar las manos. Quien tiene 25 cartas en la mano queda eliminado.',
+    scoringHelp:
+      'La regla no cuenta puntos: gana la ronda quien se queda sin cartas primero, o el último que sigue en juego. Anota 1 punto por ronda ganada.',
+    variants:
+      'Algunas mesas cuentan las cartas de los perdedores, como en el Uno. Una partida más suave quita la eliminación a 25 cartas. Según la edición, se juega de 2 a 6 o de 2 a 8.',
+  },
+  kems: {
+    name: 'Kems',
+    summary:
+      'Juego de cartas por equipos: cada uno intenta reunir cuatro cartas del mismo valor y se lo hace saber a su compañero con una seña secreta acordada de antemano. El compañero grita «Kems»; los rivales que han visto la seña gritan «Contra-Kems».',
+    scoringHelp:
+      'Un Kems o un Contra-Kems acertado da 1 punto al equipo que lo canta, un doble Kems (los dos compañeros tienen un póquer) 2 puntos. Un canto equivocado da 1 punto a los rivales.',
+    variants:
+      'No hay objetivo oficial: 5 puntos van bien para una primera partida. A 6 u 8 se juega en 3 o 4 equipos. Variante KEMPS: el equipo que pierde una ronda recibe una letra y el primero en escribir KEMPS pierde (elige «Gana la puntuación más baja» con el objetivo 5).',
+  },
+  manille: {
+    name: 'Manille',
+    summary:
+      'Juego de bazas con 32 cartas en dos equipos de dos, en el que el diez, la manille, es la carta más alta. Cada mano vale 68 puntos; solo puntúa el equipo que hace más de 34.',
+    scoringHelp:
+      'Diez 5, as 4, rey 3, dama 2, sota 1, más 1 punto por baza: 68 por mano. El equipo ganador se anota sus puntos por encima de 34 (42 a 26: 8 puntos), doblados sin triunfo. Con 34-34 la mano no cuenta.',
+    variants:
+      'No hay objetivo oficial: fijad uno antes de la partida en los ajustes del juego. La manille se juega muda, hablada o coinchée; los contratos de la coinchée no los gestiona la calculadora.',
+  },
+  'mille-bornes': {
+    name: 'Mille Bornes',
+    summary:
+      'Carrera de coches con cartas: se ponen kilómetros para llegar exactamente a 1000, se frena a los rivales (stop, pinchazo…) y uno se protege con las cartas de protección. La partida se juega en varias manos, hasta 5.000 puntos.',
+    scoringHelp:
+      'En cada mano: 1 punto por kilómetro, 100 por carta de protección (+300 por las cuatro) y 300 por coup fourré. El bando que llega a 1000 km suma 400 más, +300 por acción retrasada (mazo agotado), +300 por viaje seguro (sin carta de 200 km) y +500 por shutout (los rivales no tienen ningún km).',
+    variants: 'A 4 se suele jugar en dos equipos de dos, y a 6 en tres equipos: activa «Juego por equipos» en los ajustes del juego.',
+  },
+  'mille-sabords': {
+    name: 'Mille Sabords',
+    summary:
+      'Juego de dados de piratas: se relanza mientras uno se atreva, pero tres calaveras hacen perderlo todo. Cuando un jugador llega a 6.000 puntos, los demás juegan un último turno.',
+    scoringHelp:
+      'Combinaciones de caras iguales: 3 = 100, 4 = 200, 5 = 500, 6 = 1.000, 7 = 2.000, 8 = 4.000. Cada diamante y cada moneda vale 100 más. Cofre lleno (todos los dados puntúan): +500. La carta robada modifica el turno (pirata ×2, isla de las calaveras…).',
+  },
+  mito: {
+    name: 'El Abejorro Tramposo',
+    summary: 'Juego de descarte en el que se permite hacer trampas, bajo la mirada del Guardián. Se juegan tantas rondas como jugadores.',
+    scoringHelp:
+      'Cuando un jugador vacía la mano, los demás cuentan sus cartas: 1 punto por carta gris, 5 por carta de acción, 10 por Mito. Gana el total más bajo.',
+  },
+  moustache: {
+    name: 'Moustache',
+    summary: 'Juego de bazas con equipos sorteados en cada ronda; en cada ronda se añade una regla. Cuatro rondas y un ganador individual.',
+    scoringHelp:
+      'El equipo con más estrellas gana la ronda y cada uno de sus miembros roba una ficha Copa: introduce el valor de la ficha. Gana la suma más alta tras 4 rondas.',
+  },
+  'mouton-mouton': {
+    name: 'Mouton-Mouton',
+    summary: 'Los compañeros completan una misma frase a la vez y deben decir la misma palabra.',
+    scoringHelp:
+      'Cada acierto hace ganar una carta; se pueden asegurar las cartas o seguir, y un fallo hace perder las que no están aseguradas. Introduce las cartas ganadas por equipo.',
+    variants: 'Versión exprés: gana el primer equipo que llega a 7 cartas.',
+  },
+  odin: {
+    name: 'Odin',
+    summary:
+      'Juego de descarte: se juega un valor más alto que el de la mesa y luego se recoge una de las cartas jugadas. La partida termina al final de la ronda en la que un jugador llega a 15.',
+    scoringHelp: 'Quien vacía la mano se anota 0; los demás se anotan 1 punto por carta restante. Gana el total más bajo.',
+    variants: 'El objetivo puede ser 10, 20 o más, o una sola ronda.',
+  },
+  papayoo: {
+    name: 'Papayoo',
+    summary:
+      'Juego de bazas en el que se evita recoger puntos. Un palo especial, los Payoo, cuenta puntos, y un 7 sorteado vale muchísimo. Gana el total más bajo. El número de rondas se decide antes de empezar.',
+    scoringHelp:
+      'Cada Payoo recogido vale su valor (1 a 20). El 7 del palo sorteado para la ronda (el Papayoo) vale 40 puntos. Una ronda reparte 250 puntos en total. Si una ronda no suma 250, hay un error de recuento.',
+    variants:
+      'Una partida de 4 rondas dura unos 30 minutos: fija el número de rondas al empezar la partida. A 7 u 8 jugadores se quitan las cuatro cartas «1» antes de repartir.',
+  },
+  'pili-pili': {
+    name: 'Pili Pili',
+    summary:
+      'Juego de bazas: cada uno anuncia cuántas bazas hará y luego se juegan las cartas del 1 al 55. La partida termina cuando un jugador llega a 7 Pilis.',
+    scoringHelp: 'Cada baza de diferencia con el anuncio cuesta 1 Pili. Gana quien tenga menos Pilis.',
+  },
+  presages: {
+    name: 'Présages',
+    summary:
+      'Juego de bazas por equipos con cartas de poder. La ronda es para el equipo en el que un miembro termina un turno con una sola carta; dos rondas ganan la partida.',
+    scoringHelp: 'El juego no cuenta puntos: introduce 1 punto para el ganador de cada ronda.',
+  },
+  punto: {
+    name: 'Punto',
+    summary:
+      'Se colocan cartas junto a otra o sobre una carta más baja para alinear las propias. La primera línea completa gana la ronda; dos rondas ganan la partida.',
+    scoringHelp: 'El juego no cuenta puntos: introduce 1 punto para el ganador de cada ronda.',
+  },
+  babyfoot: {
+    name: 'Futbolín',
+    summary:
+      'Dos lados, solos o en pareja, mueven sus barras de jugadores para meter la bola en la portería contraria. Los partidos se encadenan; la clasificación cuenta los partidos ganados.',
+    scoringHelp:
+      'Cada gol vale 1. Gana el partido el primer lado que llega a los goles elegidos: 5 según la federación internacional, a menudo 10 u 11 en los bares. En los bares a veces se juega con reglas de la casa, que se eligen en las reglas de la partida: el demi (gol marcado desde la barra de medios) puede quedar en suspenso hasta el siguiente gol o penalizarse, y la gamelle (balón que entra en la portería y vuelve a salir) quita un punto al equipo que la sufre.',
+  },
+  'ping-pong': {
+    name: 'Ping-pong',
+    summary: 'Dos jugadores se devuelven la pelota por encima de la red. Los partidos se encadenan; la clasificación cuenta los partidos ganados.',
+    scoringHelp:
+      'Un set se gana a 11 puntos con 2 de diferencia. El saque cambia cada 2 puntos, y en cada punto desde 10–10. El partido se juega a 3, 5 o 7 sets.',
+  },
+  petanque: {
+    name: 'Petanca',
+    summary:
+      'Dos equipos lanzan sus bolas lo más cerca posible del boliche: uno contra uno, en parejas o en tríos. Gana el primer equipo que llega a 13 puntos.',
+    scoringHelp: 'En cada mano solo puntúa un equipo: 1 punto por bola más cerca del boliche que la mejor bola contraria, 6 como máximo.',
+    variants: 'Algunos concursos se juegan a 11 puntos; el objetivo se ajusta en el editor del juego.',
+  },
+  molkky: {
+    name: 'Mölkky',
+    summary: 'Por turnos, se lanza un palo de madera contra doce bolos numerados. Gana el primero que llega exactamente a 50 puntos.',
+    scoringHelp:
+      'Un solo bolo caído vale su número; varios valen cuántos han caído. Pasarse de 50 hace volver a 25. Tres tiros fallidos seguidos eliminan al jugador, que vuelve a 0.',
+    variants: 'Algunas mesas mantienen en juego al jugador con tres fallos: solo vuelve a 0. Se elige en el editor del juego.',
+  },
+  palet: {
+    name: 'Palet bretón',
+    summary:
+      'Se lanzan discos de hierro sobre una tabla, lo más cerca posible del maestro, el disco pequeño lanzado primero. Gana el primer equipo que llega a 12 puntos.',
+    scoringHelp: 'En cada mano solo puntúa un equipo: 1 punto por disco más cerca del maestro que el mejor disco contrario.',
+    variants: 'La partida decisiva, cuando cada equipo ha ganado una, se juega a 15 puntos.',
+  },
+  qwirkle: {
+    name: 'Qwirkle',
+    summary: 'Se colocan fichas en líneas de un mismo color o una misma forma. La partida termina cuando un jugador coloca su última ficha.',
+    scoringHelp:
+      'Cada línea formada o ampliada da 1 punto por ficha. Una línea completa de seis fichas (un Qwirkle) vale 12. El primero en vaciar la mano se anota 6 puntos más.',
+  },
+  qwixx: {
+    name: 'Qwixx',
+    summary:
+      'Juego de dados con hojas: se tachan números en cuatro filas de colores, siempre de izquierda a derecha. La partida termina tras cuatro penalizaciones de un jugador o dos filas cerradas.',
+    scoringHelp:
+      'En cada fila, el número de cruces da los puntos: 1, 3, 6, 10, 15, 21, 28… (1 cruz = 1, 2 = 3, 3 = 6, etc.). Suma las cuatro filas y resta 5 por penalización.',
+  },
+  rummikub: {
+    name: 'Rummikub',
+    summary:
+      'Se colocan escaleras y grupos de fichas numeradas, reorganizando lo que ya está en la mesa. El primero en colocarlo todo gana la ronda.',
+    scoringHelp:
+      'Los perdedores se anotan en negativo la suma de sus fichas restantes (comodín: 30). El ganador se anota la suma de esas penalizaciones en positivo.',
+  },
+  scrabble: {
+    name: 'Scrabble',
+    summary:
+      'Se forman palabras en el tablero con las fichas propias. Cada palabra puntúa según sus letras y las casillas especiales. La partida termina cuando la bolsa está vacía y alguien ha colocado todas sus fichas, o cuando nadie puede jugar. Gana el total más alto.',
+    scoringHelp:
+      'Suma el valor de las letras; las casillas de letra y de palabra cuentan doble o triple, solo en el turno en que se coloca encima. Cuenta cada palabra formada o alargada, y el comodín vale 0 pero aprovecha las casillas de palabra. Colocar las siete fichas de una vez: +50. Al final, cada uno resta sus letras restantes; quien terminó suma las de los demás, salvo si la partida acaba bloqueada.',
+    variants:
+      'En el Scrabble Duplicado, todos juegan las mismas letras y buscan la mejor jugada. Las reglas de torneo usan la lista oficial de palabras y penalizan las impugnaciones injustificadas.',
+  },
+  'skull-king': {
+    name: 'Skull King',
+    summary:
+      'Juego de bazas en 10 rondas: en la ronda N, cada uno recibe N cartas y anuncia cuántas bazas hará. Hay que acertar. Gana el total más alto.',
+    scoringHelp:
+      'Apuesta acertada: 20 puntos por baza anunciada, más las bonificaciones (capturas y cartas especiales). Apuesta fallida: −10 por baza de diferencia. Apuesta cero: 10 × número de la ronda si se acierta; si no, el mismo valor en negativo.',
+  },
+  skyjo: {
+    name: 'Skyjo',
+    summary:
+      'Cada uno intenta tener la cuadrícula de cartas más baja. Una ronda termina cuando un jugador ha volteado todas sus cartas; la partida, cuando alguien llega a 100 puntos. Gana el total más bajo.',
+    scoringHelp:
+      'Al final de la ronda, suma las cartas de tu cuadrícula (de −2 a 12). Tres cartas iguales en una columna se descartan y no cuentan. Si quien terminó la ronda no es la única persona con la puntuación más baja, empates incluidos,, su puntuación de la ronda se dobla si es positiva.',
+  },
+  'smile-life': {
+    name: 'Smile Life',
+    summary: 'Se construye una vida con cartas (estudios, trabajo, amores, hijos…) mientras los demás te ponen trampas. Todo se cuenta al final.',
+    scoringHelp: 'Suma las sonrisas indicadas en las cartas colocadas delante de ti.',
+  },
+  'speed-bac': {
+    name: 'Speed Bac',
+    summary:
+      'Tutti frutti oral y simultáneo: te deshaces de tus cartas de letra diciendo una palabra sobre los temas revelados. La partida termina cuando un jugador llega a 40.',
+    scoringHelp: 'Cada rayo en las cartas que quedan en la mano vale 1 punto de penalización. Gana el total más bajo.',
+    variants: 'Versión exprés: 3 cartas por jugador y objetivo 20.',
+  },
+  splendor: {
+    name: 'Splendor',
+    summary:
+      'Se reúnen gemas para comprar cartas de desarrollo y atraer nobles. Cuando un jugador llega a 15 puntos de prestigio, se termina la ronda.',
+    scoringHelp: 'Suma los puntos de prestigio de tus cartas y de tus nobles (3 cada uno). En caso de empate, gana quien tenga menos cartas.',
+  },
+  tarot: {
+    name: 'Tarot francés',
+    summary:
+      'Juego de bazas con 78 cartas. En cada mano, un jugador toma, anuncia un contrato y juega contra los demás; debe hacer un número de puntos que depende de sus bouts. La partida se juega en un número de manos acordado.',
+    scoringHelp:
+      'Puntos necesarios según los bouts: 56 (ninguno), 51 (1), 41 (2), 36 (3). Puntuación del contrato = (25 + diferencia) × multiplicador: petite ×1, garde ×2, garde sans ×4, garde contre ×6. Añade el petit au bout (10 × multiplicador) y las poignées (20, 30 o 40). Cada defensor paga esa puntuación a quien tomó, o la recibe si el contrato falla: la suma de las puntuaciones de una mano siempre es 0. Chelem: +400 anunciado y logrado, +200 sin anunciar, −200 anunciado y fallado; si la defensa hace todas las bazas, cada defensor recibe 200 más. Medio punto va siempre al bando ganador.',
+    variants:
+      'A 5 jugadores, quien toma llama a un rey y juega con su compañero secreto, que recibe un tercio de su parte (quien toma, dos tercios).',
+  },
+  'time-s-up': {
+    name: 'Time’s Up!',
+    summary:
+      'Juego por equipos: se hacen adivinar personajes en tres rondas, con las mismas cartas. Primero describir libremente, luego una sola palabra y luego mímica.',
+    scoringHelp: 'En cada ronda, cada equipo se anota 1 punto por carta adivinada.',
+  },
+  'train-mexicain': {
+    name: 'Tren mexicano',
+    summary:
+      'Dominó: cada uno alarga su tren o el tren mexicano común. Una ronda termina cuando un jugador ha colocado todas sus fichas; con un juego doble 12, se juegan 13 rondas.',
+    scoringHelp: 'Al final de la ronda, cada uno cuenta los puntos de sus fichas restantes. Gana el total más bajo al final de las 13 rondas.',
+    variants: 'Muchos cuentan el doble blanco como 50 puntos en lugar de 0.',
+  },
+  uno: {
+    name: 'Uno',
+    summary:
+      'Cada uno intenta deshacerse de sus cartas siguiendo el color o el número. El primero que se queda sin cartas gana la ronda. Gana el primero en llegar a 500 puntos.',
+    scoringHelp:
+      'El ganador de la ronda se anota el valor de las cartas que les quedan a los demás: números por su valor, +2, cambio de sentido y salto 20 puntos, comodín y +4 50 puntos. Los demás se anotan 0. Las cartas bonus de algunas ediciones valen 40 puntos. Si la última carta es un +2 o un +4, el siguiente jugador roba antes de contar.',
+    variants:
+      'Variante muy jugada: cada uno cuenta las cartas que le quedan en la mano, y el primero en llegar a 500 puntos pierde (configura «Gana la puntuación más baja» con objetivo 500). Muchas familias juegan también sin puntos.',
+  },
+  'welcome-to': {
+    name: 'Welcome Hacia el Perfecto Hogar',
+    summary: 'Juego de números con hojas: se numeran las casas de tres calles eligiendo entre combinaciones comunes. Todo se cuenta al final.',
+    scoringHelp:
+      'La parte inferior de la hoja resume las categorías: planes urbanísticos, parques, piscinas, agencias de trabajo temporal, urbanizaciones. Súmalas y resta las casas «bis» y los permisos denegados.',
+  },
+  wingspan: {
+    name: 'Wingspan',
+    summary: 'Se atraen aves a las reservas naturales y se combinan sus poderes a lo largo de cuatro rondas. Todo se cuenta al final.',
+    scoringHelp:
+      'Suma: puntos de las aves, cartas de bonificación, objetivos de final de ronda, 1 por huevo, 1 por comida almacenada en las cartas, 1 por carta metida bajo un ave.',
+  },
+  yams: {
+    name: 'Yahtzee',
+    summary:
+      'Se lanzan cinco dados hasta tres veces para lograr combinaciones y luego se anota el resultado en una casilla de la hoja. Tras 13 turnos, gana el total más alto.',
+    scoringHelp:
+      'Sección superior: de unos a seises, se cuentan los dados del valor elegido; 63 puntos o más dan un bonus de 35. Sección inferior: trío y póker (suma de los cinco dados), full 25, escalera pequeña 30, escalera grande 40, Yahtzee 50, chance (suma de los dados). Cada turno se rellena una casilla a elección, con cero si falta la combinación; cada casilla se usa una sola vez.',
+    variants:
+      'Los valores de la sección inferior, el bonus de la superior y el bonus por un Yahtzee adicional varían según las familias; algunas hojas añaden casillas (mínimo, máximo…).',
+  },
+  cascadia: {
+    name: 'Cascadia',
+    summary:
+      'Se compone un paisaje con losetas y se instalan animales en él según patrones. Cada jugador juega veinte turnos y después se cuenta todo.',
+    scoringHelp:
+      'Sumad: la puntuación de cada animal (oso, uapití, salmón, halcón, zorro) según su carta, la mayor zona de cada hábitat con las bonificaciones de mayoría y 1 por ficha de naturaleza sobrante.',
+  },
+  everdell: {
+    name: 'Everdell',
+    summary:
+      'Se construye una ciudad de animalitos del bosque colocando trabajadores y jugando cartas, estación tras estación. Todo se cuenta al final.',
+    scoringHelp:
+      'Sumad: el valor de las cartas de vuestra ciudad, vuestras fichas de puntos, las bonificaciones de las cartas de prosperidad, el viaje y los eventos logrados.',
+  },
+  'terraforming-mars': {
+    name: 'Terraforming Mars',
+    summary:
+      'Cada jugador dirige una corporación que hace habitable Marte subiendo la temperatura, el oxígeno y los océanos. Cuando los tres llegan al máximo, se cuenta.',
+    scoringHelp:
+      'Sumad: vuestro nivel de terraformación, las recompensas y los hitos, 1 por zona verde, 1 por zona verde junto a cada ciudad vuestra y los puntos de vuestras cartas (algunas restan).',
+  },
+};
+
+/** Every catalogue game's name and guide in Spanish. */
+export default es;
