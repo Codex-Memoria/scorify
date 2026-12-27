@@ -29,6 +29,12 @@ module.exports = defineConfig([
     },
   },
   ...layerRules,
+  // Views stay short (docs/STYLE.md, « Fonctions »): past 50 lines a function hides a part to extract.
+  {
+    files: ['src/{app,features,components,ui}/**/*.{ts,tsx}'],
+    ignores: ['src/**/__tests__/**'],
+    rules: { 'max-lines-per-function': ['error', { max: 50, skipBlankLines: true }] },
+  },
   // Oxlint runs first (npm run lint) and much faster; ESLint skips what it already checked and keeps the
   // type-aware, layer and Expo rules Oxlint lacks or cannot scope by path.
   ...oxlint.buildFromOxlintConfigFile(join(__dirname, '.oxlintrc.json')),
