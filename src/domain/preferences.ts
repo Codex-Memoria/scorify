@@ -1,0 +1,39 @@
+import { keysOf } from '@/lib/records';
+
+/** The keys the display preferences are stored under, those of the preferences declared below. */
+export type PreferenceKey = keyof typeof PREFERENCES;
+
+/** A display preference: the key it is stored under, the values it takes, and the one it has until set. */
+export interface Preference<T extends string> {
+  readonly key: PreferenceKey;
+  readonly values: readonly T[];
+  readonly fallback: T;
+}
+
+/** Whether a banner tells what happened after each round (on by default). */
+export const ROUND_HIGHLIGHTS: Preference<'on' | 'off'> = { key: 'roundHighlights', values: ['on', 'off'], fallback: 'on' };
+
+/** « Comment compter les points » open or folded under the round being typed (folded by default). */
+export const SCORING_HELP: Preference<'open' | 'closed'> = { key: 'scoringHelp', values: ['open', 'closed'], fallback: 'closed' };
+
+/** Whether the screen stays on while a game is played (on by default). */
+export const KEEP_SCREEN_ON: Preference<'on' | 'off'> = { key: 'keepScreenOn', values: ['on', 'off'], fallback: 'on' };
+
+/** Whether the phone vibrates on a choice or a saved round (on by default). */
+export const HAPTICS: Preference<'on' | 'off'> = { key: 'haptics', values: ['on', 'off'], fallback: 'on' };
+
+/** Every preference by its key; the keys of this table are the PreferenceKey union. */
+const PREFERENCES = {
+  roundHighlights: ROUND_HIGHLIGHTS,
+  scoringHelp: SCORING_HELP,
+  keepScreenOn: KEEP_SCREEN_ON,
+  haptics: HAPTICS,
+} as const satisfies Readonly<Record<string, Preference<string>>>;
+
+/** Every preference's key, which the app loads from storage at launch. */
+export const PREFERENCE_KEYS: readonly PreferenceKey[] = keysOf(PREFERENCES);
+
+/** The value of `preference` that `raw` names; its fallback until one is stored, or for a value it no longer takes. */
+export function preferenceValue<T extends string>({ values, fallback }: Preference<T>, raw: string | undefined): T {
+  return values.find((value) => value === raw) ?? fallback;
+}
