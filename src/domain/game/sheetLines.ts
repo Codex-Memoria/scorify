@@ -1,0 +1,124 @@
+import type { Rules, SheetLine } from './types';
+import type { ScoreError } from './scoring';
+import { validateScore } from './scoring';
+
+/** The lines the dictionaries name: a catalogue line's id is one of these (decision 0042). */
+export const SHEET_LINE_KEYS = [
+  'animals',
+  'awards',
+  'bears',
+  'birds',
+  'bisHouses',
+  'blueRow',
+  'bonusCards',
+  'buildings',
+  'cachedFood',
+  'cards',
+  'centredCastle',
+  'cities',
+  'cityPlans',
+  'civic',
+  'coins',
+  'commercial',
+  'curseCards',
+  'divinities',
+  'duchyCards',
+  'eggs',
+  'elk',
+  'estateCards',
+  'estates',
+  'events',
+  'fields',
+  'forests',
+  'foxes',
+  'fullKingdom',
+  'grandTemples',
+  'greenRow',
+  'greeneries',
+  'guilds',
+  'hawks',
+  'journey',
+  'keys',
+  'lakes',
+  'meadows',
+  'milestones',
+  'military',
+  'mines',
+  'mountains',
+  'natureTokens',
+  'otherVictoryCards',
+  'parks',
+  'penalties',
+  'permitRefusals',
+  'pointTokens',
+  'pools',
+  'prairies',
+  'progressTokens',
+  'prosperity',
+  'provinceCards',
+  'redRow',
+  'rivers',
+  'roundGoals',
+  'salmon',
+  'sanctuaries',
+  'science',
+  'senate',
+  'swamps',
+  'tableauCards',
+  'tempAgencies',
+  'terraformRating',
+  'treasury',
+  'trees',
+  'tuckedCards',
+  'water',
+  'wetlands',
+  'wheatFields',
+  'whispers',
+  'wonder',
+  'wonders',
+  'woods',
+  'yellowRow',
+] as const;
+
+/** The id of a line the dictionaries name. */
+export type SheetLineKey = (typeof SHEET_LINE_KEYS)[number];
+
+/** The most boxes a sheet holds, over all its lines, which keeps it fillable on a phone and a stored game bounded. */
+export const MAX_SHEET_BOXES = 20;
+
+/** One box to type in, and the line it belongs to. */
+export interface SheetBox {
+  /** The line's own id for its first box, which a line of a single box keeps as it was stored; then `id#2`, `id#3`… */
+  readonly id: string;
+  readonly line: SheetLine;
+  /** Its place among the boxes of the line, from 1. */
+  readonly rank: number;
+}
+
+const KEYS: ReadonlySet<string> = new Set(SHEET_LINE_KEYS);
+
+/** Whether the dictionaries name the line `id`. */
+export function isSheetLineKey(id: string): id is SheetLineKey {
+  return KEYS.has(id);
+}
+
+/** Why `line` refuses `value`, null when it takes it: a whole number, negative only on an added line of a game that counts negatives. */
+export function lineValueError(value: number, line: Pick<SheetLine, 'subtracts'>, rules: Pick<Rules, 'allowNegative'>): ScoreError | null {
+  return validateScore(value, line.subtracts ? { allowNegative: false } : rules);
+}
+
+/** Every box of `lines`, in the order they are filled. */
+export function sheetBoxes(lines: readonly SheetLine[]): SheetBox[] {
+  return lines.flatMap((line) =>
+    Array.from({ length: line.boxes ?? 1 }, (_, i) => ({ id: i === 0 ? line.id : `${line.id}#${i + 1}`, line, rank: i + 1 }))
+  );
+}
+
+/** What the typed values of one seat add up to on `lines`; an empty box counts 0. */
+export function sheetTotal(lines: readonly SheetLine[], values: Readonly<Record<string, number>>): number {
+  return sheetBoxes(lines).reduce((total, { id, line }) => {
+    const value = values[id] ?? 0;
+
+    return line.subtracts ? total - value : total + value;
+  }, 0);
+}

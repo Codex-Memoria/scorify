@@ -1,6 +1,8 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "project": ["src/**/*.{ts,tsx,js}"],
+  // The screens that use the domain come in later batches: until then, its exports have no other user than their tests.
+  "entry": ["src/domain/**/*.ts"],
   // A module's contract types stay exported even when only its own signatures use them.
   "ignoreExportsUsedInFile": { "interface": true, "type": true },
 }
