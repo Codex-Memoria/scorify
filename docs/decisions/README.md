@@ -14,6 +14,8 @@ par leur numéro (`decision 0008`).
 | [0009](0009-feature-folders-and-store-slices.md) | Une fonctionnalité range ses vues par rôle ; le store se découpe en tranches        |
 | [0010](0010-shared-view-utils.md)                | Les fonctions pures de présentation partagées vivent dans `utils/`                  |
 | [0011](0011-avatar-colours.md)                   | La couleur d'un joueur est celle de son avatar                                      |
+| [0012](0012-keyboard-owned-by-the-screen.md)     | L'écran s'occupe du clavier, et son pied de page le suit                            |
+| [0014](0014-screen-sizes-and-text-tiers.md)      | Les tailles d'écran garanties et les trois paliers de texte                         |
 | [0016](0016-themes-are-looks-only.md)            | Un thème ne change que l'apparence                                                  |
 | [0020](0020-unfinished-games-leave-no-trace.md)  | Une partie qui n'est pas terminée ne laisse pas de trace                            |
 | [0023](0023-one-title-drawn-by-place.md)         | Un seul titre par joueur, tiré parmi ceux que sa place permet                       |
