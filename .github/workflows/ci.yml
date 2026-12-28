@@ -44,6 +44,7 @@ jobs:
       - name: Dead code
         run: npm run deadcode
 
+      # Generates the typed routes (.expo/types) first, so route names are checked too.
       - name: Typecheck
         run: npm run typecheck
 
@@ -53,6 +54,26 @@ jobs:
 
       - name: Expo doctor
         run: npm run doctor
+
+  bundle:
+    name: Android bundle
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      # Catches the import and bundling errors that type checks miss.
+      - name: Export the Android bundle
+        run: npx expo export --platform android --output-dir dist
 
   commit-messages:
     name: Commit messages
