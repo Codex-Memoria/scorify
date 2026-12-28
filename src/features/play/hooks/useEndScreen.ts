@@ -74,13 +74,19 @@ export function useEndScreen(card: RefObject<HostInstance | null>): EndScreenSta
   const { id, game } = useRouteGame();
   const highlights = useEndHighlights(game);
   const sheet = useScoreSheet(game);
-  const { games, device } = useServices();
+  const { games, device, usage } = useServices();
   const reopened = useReopenedReason(game);
 
   // Guarded, a double tap would save the same name twice.
   const [register] = useAction((guest: Participant) => games.registerGuest(id, guest.id, guest.color));
   // Guarded: a double tap would open two share sheets.
-  const [share] = useAction(() => device.sharing.shareView(card, tr.share.dialogTitle), { fallback: tr.share.failed });
+  const [share] = useAction(
+    async () => {
+      await device.sharing.shareView(card, tr.share.dialogTitle);
+      if (game) usage.reportShare(game);
+    },
+    { fallback: tr.share.failed }
+  );
   // Resuming sets the game running; this hook then answers { kind: 'running' } and the screen redirects to the board.
   const [resume] = useAction(() => games.resume(id));
 
