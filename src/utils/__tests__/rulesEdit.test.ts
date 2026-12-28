@@ -9,7 +9,7 @@ import { required } from '@/test/required';
 /** The rules each control gives back, from `rules` adjusted on a saved game of `defaults`. */
 function controlsOf(rules: Rules, defaults: Rules = rules): { edit: ReturnType<typeof rulesEditOf>; changes: Rules[] } {
   const changes: Rules[] = [];
-  return { edit: rulesEditOf(rules, defaults, true, (next) => changes.push(next)), changes };
+  return { edit: rulesEditOf(rules, defaults, true, (change) => changes.push(change(rules))), changes };
 }
 
 describe('rulesEditOf', () => {
@@ -54,6 +54,29 @@ describe('rulesEditOf', () => {
 
     expect(changes[0]).toEqual({ ...QUICK_RULES, floorAtZero: true });
     expect(floored.changes[0]).toEqual(QUICK_RULES);
+  });
+
+  it('applies each change to the rules as they stand, not as they were drawn', () => {
+    let rules: Rules = { ...QUICK_RULES, targetScore: 200, maxRounds: 3 };
+    const edit = rulesEditOf(rules, rules, true, (change) => {
+      rules = change(rules);
+    });
+
+    edit.stepTarget(1);
+    edit.stepTarget(1);
+    edit.stepRoundLimit(1);
+    edit.stepRoundLimit(1);
+
+    expect(rules).toMatchObject({ targetScore: 300, maxRounds: 5 });
+  });
+
+  it('leaves a game without a target or a round limit as it is when one is stepped', () => {
+    const { edit, changes } = controlsOf(QUICK_RULES);
+
+    edit.stepTarget(1);
+    edit.stepRoundLimit(1);
+
+    expect(changes).toEqual([QUICK_RULES, QUICK_RULES]);
   });
 
   it('switches the win condition of a quick game', () => {
