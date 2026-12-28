@@ -98,3 +98,18 @@ export function createTestApp({ meta, nowMs = TEST_DAY_MS, demoData = null }: Te
 
   return { ...ports, store, services, clock, chance };
 }
+
+let current: TestApp | undefined;
+
+/** Replaces the app screens render with by a new one, ready and empty; called before each screen test. */
+export function resetApp(options?: TestAppOptions): TestApp {
+  current = createTestApp(options);
+  current.store.getState().hydrate({ players: [], templates: [], games: [] });
+
+  return current;
+}
+
+/** The app screens render with (src/test/render.tsx), built ready and empty on first use. */
+export function testApp(): TestApp {
+  return current ?? resetApp();
+}

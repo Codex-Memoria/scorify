@@ -4,6 +4,7 @@
     "slug": "scorify",
     "platforms": ["android", "ios"],
     "plugins": [
+      "expo-router",
       [
         "expo-localization",
         {

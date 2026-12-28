@@ -10,3 +10,8 @@ const touch = {
 export async function holdFinger(element: Parameters<typeof fireEvent>[0]): Promise<void> {
   await fireEvent(element, 'responderGrant', touch);
 }
+
+/** Lifts the finger `holdFinger` put on `element`, so a pressable decides whether the press was a tap or a long press. */
+export async function releaseFinger(element: Parameters<typeof fireEvent>[0]): Promise<void> {
+  await fireEvent(element, 'responderRelease', touch);
+}

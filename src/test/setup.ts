@@ -16,6 +16,8 @@ jest.mock('react-native-gesture-handler/lib/module/handlers/gestures/installUIRu
 // Gesture handler recognises Jest by NODE_ENV: a shell exporting another value hides its hook gestures from the testID registry
 // and sends them to Worklets, whose JavaScript build cannot run them.
 process.env.NODE_ENV = 'test';
+// Screens navigate through a recording stand-in (src/test/router.ts) that tests drive and read.
+jest.mock('expo-router', () => jest.requireActual('@/test/router'));
 jest.mock('react-native-safe-area-context', () => jest.requireActual<{ default: unknown }>('react-native-safe-area-context/jest/mock').default);
 // Icons ship as ES modules Jest does not transform; any icon renders nothing in tests.
 jest.mock('lucide-react-native', () => jest.requireActual<typeof import('@/test/lucide.mock')>('@/test/lucide.mock').iconModule());

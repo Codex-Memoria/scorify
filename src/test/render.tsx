@@ -10,10 +10,12 @@ import { ThemeProvider } from '@/theme/ThemeProvider';
 import { TourTargetsProvider } from '@/ui/tour/TourTargetsProvider';
 import { DialogHost } from '@/ui/feedback/DialogHost';
 import { DialogProvider } from '@/ui/feedback/DialogProvider';
-import { createMemoryStorage } from './fakes';
+import { ServicesProvider } from '@/components/ServicesProvider';
+import { StoreProvider } from '@/store/StoreProvider';
+import { testApp } from './testApp';
 
 interface TestProvidersProps {
-  /** The settings kept on the phone; none by default. */
+  /** The settings kept on the phone; those of the test app by default. */
   readonly storage?: SettingStorage;
   readonly children: React.ReactNode;
 }
@@ -29,31 +31,38 @@ function LocalizedTheme({ storage, children }: Readonly<Required<TestProvidersPr
   );
 }
 
-/** The providers of the interface as in the root layout: in French and in the classic theme, unless `storage` holds another setting. */
+/** The app's providers as in the root layout, over the current test app: in French and in the classic theme, unless `storage` holds another setting. */
 export function TestProviders({ storage: given, children }: Readonly<TestProvidersProps>): React.JSX.Element {
-  const [storage] = useState(() => given ?? createMemoryStorage());
+  const { store, services, storage: kept } = testApp();
+  const [storage] = useState(() => given ?? kept);
   const [localeStore] = useState(() =>
     createLocaleStore({ systemLanguages: () => ['fr'], onForeground: () => () => undefined, ...storedLocaleSetting(storage) })
   );
 
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <I18nProvider store={localeStore}>
-        <LocalizedTheme storage={storage}>
-          <DialogProvider>
-            <TourTargetsProvider>{children}</TourTargetsProvider>
-            <DialogHost />
-          </DialogProvider>
-        </LocalizedTheme>
-      </I18nProvider>
-    </GestureHandlerRootView>
+    <StoreProvider store={store}>
+      <ServicesProvider services={services}>
+        <GestureHandlerRootView style={{ flex: 1 }}>
+          <I18nProvider store={localeStore}>
+            <LocalizedTheme storage={storage}>
+              <DialogProvider>
+                <TourTargetsProvider>{children}</TourTargetsProvider>
+                <DialogHost />
+              </DialogProvider>
+            </LocalizedTheme>
+          </I18nProvider>
+        </GestureHandlerRootView>
+      </ServicesProvider>
+    </StoreProvider>
   );
 }
 
-/** Renders a component inside the providers of the interface, over the settings of `storage`. */
-export async function renderApp(ui: React.ReactElement, storage: SettingStorage = createMemoryStorage()): Promise<RenderResult> {
+/** Renders a screen or a component inside the app's providers, over the current test app and the settings of `storage`. */
+export async function renderApp(ui: React.ReactElement, storage?: SettingStorage): Promise<RenderResult> {
   // As a wrapper, so rerender keeps the providers.
   return render(ui, {
-    wrapper: ({ children }: Readonly<{ children: React.ReactNode }>) => <TestProviders storage={storage}>{children}</TestProviders>,
+    wrapper: ({ children }: Readonly<{ children: React.ReactNode }>) => (
+      <TestProviders {...(storage === undefined ? {} : { storage })}>{children}</TestProviders>
+    ),
   });
 }

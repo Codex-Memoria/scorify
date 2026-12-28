@@ -229,6 +229,21 @@ textes et des valeurs, et prennent leurs couleurs, leurs tailles et leurs espace
 Les composants sont compilés par le React Compiler, qui évite les rendus inutiles. `npm run lint` échoue s'il doit en laisser un de
 côté. Les tests affichent un composant avec `renderApp` (`test/render.tsx`), compilé comme dans l'app.
 
+## Les écrans
+
+Un écran se compose de trois sortes de fichiers, rangés dans le dossier de sa fonctionnalité (`features/history/`, par exemple).
+
+- **`screens/`** : l'écran, qui assemble des composants.
+- **`hooks/`** : `useHistoryScreen()` lit le store, appelle les services et renvoie ce que l'écran affiche
+  ([décision 0007](decisions/0007-screen-composition.md)).
+- **`utils/`** : les calculs, des fonctions pures testées sans rendu.
+
+Ce que plusieurs fonctionnalités partagent va dans `components/`, `hooks/` et `utils/`, à la racine de `src/`. `useAction` lance une
+action une seule fois à la fois : deux appuis ne créent pas deux parties, et un échec s'affiche.
+
+Les tests d'écran partent de `renderApp`, sur le vrai store et les vrais services de `testApp()`. La navigation est remplacée par
+`test/router.ts`, qui note où l'écran est allé.
+
 ## Invariants
 
 Ce qui n'arrive jamais. « Vérifié » nomme l'outil qui le refuse ; le reste tient à la relecture.
