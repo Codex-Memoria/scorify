@@ -1,10 +1,9 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { AccessibilityInfo } from 'react-native';
-import { fireEvent, screen, userEvent, waitFor, within } from '@testing-library/react-native';
+import { fireEvent, screen, userEvent, waitFor } from '@testing-library/react-native';
 import EditPlayerSheet from '@/features/players/screens/PlayerEditScreen';
-import { avatarPlace } from '@/domain/avatars/avatars';
-import { PALETTE_SIZE } from '@/domain/game/colors';
+import { AVATARS } from '@/domain/avatars/avatars';
 import { SEAT_NAME_MAX_LENGTH } from '@/domain/game/playerNames';
 import { QUICK_RULES } from '@/domain/game/scoring';
 import fr from '@/i18n/fr';
@@ -96,30 +95,29 @@ describe('player sheet', () => {
     ).toEqual([saved]);
   });
 
-  it('saves the colour picked for a new player, among every colour of the palette offered as a radio', async () => {
+  it('saves the avatar picked for a new player, among every avatar offered as a radio', async () => {
     await renderApp(<EditPlayerSheet />);
 
     await fireEvent.changeText(screen.getByLabelText(fr.playerEdit.name), 'Ana');
-    await userEvent.press(screen.getByRole('radio', { name: fr.playerEdit.colorA11y(3, PALETTE_SIZE) }));
-    expect(screen.getByRole('radio', { name: fr.playerEdit.colorA11y(3, PALETTE_SIZE) })).toBeChecked();
+    await userEvent.press(screen.getByRole('radio', { name: fr.avatars.names.fox }));
     await userEvent.press(screen.getByRole('button', { name: fr.playerEdit.addButton }));
 
     await waitFor(() => expect(router.back).toHaveBeenCalled());
     expect(
       testApp()
         .store.getState()
-        .players.map((p) => avatarPlace(p.avatar))
-    ).toEqual([2]);
-    expect(screen.getAllByRole('radio')).toHaveLength(PALETTE_SIZE);
+        .players.map((p) => p.avatar)
+    ).toEqual(['fox']);
+    expect(screen.getAllByRole('radio')).toHaveLength(AVATARS.length);
   });
 
-  it('scrolls the colours and keeps the save button in reach under them', async () => {
+  it('scrolls the avatars and keeps the save button in reach under them', async () => {
     await renderApp(<EditPlayerSheet />);
 
     // No role names a scroll view: the host component is its only trace.
     const inScroll = (node: { type: unknown; parent: unknown } | null): boolean =>
       node !== null && (node.type === 'RCTScrollView' || inScroll(node.parent as typeof node));
-    expect(inScroll(screen.getByRole('radio', { name: fr.playerEdit.colorA11y(1, PALETTE_SIZE) }))).toBe(true);
+    expect(inScroll(screen.getByRole('radio', { name: fr.avatars.names.fox }))).toBe(true);
     expect(inScroll(screen.getByRole('button', { name: fr.playerEdit.addButton }))).toBe(false);
   });
 
@@ -158,11 +156,13 @@ describe('player sheet', () => {
     expect(screen.getByText(fr.playerEdit.name, { includeHiddenElements: true })).toBeOnTheScreen();
   });
 
-  it('draws each colour as the badge it gives the player', async () => {
+  it('writes no name under the avatars, only the chosen one after the heading, where no name can be cut', async () => {
     await renderApp(<EditPlayerSheet />);
 
-    await fireEvent.changeText(screen.getByLabelText(fr.playerEdit.name), 'Ana');
+    await userEvent.press(screen.getByRole('radio', { name: fr.avatars.names.fox }));
 
-    for (const choice of screen.getAllByRole('radio')) expect(within(choice).getByText('AN', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(screen.getByText(fr.common.labelled(fr.playerEdit.avatar, fr.avatars.names.fox))).toBeOnTheScreen();
+    expect(screen.queryByText(fr.avatars.names.panda)).not.toBeOnTheScreen();
+    expect(screen.getByRole('radio', { name: fr.avatars.names.fox })).toBeChecked();
   });
 });

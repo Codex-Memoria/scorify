@@ -2,8 +2,7 @@ import React from 'react';
 import { NameField } from '@/components/NameField';
 import { PlayerAvatar } from '@/components/PlayerAvatar';
 import type { AvatarId } from '@/domain/avatars/avatars';
-import { avatarPlace } from '@/domain/avatars/avatars';
-import { ColorPicker } from '@/features/players/components/ColorPicker';
+import { AvatarPicker } from '@/features/players/components/AvatarPicker';
 import { usePlayerEditScreen } from '@/features/players/hooks/usePlayerEditScreen';
 import { useT } from '@/i18n';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -26,10 +25,7 @@ interface NameRowProps {
   readonly onSubmit: () => void;
 }
 
-/** What the badge shows before a name is typed. */
-const UNNAMED = '?';
-
-/** The sheet that adds a player or edits one: their name and their colour. */
+/** The sheet that adds a player or edits one: name and avatar, which gives the colour. */
 export default function PlayerEditScreen(): React.JSX.Element {
   const tr = useT();
   const sheet = usePlayerEditScreen();
@@ -39,7 +35,7 @@ export default function PlayerEditScreen(): React.JSX.Element {
     <SheetHeader title={existing ? tr.playerEdit.editTitle : tr.playerEdit.newTitle} action={tr.common.cancel} onAction={sheet.cancel} />
   );
   return (
-    // Large text outgrows the sheet: the content scrolls and the save button stays in reach under it.
+    // The 70 avatars outgrow the sheet: the content scrolls and the save button stays in reach under it.
     <Screen
       tone="surface"
       scroll
@@ -53,7 +49,7 @@ export default function PlayerEditScreen(): React.JSX.Element {
     >
       <NameRow name={sheet.name} avatar={sheet.avatar} error={error} autoFocus={!existing} onChangeName={sheet.changeName} onSubmit={sheet.save} />
       {error ? <FieldError message={error} /> : null}
-      <ColorPicker name={sheet.name || UNNAMED} selected={avatarPlace(sheet.avatar)} onChoose={sheet.chooseColor} />
+      <AvatarPicker selected={sheet.avatar} onChoose={sheet.chooseAvatar} />
       {existing ? (
         <Row justify="center">
           <TextLink label={tr.playerEdit.deleteButton} onPress={sheet.remove} size="callout" weight="semi" tone="danger" />
@@ -64,7 +60,7 @@ export default function PlayerEditScreen(): React.JSX.Element {
 }
 
 /**
- * The player's badge beside the field that names them, outlined in red after a failed save, under
+ * The player's avatar beside the field that names them, outlined in red after a failed save, under
  * a heading the field already carries for screen readers.
  */
 function NameRow({ name, avatar, error, autoFocus, onChangeName, onSubmit }: Readonly<NameRowProps>): React.JSX.Element {
@@ -76,7 +72,7 @@ function NameRow({ name, avatar, error, autoFocus, onChangeName, onSubmit }: Rea
         {tr.playerEdit.name}
       </Label>
       <Row align="center" gap="lg">
-        <PlayerAvatar player={{ name: name || UNNAMED, avatar }} size={th.size.avatarLg} />
+        <PlayerAvatar player={{ name: name || '?', avatar }} size={th.size.avatarLg} />
         <NameField
           variant="formLarge"
           invalid={error !== null}

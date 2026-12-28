@@ -1,4 +1,5 @@
 import React from 'react';
+import { AVATAR_IMAGES } from '@/utils/avatarImages';
 import { useT } from '@/i18n';
 import { useTheme } from '@/theme/ThemeProvider';
 import { playerColor } from '@/theme/themes';
@@ -108,7 +109,13 @@ function MemberChip({ member, onPress }: Readonly<MemberChipProps>): React.JSX.E
         backgroundColor: th.colors.surfaceAlt,
       }}
     >
-      <Avatar name={member.name} color={member.color} size={th.size.avatarSm} guest={!member.playerId} />
+      <Avatar
+        name={member.name}
+        color={member.color}
+        image={member.avatar && AVATAR_IMAGES[member.avatar]}
+        size={th.size.avatarSm}
+        guest={!member.playerId}
+      />
       <Body size="body" weight="semi">
         {member.name}
       </Body>

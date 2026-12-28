@@ -151,8 +151,6 @@ const es: Dict = {
     name: 'Nombre del jugador',
     avatar: 'Avatar',
     avatarNote: 'Su color en las partidas es el de su avatar.',
-    color: 'Color',
-    colorA11y: (place: number, count: number) => `Color ${place} de ${count}`,
     addButton: 'Añadir jugador',
     deleteButton: 'Borrar este jugador',
   },

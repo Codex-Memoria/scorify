@@ -33,26 +33,16 @@ describe('player sheet draft', () => {
     expect(avatarPlace(result.current.avatar)).toBe(1);
   });
 
-  it('saves the colour chosen for a player, on an avatar of that colour nobody else wears', async () => {
-    await testApp().services.players.save({ name: 'Ben', avatar: 'chef' });
+  it('saves the avatar chosen for a player', async () => {
     const ana = await testApp().services.players.save({ name: 'Ana', avatar: 'superhero' });
     setParams({ id: ana.id });
     const result = await renderSheet();
+    expect(result.current.avatar).toBe('superhero');
 
-    await act(() => result.current.chooseColor(avatarPlace('chef')));
+    await act(() => result.current.chooseAvatar('fox'));
     await act(() => result.current.save());
 
-    await waitFor(() => expect(playerNamed('Ana')).toMatchObject({ avatar: 'key' }));
-  });
-
-  it('keeps the avatar of a player whose colour is chosen again', async () => {
-    const ana = await testApp().services.players.save({ name: 'Ana', avatar: 'fox' });
-    setParams({ id: ana.id });
-    const result = await renderSheet();
-
-    await act(() => result.current.chooseColor(avatarPlace('fox')));
-
-    expect(result.current.avatar).toBe('fox');
+    await waitFor(() => expect(playerNamed('Ana')).toEqual({ ...ana, avatar: 'fox' }));
   });
 
   it('saves what was typed and chosen last, even before it is drawn', async () => {
@@ -60,11 +50,11 @@ describe('player sheet draft', () => {
 
     await act(async () => {
       sheet.changeName('Ana');
-      sheet.chooseColor(4);
+      sheet.chooseAvatar('fox');
       sheet.save();
     });
 
-    await waitFor(() => expect(avatarPlace(playerNamed('Ana').avatar)).toBe(4));
+    await waitFor(() => expect(playerNamed('Ana').avatar).toBe('fox'));
   });
 
   it('clears the save error once the name changes', async () => {

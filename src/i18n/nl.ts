@@ -152,8 +152,6 @@ const nl: Dict = {
     name: 'Spelersnaam',
     avatar: 'Avatar',
     avatarNote: 'De kleur in potjes is die van de avatar.',
-    color: 'Kleur',
-    colorA11y: (place: number, count: number) => `Kleur ${place} van ${count}`,
     addButton: 'Speler toevoegen',
     deleteButton: 'Deze speler verwijderen',
   },
