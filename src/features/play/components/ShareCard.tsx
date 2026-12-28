@@ -14,6 +14,7 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { ParticipantAvatar } from '@/components/ParticipantAvatar';
 import { Body } from '@/ui/typography/Body';
 import { Column } from '@/ui/layout/Column';
+import { Logo } from '@/ui/brand/Logo';
 import { Row } from '@/ui/layout/Row';
 import { Score } from '@/ui/typography/Score';
 import { Title } from '@/ui/typography/Title';
@@ -58,6 +59,7 @@ interface SeatTitleProps {
 const SHARE_CARD_WIDTH_PT = 360;
 /** The card is shared as an image of a fixed size: the phone's text size leaves it as designed. */
 const IMAGE_TEXT_SCALE = 1;
+const LOGO_SIZE_PT = 22;
 const STEP_WIDTH_PT = 96;
 /** The name stays inside its step, with a little air on both sides. */
 const STEP_NAME_MAX_WIDTH_PT = 92;
@@ -69,7 +71,7 @@ const PLACE_AVATAR_PT = 44;
 const RANK_WIDTH_PT = 28;
 
 /**
- * The image shared after a game: theme colours, game and date, the top three on podium steps and
+ * The image shared after a game: theme colours, logo, game and date, the top three on podium steps and
  * the others below, each with the title it earned. Rendered off screen, then captured.
  */
 export const ShareCard = forwardRef<HostInstance, ShareCardProps>(function ShareCard({ game, ranking, titles }, ref) {
@@ -86,19 +88,21 @@ export const ShareCard = forwardRef<HostInstance, ShareCardProps>(function Share
       collapsable={false}
       style={{ width: SHARE_CARD_WIDTH_PT, backgroundColor: th.colors.hero, padding: th.space.xl, gap: th.space.lg }}
     >
-      <Row justify="space-between" align="flex-start" gap="md">
-        <Column flex={1} gap="xxs">
-          <Title maxFontSizeMultiplier={IMAGE_TEXT_SCALE} size="headline" color={th.colors.onHero}>
-            {game.name}
-          </Title>
-          <Body maxFontSizeMultiplier={IMAGE_TEXT_SCALE} size="small" color={th.colors.heroMuted}>
-            {shareSubtitle(tr, game)}
-          </Body>
-        </Column>
+      <Row justify="space-between" align="center">
+        <Logo sizePt={LOGO_SIZE_PT} color={th.colors.onHero} />
         <Body maxFontSizeMultiplier={IMAGE_TEXT_SCALE} size="footnote" weight="semi" color={th.colors.heroMuted}>
           {tr.format.shortDate(game.endedAt)}
         </Body>
       </Row>
+
+      <Column gap="xxs">
+        <Title maxFontSizeMultiplier={IMAGE_TEXT_SCALE} size="headline" color={th.colors.onHero}>
+          {game.name}
+        </Title>
+        <Body maxFontSizeMultiplier={IMAGE_TEXT_SCALE} size="small" color={th.colors.heroMuted}>
+          {shareSubtitle(tr, game)}
+        </Body>
+      </Column>
 
       <PodiumRow podium={podium} titleBySeat={titleBySeat} withUnit={withUnit} />
 

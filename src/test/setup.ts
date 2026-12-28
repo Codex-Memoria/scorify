@@ -39,5 +39,7 @@ jest.mock('lucide-react-native', () => jest.requireActual<typeof import('@/test/
 // The chart's Skia drawing needs native bindings: light stand-ins in their own files.
 jest.mock('@shopify/react-native-skia', () => jest.requireActual('@/test/skia.mock'));
 jest.mock('victory-native', () => jest.requireActual('@/test/victory.mock'));
+// A bundled image has no size in Jest, where Metro reads it from the file.
+jest.mock('react-native/Libraries/Image/resolveAssetSource', () => jest.requireActual('@/test/resolveAssetSource.mock'));
 // React Native's stand-in resolves false, a timeout of 0 ms; iOS keeps the timeout it is given.
 jest.mocked(AccessibilityInfo.getRecommendedTimeoutMillis).mockImplementation((timeoutMs) => Promise.resolve(timeoutMs));

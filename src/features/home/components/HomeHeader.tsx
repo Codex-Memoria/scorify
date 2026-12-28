@@ -7,7 +7,7 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { BOXED_TEXT_SCALE } from '@/theme/scale';
 import { useHomeHeaderFit } from '@/features/home/hooks/useHomeHeaderFit';
 import { useTourTarget } from '@/hooks/useTourTarget';
-import { Logo } from '@/ui/Logo';
+import { Logo } from '@/ui/brand/Logo';
 import { Row } from '@/ui/layout/Row';
 import { Body } from '@/ui/typography/Body';
 import { Tappable } from '@/ui/buttons/Tappable';
@@ -32,6 +32,9 @@ interface MeasuredCopyProps {
   readonly children: React.ReactNode;
 }
 
+/** The size of the logo's lettering. */
+const LOGO_SIZE_PT = 30;
+
 /** Out of the layout and out of sight; `pointerEvents="none"`, not its place, keeps it from taking a touch. */
 const MEASURED_COPY: ViewStyle = { position: 'absolute', top: 0, right: 0, opacity: 0 };
 
@@ -40,12 +43,13 @@ const MEASURED_COPY: ViewStyle = { position: 'absolute', top: 0, right: 0, opaci
  * cannot hold both; its full width is read off a copy hidden from touch and from screen readers.
  */
 export function HomeHeader({ onSettings }: Readonly<HomeHeaderProps>): React.JSX.Element {
+  const th = useTheme();
   const { fit, measure } = useHomeHeaderFit();
   const tourTarget = useTourTarget('home.settings');
   return (
     <Row align="center" justify="space-between" onLayout={measure('rowPt')} testID="home-header">
       <View onLayout={measure('logoPt')} testID="home-logo">
-        <Logo />
+        <Logo sizePt={LOGO_SIZE_PT} color={th.colors.onBg} />
       </View>
       <SettingsAction onPress={onSettings} showWord={fit === 'word'} tourTarget={tourTarget} />
       <MeasuredCopy testID="home-settings-copy" onLayout={measure('wordedSettingsPt')}>

@@ -228,6 +228,7 @@ textes et des valeurs, et prennent leurs couleurs, leurs tailles et leurs espace
   ([décision 0013](decisions/0013-dialogs-as-bottom-sheets.md)) ; une information se lit dans un bandeau. Les lecteurs d'écran
   l'annoncent.
 - **`ui/display/`** : ce qui montre sans agir, comme l'avatar.
+- **`ui/brand/`** : le logo, et l'emblème que chaque thème y met.
 - **`ui/scenes/`** : les fonds dessinés de certains thèmes.
 - **`ui/tour/`** : les repères que la visite guidée pointe
   ([décision 0029](decisions/0029-guided-tour-on-real-screens.md)).

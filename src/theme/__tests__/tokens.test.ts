@@ -13,8 +13,8 @@ const COLOR = /#[0-9a-f]{3,8}\b|\b(?:rgb|hsl)a?\(/i;
 const FIXED_PALETTE_PATHS = ['src/ui/scenes/'];
 /** Hex digits glued to a colour (`${c}59`, c + '29'): wrong on anything but #RRGGBB, where withAlpha checks. */
 const HEX_SUFFIX = /\}[0-9a-f]{2}(?![0-9a-z])|\+ ?'[0-9a-f]{2}'/i;
-/** Drawings laid out in their own coordinates (backdrop scenes, the app's mark): files or folders. */
-const OWN_COORDINATE_PATHS = ['src/ui/scenes/', 'src/ui/PodiumStepsMark.tsx'];
+/** Drawings laid out in their own coordinates (backdrop scenes, the logo's « i »): files or folders. */
+const OWN_COORDINATE_PATHS = ['src/ui/scenes/', 'src/ui/brand/LetterI.tsx'];
 /** Drawings of real objects that keep their own corners, strokes and shades whatever the theme: playing cards, theme miniatures, dice, the dartboard. */
 const OBJECT_DRAWINGS = [
   'src/features/round-entry/uno/components/CardButton.tsx',
@@ -37,7 +37,7 @@ const LETTERING = [
   'src/features/round-entry/uno/components/CardGlyph.tsx',
   'src/components/DealerBadge.tsx',
   'src/ui/display/Avatar.tsx',
-  'src/ui/Logo.tsx',
+  'src/ui/brand/Logo.tsx',
 ];
 /** A text size in points: `size={{ pt: … }}`. */
 const POINT_SIZE = /\bsize=\{\{\s*pt:/;

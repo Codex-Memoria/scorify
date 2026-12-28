@@ -4,7 +4,7 @@ import { screen, within } from '@testing-library/react-native';
 import type { TestInstance } from 'test-renderer';
 import type { Title } from '@/domain/awards/awardTitles';
 import fr from '@/i18n/fr';
-import { hostChildren } from '@/test/hostElements';
+import { hostChildren, styleOf } from '@/test/hostElements';
 import { required } from '@/test/required';
 import { ShareCard } from '@/features/play/components/ShareCard';
 import { QUICK_RULES, ranking } from '@/domain/game/scoring';
@@ -12,6 +12,7 @@ import type { FinishedGame } from '@/domain/game/types';
 import { renderApp } from '@/test/render';
 import { toGameId, toParticipantId } from '@/domain/game/ids';
 import { bySeat } from '@/test/seats';
+import { classic } from '@/theme/themes';
 
 const game: FinishedGame = {
   id: toGameId('g'),
@@ -46,6 +47,14 @@ describe('share card', () => {
     expect(screen.getByText('6 200')).toBeOnTheScreen();
     expect(screen.getByText('900')).toBeOnTheScreen();
     expect(screen.getByText('Compté avec Scorify')).toBeOnTheScreen();
+  });
+
+  it('signs the image with the logo, in the ink of its ground', async () => {
+    await renderApp(<ShareCard game={game} ranking={ranking(game)} titles={[]} />);
+
+    const [, name] = hostChildren(screen.getByRole('header', { name: 'Scorify' }));
+
+    expect(styleOf(required(name, 'the name')).color).toBe(classic.colors.onHero);
   });
 
   it('keeps three steps for two seats, the third empty and hidden from screen readers', async () => {

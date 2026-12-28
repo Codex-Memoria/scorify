@@ -14,7 +14,8 @@ const ALLOWED = {
   utils: ['theme', 'i18n', 'catalog', 'domain', 'lib'],
   services: ['store', 'catalog', 'domain', 'lib'],
   store: ['catalog', 'domain', 'lib'],
-  ui: ['theme', 'i18n', 'lib'],
+  // The logo's geometry is an image of the association, so it stays among the assets, outside the code's licence.
+  ui: ['theme', 'i18n', 'lib', 'assets/brand'],
   theme: ['lib'],
   i18n: ['lib'],
   platform: ['services/ports', 'catalog', 'domain', 'lib'],
@@ -124,7 +125,7 @@ function allowOnly(name, allowed, own) {
 }
 
 function isFolder(target) {
-  return target in ALLOWED || target.startsWith('features/');
+  return target in ALLOWED || target.startsWith('features/') || target.startsWith('assets/');
 }
 
 function restrictedImports(patterns, paths) {
