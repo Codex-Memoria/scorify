@@ -191,24 +191,32 @@ export function createMemoryTelemetry(): MemoryTelemetry {
 }
 
 /** A phone's mail app in memory: the mails opened, decoded. */
-export interface MemoryFeedback extends Pick<FeedbackChannels, 'openMail' | 'buildInfo'> {
+export interface MemoryFeedback extends FeedbackChannels {
   readonly mails: string[];
+  /** How many times the store's review window was asked for. */
+  readonly reviews: { requested: number };
   /** Set by hand for a phone with no mail app. */
   openMail: FeedbackChannels['openMail'];
 }
 
-/** A phone with a mail app. */
+/** A phone with a mail app and the store's review window. */
 export function createMemoryFeedback(): MemoryFeedback {
   const mails: string[] = [];
+  const reviews = { requested: 0 };
 
   return {
     mails,
+    reviews,
     openMail: async (url) => {
       mails.push(decodeURIComponent(url));
 
       return 'opened';
     },
     buildInfo: () => ['Scorify 1.0.0', 'android 34'],
+    canRequestReview: async () => true,
+    requestReview: async () => {
+      reviews.requested += 1;
+    },
   };
 }
 

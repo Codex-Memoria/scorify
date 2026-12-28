@@ -95,8 +95,8 @@ export interface ServicesDeps {
   readonly links: ExternalLinks;
   readonly sharing: ImageSharing;
   readonly backupFiles: BackupFiles;
-  readonly feedback: Pick<FeedbackChannels, 'openMail' | 'buildInfo'>;
-  /** Where people write to the team: a product setting, not the phone's. */
+  readonly feedback: FeedbackChannels;
+  /** Where people write to the team and to the store: product settings, not the phone's. */
   readonly feedbackSetup: FeedbackSetup;
   /** Where what the user agrees to send goes: a product setting, not the phone's. */
   readonly telemetrySetup: TelemetrySetup;
@@ -143,7 +143,7 @@ export function createServices(deps: ServicesDeps): Services {
     backup: createBackupService({ ...deps, drafts, errors, usage }),
     erasure: createErasureService({ ...deps, drafts, errors, errorReporter }),
     errors,
-    feedback: createFeedbackService(deps),
+    feedback: createFeedbackService({ ...deps, preferences }),
     preferences,
     quickRules: createQuickRulesService({ ...deps, errors }),
     telemetry,
