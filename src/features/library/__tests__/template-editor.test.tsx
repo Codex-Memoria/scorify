@@ -69,6 +69,17 @@ describe('template editor', () => {
     expect(router.back).not.toHaveBeenCalled();
   });
 
+  it('takes off the round total, the dealer and the count at the end once their switches are off', async () => {
+    await openEditor({ roundTotal: 162, rotatingDealer: true, finalScoring: true });
+
+    for (const name of [fr.template.finalScoring, fr.template.roundTotal, fr.template.rotatingDealer]) {
+      await userEvent.press(screen.getByRole('switch', { name }));
+    }
+
+    const game = await saved();
+    for (const rule of ['finalScoring', 'roundTotal', 'rotatingDealer']) expect(game).not.toHaveProperty(rule);
+  });
+
   it('takes the message down once the name is typed again', async () => {
     await openEditor();
     await fireEvent.changeText(screen.getByDisplayValue('Jeu'), '  ');

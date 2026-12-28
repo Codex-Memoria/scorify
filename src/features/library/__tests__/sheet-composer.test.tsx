@@ -94,6 +94,27 @@ describe('the score sheet of a game', () => {
     expect(stored()).toMatchObject({ sheetLines: [] });
   });
 
+  it('moves a line down, and counts one again that came off the total', async () => {
+    await openEditor({
+      sheetLines: [
+        { id: 'custom-1', name: 'Malus', subtracts: true },
+        { id: 'custom-2', name: 'Bonus' },
+      ],
+    });
+
+    await press(fr.common.moveDown('Malus'));
+    await userEvent.press(screen.getByRole('switch', { name: fr.template.lineSubtractedA11y('Malus') }));
+    await save();
+
+    expect(stored()).toMatchObject({
+      sheetLines: [
+        { id: 'custom-2', name: 'Bonus' },
+        { id: 'custom-1', name: 'Malus' },
+      ],
+    });
+    expect(stored()).not.toHaveProperty('sheetLines.1.subtracts');
+  });
+
   it('is offered only to a game counted at the end', async () => {
     await openEditor({ finalScoring: false });
     expect(screen.queryByText(fr.template.sheetTitle)).toBeNull();

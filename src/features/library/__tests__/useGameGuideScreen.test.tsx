@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it } from '@jest/globals';
-import { renderHook } from '@testing-library/react-native';
+import { act, renderHook } from '@testing-library/react-native';
 import { useGameGuideScreen } from '@/features/library/hooks/useGameGuideScreen';
 import fr from '@/i18n/fr';
 import { TestProviders } from '@/test/render';
-import { resetRouter, setParams } from '@/test/router';
+import { resetRouter, router, setParams } from '@/test/router';
 import { resetApp } from '@/test/testApp';
 
 beforeEach(() => {
@@ -29,5 +29,14 @@ describe('game guide', () => {
     const { result } = await renderHook(() => useGameGuideScreen(), { wrapper: TestProviders });
 
     expect(result.current.guide).toBeUndefined();
+    expect(result.current.sendFeedback).toBeUndefined();
+
+    await act(() => {
+      result.current.play();
+      result.current.editRules();
+    });
+
+    expect(router.replace).not.toHaveBeenCalled();
+    expect(router.push).not.toHaveBeenCalled();
   });
 });
