@@ -1,10 +1,11 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "project": ["src/**/*.{ts,tsx,js}"],
+  "project": ["src/**/*.{ts,tsx,js}", "scripts/*.mjs"],
   // The screens come in later batches: until then, these layers have no other user than their tests.
-  "entry": ["src/{catalog,domain,i18n,platform,services,store,theme}/**/*.{ts,tsx}"],
+  "entry": ["src/{catalog,domain,i18n,platform,services,store,theme,ui}/**/*.{ts,tsx}"],
   // The font packages are only read by scripts/subset-fonts.py, which knip does not parse; the app loads the subsets.
-  "ignoreDependencies": ["@expo-google-fonts/.+"],
+  // babel-jest is jest-expo's own copy, which must stay the one the app's Jest runs.
+  "ignoreDependencies": ["@expo-google-fonts/.+", "babel-jest"],
   // A module's contract types stay exported even when only its own signatures use them.
   "ignoreExportsUsedInFile": { "interface": true, "type": true },
 }

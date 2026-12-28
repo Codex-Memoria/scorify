@@ -49,6 +49,13 @@ const DEVICE_MODULES = [
 
 const DEVICE_MESSAGE = 'Reach the phone through a platform adapter (decision 0008).';
 const DEVICE_PATTERN = { regex: `^(?:${DEVICE_MODULES.join('|')})(?:/|$)`, message: DEVICE_MESSAGE };
+/** React Native's own answers the ghost of a press, a finger the screen read twice; the wrapper alone imports it. */
+const RAW_PRESSABLE = {
+  name: 'react-native',
+  importNames: ['Pressable'],
+  message: 'Import Pressable from @/ui/buttons/Pressable, which ignores ghost presses.',
+};
+const PRESSABLE_WRAPPER = 'src/ui/buttons/Pressable.tsx';
 const DEVICE_PATHS = [{ name: 'react-native', importNames: ['AppState', 'Linking', 'Share', 'Vibration'], message: DEVICE_MESSAGE }];
 
 const PARENT_PATTERN = { regex: '^\\.\\.', message: 'Import another folder through the @/ alias (decision 0006).' };
@@ -77,20 +84,21 @@ module.exports = [
   // The root layout mounts what the composition root built.
   importRules('src/app/_layout.tsx', layerPatterns('app', 'app', [...ALLOWED.app, 'composition', 'store/StoreProvider'])),
   importRules('src/composition.ts', []),
+  importRules(PRESSABLE_WRAPPER, layerPatterns('ui', 'ui', ALLOWED.ui), DEVICE_PATHS),
   // A test reaches whatever it checks, scripts and docs included, but the phone only to mock it beside its adapter.
   { files: TESTS, ignores: ['src/platform/**'], rules: restrictedImports([DEVICE_PATTERN], DEVICE_PATHS) },
   { files: ['src/platform/**/__tests__/**'], rules: { '@typescript-eslint/no-restricted-imports': 'off' } },
 ];
 
-/** The rules of the files under `glob`: `patterns`, and what every layer refuses. */
-function importRules(glob, patterns) {
+/** The rules of the files under `glob`: `patterns`, and what every layer but the adapters refuses, `paths` included. */
+function importRules(glob, patterns, paths = [...DEVICE_PATHS, RAW_PRESSABLE]) {
   const isPlatform = glob.startsWith('src/platform/');
 
   return {
     files: [glob.endsWith('**') ? `${glob}/*.{ts,tsx}` : glob],
     rules: isPlatform
       ? restrictedImports([PARENT_PATTERN, ...patterns], [])
-      : restrictedImports([PARENT_PATTERN, DEVICE_PATTERN, ...patterns], DEVICE_PATHS),
+      : restrictedImports([PARENT_PATTERN, DEVICE_PATTERN, ...patterns], paths),
   };
 }
 

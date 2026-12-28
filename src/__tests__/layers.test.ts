@@ -69,6 +69,11 @@ describe('layer rules', () => {
     expect(await refusals('src/hooks/probe.ts', importing('react-native', 'View'))).toEqual([]);
   });
 
+  it('refuse the raw Pressable of React Native outside its wrapper', async () => {
+    expect(await refusals('src/ui/layout/probe.tsx', importing('react-native', 'Pressable'))).toHaveLength(1);
+    expect(await refusals('src/ui/buttons/Pressable.tsx', importing('react-native', 'Pressable'))).toEqual([]);
+  });
+
   it.each(['src/hooks/probe.ts', 'src/platform/probe.ts'])('let %s import the ports as types only', async (path) => {
     expect(await refusals(path, "import type { Clock } from '@/services/ports';\nexport type Used = Clock;\n")).toEqual([]);
     expect(await refusals(path, importing('@/services/ports'))).toHaveLength(1);

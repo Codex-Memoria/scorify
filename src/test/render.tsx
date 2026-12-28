@@ -1,0 +1,54 @@
+import React, { useState } from 'react';
+import type { RenderResult } from '@testing-library/react-native';
+import { render } from '@testing-library/react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { I18nProvider, useI18n } from '@/i18n';
+import { createLocaleStore, storedLocaleSetting } from '@/i18n/localeStore';
+import type { SettingStorage } from '@/lib/settingStorage';
+import { storedThemePreference } from '@/theme/themePreference';
+import { ThemeProvider } from '@/theme/ThemeProvider';
+import { TourTargetsProvider } from '@/ui/tour/TourTargetsProvider';
+import { createMemoryStorage } from './fakes';
+
+interface TestProvidersProps {
+  /** The settings kept on the phone; none by default. */
+  readonly storage?: SettingStorage;
+  readonly children: React.ReactNode;
+}
+
+/** The theme provider fed the language of the I18nProvider above it, as the root layout does. */
+function LocalizedTheme({ storage, children }: Readonly<Required<TestProvidersProps>>): React.JSX.Element {
+  const { locale } = useI18n();
+
+  return (
+    <ThemeProvider preference={storedThemePreference(storage)} locale={locale}>
+      {children}
+    </ThemeProvider>
+  );
+}
+
+/** The providers of the interface as in the root layout: in French and in the classic theme, unless `storage` holds another setting. */
+export function TestProviders({ storage: given, children }: Readonly<TestProvidersProps>): React.JSX.Element {
+  const [storage] = useState(() => given ?? createMemoryStorage());
+  const [localeStore] = useState(() =>
+    createLocaleStore({ systemLanguages: () => ['fr'], onForeground: () => () => undefined, ...storedLocaleSetting(storage) })
+  );
+
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <I18nProvider store={localeStore}>
+        <LocalizedTheme storage={storage}>
+          <TourTargetsProvider>{children}</TourTargetsProvider>
+        </LocalizedTheme>
+      </I18nProvider>
+    </GestureHandlerRootView>
+  );
+}
+
+/** Renders a component inside the providers of the interface, over the settings of `storage`. */
+export async function renderApp(ui: React.ReactElement, storage: SettingStorage = createMemoryStorage()): Promise<RenderResult> {
+  // As a wrapper, so rerender keeps the providers.
+  return render(ui, {
+    wrapper: ({ children }: Readonly<{ children: React.ReactNode }>) => <TestProviders storage={storage}>{children}</TestProviders>,
+  });
+}
