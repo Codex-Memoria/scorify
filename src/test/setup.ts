@@ -36,5 +36,8 @@ jest.mock('expo-router', () => jest.requireActual('@/test/router'));
 jest.mock('react-native-safe-area-context', () => jest.requireActual<{ default: unknown }>('react-native-safe-area-context/jest/mock').default);
 // Icons ship as ES modules Jest does not transform; any icon renders nothing in tests.
 jest.mock('lucide-react-native', () => jest.requireActual<typeof import('@/test/lucide.mock')>('@/test/lucide.mock').iconModule());
+// The chart's Skia drawing needs native bindings: light stand-ins in their own files.
+jest.mock('@shopify/react-native-skia', () => jest.requireActual('@/test/skia.mock'));
+jest.mock('victory-native', () => jest.requireActual('@/test/victory.mock'));
 // React Native's stand-in resolves false, a timeout of 0 ms; iOS keeps the timeout it is given.
 jest.mocked(AccessibilityInfo.getRecommendedTimeoutMillis).mockImplementation((timeoutMs) => Promise.resolve(timeoutMs));
