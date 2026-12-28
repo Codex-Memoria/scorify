@@ -863,7 +863,7 @@ describe('deleting games', () => {
         drafts,
         players: app.services.players,
         templates: app.services.templates,
-        usage: { reportGame: () => undefined },
+        usage: { reportGame: () => undefined, reportDeletion: () => undefined },
         nowMs: () => app.clock.nowMs,
         newId: app.db.newId,
       });

@@ -13,9 +13,14 @@ secret.
 - **Deux accords séparés**, dans les paramètres : les erreurs et les statistiques. Retirer l'accord sur les erreurs efface aussi
   celles qui attendaient d'être envoyées.
 - **Seul ce qui arrive après le oui part.** Les erreurs notées avant restent sur le téléphone.
-- **Jamais un nom, un score, ni un texte saisi.** Un jeu est nommé par son identifiant du catalogue, ou `custom`.
+- **Jamais un nom, un score, ni un texte saisi.** Un jeu est nommé par son identifiant du catalogue, `quick` pour
+  une partie rapide, ou `custom` pour un jeu créé à la main.
 - **Aucun identifiant durable.** Un identifiant tiré à chaque lancement, jamais enregistré, relie les événements de ce lancement.
   Pour savoir si les gens reviennent, l'ouverture porte une tranche d'ancienneté (« 7 à 29 jours »), calculée sur le téléphone.
+- **Le téléphone compte à notre place.** Une partie dit si c'est la première, la deuxième ou une des suivantes de ce jeu sur ce
+  téléphone, le nombre de joueurs, de tours et de minutes, toujours par tranches, et quelles règles diffèrent du catalogue, sans leur
+  valeur. C'est assez pour voir quel jeu on rejoue, lequel on abandonne et quel réglage corriger, sans suivre personne
+  (`domain/telemetry/usageEvent.ts`).
 - **Une erreur part sous un identifiant à elle**, tiré pour elle seule : rien ne relie deux erreurs, ni une erreur aux statistiques.
   Les identifiants des parties et des joueurs sont retirés de son texte, car ils ne changent jamais.
 - **Une erreur est gardée sur le téléphone avant de partir**, car une erreur fatale arrête l'app avant la réponse. Celle que le
@@ -32,6 +37,8 @@ taille de l'écran.
   dans les huit langues et les déclarations faites aux magasins d'applications.
 - L'en-tête `X-Scorify-Client` écarte les robots, sans rien prouver : n'importe qui peut écrire au serveur, qui limite le débit et
   la taille.
+- Les parties laissées ouvertes ne se disent pas : ce sont celles commencées, ni finies, ni supprimées. Une partie rouverte puis
+  finie compte deux fois comme finie, et `game_reopened` dit combien en retirer.
 - Les erreurs et les statistiques partent au même format et se lisent au même endroit (`domain/telemetry/rybbitBody.ts`). Une erreur
   y tient en 4 096 caractères : une longue pile d'appels est coupée.
 - Un message d'erreur ne contient jamais un texte saisi. Un test joue une partie et cherche les noms et les scores dans tout ce

@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it } from '@jest/globals';
 import { getCatalogGame } from '@/catalog/entries';
+import { OFFERED_GAMES } from '@/catalog/list';
+import { ownRulesOf } from '@/catalog/ownRules';
 import { SEND_USAGE } from '@/domain/preferences';
 import { QUICK_RULES } from '@/domain/game/scoring';
 import type { Game } from '@/domain/game/types';
@@ -9,27 +11,22 @@ import { startTrial } from '@/services/tour/trialCases';
 import { createTrialLedgerStore } from '@/services/tour/trialLedger';
 import type { TestApp } from '@/test/testApp';
 import { createTestApp } from '@/test/testApp';
+import { allowUsage, usageSent } from '@/test/usageSent';
 
-const SERVER = 'https://telemetry.test';
 const DAY_MS = 86_400_000;
 const TABLE = ['Ben', 'Cléo'].map((guestName, color) => ({ guestName, color }));
 
 let app: TestApp;
 
-/** The events the server was sent: each name with its properties. */
-const events = () =>
-  app.transport.posts
-    .filter(({ url }) => url === `${SERVER}/usage`)
-    .map(({ body }) => [body.event_name, JSON.parse(String(body.properties)) as unknown]);
+const events = () => usageSent(app);
 
 const startQuickGame = (): Promise<Game> =>
   app.services.games.start({ templateId: null, name: 'Chez Mamie', rules: QUICK_RULES, participants: TABLE });
 
 beforeEach(() => {
   app = createTestApp();
-  app.telemetrySetup.url = SERVER;
   app.store.getState().hydrate({ players: [], templates: [], games: [] });
-  app.store.getState().setPreference(SEND_USAGE.key, 'on');
+  allowUsage(app);
 });
 
 describe('the usage reporter', () => {
@@ -38,8 +35,8 @@ describe('the usage reporter', () => {
     await app.services.games.finish(id);
 
     expect(events()).toEqual([
-      ['game_created', { game: 'custom' }],
-      ['game_finished', { game: 'custom' }],
+      ['game_created', { game: 'quick', play: '1', people: '2' }],
+      ['game_finished', { game: 'quick', play: '1', people: '2', rounds: '0', minutes: '0-14', end: 'manual' }],
     ]);
   });
 
@@ -48,7 +45,52 @@ describe('the usage reporter', () => {
 
     await app.services.games.startFromCatalog(skyjo, 'fr', { name: 'Skyjo', rules: skyjo.rules, participants: TABLE });
 
-    expect(events()).toEqual([['game_created', { game: 'skyjo' }]]);
+    expect(events()).toEqual([['game_created', { game: 'skyjo', play: '1', people: '2' }]]);
+  });
+
+  it('finds the rules of each game of the catalogue unchanged, as long as nobody changes them', async () => {
+    for (const entry of OFFERED_GAMES) {
+      const template = await app.services.templates.ensureCatalogGame(entry, 'de');
+      const rules = required(ownRulesOf(template, entry), `the rules of ${entry.id}`);
+      await app.services.games.start({ templateId: template.id, name: template.name, rules, participants: TABLE });
+    }
+
+    expect(events()).toEqual(OFFERED_GAMES.map(({ id }) => ['game_created', { game: id, play: '1', people: '2' }]));
+  });
+
+  it('calls a game made by hand custom, never by its name', async () => {
+    const { id } = await app.services.templates.save({ ...QUICK_RULES, name: 'Chez Mamie' });
+
+    await app.services.games.start({ templateId: id, name: 'Chez Mamie', rules: QUICK_RULES, participants: TABLE });
+
+    expect(events()).toEqual([['game_created', { game: 'custom', play: '1', people: '2' }]]);
+  });
+
+  it('tells that a game ended by hand plays on, then ends again', async () => {
+    const { id } = await startQuickGame();
+    await app.services.games.finish(id);
+    await app.services.games.resume(id);
+    await app.services.games.finish(id);
+
+    expect(
+      events()
+        .slice(1)
+        .map(([name]) => name)
+    ).toEqual(['game_finished', 'game_reopened', 'game_finished']);
+    expect(events()[2]).toEqual(['game_reopened', { game: 'quick' }]);
+  });
+
+  it('tells that a running game was deleted, with the rounds it had, and nothing of a finished one', async () => {
+    const running = await startQuickGame();
+    const finished = await startQuickGame();
+    const [ben, cleo] = seatIdsOf(running, 2);
+    await app.services.games.submitRound(running.id, { [ben]: 1, [cleo]: 2 });
+    await app.services.games.finish(finished.id);
+    const before = events().length;
+
+    await app.services.games.deleteMany([running.id, finished.id]);
+
+    expect(events().slice(before)).toEqual([['game_deleted', { game: 'quick', rounds: '1' }]]);
   });
 
   it('tells once that the rules ended a game, not of the rounds before nor of a correction after', async () => {
@@ -68,13 +110,13 @@ describe('the usage reporter', () => {
     expect(events().map(([name]) => name)).toEqual(['game_created', 'game_finished']);
   });
 
-  it('calls a game whose catalogue id is not in the catalogue custom, as a restored backup can hold any text', async () => {
+  it('does not repeat a catalogue id the catalogue does not have, as a restored backup can hold any text', async () => {
     const game = await startQuickGame();
     app.store.getState().putGame({ ...game, catalogId: 'Chez Mamie' });
 
     await app.services.games.finish(game.id);
 
-    expect(events().at(-1)).toEqual(['game_finished', { game: 'custom' }]);
+    expect(events().at(-1)).toEqual(['game_finished', expect.objectContaining({ game: 'quick' })]);
   });
 
   it('says nothing of the trial game of the tour', async () => {
@@ -83,7 +125,14 @@ describe('the usage reporter', () => {
     const ledger = createTrialLedgerStore({ storage, errors: services.errors });
 
     const { gameId } = await startTrial({ store, ledger, ...services, newId: db.newId }, own.id, 'Quick game');
+    const trial = required(
+      store.getState().games.find(({ id }) => id === gameId),
+      'the trial game'
+    );
+    services.usage.reportShare(trial);
     await services.games.finish(gameId);
+    await services.games.resume(gameId);
+    await services.games.delete(gameId);
 
     expect(events()).toEqual([]);
   });
