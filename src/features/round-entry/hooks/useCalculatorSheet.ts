@@ -19,6 +19,12 @@ export interface SheetExits {
   readonly freeEntry: () => void;
 }
 
+/** How a calculator sheet saves: whether it stays open until the game ends, and the words of the round's confirmation and failure. */
+export interface CalculatorSheetOptions extends SubmitOptions {
+  /** What the confirmation's way back says where the round has another name. */
+  readonly backLabel?: string;
+}
+
 /** A calculator sheet's route game, the save of its round, its exits, and what shows in its place when it has no game. */
 export interface CalculatorSheet extends Omit<RoundSubmit, 'submitDeal' | 'submitSheet'> {
   readonly id: GameId;
@@ -39,12 +45,12 @@ const CORRECTING_SHEETS: ReadonlySet<EntrySheet> = new Set<EntrySheet>(['belote'
  * `unavailableView` stands in when the game is gone, not seated for `sheet` or over, unless the route corrects one of its
  * rounds on a sheet that corrects in place.
  */
-export function useCalculatorSheet(sheet: EntrySheet, submitOptions: Readonly<SubmitOptions> = {}): CalculatorSheet {
+export function useCalculatorSheet(sheet: EntrySheet, { backLabel, ...submitOptions }: Readonly<CalculatorSheetOptions> = {}): CalculatorSheet {
   const router = useRouter();
   const { id, game } = useRouteGame();
   const editIndex = useEditedRound();
   const name = useParticipantName();
-  const validateRound = useValidateRound();
+  const validateRound = useValidateRound(backLabel);
   const { submit, submitSheet, saving } = useSubmitRound(id, submitOptions);
   const confirmedSubmit: RoundSubmit['submit'] = (scores, roundOptions = {}, onSaved) => {
     // The end-of-game sheet asks nothing more: its own button reads « Terminer la partie », under the winner it shows.
