@@ -10,6 +10,9 @@
           "supportedLocales": ["fr", "en", "de", "es", "it", "pt", "nl", "pl"]
         }
       ]
-    ]
+    ],
+    "experiments": {
+      "reactCompiler": true
+    }
   }
 }
