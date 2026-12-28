@@ -2,11 +2,12 @@ import type { BackupData } from '@/domain/backup/backup';
 import type { PreferencesService } from '@/services/preferences/createPreferencesService';
 import type { ErrorReporter } from '@/services/telemetry/createErrorReporter';
 import type { TelemetryService } from '@/services/telemetry/createTelemetryService';
+import type { TourService } from '@/services/tour/createTourService';
 import { saveBackfilledTitles } from './saveBackfilledTitles';
 import type { AppDatabase, DemoDataSource } from '@/services/ports';
 import type { AppStore } from '@/store/store';
 
-/** The app's start: its preferences and database read, the demo data written, and everything loaded into the store. */
+/** The app's start: its preferences and database read, the demo data written, the trial game of a killed tour deleted, and everything loaded into the store. */
 export interface AppService {
   /** Opens the database and loads it into the store, once; a start that failed can be tried again. */
   start(): Promise<void>;
@@ -26,10 +27,11 @@ export interface AppServiceDeps {
   readonly preferences: Pick<PreferencesService, 'load'>;
   readonly errorReporter: Pick<ErrorReporter, 'sendKept'>;
   readonly telemetry: Pick<TelemetryService, 'reportOpening'>;
+  readonly tour: Pick<TourService, 'purgeLeftovers'>;
 }
 
 /** Builds the app service. */
-export function createAppService({ db, store, nowMs, demoData, preferences, errorReporter, telemetry }: AppServiceDeps): AppService {
+export function createAppService({ db, store, nowMs, demoData, preferences, errorReporter, telemetry, tour }: AppServiceDeps): AppService {
   let started: Promise<void> | null = null;
 
   const writeDemoData = async (): Promise<void> => {
@@ -54,6 +56,8 @@ export function createAppService({ db, store, nowMs, demoData, preferences, erro
     errorReporter.sendKept();
     await db.openDatabase();
     await writeDemoData();
+    // Before the load: the store shows nothing of the trial game a killed tour left behind, and is ready without it.
+    await tour.purgeLeftovers();
     store.getState().hydrate(await loadData());
     store.getState().setUnreadableRecords(db.skippedRecordCount());
     telemetry.reportOpening();
