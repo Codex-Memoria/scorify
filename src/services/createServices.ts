@@ -10,6 +10,8 @@ import type { ErrorsService } from './errors/createErrorsService';
 import { createErrorsService } from './errors/createErrorsService';
 import type { ErasureService } from './erasure/createErasureService';
 import { createErasureService } from './erasure/createErasureService';
+import type { FeedbackService, FeedbackSetup } from './feedback/createFeedbackService';
+import { createFeedbackService } from './feedback/createFeedbackService';
 import type { GamesService } from './games/createGamesService';
 import { createGamesService } from './games/createGamesService';
 import type { FinishOrderDraftsService } from './drafts/createFinishOrderDraftsService';
@@ -26,6 +28,7 @@ import type {
   DemoDataSource,
   ErrorLog,
   ExternalLinks,
+  FeedbackChannels,
   GameDrafts,
   Haptics,
   ImageSharing,
@@ -60,6 +63,7 @@ export interface Services {
   readonly backup: BackupService;
   readonly erasure: ErasureService;
   readonly errors: ErrorsService;
+  readonly feedback: FeedbackService;
   readonly preferences: PreferencesService;
   readonly quickRules: QuickRulesService;
   readonly telemetry: TelemetryService;
@@ -87,6 +91,9 @@ export interface ServicesDeps {
   readonly links: ExternalLinks;
   readonly sharing: ImageSharing;
   readonly backupFiles: BackupFiles;
+  readonly feedback: Pick<FeedbackChannels, 'openMail' | 'buildInfo'>;
+  /** Where people write to the team: a product setting, not the phone's. */
+  readonly feedbackSetup: FeedbackSetup;
   /** Where what the user agrees to send goes: a product setting, not the phone's. */
   readonly telemetrySetup: TelemetrySetup;
   readonly transport: TelemetryTransport;
@@ -130,6 +137,7 @@ export function createServices(deps: ServicesDeps): Services {
     backup: createBackupService({ ...deps, drafts, errors, usage }),
     erasure: createErasureService({ ...deps, drafts, errorReporter }),
     errors,
+    feedback: createFeedbackService(deps),
     preferences,
     quickRules: createQuickRulesService({ ...deps, errors }),
     telemetry,

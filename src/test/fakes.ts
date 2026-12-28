@@ -6,6 +6,7 @@ import type {
   BackupFiles,
   ErrorLog,
   ExternalLinks,
+  FeedbackChannels,
   Haptics,
   ImageSharing,
   KeyValueStorage,
@@ -186,6 +187,28 @@ export function createMemoryTelemetry(): MemoryTelemetry {
       posts.push({ url, body: JSON.parse(body) as Record<string, unknown> });
       return state.takes ? 'taken' : 'notTaken';
     },
+  };
+}
+
+/** A phone's mail app in memory: the mails opened, decoded. */
+export interface MemoryFeedback extends Pick<FeedbackChannels, 'openMail' | 'buildInfo'> {
+  readonly mails: string[];
+  /** Set by hand for a phone with no mail app. */
+  openMail: FeedbackChannels['openMail'];
+}
+
+/** A phone with a mail app. */
+export function createMemoryFeedback(): MemoryFeedback {
+  const mails: string[] = [];
+
+  return {
+    mails,
+    openMail: async (url) => {
+      mails.push(decodeURIComponent(url));
+
+      return 'opened';
+    },
+    buildInfo: () => ['Scorify 1.0.0', 'android 34'],
   };
 }
 

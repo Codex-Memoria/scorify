@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { RenderResult } from '@testing-library/react-native';
-import { render } from '@testing-library/react-native';
+import { act, fireEvent, render } from '@testing-library/react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { I18nProvider, useI18n } from '@/i18n';
 import { createLocaleStore, storedLocaleSetting } from '@/i18n/localeStore';
@@ -64,5 +64,18 @@ export async function renderApp(ui: React.ReactElement, storage?: SettingStorage
     wrapper: ({ children }: Readonly<{ children: React.ReactNode }>) => (
       <TestProviders {...(storage === undefined ? {} : { storage })}>{children}</TestProviders>
     ),
+  });
+}
+
+type Pressable = Parameters<typeof fireEvent.press>[0];
+
+/**
+ * Two taps on `element` before React renders again (it flushes at the end of the outer act), so both
+ * reach the same handler, as two taps handled between two frames do on a phone. They are felt 130 ms apart: closer,
+ * the second would be ignored as the ghost of the first.
+ */
+export async function doubleTap(element: Pressable): Promise<void> {
+  await act(async () => {
+    for (const timestamp of [1000, 1130]) await fireEvent.press(element, { nativeEvent: { timestamp } });
   });
 }

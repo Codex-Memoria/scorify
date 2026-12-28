@@ -7,6 +7,7 @@ import { createAppStore } from '@/store/store';
 import type {
   MemoryBackupFiles,
   MemoryErrorLog,
+  MemoryFeedback,
   MemoryHaptics,
   MemoryLifecycle,
   MemoryLinks,
@@ -18,6 +19,7 @@ import type {
 import {
   createMemoryBackupFiles,
   createMemoryErrorLog,
+  createMemoryFeedback,
   createMemoryHaptics,
   createMemoryLifecycle,
   createMemoryLinks,
@@ -39,6 +41,9 @@ export interface TestPorts {
   readonly links: MemoryLinks;
   readonly sharing: MemorySharing;
   readonly backupFiles: MemoryBackupFiles;
+  readonly feedback: MemoryFeedback;
+  /** Where mail to the team goes; a test app starts with no address, a test sets one. */
+  readonly feedbackSetup: { supportEmail: string | null };
   /** Where what the user agrees to send goes; a test app starts with no server, a test sets one. */
   readonly telemetrySetup: TelemetrySetup & { url: string | null };
   readonly transport: MemoryTelemetry;
@@ -84,6 +89,8 @@ export function createTestApp({ meta, nowMs = TEST_DAY_MS, demoData = null, phon
     links: createMemoryLinks(),
     sharing: createMemorySharing(),
     backupFiles: createMemoryBackupFiles(),
+    feedback: createMemoryFeedback(),
+    feedbackSetup: { supportEmail: null },
     telemetrySetup: { url: null, build: { version: '1.0.0-test', update: 'embedded', system: 'android 36' } },
     transport: createMemoryTelemetry(),
     storage: createMemoryStorage(),
