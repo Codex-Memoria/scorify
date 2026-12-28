@@ -6,7 +6,7 @@ export interface TelemetryTransportOptions {
   readonly version: string;
 }
 
-/** How long the server has to answer; it is a home server, sometimes off. */
+/** How long the server has to answer: nothing in the app waits for it. */
 const TIMEOUT_MS = 5000;
 
 /** Builds the way out to the telemetry server; each request says it is Scorify and nothing about the phone. */

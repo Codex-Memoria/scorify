@@ -32,7 +32,7 @@ const KEPT_KEY = 'keptErrors';
 /** Only the newest are kept: the last error before a crash is the one that explains it. */
 const MAX_KEPT = 5;
 
-/** What one launch may send, below the 20 the server takes at once: an error in a loop must not send for as long as it runs. */
+/** What one launch may send, below what the server takes at once: an error in a loop must not send for as long as it runs. */
 const MAX_SENT = 10;
 
 /** Builds the error reporter, which listens to the error log from then on. */
