@@ -1153,6 +1153,8 @@ const pl: Dict = {
       'Jeśli się zgodzisz, aplikacja wyśle nam swoje błędy techniczne i kilka statystyk użytkowania. Nigdy imion Twoich graczy ani wyników.',
     accept: 'Zgadzam się',
     decline: 'Nie, dziękuję',
+    notedTitle: 'Zapisano!',
+    notedMessage: 'Możesz zmienić zdanie w każdej chwili w Ustawieniach.',
     section: 'Ulepszanie Scorify',
     errors: 'Wysyłaj błędy',
     errorsSub: 'Komunikaty techniczne, bez imion i wyników',

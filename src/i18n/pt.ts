@@ -1150,6 +1150,8 @@ const pt: Dict = {
       'Se concordares, a app envia-nos os seus erros técnicos e algumas estatísticas de utilização. Nunca os nomes dos teus jogadores nem os teus pontos.',
     accept: 'De acordo',
     decline: 'Não, obrigado',
+    notedTitle: 'Está anotado!',
+    notedMessage: 'Podes mudar de ideias a qualquer momento nas Definições.',
     section: 'Melhorar o Scorify',
     errors: 'Enviar os erros',
     errorsSub: 'Mensagens técnicas, sem nomes nem pontos',

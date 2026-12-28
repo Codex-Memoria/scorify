@@ -1153,6 +1153,8 @@ const de: Dict = {
       'Wenn du einverstanden bist, sendet uns die App ihre technischen Fehler und einige Nutzungsstatistiken. Nie die Namen deiner Spieler oder deine Punkte.',
     accept: 'Einverstanden',
     decline: 'Nein danke',
+    notedTitle: 'Ist notiert!',
+    notedMessage: 'Du kannst deine Meinung jederzeit in den Einstellungen ändern.',
     section: 'Scorify verbessern',
     errors: 'Fehler senden',
     errorsSub: 'Technische Meldungen, ohne Namen oder Punkte',

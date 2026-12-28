@@ -1143,6 +1143,8 @@ const en: Dict = {
     askMessage: 'If you agree, the app sends us its technical errors and a few usage statistics. Never your players’ names or your scores.',
     accept: 'I agree',
     decline: 'No thanks',
+    notedTitle: 'Noted!',
+    notedMessage: 'You can change your mind at any time in the Settings.',
     section: 'Improve Scorify',
     errors: 'Send errors',
     errorsSub: 'Technical messages, no names or scores',

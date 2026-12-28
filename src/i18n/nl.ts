@@ -1155,6 +1155,8 @@ const nl: Dict = {
       'Als je het goed vindt, stuurt de app ons technische fouten en enkele gebruiksstatistieken. Nooit de namen van je spelers of je scores.',
     accept: 'Akkoord',
     decline: 'Nee bedankt',
+    notedTitle: 'Genoteerd!',
+    notedMessage: 'Je kunt je keuze altijd wijzigen in de Instellingen.',
     section: 'Scorify verbeteren',
     errors: 'Fouten versturen',
     errorsSub: 'Technische meldingen, zonder namen of scores',
