@@ -5,21 +5,38 @@ import { codeSources } from '@/test/jsxSource';
 import { required } from '@/test/required';
 
 const ROOT = join(__dirname, '../../..');
-/** The folder of the design system, which holds every component. */
-const SCANNED = ['src/ui'];
+/** Folders holding screens and components: features, shared components and the design system. */
+const SCANNED = ['src/features', 'src/components', 'src/ui'];
 /** A hex colour or an `rgb`, `rgba`, `hsl` or `hsla` call; named colours are not searched. */
 const COLOR = /#[0-9a-f]{3,8}\b|\b(?:rgb|hsl)a?\(/i;
 /** Drawings with their own fixed palette (backdrop scenes): files or folders. */
 const FIXED_PALETTE_PATHS = ['src/ui/scenes/'];
 /** Hex digits glued to a colour (`${c}59`, c + '29'): wrong on anything but #RRGGBB, where withAlpha checks. */
 const HEX_SUFFIX = /\}[0-9a-f]{2}(?![0-9a-z])|\+ ?'[0-9a-f]{2}'/i;
-/** Drawings laid out in their own SVG coordinates (backdrop scenes): files or folders. */
-const SVG_COORDINATE_PATHS = ['src/ui/scenes/'];
+/** Drawings laid out in their own coordinates (backdrop scenes): files or folders. */
+const OWN_COORDINATE_PATHS = ['src/ui/scenes/'];
+/** Drawings of real objects that keep their own corners, strokes and shades whatever the theme: playing cards, dice, the dartboard. */
+const OBJECT_DRAWINGS = [
+  'src/features/round-entry/uno/components/CardButton.tsx',
+  'src/features/round-entry/uno/components/HandFan.tsx',
+  'src/features/round-entry/tarot/components/OudlerCards.tsx',
+  'src/features/round-entry/uno/components/CardGlyph.tsx',
+  'src/features/round-entry/yams/components/YamsDie.tsx',
+  'src/features/round-entry/darts/components/Dartboard.tsx',
+  'src/features/round-entry/darts/components/SectorZoom.tsx',
+];
 /**
  * Lettering drawn at the size of a shape, the only text sized in points rather than by a type role
- * (decision 0007): avatar initials.
+ * (decision 0007): podium ranks and suits, card faces, big scores, the dealer badge, avatar initials.
  */
-const LETTERING = ['src/ui/display/Avatar.tsx'];
+const LETTERING = [
+  'src/features/play/components/PodiumStep.tsx',
+  'src/features/round-entry/tarot/components/OudlerCards.tsx',
+  'src/features/round-entry/components/BigScore.tsx',
+  'src/features/round-entry/uno/components/CardGlyph.tsx',
+  'src/components/DealerBadge.tsx',
+  'src/ui/display/Avatar.tsx',
+];
 /** A text size in points: `size={{ pt: … }}`. */
 const POINT_SIZE = /\bsize=\{\{\s*pt:/;
 /** A corner in points: a radius or corner constant, a `radius` key of a look table, or a border radius other than 0. */
@@ -83,7 +100,7 @@ function isCommentedConstant(lines: readonly string[], lineIndex: number): boole
 describe('theme tokens', () => {
   // An exemption naming a file that was renamed or deleted guards nothing and fails on the file's new name.
   it('every exempt file or folder exists', () => {
-    const exempt = [...FIXED_PALETTE_PATHS, ...SVG_COORDINATE_PATHS, ...LETTERING, ...TYPE_SCALE_SOURCES];
+    const exempt = [...FIXED_PALETTE_PATHS, ...OWN_COORDINATE_PATHS, ...OBJECT_DRAWINGS, ...LETTERING, ...TYPE_SCALE_SOURCES];
 
     expect(exempt.filter((place) => !existsSync(join(ROOT, place)))).toEqual([]);
   });
@@ -101,7 +118,7 @@ describe('theme tokens', () => {
   it('screens and components write no spacing, size, text size or radius in points', () => {
     expect(
       offendingLines(
-        [...SVG_COORDINATE_PATHS],
+        [...OWN_COORDINATE_PATHS, ...OBJECT_DRAWINGS],
         (line, lines, lineIndex) => !isComment(line) && !isInNamedConstant(lines, lineIndex) && pointLiterals(line).length > 0
       )
     ).toEqual([]);
@@ -110,7 +127,7 @@ describe('theme tokens', () => {
   // Corners come from the theme's radii, which the pixel theme sets to 0 (decision 0007), even in a
   // named constant; a circle takes half its size.
   it('screens and components round corners by the theme, not by a number of their own', () => {
-    expect(offendingLines([...SVG_COORDINATE_PATHS], (line) => !isComment(line) && FIXED_RADIUS.test(line))).toEqual([]);
+    expect(offendingLines([...OWN_COORDINATE_PATHS, ...OBJECT_DRAWINGS], (line) => !isComment(line) && FIXED_RADIUS.test(line))).toEqual([]);
   });
 
   // Intermediate radii are named by the theme (controlLarge, cardInner…), never nudged by a component.
@@ -120,12 +137,12 @@ describe('theme tokens', () => {
 
   // Text takes a type role; points are for lettering drawn at the size of a shape.
   it('screens and components size text by type roles outside lettering', () => {
-    expect(offendingLines([...SVG_COORDINATE_PATHS, ...LETTERING], (line) => !isComment(line) && POINT_SIZE.test(line))).toEqual([]);
+    expect(offendingLines([...OWN_COORDINATE_PATHS, ...LETTERING], (line) => !isComment(line) && POINT_SIZE.test(line))).toEqual([]);
   });
 
   // Pressed and disabled states fade by the theme's opacities, the same on every control.
   it('screens and components fade pressed and disabled controls by the theme', () => {
-    expect(offendingLines([...SVG_COORDINATE_PATHS], (line) => STATE_OPACITY.test(line) && !isComment(line))).toEqual([]);
+    expect(offendingLines([...OWN_COORDINATE_PATHS, ...OBJECT_DRAWINGS], (line) => STATE_OPACITY.test(line) && !isComment(line))).toEqual([]);
   });
 
   // Lines and letters are spaced by the type scale's leading and tracking; lettering drawn at the size of a shape sets its own.
