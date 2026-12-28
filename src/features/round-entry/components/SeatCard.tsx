@@ -17,7 +17,12 @@ export interface SeatCardProps {
   readonly badges?: React.ReactNode;
   /** At the end of the band, drawn in the band's ink. */
   readonly renderTrailing: (ink: string) => React.ReactNode;
+  readonly footer?: React.ReactNode;
   readonly children?: React.ReactNode;
+}
+
+interface SeatCardFooterProps {
+  readonly children: React.ReactNode;
 }
 
 interface BandProps {
@@ -31,9 +36,9 @@ interface BandProps {
 
 /**
  * A seat's card on a round or calculator sheet: a band in the seat's colour with its avatar, name and trailing content,
- * then the seat's fields.
+ * the seat's fields, an optional footer.
  */
-export function SeatCard({ seat, name, badges, renderTrailing, children }: Readonly<SeatCardProps>): React.JSX.Element {
+export function SeatCard({ seat, name, badges, renderTrailing, footer, children }: Readonly<SeatCardProps>): React.JSX.Element {
   const th = useTheme();
   const band = playerColor(th, seat.color);
   const stacked = useTextScale() !== 'regular';
@@ -48,6 +53,7 @@ export function SeatCard({ seat, name, badges, renderTrailing, children }: Reado
           {children}
         </Column>
       ) : null}
+      {footer ? <SeatCardFooter>{footer}</SeatCardFooter> : null}
     </Card>
   );
 }
@@ -100,5 +106,14 @@ function SeatName({ name, ink }: Readonly<Pick<BandProps, 'name' | 'ink'>>): Rea
     <Title size="titleMedium" color={ink} accessibilityRole="header" style={{ flexShrink: 1 }}>
       {name}
     </Title>
+  );
+}
+
+function SeatCardFooter({ children }: Readonly<SeatCardFooterProps>): React.JSX.Element {
+  const th = useTheme();
+  return (
+    <Row align="center" gap="md" padding="md" style={{ borderTopWidth: 1, borderTopColor: th.colors.border }}>
+      {children}
+    </Row>
   );
 }
