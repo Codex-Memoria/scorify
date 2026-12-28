@@ -111,3 +111,43 @@ describe('demo data', () => {
     expect(app.store.getState().players).toEqual([]);
   });
 });
+
+describe('a trial game left behind by a killed tour', () => {
+  /** An app whose database holds the user's player, the trial game and its two players, and whose ledger names the last two. */
+  function appKilledMidTour(): ReturnType<typeof createTestApp> {
+    const app = createTestApp();
+    const players = ['Zoe', 'Alice', 'Bob'].map((name) => ({ id: name.toLowerCase(), name, avatar: 'superhero', createdAt: 0 }));
+    for (const player of players) app.db.tables.players.set(player.id, player);
+    const trial: FinishedGame = { ...finishedWithoutTitles, id: toGameId('trial'), name: 'Quick game' };
+    app.db.tables.games.set(trial.id, JSON.stringify(trial));
+    app.storage.set('tourTrial', JSON.stringify({ gameId: 'trial', playerIds: ['alice', 'bob'] }));
+    return app;
+  }
+
+  it('is deleted before the app is ready, the user’s player staying', async () => {
+    const app = appKilledMidTour();
+    const readyWhenDeleted: boolean[] = [];
+    const { deleteGame } = app.db.writes;
+    app.db.writes.deleteGame = async (id) => {
+      readyWhenDeleted.push(app.store.getState().ready);
+      return deleteGame(id);
+    };
+
+    await app.services.app.start();
+
+    expect(readyWhenDeleted).toEqual([false]);
+    expect(app.store.getState()).toMatchObject({ ready: true, games: [], players: [{ name: 'Zoe' }] });
+    expect(app.storage.values.has('tourTrial')).toBe(false);
+  });
+
+  it('does not fail the start when it cannot be deleted: the failure is logged and the ledger kept for the next start', async () => {
+    const app = appKilledMidTour();
+    app.db.writes.deleteGame = () => Promise.reject(new Error('disk locked'));
+
+    await app.services.app.start();
+
+    expect(app.store.getState().ready).toBe(true);
+    expect(app.storage.values.has('tourTrial')).toBe(true);
+    expect(app.errorLog.entries.map((entry) => String(entry.error))).toEqual([expect.stringContaining('Trial game not deleted')]);
+  });
+});

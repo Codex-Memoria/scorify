@@ -139,6 +139,7 @@ cycles. Un dossier absent de la table n'importe aucune couche : l'ajouter est un
 - **`decode/`** : la seule porte d'entrée des données relues. Chaque enregistrement est reconstruit champ par champ, ou
   refusé avec le nom du champ fautif ([décision 0034](decisions/0034-older-version-newer-data.md)).
 - **`awards/`, `stats/`, `backup/`, `avatars/`** : titres et moments forts, statistiques, sauvegardes, avatars.
+- **`tour/`** : les étapes de la visite guidée, et la partie d'essai qu'elle fait jouer.
 
 Les tours sont la source, le reste s'en déduit : supprimer un lancer de Mölkky fait rejouer tous les suivants (`withRounds`).
 Un changement de table passe par `withTable`, qui garde le donneur du tour à venir.
@@ -201,6 +202,8 @@ d'abord, le store ensuite. Un écran ne montre donc jamais une donnée qui n'est
 - **`services/backup/`** : la sauvegarde. Un import s'écrit en une seule transaction : il passe en entier, ou pas du tout.
 - **`services/titles/`** : les titres des parties qui n'en ont pas encore. Sur un long historique, le calcul rend régulièrement la
   main à l'écran.
+- **`services/tour/`** : la visite guidée. Elle note ce qu'elle va créer avant de le créer : si l'app est fermée en route, la partie
+  d'essai et ses joueurs sont effacés au démarrage suivant.
 - **`services/telemetry/`** : l'envoi des erreurs et des statistiques, seulement avec l'accord de la personne
   ([décision 0048](decisions/0048-telemetry-with-consent.md)). Le serveur n'a pas encore d'adresse : rien ne part.
 

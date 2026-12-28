@@ -52,6 +52,9 @@ import type { TelemetryService } from './telemetry/createTelemetryService';
 import { createTelemetryService } from './telemetry/createTelemetryService';
 import { createUsageReporter } from './telemetry/createUsageReporter';
 import type { TelemetrySetup } from './telemetry/telemetrySetup';
+import type { TourService } from './tour/createTourService';
+import { createTourService } from './tour/createTourService';
+import { createTrialLedgerStore } from './tour/trialLedger';
 
 /** Every use case the views call, one service per domain, and the phone's capabilities beside them (decision 0008). */
 export interface Services {
@@ -67,6 +70,7 @@ export interface Services {
   readonly preferences: PreferencesService;
   readonly quickRules: QuickRulesService;
   readonly telemetry: TelemetryService;
+  readonly tour: TourService;
   readonly matchDrafts: MatchDraftsService;
   readonly roundDrafts: RoundDraftsService;
   readonly sheetDrafts: SheetDraftsService;
@@ -106,7 +110,8 @@ export interface ServicesDeps {
 export function createServices(deps: ServicesDeps): Services {
   const errors = createErrorsService(deps);
   const errorReporter = createErrorReporter({ ...deps, errors });
-  const usage = createUsageReporter(deps);
+  const ledger = createTrialLedgerStore({ storage: deps.storage, errors });
+  const usage = createUsageReporter({ ...deps, ledger });
   const players = createPlayersService(deps);
   const templates = createTemplatesService(deps);
   const preferences = createPreferencesService(deps);
@@ -126,11 +131,12 @@ export function createServices(deps: ServicesDeps): Services {
     },
   };
   const games = createGamesService({ ...deps, drafts, players, templates, usage });
+  const tour = createTourService({ ...deps, players, games, errors, ledger });
   const { nowMs, random, screen, lifecycle, links, sharing, version } = deps;
   const haptics = gatedHaptics(deps.haptics, () => preferenceValue(HAPTICS, deps.store.getState().preferences[HAPTICS.key]) === 'on');
   return {
     device: { nowMs, random, haptics, screen, lifecycle, links, sharing, version },
-    app: createAppService({ ...deps, preferences, errorReporter, telemetry }),
+    app: createAppService({ ...deps, preferences, errorReporter, telemetry, tour }),
     players,
     templates,
     games,
@@ -141,6 +147,7 @@ export function createServices(deps: ServicesDeps): Services {
     preferences,
     quickRules: createQuickRulesService({ ...deps, errors }),
     telemetry,
+    tour,
     matchDrafts,
     roundDrafts,
     sheetDrafts,

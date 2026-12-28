@@ -5,6 +5,8 @@ import { QUICK_RULES } from '@/domain/game/scoring';
 import type { Game } from '@/domain/game/types';
 import { required } from '@/test/required';
 import { seatIdsOf } from '@/test/seats';
+import { startTrial } from '@/services/tour/trialCases';
+import { createTrialLedgerStore } from '@/services/tour/trialLedger';
 import type { TestApp } from '@/test/testApp';
 import { createTestApp } from '@/test/testApp';
 
@@ -73,6 +75,17 @@ describe('the usage reporter', () => {
     await app.services.games.finish(game.id);
 
     expect(events().at(-1)).toEqual(['game_finished', { game: 'custom' }]);
+  });
+
+  it('says nothing of the trial game of the tour', async () => {
+    const own = await app.services.players.save({ name: 'Zoe', avatar: 'superhero' });
+    const { store, services, storage, db } = app;
+    const ledger = createTrialLedgerStore({ storage, errors: services.errors });
+
+    const { gameId } = await startTrial({ store, ledger, ...services, newId: db.newId }, own.id, 'Quick game');
+    await services.games.finish(gameId);
+
+    expect(events()).toEqual([]);
   });
 
   it('tells of a backup exported and restored, and not of the games it brings', async () => {
