@@ -5,6 +5,9 @@ import { BookOpen, ChevronDown, ChevronUp } from 'lucide-react-native';
 import { getCatalogGame } from '@/catalog/entries';
 import { guideText } from '@/catalog/guides';
 import type { CatalogGame } from '@/catalog/types';
+import { ScoringReminder } from '@/features/round-entry/components/ScoringReminder';
+import type { CountedSheet } from '@/features/round-entry/utils/scoringReminder';
+import { reminderRows } from '@/features/round-entry/utils/scoringReminder';
 import { useI18n, useT } from '@/i18n';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Body } from '@/ui/typography/Body';
@@ -15,6 +18,8 @@ export interface ScoringHelpProps {
   readonly catalogId: string | undefined;
   readonly open: boolean;
   readonly onToggle: () => void;
+  /** The sheet by lines being filled, whose points a reminder gives where the catalogue has one. */
+  readonly sheet?: CountedSheet;
   /** Opens the game's full guide. */
   readonly onOpenGuide: (catalogId: string) => void;
 }
@@ -26,14 +31,15 @@ interface ScoringHelpToggleProps {
 
 interface ScoringHelpTextProps {
   readonly game: CatalogGame;
+  readonly sheet: CountedSheet | undefined;
   readonly onOpenGuide: (catalogId: string) => void;
 }
 
 /** How long the scoring text fades in once the help opens. */
 const FADE_IN_MS = 180;
 
-/** « Comment compter les points »: how a catalogue game is scored, closed by default; nothing for a game made by hand. */
-export function ScoringHelp({ catalogId, open, onToggle, onOpenGuide }: Readonly<ScoringHelpProps>): React.JSX.Element | null {
+/** « Comment compter les points »: how a catalogue game is scored, its reminder or else its text, closed by default; nothing for a game made by hand. */
+export function ScoringHelp({ catalogId, open, onToggle, sheet, onOpenGuide }: Readonly<ScoringHelpProps>): React.JSX.Element | null {
   const th = useTheme();
   const game = getCatalogGame(catalogId);
   if (!game) return null;
@@ -41,7 +47,7 @@ export function ScoringHelp({ catalogId, open, onToggle, onOpenGuide }: Readonly
   return (
     <View style={{ borderRadius: th.radius.card, backgroundColor: th.colors.surfaceAlt, overflow: 'hidden' }}>
       <ScoringHelpToggle open={open} onPress={onToggle} />
-      {open ? <ScoringHelpText game={game} onOpenGuide={onOpenGuide} /> : null}
+      {open ? <ScoringHelpText game={game} sheet={sheet} onOpenGuide={onOpenGuide} /> : null}
     </View>
   );
 }
@@ -74,14 +80,19 @@ function ScoringHelpToggle({ open, onPress }: Readonly<ScoringHelpToggleProps>):
   );
 }
 
-function ScoringHelpText({ game, onOpenGuide }: Readonly<ScoringHelpTextProps>): React.JSX.Element {
+function ScoringHelpText({ game, sheet, onOpenGuide }: Readonly<ScoringHelpTextProps>): React.JSX.Element {
   const th = useTheme();
   const { tr, locale } = useI18n();
+  const reminder = sheet ? reminderRows(tr, locale, game, sheet) : [];
   return (
     <Animated.View entering={FadeIn.duration(FADE_IN_MS)} style={{ paddingHorizontal: th.space.lg, paddingBottom: th.space.md, gap: th.space.sm }}>
-      <Body size="body" leading="relaxed">
-        {guideText(game, locale).scoringHelp}
-      </Body>
+      {reminder.length > 0 ? (
+        <ScoringReminder rows={reminder} />
+      ) : (
+        <Body size="body" leading="relaxed">
+          {guideText(game, locale).scoringHelp}
+        </Body>
+      )}
       <Tappable
         onPress={() => onOpenGuide(game.id)}
         accessibilityRole="button"

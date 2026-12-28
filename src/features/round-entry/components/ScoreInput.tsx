@@ -3,6 +3,7 @@ import type { KeyboardTypeOptions } from 'react-native';
 import type { TextFieldProps } from '@/ui/forms/TextField';
 import { TextField } from '@/ui/forms/TextField';
 import type { TextSize } from '@/theme/scale';
+import type { Theme } from '@/theme/theme.types';
 import { useTheme } from '@/theme/ThemeProvider';
 
 /** A score field's text, keyboard, look and events; `widthPt` and `size` set its size. */
@@ -20,10 +21,14 @@ export interface ScoreInputProps extends Pick<
   /** Takes the room left by the buttons beside it, `widthPt` being its least width. */
   readonly flexible?: boolean;
   readonly size: TextSize;
-  readonly frame: ScoreInputFrame;
+  /** The least height, one control by default; larger text grows past it. */
+  readonly heightPt?: number;
+  /** The plain field by default: the input outline on the surface. */
+  readonly frame?: ScoreInputFrame | undefined;
   readonly bold?: boolean;
   /** A deduced score, a suggestion until the seat's own is typed. */
   readonly italic?: boolean;
+  readonly placeholder?: string;
   readonly onFocus?: () => void;
   readonly onBlur?: () => void;
 }
@@ -37,9 +42,9 @@ export interface ScoreInputFrame {
 }
 
 /** A score typed in a centred box, in the theme's mono face. */
-export function ScoreInput({ widthPt, flexible = false, frame, italic = false, ...field }: Readonly<ScoreInputProps>): React.JSX.Element {
+export function ScoreInput({ widthPt, flexible = false, heightPt, frame, italic = false, ...field }: Readonly<ScoreInputProps>): React.JSX.Element {
   const th = useTheme();
-  const { border, bg, ink, thick } = frame;
+  const { border, bg, ink, thick } = frame ?? plainFrame(th);
   return (
     <TextField
       {...field}
@@ -47,6 +52,7 @@ export function ScoreInput({ widthPt, flexible = false, frame, italic = false, .
       selectTextOnFocus
       style={{
         ...(flexible ? { flex: 1, minWidth: widthPt } : { width: widthPt }),
+        ...(heightPt !== undefined && { minHeight: heightPt }),
         borderWidth: thick ? th.border.thick : 1,
         borderColor: border,
         backgroundColor: bg,
@@ -55,4 +61,8 @@ export function ScoreInput({ widthPt, flexible = false, frame, italic = false, .
       }}
     />
   );
+}
+
+function plainFrame(th: Theme): ScoreInputFrame {
+  return { border: th.colors.inputBorder, bg: th.colors.surface, ink: th.colors.text, thick: false };
 }

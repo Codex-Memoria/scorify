@@ -1,0 +1,151 @@
+import React from 'react';
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { fireEvent, screen, userEvent, within } from '@testing-library/react-native';
+import FinalScoreSheet from '@/features/round-entry/screens/FinalScoreSheetScreen';
+import { cascadia } from '@/catalog/games/cascadia.game';
+import { chateauCombo } from '@/catalog/games/chateau-combo.game';
+import { dominion } from '@/catalog/games/dominion.game';
+import { kingdomino } from '@/catalog/games/kingdomino.game';
+import type { Game, Rules, SheetLine } from '@/domain/game/types';
+import fr from '@/i18n/fr';
+import { atLargestText } from '@/test/atLargestText';
+import { pressOnFakeClock } from '@/test/pressClock';
+import { renderApp } from '@/test/render';
+import { resetRouter, setParams } from '@/test/router';
+import { resetApp, testApp } from '@/test/testApp';
+
+const started = (rules: Readonly<Rules>): Promise<Game> =>
+  testApp().services.games.start({
+    templateId: null,
+    name: 'Royaume',
+    rules,
+    participants: [
+      { guestName: 'Alice', color: 0 },
+      { guestName: 'Bruno', color: 1 },
+    ],
+  });
+
+async function open(game: Game) {
+  setParams({ id: game.id });
+  return renderApp(<FinalScoreSheet />);
+}
+
+const box = (line: string, who: string) => screen.getByLabelText(fr.finalScore.boxA11y(line, who));
+const type = (line: string, who: string, value: string) => fireEvent.changeText(box(line, who), value);
+const tick = (line: string, who: string, points: number) =>
+  screen.getByRole('checkbox', { name: fr.common.labelled(fr.finalScore.boxA11y(line, who), fr.common.points(points)) });
+const total = (text: string) => screen.getByLabelText(fr.common.labelled(fr.finalScore.total, text));
+
+pressOnFakeClock();
+
+beforeEach(() => {
+  resetApp();
+  resetRouter();
+});
+
+afterEach(() => {
+  jest.restoreAllMocks();
+});
+
+describe('the Kingdomino sheet', () => {
+  const { centredCastle, fullKingdom, mines, wheatFields } = fr.sheetLines;
+
+  it('adds a bonus once ticked, and takes it back when touched again', async () => {
+    await open(await started(kingdomino.rules));
+    await type(wheatFields, 'Alice', '12');
+
+    await userEvent.press(tick(centredCastle, 'Alice', 10));
+    await userEvent.press(tick(fullKingdom, 'Alice', 5));
+    expect(tick(centredCastle, 'Alice', 10)).toBeChecked();
+    expect(total('27')).toBeOnTheScreen();
+
+    await userEvent.press(tick(centredCastle, 'Alice', 10));
+    expect(tick(centredCastle, 'Alice', 10)).not.toBeChecked();
+    expect(total('17')).toBeOnTheScreen();
+  });
+
+  it('leaves a bonus unticked once the seat is finished, and still ticks it', async () => {
+    await open(await started(kingdomino.rules));
+    await type(wheatFields, 'Alice', '12');
+    await userEvent.press(screen.getByRole('button', { name: fr.finalScore.nextSeat('Bruno') }));
+    await userEvent.press(screen.getByRole('radio', { name: fr.common.labelled('Alice', '12') }));
+    expect(tick(fullKingdom, 'Alice', 5)).not.toBeChecked();
+
+    await userEvent.press(tick(fullKingdom, 'Alice', 5));
+
+    expect(total('17')).toBeOnTheScreen();
+  });
+
+  it('writes what a bonus is worth beside its tick at the largest text size', async () => {
+    atLargestText();
+    await open(await started(kingdomino.rules));
+
+    expect(within(tick(centredCastle, 'Alice', 10)).getByText(fr.common.points(10))).toBeOnTheScreen();
+  });
+
+  it('closes the keyboard on the last box typed in, before the ticks', async () => {
+    await open(await started(kingdomino.rules));
+
+    expect(box(mines, 'Alice')).toHaveProp('returnKeyType', 'done');
+  });
+});
+
+describe('the Cascadia sheet', () => {
+  const { mountains, bears } = fr.sheetLines;
+  const { boxSize, boxBonus, habitats, subtotalOf } = fr.finalScore;
+
+  it('takes a habitat’s size and bonus apart, and adds up the habitats', async () => {
+    await open(await started(cascadia.rules));
+    await type(bears, 'Alice', '11');
+    await type(`${mountains}, ${boxSize}`, 'Alice', '7');
+    await type(`${mountains}, ${boxBonus}`, 'Alice', '2');
+
+    expect(screen.getByLabelText(fr.common.labelled(subtotalOf(habitats), '9'))).toBeOnTheScreen();
+    expect(total('20')).toBeOnTheScreen();
+  });
+
+  it('keeps one box a habitat for a game started before the split', async () => {
+    const before = cascadia.rules.sheetLines?.map(({ id }): SheetLine => ({ id })) ?? [];
+    await open(await started({ ...cascadia.rules, sheetLines: before }));
+
+    expect(box(mountains, 'Alice')).toBeOnTheScreen();
+    expect(screen.queryByText(boxBonus)).not.toBeOnTheScreen();
+  });
+});
+
+describe('the Dominion sheet', () => {
+  const PER_PROVINCE = '6 points par carte';
+  const { provinceCards } = fr.sheetLines;
+
+  it('says under a line what one of its cards is worth, and that curses come off', async () => {
+    const { rules } = dominion;
+    const participants = [
+      { guestName: 'Alice', color: 0 },
+      { guestName: 'Bruno', color: 1 },
+    ];
+    await open(await testApp().services.games.startFromCatalog(dominion, 'fr', { name: 'Dominion', rules, participants }));
+
+    expect(screen.getByText(PER_PROVINCE)).toBeOnTheScreen();
+    expect(screen.getByText(`1 point par carte, ${fr.finalScore.subtracted}`)).toBeOnTheScreen();
+  });
+
+  it('says nothing of the kind for a sheet the player made', async () => {
+    await open(await started(dominion.rules));
+
+    expect(box(provinceCards, 'Alice')).toBeOnTheScreen();
+    expect(screen.queryByText(PER_PROVINCE)).not.toBeOnTheScreen();
+  });
+});
+
+describe('the Château Combo sheet', () => {
+  it('names each card’s box by its place in the tableau', async () => {
+    await open(await started(chateauCombo.rules));
+    const { boxSpot } = fr.finalScore;
+    const { tableauCards, keys } = fr.sheetLines;
+    await type(`${tableauCards}, ${boxSpot(1, 1)}`, 'Alice', '6');
+    await type(`${tableauCards}, ${boxSpot(3, 3)}`, 'Alice', '4');
+    await type(keys, 'Alice', '2');
+
+    expect(total('12')).toBeOnTheScreen();
+  });
+});
