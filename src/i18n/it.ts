@@ -1137,7 +1137,7 @@ const it: Dict = {
     errors: 'Invia gli errori',
     errorsSub: 'Messaggi tecnici, senza nomi né punteggi',
     usage: 'Invia statistiche',
-    usageSub: 'Aperture dell’app, partite e backup, senza nomi né punteggi',
+    usageSub: 'Giochi giocati, numero di giocatori, durata, regole cambiate e backup, senza nomi né punteggi',
   },
   errorLog: {
     section: 'Diagnostica',

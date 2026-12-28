@@ -1145,7 +1145,7 @@ const pl: Dict = {
     errors: 'Wysyłaj błędy',
     errorsSub: 'Komunikaty techniczne, bez imion i wyników',
     usage: 'Wysyłaj statystyki',
-    usageSub: 'Uruchomienia aplikacji, partie i kopie zapasowe, bez imion i wyników',
+    usageSub: 'Rozegrane gry, liczba graczy, czas, zmienione zasady i kopie zapasowe, bez imion i wyników',
   },
   errorLog: {
     section: 'Diagnostyka',
