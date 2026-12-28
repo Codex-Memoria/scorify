@@ -8,6 +8,8 @@ import type { SettingStorage } from '@/lib/settingStorage';
 import { storedThemePreference } from '@/theme/themePreference';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 import { TourTargetsProvider } from '@/ui/tour/TourTargetsProvider';
+import { DialogHost } from '@/ui/feedback/DialogHost';
+import { DialogProvider } from '@/ui/feedback/DialogProvider';
 import { createMemoryStorage } from './fakes';
 
 interface TestProvidersProps {
@@ -38,7 +40,10 @@ export function TestProviders({ storage: given, children }: Readonly<TestProvide
     <GestureHandlerRootView style={{ flex: 1 }}>
       <I18nProvider store={localeStore}>
         <LocalizedTheme storage={storage}>
-          <TourTargetsProvider>{children}</TourTargetsProvider>
+          <DialogProvider>
+            <TourTargetsProvider>{children}</TourTargetsProvider>
+            <DialogHost />
+          </DialogProvider>
         </LocalizedTheme>
       </I18nProvider>
     </GestureHandlerRootView>
