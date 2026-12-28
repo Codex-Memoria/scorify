@@ -26,6 +26,8 @@ export interface DealSheetProps {
   readonly isButtonHidden?: boolean;
   /** The form's scroll view, for a sheet that brings its top back. */
   readonly scrollRef?: React.Ref<ScrollViewInstance> | undefined;
+  /** The place among `children` of the one that stays in sight; they then space themselves, since what is pinned touches what scrolls under it. */
+  readonly pinnedChild?: number | undefined;
   readonly children: React.ReactNode;
 }
 
@@ -45,6 +47,7 @@ export function DealSheet({
   validateReason,
   isButtonHidden = false,
   scrollRef,
+  pinnedChild,
   children,
 }: Readonly<DealSheetProps>): React.JSX.Element {
   const tr = useT();
@@ -54,6 +57,7 @@ export function DealSheet({
       scroll
       avoidKeyboard
       {...(scrollRef && { scrollRef })}
+      pinnedChild={pinnedChild}
       header={<DealHeader title={title} onCancel={onCancel} />}
       footer={
         isButtonHidden ? undefined : (
@@ -71,7 +75,7 @@ export function DealSheet({
       paddingX="lg"
       paddingTop="lg"
       paddingBottom="lg"
-      gap="lg"
+      {...(pinnedChild === undefined && { gap: 'lg' })}
     >
       {children}
       {onFreeEntry ? <TextLink label={freeEntryLabel ?? tr.tarot.freeEntry} onPress={onFreeEntry} tone="page" /> : null}
