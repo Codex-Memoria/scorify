@@ -214,7 +214,7 @@ Les tests de services partent de `test/testApp.ts` : le vrai store et les vrais 
 ## Ce qui sort du téléphone
 
 Tout le jeu marche sans réseau. L'app ne se connecte d'elle-même que pour deux choses : chercher une mise à jour et, avec l'accord de la
-personne, envoyer les erreurs et les statistiques.
+personne, envoyer les erreurs et les statistiques. Elle envoie aussi les messages que la personne écrit à l'équipe.
 
 ```mermaid
 flowchart LR
@@ -226,23 +226,25 @@ flowchart LR
     app --> journal
   end
   app -->|"à l'ouverture"| expo[Expo : mises à jour]
-  app -.->|"avec accord, inactif aujourd'hui"| recepteur[Serveur de l'association]
+  app -.->|"avec accord ou à la demande, inactif aujourd'hui"| recepteur[Serveur de l'association]
   journal -.->|"si la personne le partage"| choix[L'app qu'elle choisit]
   base -.->|"si la personne exporte"| choix
 ```
 
-| Envoi        | Quand                                  | Contenu                                                                                                                                                                |
-| ------------ | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Mise à jour  | À l'ouverture                          | Version, système, identifiant de la mise à jour installée, identifiant aléatoire de l'installation                                                                     |
-| Erreurs      | Quand une erreur survient, avec accord | L'erreur telle que le journal la note, sans identifiant de partie ni de joueur, la version, la mise à jour installée et le système (`domain/telemetry/errorReport.ts`) |
-| Statistiques | Pendant l'usage, avec accord           | Un événement d'une liste fermée et un identifiant tiré à chaque lancement (`domain/telemetry/usageEvent.ts`)                                                           |
+| Envoi        | Quand                                    | Contenu                                                                                                                                                                |
+| ------------ | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Mise à jour  | À l'ouverture                            | Version, système, identifiant de la mise à jour installée, identifiant aléatoire de l'installation                                                                     |
+| Erreurs      | Quand une erreur survient, avec accord   | L'erreur telle que le journal la note, sans identifiant de partie ni de joueur, la version, la mise à jour installée et le système (`domain/telemetry/errorReport.ts`) |
+| Statistiques | Pendant l'usage, avec accord             | Un événement d'une liste fermée et un identifiant tiré à chaque lancement (`domain/telemetry/usageEvent.ts`)                                                           |
+| Message      | Quand la personne appuie sur « Envoyer » | Son texte et, pour un bug ou un jeu, la version, le système, le thème et la langue (`domain/feedback/teamMessage.ts`)                                                  |
 
-Comme toute connexion, chacune montre l'adresse IP du téléphone à celui qui la reçoit. Aucune ne contient un nom ni un score.
+Comme toute connexion, chacune montre l'adresse IP du téléphone à celui qui la reçoit. Aucune ne contient un nom ni un score, sauf un message où
+la personne en écrirait un.
 
 **L'adresse du serveur de l'association est vide aujourd'hui** (`TELEMETRY_URL`) : la question n'est pas posée et rien ne part vers lui.
 La [décision 0048](decisions/0048-telemetry-with-consent.md) dit ce que l'app promet.
 
-**Le code étant public, l'app ne contient aucun secret**, et le serveur ne se fie à rien de ce qu'il reçoit : il n'accepte que ces deux
+**Le code étant public, l'app ne contient aucun secret**, et le serveur ne se fie à rien de ce qu'il reçoit : il n'accepte que ces trois
 envois et en limite le débit et la taille. Son installation n'est pas décrite ici. Une faille se signale comme le dit
 [SECURITY.md](../SECURITY.md).
 
