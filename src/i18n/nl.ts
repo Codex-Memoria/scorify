@@ -1179,12 +1179,12 @@ const nl: Dict = {
     title: 'Privacy',
     row: 'Privacybeleid',
     rowSub: 'Wat Scorify wel (en niet) doet met je gegevens',
-    updated: 'Bijgewerkt op 23 oktober 2026',
+    updated: 'Bijgewerkt op 28 december 2026',
     intro: 'Scorify is gratis, zonder reclame en zonder account. Door spelers, voor spelers: de app houdt de score bij, hij verzamelt geen gegevens.',
     sections: [
       {
         title: 'Wat op je telefoon blijft',
-        body: 'Spelers, spellen, scores, instellingen en de foutenlog worden alleen op je apparaat opgeslagen. Scorify heeft geen server die ze ontvangt en stuurt nergens een kopie heen. Alleen de back-ups van je iPhone, als je die hebt ingeschakeld (iCloud, computer), en een overzetting naar een nieuwe Android-telefoon die je zelf start, kunnen ze bevatten. Als je de app verwijdert of in de instellingen ‘Al mijn gegevens wissen’ kiest, is alles weg.',
+        body: 'Spelers, spellen, scores, instellingen en de foutenlog worden alleen op je apparaat opgeslagen. Scorify heeft geen server die ze ontvangt en stuurt nergens een kopie heen. Alleen de back-ups van je iPhone, als je die hebt ingeschakeld (iCloud, computer), en een overzetting naar een nieuwe Android-telefoon die je zelf start, kunnen ze bevatten. Als je de app verwijdert, is alles weg. ‘Al mijn gegevens wissen’ in de instellingen wist alles behalve de instellingen zelf.',
       },
       {
         title: 'Wat Scorify niet doet',
@@ -1196,7 +1196,7 @@ const nl: Dict = {
       },
       {
         title: 'Wat je zelf deelt',
-        body: 'Een back-up exporteren, een uitslag als afbeelding delen of de foutenlog delen opent het deelmenu van je telefoon: jij kiest de app en de ontvanger. De foutenlog bevat alleen technische meldingen en het model van je telefoon, geen scores of spelersnamen.',
+        body: 'Een back-up exporteren, een uitslag als afbeelding delen of de foutenlog delen opent het deelmenu van je telefoon: jij kiest de app en de ontvanger. De foutenlog bevat alleen technische meldingen met hun tijdstip en het geopende scherm, de versie van de app en het systeem, en het model van je telefoon, geen scores of spelersnamen. Ons schrijven opent je mail-app, en er gaat niets weg voordat je het bericht verstuurt. Gaat het over een fout of een spel, dan bevat het al de versie van de app en het systeem, het model van je telefoon als die op Android draait, het thema, de taal en het spel in kwestie: je kunt ze wissen. Zoals elke e-mail geeft het ons je adres.',
       },
       { title: 'Kinderen', body: 'Scorify verzamelt geen persoonsgegevens, ook niet van kinderen.' },
       { title: 'Wijzigingen', body: 'Als dit beleid verandert, wordt de nieuwe versie met datum in de app en op deze pagina gepubliceerd.' },

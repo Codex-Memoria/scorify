@@ -3,6 +3,9 @@
     "name": "Scorify",
     "slug": "scorify",
     "platforms": ["android", "ios"],
+    "android": {
+      "allowBackup": false
+    },
     "plugins": [
       "expo-router",
       [

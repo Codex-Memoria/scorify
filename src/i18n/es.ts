@@ -1172,12 +1172,12 @@ const es: Dict = {
     title: 'Privacidad',
     row: 'Política de privacidad',
     rowSub: 'Lo que Scorify hace (y no hace) con tus datos',
-    updated: 'Actualizada el 23 de octubre de 2026',
+    updated: 'Actualizada el 28 de diciembre de 2026',
     intro: 'Scorify es gratis, sin anuncios y no necesita cuenta. De jugadores, para jugadores: la app lleva la cuenta, no recoge datos.',
     sections: [
       {
         title: 'Lo que se queda en tu móvil',
-        body: 'Jugadores, juegos, puntos, ajustes y el registro de errores se guardan solo en tu dispositivo. Scorify no tiene ningún servidor que los reciba y no envía ninguna copia a ningún sitio. Solo las copias de seguridad de tu iPhone, si las activaste (iCloud, ordenador), y la transferencia a un nuevo móvil Android que inicies pueden incluirlos. Al desinstalar la app, o con «Borrar todos mis datos» en los ajustes, se borra todo.',
+        body: 'Jugadores, juegos, puntos, ajustes y el registro de errores se guardan solo en tu dispositivo. Scorify no tiene ningún servidor que los reciba y no envía ninguna copia a ningún sitio. Solo las copias de seguridad de tu iPhone, si las activaste (iCloud, ordenador), y la transferencia a un nuevo móvil Android que inicies pueden incluirlos. Al desinstalar la app se borra todo. «Borrar todos mis datos», en los ajustes, borra todo salvo los propios ajustes.',
       },
       {
         title: 'Lo que Scorify no hace',
@@ -1189,7 +1189,7 @@ const es: Dict = {
       },
       {
         title: 'Lo que tú decides compartir',
-        body: 'Exportar una copia de seguridad, compartir un resultado como imagen o compartir el registro de errores abre el menú para compartir de tu móvil: tú eliges la app y el destinatario. El registro de errores solo contiene mensajes técnicos y el modelo de tu móvil, sin puntos ni nombres de jugadores.',
+        body: 'Exportar una copia de seguridad, compartir un resultado como imagen o compartir el registro de errores abre el menú para compartir de tu móvil: tú eliges la app y el destinatario. El registro de errores solo contiene mensajes técnicos con su hora y la pantalla abierta, la versión de la app y del sistema, y el modelo de tu móvil, sin puntos ni nombres de jugadores. Escribirnos abre tu app de correo, y no sale nada hasta que envías el mensaje. Si trata de un error o de un juego, ya contiene la versión de la app y del sistema, el modelo de tu móvil si es Android, el tema, el idioma y el juego en cuestión: puedes borrarlos. Como cualquier correo, nos da tu dirección.',
       },
       { title: 'Menores', body: 'Scorify no recoge ningún dato personal, tampoco de menores.' },
       { title: 'Cambios', body: 'Si esta política cambia, la nueva versión se publicará en la app y en esta página, con su fecha.' },

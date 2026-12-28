@@ -1178,12 +1178,12 @@ const pl: Dict = {
     title: 'Prywatność',
     row: 'Polityka prywatności',
     rowSub: 'Co Scorify robi (i czego nie robi) z Twoimi danymi',
-    updated: 'Aktualizacja: 23 października 2026',
+    updated: 'Aktualizacja: 28 grudnia 2026',
     intro: 'Scorify jest darmowe, bez reklam i nie wymaga konta. Od graczy, dla graczy: aplikacja liczy punkty, nie zbiera danych.',
     sections: [
       {
         title: 'Co zostaje na Twoim telefonie',
-        body: 'Gracze, partie, wyniki, ustawienia i dziennik błędów są zapisane tylko na Twoim urządzeniu. Scorify nie ma serwera, który by je odbierał, i nigdzie nie wysyła ich kopii. Mogą je zawierać tylko kopie zapasowe Twojego iPhone’a, jeśli są włączone (iCloud, komputer), oraz przeniesienie danych na nowy telefon z Androidem, które sam uruchomisz. Odinstalowanie aplikacji lub opcja „Usuń wszystkie moje dane” w ustawieniach usuwa wszystko.',
+        body: 'Gracze, partie, wyniki, ustawienia i dziennik błędów są zapisane tylko na Twoim urządzeniu. Scorify nie ma serwera, który by je odbierał, i nigdzie nie wysyła ich kopii. Mogą je zawierać tylko kopie zapasowe Twojego iPhone’a, jeśli są włączone (iCloud, komputer), oraz przeniesienie danych na nowy telefon z Androidem, które sam uruchomisz. Odinstalowanie aplikacji usuwa wszystko. Opcja „Usuń wszystkie moje dane” w ustawieniach usuwa wszystko oprócz samych ustawień.',
       },
       {
         title: 'Czego Scorify nie robi',
@@ -1195,7 +1195,7 @@ const pl: Dict = {
       },
       {
         title: 'Co sam udostępniasz',
-        body: 'Eksport kopii zapasowej, udostępnienie wyniku jako obrazu lub udostępnienie dziennika błędów otwiera menu udostępniania telefonu: to Ty wybierasz aplikację i odbiorcę. Dziennik błędów zawiera tylko komunikaty techniczne i model telefonu, bez wyników i imion graczy.',
+        body: 'Eksport kopii zapasowej, udostępnienie wyniku jako obrazu lub udostępnienie dziennika błędów otwiera menu udostępniania telefonu: to Ty wybierasz aplikację i odbiorcę. Dziennik błędów zawiera tylko komunikaty techniczne z ich godziną i otwartym ekranem, wersję aplikacji i systemu oraz model telefonu, bez wyników i imion graczy. Napisanie do nas otwiera Twoją aplikację pocztową i nic nie wychodzi, zanim nie wyślesz wiadomości. Jeśli dotyczy błędu lub gry, zawiera już wersję aplikacji i systemu, model telefonu, jeśli działa na Androidzie, motyw, język i grę, o którą chodzi: możesz je usunąć. Jak każdy e-mail, podaje nam Twój adres.',
       },
       { title: 'Dzieci', body: 'Scorify nie zbiera żadnych danych osobowych, również danych dzieci.' },
       { title: 'Zmiany', body: 'Jeśli ta polityka się zmieni, nowa wersja zostanie opublikowana w aplikacji i na tej stronie, wraz z datą.' },

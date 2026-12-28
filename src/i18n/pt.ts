@@ -1174,12 +1174,12 @@ const pt: Dict = {
     title: 'Privacidade',
     row: 'Política de privacidade',
     rowSub: 'O que o Scorify faz (e não faz) com os teus dados',
-    updated: 'Atualizada a 23 de outubro de 2026',
+    updated: 'Atualizada a 28 de dezembro de 2026',
     intro: 'O Scorify é grátis, sem anúncios e não precisa de conta. De jogadores, para jogadores: a app conta os pontos, não recolhe dados.',
     sections: [
       {
         title: 'O que fica no teu telemóvel',
-        body: 'Jogadores, jogos, pontos, definições e o registo de erros ficam guardados só no teu aparelho. O Scorify não tem servidor para os receber e não envia cópia para lado nenhum. Só as cópias de segurança do teu iPhone, se as ativaste (iCloud, computador), e a transferência para um novo telemóvel Android que inicies os podem incluir. Desinstalar a app, ou usar «Apagar todos os meus dados» nas definições, apaga tudo.',
+        body: 'Jogadores, jogos, pontos, definições e o registo de erros ficam guardados só no teu aparelho. O Scorify não tem servidor para os receber e não envia cópia para lado nenhum. Só as cópias de segurança do teu iPhone, se as ativaste (iCloud, computador), e a transferência para um novo telemóvel Android que inicies os podem incluir. Desinstalar a app apaga tudo. «Apagar todos os meus dados», nas definições, apaga tudo menos as próprias definições.',
       },
       {
         title: 'O que o Scorify não faz',
@@ -1191,7 +1191,7 @@ const pt: Dict = {
       },
       {
         title: 'O que escolhes partilhar',
-        body: 'Exportar uma cópia de segurança, partilhar um resultado como imagem ou partilhar o registo de erros abre o menu de partilha do telemóvel: escolhes tu a app e o destinatário. O registo de erros só tem mensagens técnicas e o modelo do telemóvel, sem pontos nem nomes de jogadores.',
+        body: 'Exportar uma cópia de segurança, partilhar um resultado como imagem ou partilhar o registo de erros abre o menu de partilha do telemóvel: escolhes tu a app e o destinatário. O registo de erros só tem mensagens técnicas com a hora e o ecrã aberto, a versão da app e do sistema e o modelo do telemóvel, sem pontos nem nomes de jogadores. Escrever-nos abre a tua app de email, e nada sai antes de enviares a mensagem. Se for sobre um erro ou um jogo, já traz a versão da app e do sistema, o modelo do telemóvel se for Android, o tema, a língua e o jogo em causa: podes apagá-los. Como qualquer email, dá-nos o teu endereço.',
       },
       { title: 'Crianças', body: 'O Scorify não recolhe dados pessoais, incluindo os das crianças.' },
       { title: 'Alterações', body: 'Se esta política mudar, a nova versão será publicada na app e nesta página, com a respetiva data.' },
