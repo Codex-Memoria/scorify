@@ -206,6 +206,25 @@ d'abord, le store ensuite. Un écran ne montre donc jamais une donnée qui n'est
 
 Les tests de services partent de `test/testApp.ts` : le vrai store et les vrais services, sur une base et un téléphone en mémoire.
 
+## Les composants d'interface
+
+`ui/` contient les briques communes à tous les écrans. Elles ne connaissent ni les parties, ni les joueurs : elles reçoivent des
+textes et des valeurs, et prennent leurs couleurs, leurs tailles et leurs espacements dans le thème.
+
+- **`ui/typography/`** : le texte. `Title`, `Body`, `Label` et `Score` choisissent la police du thème ; un écran n'utilise jamais
+  `Text` directement.
+- **`ui/buttons/`** : tout ce qui se touche. `Pressable` ignore l'appui fantôme, un doigt que l'écran lit deux fois ; ESLint
+  refuse celui de React Native ailleurs. Une zone à toucher fait au moins 48 pt de haut.
+- **`ui/layout/`** : l'écran, son en-tête, son pied de page et ses rangées. `Screen` s'occupe du clavier
+  ([décision 0012](decisions/0012-keyboard-owned-by-the-screen.md)), et `useTextScale` dit quelle mise en page prendre quand le
+  texte est agrandi ([décision 0014](decisions/0014-screen-sizes-and-text-tiers.md)).
+- **`ui/display/`** : ce qui montre sans agir, comme l'avatar.
+- **`ui/scenes/`** : les fonds dessinés de certains thèmes.
+- **`ui/tour/`** : les repères que la visite guidée pointe.
+
+Les composants sont compilés par le React Compiler, qui évite les rendus inutiles. `npm run lint` échoue s'il doit en laisser un de
+côté. Les tests affichent un composant avec `renderApp` (`test/render.tsx`), compilé comme dans l'app.
+
 ## Invariants
 
 Ce qui n'arrive jamais. « Vérifié » nomme l'outil qui le refuse ; le reste tient à la relecture.
@@ -224,5 +243,9 @@ Ce qui n'arrive jamais. « Vérifié » nomme l'outil qui le refuse ; le reste t
 | Un texte ou une fiche existe dans les huit langues.                                            | TypeScript                 |
 | Les textes de chaque thème se lisent sur leur fond (WCAG AA).                                  | `contrast.test.ts`         |
 | Rien de ce qui part du téléphone ne contient un nom ni un score.                               | `telemetryService.test.ts` |
+| Une zone à toucher fait au moins 48 pt de haut, dans tous les thèmes.                          | `touchTargets.test.tsx`    |
+| Un composant n'écrit ni couleur, ni taille en dur.                                             | `tokens.test.ts`           |
+| Un bouton a un nom, et réagit à l'appui.                                                       | tests de sources           |
+| Une animation suit le réglage « réduire les animations » du téléphone.                         | `reducedMotion.test.ts`    |
 | Une police embarquée a sa licence, et aucun nom réservé.                                       | `fontLicences.test.ts`     |
 | Une décision citée dans le code ou la documentation existe.                                    | `decisions.test.ts`        |
