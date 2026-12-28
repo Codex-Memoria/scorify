@@ -1163,6 +1163,33 @@ const pt: Dict = {
     unreadable: (count: number) =>
       `${n(count, 'registo ilegível foi ignorado', 'registos ilegíveis foram ignorados')}. Partilhe o registo de erros nas definições para o comunicar.`,
   },
+  howItWorks: {
+    title: 'Como funciona',
+    rowSub: 'O que o Scorify faz no teu telemóvel e online',
+    intro: 'O Scorify faz tudo no teu telemóvel. Eis como, sem termos técnicos.',
+    sections: [
+      {
+        title: 'Um jogo',
+        body: 'Quando confirmas uma ronda, o Scorify guarda-a e volta a calcular os totais e a classificação a partir de todas as rondas. É por isso que corrigir ou apagar uma ronda atualiza tudo. Se a app se fechar enquanto escreves, encontras o que já tinhas escrito.',
+      },
+      {
+        title: 'Os teus dados',
+        body: 'Jogadores e jogos ficam guardados numa base de dados, no teu telemóvel. O Scorify não guarda nenhuma cópia online. Para não os perderes com o telemóvel, exporta uma cópia de segurança nas definições.',
+      },
+      {
+        title: 'Internet',
+        body: 'Tudo no jogo funciona sem rede. Ao abrir, o Scorify só pergunta à Expo, o serviço que distribui as suas atualizações, se há uma correção. É descarregada enquanto jogas e aplica-se da próxima vez que abrires a app. A política de privacidade diz exatamente o que este pedido envia.',
+      },
+      {
+        title: 'Quando algo corre mal',
+        body: 'O Scorify anota o erro num registo, no teu telemóvel. Não tem nomes nem pontos, e nada sai se não o partilhares.',
+      },
+      {
+        title: 'O código',
+        body: 'O código do Scorify é livre: qualquer pessoa pode ler como a app é feita e verificar o que envia, em github.com/Codex-Memoria/scorify.',
+      },
+    ],
+  },
   licences: {
     title: 'Licenças',
     rowSub: 'O software e os tipos de letra que o Scorify usa',

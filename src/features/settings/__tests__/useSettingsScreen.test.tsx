@@ -44,10 +44,18 @@ describe('useSettingsScreen', () => {
     expect(result.current.version).toBe('1.0.0-test');
   });
 
+  it('opens the page on how the app works from the about section', async () => {
+    const { result } = await renderHook(() => useSettingsScreen(), { wrapper: TestProviders });
+
+    required(result.current.aboutActions[0], 'a how it works action').onPress();
+
+    expect(router.push).toHaveBeenCalledWith('/how-it-works');
+  });
+
   it('opens the licences from the about section', async () => {
     const { result } = await renderHook(() => useSettingsScreen(), { wrapper: TestProviders });
 
-    required(result.current.aboutActions[1], 'a licences action').onPress();
+    required(result.current.aboutActions[2], 'a licences action').onPress();
 
     expect(router.push).toHaveBeenCalledWith('/licences');
   });
@@ -55,7 +63,7 @@ describe('useSettingsScreen', () => {
   it('opens the privacy policy from the about section', async () => {
     const { result } = await renderHook(() => useSettingsScreen(), { wrapper: TestProviders });
 
-    required(result.current.aboutActions[0], 'a privacy policy action').onPress();
+    required(result.current.aboutActions[1], 'a privacy policy action').onPress();
 
     expect(router.push).toHaveBeenCalledWith('/privacy');
   });
