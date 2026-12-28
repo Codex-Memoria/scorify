@@ -7,6 +7,7 @@ import type { GameMode, TargetAlert } from '@/features/play/hooks/useGameScreen'
 import type { RoundHighlightModel } from '@/features/play/hooks/useRoundHighlight';
 import type { ScoreSheetModel } from '@/features/play/hooks/useScoreSheet';
 import { useT } from '@/i18n';
+import { useTourTarget } from '@/hooks/useTourTarget';
 import { useTheme } from '@/theme/ThemeProvider';
 import type { Theme } from '@/theme/theme.types';
 import { Banner } from '@/ui/feedback/Banner';
@@ -64,8 +65,8 @@ export function GameBoard({
             <Body muted>{emptyNote}</Body>
           </Card>
         ) : null}
-        {mode === 'table' ? <ScoreSheet game={game} sheet={sheet} tone="page" /> : null}
-        {mode === 'chart' ? <ScoreChart game={game} /> : null}
+        {mode === 'table' ? <TableView game={game} sheet={sheet} /> : null}
+        {mode === 'chart' ? <ChartView game={game} /> : null}
         {onStage && podiumHeadline ? <PodiumRoundHeadline headline={podiumHeadline} /> : null}
         {onStage ? <PodiumSteps entries={podium} /> : null}
       </ScrollView>
@@ -77,6 +78,20 @@ export function GameBoard({
       )}
     </View>
   );
+}
+
+/** The score sheet, the place the guided tour points at while it shows; the target registers as the view mounts. */
+function TableView({ game, sheet }: Readonly<Pick<GameBoardProps, 'game' | 'sheet'>>): React.JSX.Element {
+  const tourTarget = useTourTarget('game.table');
+
+  return <ScoreSheet game={game} sheet={sheet} tone="page" tourTarget={tourTarget} />;
+}
+
+/** The chart, the place the guided tour points at while it shows; the target registers as the view mounts. */
+function ChartView({ game }: Readonly<Pick<GameBoardProps, 'game'>>): React.JSX.Element {
+  const tourTarget = useTourTarget('game.chart');
+
+  return <ScoreChart game={game} tourTarget={tourTarget} />;
 }
 
 /** The podium runs edge to edge on the stage; the sheet and the chart sit in the page's margins. */

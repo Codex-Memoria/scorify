@@ -42,6 +42,7 @@ import type { ReopenedNoticeText } from '@/hooks/useReopenedNotice';
 import { useReopenedNotice } from '@/hooks/useReopenedNotice';
 import type { GameMenuItem, GameMenuKey } from '@/components/GameMenu';
 import { useRouteGame } from '@/hooks/useRouteGame';
+import { useTourGameView } from '@/features/play/hooks/useTourGameView';
 import type { RoundWording } from '@/utils/roundWording';
 import { roundWordingOf } from '@/utils/roundWording';
 
@@ -196,8 +197,10 @@ function useGameNotices(game: Game | undefined, sheet: ScoreSheetModel | undefin
 
 /** The view the game body shows and the options menu: changing either is an action (GameNotices.dismiss). */
 function useGameViews(onAction: () => void): GameViews {
-  const [mode, setMode] = useState<GameMode>('table');
+  const [chosenMode, setMode] = useState<GameMode>('table');
   const [isMenuOpen, setMenuOpen] = useState(false);
+  // The guided tour shows the view its bubble describes, which nothing on screen can change meanwhile.
+  const mode = useTourGameView() ?? chosenMode;
   return {
     mode,
     setMode: runAfter(onAction, setMode),
