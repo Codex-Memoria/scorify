@@ -40,9 +40,6 @@ export interface SizeScale {
   readonly pill: number;
 }
 
-/** A dimension of the size scale. */
-export type SizeToken = keyof SizeScale;
-
 /** Text sizes by role, in points (decision 0007), smallest first. */
 export interface TypeScale {
   /** Tags, section labels and fine print. */

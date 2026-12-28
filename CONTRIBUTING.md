@@ -19,6 +19,9 @@ Une pull request de performance cite les temps de `npm run bench` avant et aprè
 
 | Commande                | Rôle                                               |
 | ----------------------- | -------------------------------------------------- |
+| `npm start`             | Serveur de développement Expo                      |
+| `npm run android`       | Compile l'app et l'ouvre sur Android               |
+| `npm run ios`           | Compile l'app et l'ouvre sur iOS (sur un Mac)      |
 | `npm run lint`          | Oxlint, ESLint, puis le contrôle du React Compiler |
 | `npm run format`        | Met en forme avec Prettier                         |
 | `npm run typecheck`     | TypeScript strict                                  |

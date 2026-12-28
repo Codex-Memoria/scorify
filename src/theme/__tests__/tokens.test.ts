@@ -5,8 +5,8 @@ import { codeSources } from '@/test/jsxSource';
 import { required } from '@/test/required';
 
 const ROOT = join(__dirname, '../../..');
-/** Folders holding screens and components: features, shared components and the design system. */
-const SCANNED = ['src/features', 'src/components', 'src/ui'];
+/** Folders holding screens and components: routes, features, shared components and the design system. */
+const SCANNED = ['src/app', 'src/features', 'src/components', 'src/ui'];
 /** A hex colour or an `rgb`, `rgba`, `hsl` or `hsla` call; named colours are not searched. */
 const COLOR = /#[0-9a-f]{3,8}\b|\b(?:rgb|hsl)a?\(/i;
 /** Drawings with their own fixed palette (backdrop scenes): files or folders. */
