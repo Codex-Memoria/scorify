@@ -46,6 +46,7 @@ par leur numéro (`decision 0008`).
 | [0047](0047-reserved-font-names.md)               | Une police au nom réservé prend un nom propre à l'app                               |
 | [0048](0048-telemetry-with-consent.md)            | Les erreurs et les statistiques ne partent qu'avec l'accord de la personne          |
 | [0049](0049-one-native-build-approved-release.md) | Une seule configuration native, et une publication approuvée                        |
+| [0050](0050-versions-from-commits.md)             | La version se déduit des commits, et chaque étape a son étiquette                   |
 
 ## Les numéros qui manquent
 
