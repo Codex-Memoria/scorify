@@ -15,12 +15,13 @@ const FIXED_PALETTE_PATHS = ['src/ui/scenes/'];
 const HEX_SUFFIX = /\}[0-9a-f]{2}(?![0-9a-z])|\+ ?'[0-9a-f]{2}'/i;
 /** Drawings laid out in their own coordinates (backdrop scenes, the app's mark): files or folders. */
 const OWN_COORDINATE_PATHS = ['src/ui/scenes/', 'src/ui/PodiumStepsMark.tsx'];
-/** Drawings of real objects that keep their own corners, strokes and shades whatever the theme: playing cards, dice, the dartboard. */
+/** Drawings of real objects that keep their own corners, strokes and shades whatever the theme: playing cards, theme miniatures, dice, the dartboard. */
 const OBJECT_DRAWINGS = [
   'src/features/round-entry/uno/components/CardButton.tsx',
   'src/features/round-entry/uno/components/HandFan.tsx',
   'src/features/round-entry/tarot/components/OudlerCards.tsx',
   'src/features/round-entry/uno/components/CardGlyph.tsx',
+  'src/features/settings/components/ThemePreview.tsx',
   'src/features/round-entry/yams/components/YamsDie.tsx',
   'src/features/round-entry/darts/components/Dartboard.tsx',
   'src/features/round-entry/darts/components/SectorZoom.tsx',
