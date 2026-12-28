@@ -271,6 +271,8 @@ Ce qui n'arrive jamais. « Vérifié » nomme l'outil qui le refuse ; le reste t
 | Rien de ce qui part du téléphone ne contient un nom ni un score.                               | `telemetryService.test.ts` |
 | Une zone à toucher fait au moins 48 pt de haut, dans tous les thèmes.                          | `touchTargets.test.tsx`    |
 | Un composant n'écrit ni couleur, ni taille en dur.                                             | `tokens.test.ts`           |
+| Tout export a un commentaire, et chaque opération d'un service ou d'un port aussi.             | `exportDocs.test.ts`       |
+| Un dossier de fonctionnalité ne contient que ce que son nom annonce.                           | `featureFolders.test.ts`   |
 | Un bouton a un nom, et réagit à l'appui.                                                       | tests de sources           |
 | Une animation suit le réglage « réduire les animations » du téléphone.                         | `reducedMotion.test.ts`    |
 | Une police embarquée a sa licence, et aucun nom réservé.                                       | `fontLicences.test.ts`     |
