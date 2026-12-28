@@ -19,4 +19,5 @@ participer.
 
 ## Licence
 
-Le code est sous licence [GNU AGPL v3](LICENSE) ou ultérieure.
+Le code est sous licence [GNU AGPL v3](LICENSE) ou ultérieure. Les images et les polices ont leurs propres
+conditions, dans [assets/README.md](assets/README.md).
