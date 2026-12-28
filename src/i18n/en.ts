@@ -1156,6 +1156,12 @@ const en: Dict = {
     unreadable: (count: number) =>
       `${n(count, 'record was', 'records were')} unreadable and left out. Share the error log from the settings to report it.`,
   },
+  licences: {
+    title: 'Licences',
+    rowSub: 'The software and fonts Scorify uses',
+    intro:
+      'Scorify’s code is free software under the GNU AGPL, version 3 or later: github.com/Codex-Memoria/scorify. The app also uses the software and fonts below, each under its own licence.',
+  },
   privacy: {
     title: 'Privacy',
     row: 'Privacy policy',

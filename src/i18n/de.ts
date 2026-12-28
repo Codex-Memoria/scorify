@@ -1166,6 +1166,12 @@ const de: Dict = {
     unreadable: (count: number) =>
       `${n(count, 'Eintrag war', 'Einträge waren')} unlesbar und wurde${count === 1 ? '' : 'n'} übersprungen. Teile das Fehlerprotokoll in den Einstellungen, um es zu melden.`,
   },
+  licences: {
+    title: 'Lizenzen',
+    rowSub: 'Software und Schriften, die Scorify verwendet',
+    intro:
+      'Der Code von Scorify ist freie Software unter der GNU AGPL, Version 3 oder neuer: github.com/Codex-Memoria/scorify. Die App verwendet außerdem die folgenden Programme und Schriften, jeweils unter ihrer eigenen Lizenz.',
+  },
   privacy: {
     title: 'Datenschutz',
     row: 'Datenschutzerklärung',

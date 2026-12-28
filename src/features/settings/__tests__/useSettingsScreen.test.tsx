@@ -44,6 +44,14 @@ describe('useSettingsScreen', () => {
     expect(result.current.version).toBe('1.0.0-test');
   });
 
+  it('opens the licences from the about section', async () => {
+    const { result } = await renderHook(() => useSettingsScreen(), { wrapper: TestProviders });
+
+    required(result.current.aboutActions[1], 'a licences action').onPress();
+
+    expect(router.push).toHaveBeenCalledWith('/licences');
+  });
+
   it('opens the privacy policy from the about section', async () => {
     const { result } = await renderHook(() => useSettingsScreen(), { wrapper: TestProviders });
 

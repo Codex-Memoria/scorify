@@ -1158,6 +1158,12 @@ const it: Dict = {
     unreadable: (count: number) =>
       `${n(count, 'elemento illeggibile è stato scartato', 'elementi illeggibili sono stati scartati')}. Condividi il registro degli errori dalle impostazioni per segnalarlo.`,
   },
+  licences: {
+    title: 'Licenze',
+    rowSub: 'I software e i caratteri usati da Scorify',
+    intro:
+      'Il codice di Scorify è libero, con licenza GNU AGPL, versione 3 o successiva: github.com/Codex-Memoria/scorify. L’app usa anche i software e i caratteri qui sotto, ciascuno con la propria licenza.',
+  },
   privacy: {
     title: 'Privacy',
     row: 'Informativa sulla privacy',

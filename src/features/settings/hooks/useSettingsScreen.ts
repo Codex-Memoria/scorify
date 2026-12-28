@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useRouter } from 'expo-router';
-import { ShieldCheck } from 'lucide-react-native';
+import { Scale, ShieldCheck } from 'lucide-react-native';
 import type { LocaleSetting } from '@/i18n';
 import { LANGUAGE_NAMES, useI18n } from '@/i18n';
 import { entriesOf } from '@/lib/records';
@@ -82,6 +82,7 @@ export function useSettingsScreen(): SettingsOverview {
     helpNotice,
     aboutActions: [
       { key: 'privacy', icon: ShieldCheck, title: tr.privacy.row, sub: tr.privacy.rowSub, opensPage: true, onPress: () => router.push('/privacy') },
+      { key: 'licences', icon: Scale, title: tr.licences.title, sub: tr.licences.rowSub, opensPage: true, onPress: () => router.push('/licences') },
     ],
     version: device.version,
     openThemes: () => router.push('/themes'),

@@ -29,22 +29,22 @@ vue (app, features, components, hooks)  →  service  →  store (état)
 
 Chaque couche importe ses propres fichiers, et :
 
-| Couche          | Peut importer                                                                                     |
-| --------------- | ------------------------------------------------------------------------------------------------- |
-| `app`           | `features`, `components`, `hooks` et tout ce que `hooks` importe                                  |
-| `features/<x>`  | `components`, `hooks` et tout ce que `hooks` importe ; jamais une autre fonctionnalité            |
-| `components`    | `hooks` et tout ce que `hooks` importe                                                            |
-| `hooks`         | `utils`, `services` (types), `store/selectors`, `ui`, `theme`, `i18n`, `catalog`, `domain`, `lib` |
-| `utils`         | `theme`, `i18n`, `catalog`, `domain`, `lib`                                                       |
-| `services`      | `store`, `catalog`, `domain`, `lib`                                                               |
-| `store`         | `catalog`, `domain`, `lib`                                                                        |
-| `ui`            | `theme`, `i18n`, `lib` et le tracé du logo, `assets/brand`                                        |
-| `theme`, `i18n` | `lib`                                                                                             |
-| `platform`      | `services/ports` (types), `catalog`, `domain`, `lib`                                              |
-| `catalog`       | `domain`, `lib`                                                                                   |
-| `domain`        | `lib`                                                                                             |
-| `lib`           | rien                                                                                              |
-| `bench`         | `domain`, `lib`                                                                                   |
+| Couche          | Peut importer                                                                                                  |
+| --------------- | -------------------------------------------------------------------------------------------------------------- |
+| `app`           | `features`, `components`, `hooks` et tout ce que `hooks` importe                                               |
+| `features/<x>`  | `components`, `hooks`, tout ce que `hooks` importe et `assets/licences.json` ; jamais une autre fonctionnalité |
+| `components`    | `hooks` et tout ce que `hooks` importe                                                                         |
+| `hooks`         | `utils`, `services` (types), `store/selectors`, `ui`, `theme`, `i18n`, `catalog`, `domain`, `lib`              |
+| `utils`         | `theme`, `i18n`, `catalog`, `domain`, `lib`                                                                    |
+| `services`      | `store`, `catalog`, `domain`, `lib`                                                                            |
+| `store`         | `catalog`, `domain`, `lib`                                                                                     |
+| `ui`            | `theme`, `i18n`, `lib` et le tracé du logo, `assets/brand`                                                     |
+| `theme`, `i18n` | `lib`                                                                                                          |
+| `platform`      | `services/ports` (types), `catalog`, `domain`, `lib`                                                           |
+| `catalog`       | `domain`, `lib`                                                                                                |
+| `domain`        | `lib`                                                                                                          |
+| `lib`           | rien                                                                                                           |
+| `bench`         | `domain`, `lib`                                                                                                |
 
 `services`, `catalog`, `domain` et `lib` n'importent aucun paquet : ni React, ni Expo.
 

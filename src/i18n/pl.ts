@@ -1167,6 +1167,12 @@ const pl: Dict = {
     unreadable: (count: number) =>
       `${n(count, 'nieczytelny rekord', 'nieczytelne rekordy', 'nieczytelnych rekordów')} pominięto. Udostępnij dziennik błędów z ustawień, aby to zgłosić.`,
   },
+  licences: {
+    title: 'Licencje',
+    rowSub: 'Oprogramowanie i czcionki używane przez Scorify',
+    intro:
+      'Kod Scorify jest wolnym oprogramowaniem na licencji GNU AGPL w wersji 3 lub nowszej: github.com/Codex-Memoria/scorify. Aplikacja korzysta też z poniższego oprogramowania i czcionek, każde na własnej licencji.',
+  },
   privacy: {
     title: 'Prywatność',
     row: 'Polityka prywatności',

@@ -8,7 +8,8 @@ const SHARED_BY_VIEWS = ['utils', 'services', 'store/selectors', 'ui', 'theme', 
 /** What each layer may import besides itself: a whole layer, or one module of it. */
 const ALLOWED = {
   app: ['features', 'components', 'hooks', ...SHARED_BY_VIEWS],
-  features: ['components', 'hooks', ...SHARED_BY_VIEWS],
+  // The licences page shows the list a script writes.
+  features: ['components', 'hooks', ...SHARED_BY_VIEWS, 'assets/licences.json'],
   components: ['hooks', ...SHARED_BY_VIEWS],
   hooks: SHARED_BY_VIEWS,
   utils: ['theme', 'i18n', 'catalog', 'domain', 'lib'],

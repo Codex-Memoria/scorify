@@ -21,6 +21,7 @@
     "test:coverage": "jest --coverage",
     "bench": "jest --testMatch '**/src/bench/*.bench.ts' --runInBand --coverage=false",
     "deadcode": "knip",
+    "licences": "node scripts/list-licences.mjs",
     "check": "npm run lint && npm run format:check && npm run deadcode && npm run typecheck && npm run test:coverage -- --coverageReporters=text-summary && npm run doctor",
     "prepare": "husky"
   },

@@ -29,6 +29,7 @@ Une pull request de performance cite les temps de `npm run bench` avant et aprè
 | `npm run test:coverage` | Tests avec les seuils de couverture                |
 | `npm run deadcode`      | Fichiers, exports et dépendances inutilisés        |
 | `npm run bench`         | Temps de calcul sur 500 puis 1 000 parties         |
+| `npm run licences`      | Liste des licences montrée dans l'app              |
 | `npm run doctor`        | Cohérence des dépendances avec le SDK Expo         |
 
 ## De l'issue à la fusion
@@ -53,7 +54,8 @@ les [décisions](docs/decisions/README.md) pour comprendre un choix.
   documentation sont en français.
 - Un commentaire dit pourquoi, pas quoi.
 - Une correction arrive avec le test qui échouait avant elle.
-- Une dépendance s'ajoute avec `npx expo install`, qui choisit la version du SDK, et se discute d'abord dans l'issue.
+- Une dépendance s'ajoute avec `npx expo install`, qui choisit la version du SDK, et se discute d'abord dans l'issue. Lancez ensuite
+  `npm run licences` : la page Licences de l'app doit citer chaque composant.
 
 ## Droits
 

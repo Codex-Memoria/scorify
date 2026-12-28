@@ -1168,6 +1168,12 @@ const nl: Dict = {
     unreadable: (count: number) =>
       `${n(count, 'onleesbaar item is', 'onleesbare items zijn')} overgeslagen. Deel het foutenlogboek via de instellingen om het te melden.`,
   },
+  licences: {
+    title: 'Licenties',
+    rowSub: 'De software en lettertypen die Scorify gebruikt',
+    intro:
+      'De code van Scorify is vrije software onder de GNU AGPL, versie 3 of later: github.com/Codex-Memoria/scorify. De app gebruikt ook de software en lettertypen hieronder, elk onder een eigen licentie.',
+  },
   privacy: {
     title: 'Privacy',
     row: 'Privacybeleid',
