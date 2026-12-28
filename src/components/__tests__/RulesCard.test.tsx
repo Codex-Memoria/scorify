@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, screen, userEvent } from '@testing-library/react-native';
-import { AccessibilityInfo } from 'react-native';
+import { fireEvent, screen, userEvent, within } from '@testing-library/react-native';
+import { AccessibilityInfo, Dimensions } from 'react-native';
+import type { TestInstance } from 'test-renderer';
 import { RulesCard } from '@/components/RulesCard';
 import type { EndOpening } from '@/domain/game/rulesAmendment';
 import { QUICK_RULES } from '@/domain/game/scoring';
 import type { Rules } from '@/domain/game/types';
+import { PER_POINT_TARGETS } from '@/domain/rulesets/match/perPoint';
 import fr from '@/i18n/fr';
+import { styleOf } from '@/test/hostElements';
 import { pressOnFakeClock } from '@/test/pressClock';
 import { renderApp } from '@/test/render';
 import { required } from '@/test/required';
@@ -48,6 +51,11 @@ const press = (name: string) => userEvent.press(screen.getByRole('button', { nam
 const choose = (name: string) => userEvent.press(screen.getByRole('radio', { name }));
 const round = fr.roundWords.round;
 
+/** The elements that hold `element`, nearest first. */
+function ancestorsOf(element: TestInstance): TestInstance[] {
+  return element.parent ? [element.parent, ...ancestorsOf(element.parent)] : [];
+}
+
 describe('the rules card of a saved game', () => {
   it('steps the target and the round limit, and says the game gets longer', async () => {
     const rules = await showCard({ targetScore: 200, maxRounds: 3 });
@@ -84,6 +92,46 @@ describe('the rules card of a saved game', () => {
     expect(rules().maxRounds).toBeDefined();
   });
 
+  it('says a shorter target makes the game shorter, and that the rules change for this game only', async () => {
+    await showCard({ targetScore: 200 });
+
+    await press(fr.newGame.targetDown);
+
+    expect(screen.getByText(fr.newGame.shorter, { exact: false })).toBeOnTheScreen();
+    expect(screen.getByText(fr.newGame.modifiedNote, { exact: false })).toBeOnTheScreen();
+    expect(screen.queryByText(fr.newGame.longer, { exact: false })).toBeNull();
+  });
+
+  it('puts the target of the game and its reset link on a line across the card, under the stepper', async () => {
+    await showCard({ targetScore: 200 });
+    await press(fr.newGame.targetDown);
+
+    const aroundStepper = ancestorsOf(screen.getByRole('button', { name: fr.newGame.targetUp }));
+    const aroundReset = ancestorsOf(screen.getByRole('button', { name: fr.newGame.reset }));
+    const shared = required(
+      aroundReset.find((ancestor) => aroundStepper.includes(ancestor)),
+      'a shared ancestor'
+    );
+
+    expect(styleOf(shared).flexDirection).toBe('column');
+    expect(styleOf(required(screen.getByText(fr.newGame.defaultPrefix).parent, 'the line of the target')).flexWrap).toBe('wrap');
+  });
+
+  it('shows a dash for a missing target and round limit, read aloud as their absence', async () => {
+    await showCard({});
+
+    expect(screen.getAllByText('–')).toHaveLength(2);
+    expect(screen.getByLabelText(fr.newGame.noDefault)).toBeOnTheScreen();
+    expect(screen.getByLabelText(fr.newGame.none)).toBeOnTheScreen();
+  });
+
+  it('keeps the target of a point race within its bounds, and offers it no round limit', async () => {
+    await showCard({ calculator: 'perPoint', targetScore: PER_POINT_TARGETS.max, minPlayers: 2 });
+
+    expect(screen.getByRole('button', { name: fr.newGame.targetUp })).toBeDisabled();
+    expect(screen.queryByText(round.limit)).toBeNull();
+  });
+
   it.each([
     { game: 'a finish order', rules: { calculator: 'finishOrder' }, note: fr.rules.finishOrderNote },
     { game: 'a game counted at the end', rules: { finalScoring: true }, note: fr.template.finalScoringSub },
@@ -106,6 +154,36 @@ describe('the rules card of a saved game', () => {
     await choose(fr.darts.noVisitLimit);
 
     expect(rules().darts).not.toHaveProperty('visits');
+  });
+
+  it('sets the start, the exit and the first input of a darts game, saying what each asks', async () => {
+    const rules = await showCard({ calculator: 'darts', targetScore: 501 });
+    expect(screen.getByRole('radio', { name: '501' })).toBeChecked();
+    expect(screen.getByText(fr.darts.entryHints.straight)).toBeOnTheScreen();
+    expect(screen.getByText(fr.darts.exitHints.double)).toBeOnTheScreen();
+    expect(screen.getByText(fr.darts.inputHint)).toBeOnTheScreen();
+
+    await choose('301');
+    await choose(fr.darts.exitChoices.master);
+    await choose(fr.darts.keypad);
+
+    expect(rules()).toMatchObject({ targetScore: 301, darts: { exit: 'master', input: 'keypad' } });
+  });
+
+  it('offers a darts game its own start and no round limit, a round being one visit', async () => {
+    await showCard({ calculator: 'darts', targetScore: 1001, maxRounds: 12, darts: { visits: 5 } });
+
+    expect(screen.getByRole('radio', { name: '1001' })).toBeChecked();
+    expect(within(screen.getByLabelText(fr.darts.visitsTitle)).getByRole('radio', { name: '5' })).toBeChecked();
+    expect(screen.queryByText(round.limit)).toBeNull();
+  });
+
+  it('stacks the starts of a darts game from large text', async () => {
+    jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 375, height: 812, scale: 3, fontScale: 1.3 });
+
+    await showCard({ calculator: 'darts', targetScore: 1001 });
+
+    expect(screen.getByLabelText(fr.darts.startTitle)).toHaveStyle({ flexDirection: 'column' });
   });
 
   it('says a darts game opens on the keypad while a screen reader runs', async () => {
