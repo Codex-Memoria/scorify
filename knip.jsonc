@@ -1,8 +1,8 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "project": ["src/**/*.{ts,tsx,js}", "scripts/*.mjs"],
-  // The screens come in later batches: until then, these layers have no other user than their tests.
-  "entry": ["src/bench/*.bench.ts", "src/{catalog,components,domain,features,hooks,i18n,platform,services,store,theme,ui,utils}/**/*.{ts,tsx}"],
+  // Expo Router renders every file under src/app; the benches (npm run bench) run on their own.
+  "entry": ["src/app/**/*.tsx", "src/bench/*.bench.ts"],
   // The font packages are only read by scripts/subset-fonts.py, which knip does not parse; the app loads the subsets.
   // babel-jest is jest-expo's own copy, which must stay the one the app's Jest runs.
   "ignoreDependencies": ["@expo-google-fonts/.+", "babel-jest"],

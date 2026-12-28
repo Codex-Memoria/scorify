@@ -83,7 +83,8 @@ src/
 ```
 
 - **`app/`** : un fichier par route, qui rend l'écran de sa fonctionnalité. Les `_layout.tsx` montent les fournisseurs et
-  la navigation. Aucune logique métier.
+  la navigation. Aucune logique métier. L'écran de démarrage natif passe la main à l'animation de lancement
+  ([décision 0030](decisions/0030-one-launch-screen.md)).
 - **`features/<x>/`** : les écrans, leurs hooks, leurs composants privés et leurs fonctions pures
   ([décision 0009](decisions/0009-feature-folders-and-store-slices.md)). La saisie d'un jeu à règles propres a son
   sous-dossier dans `round-entry/`.

@@ -28,6 +28,7 @@ par leur numéro (`decision 0008`).
 | [0027](0027-finish-order-counting.md)            | Une partie peut être un ordre d'arrivée                                             |
 | [0028](0028-quick-buttons-setting.md)            | Les boutons rapides sont un réglage du jeu, à part du pas                           |
 | [0029](0029-guided-tour-on-real-screens.md)      | La visite guidée se déroule sur les vrais écrans                                    |
+| [0030](0030-one-launch-screen.md)                | Un seul écran de lancement, une animation du logo de 3 s                            |
 | [0032](0032-a-game-keeps-its-catalogue-id.md)    | Une partie garde l'identifiant de sa fiche du catalogue                             |
 | [0033](0033-one-prefix-for-stored-keys.md)       | Les réglages ont un préfixe commun, et une liste fermée                             |
 | [0034](0034-older-version-newer-data.md)         | Une donnée que l'app ne sait pas lire est refusée, jamais devinée                   |

@@ -2,12 +2,45 @@
   "expo": {
     "name": "Scorify",
     "slug": "scorify",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "scorify",
+    "userInterfaceStyle": "light",
     "platforms": ["android", "ios"],
+    "ios": {
+      "bundleIdentifier": "fr.codexmemoria.scorify",
+      "infoPlist": {
+        "CFBundleAllowMixedLocalizations": true,
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
     "android": {
-      "allowBackup": false
+      "package": "fr.codexmemoria.scorify",
+      "adaptiveIcon": {
+        "backgroundColor": "#13283A",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
     },
     "plugins": [
       "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#F1F6F5",
+          "image": "./assets/splash/launch-first.png",
+          "imageWidth": 190
+        }
+      ],
       [
         "expo-localization",
         {
@@ -16,6 +49,7 @@
       ]
     ],
     "experiments": {
+      "typedRoutes": true,
       "reactCompiler": true
     }
   }
