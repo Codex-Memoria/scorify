@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useRouter } from 'expo-router';
 import type { AvatarId } from '@/domain/avatars/avatars';
-import { avatarOfPlace, avatarPlace, newPlayerAvatar } from '@/domain/avatars/avatars';
+import { newPlayerAvatar } from '@/domain/avatars/avatars';
 import { toPlayerId } from '@/domain/game/ids';
 import type { Player } from '@/domain/game/types';
 import { useAction } from '@/hooks/useAction';
@@ -21,10 +21,9 @@ export interface PlayerEditScreenState {
   readonly changeName: (name: string) => void;
   /** Why the last save failed, until the name changes. */
   readonly error: string | null;
-  /** The avatar the player wears, whose palette place is their colour (decision 0011). */
+  /** The avatar chosen, whose palette place is the player's colour (decision 0011). */
   readonly avatar: AvatarId;
-  /** Gives the player the colour of a palette place, with an avatar of that place. */
-  readonly chooseColor: (place: number) => void;
+  readonly chooseAvatar: (avatar: AvatarId) => void;
   readonly save: () => void;
   /** A save is under way. */
   readonly saving: boolean;
@@ -59,7 +58,6 @@ export function usePlayerEditScreen(): PlayerEditScreenState {
   });
 
   const remove = usePlayerRemoval(existing);
-  const wornByOthers = new Set(players.filter((p) => p.id !== existing?.id).map((p) => p.avatar));
 
   return {
     existing,
@@ -70,9 +68,7 @@ export function usePlayerEditScreen(): PlayerEditScreenState {
     },
     error,
     avatar: avatar.drawn,
-    chooseColor: (place) => {
-      if (place !== avatarPlace(avatar.latest())) avatar.set(avatarOfPlace(place, wornByOthers));
-    },
+    chooseAvatar: avatar.set,
     save,
     saving,
     remove,

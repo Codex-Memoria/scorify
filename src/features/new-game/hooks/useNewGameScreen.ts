@@ -19,6 +19,7 @@ import { launchReason, rulesRecap, stepAction } from '@/features/new-game/utils/
 import type { NewGameEvent, NewGameState, NewGameStep } from '@/features/new-game/utils/newGameReducer';
 import { newGameReducer, newGameStart, nextStepOf, stepOf } from '@/features/new-game/utils/newGameReducer';
 import { useAction } from '@/hooks/useAction';
+import { usePlayers } from '@/store/selectors';
 import { useParticipantName } from '@/hooks/useParticipantName';
 import type { Dict } from '@/i18n';
 import { useI18n, useT } from '@/i18n';
@@ -83,6 +84,7 @@ export function useNewGameScreen(): NewGameScreenModel {
   const issue = lineUpIssue(seats.length, rules);
   const table = useNewGameTable(state, dispatch, issue);
   const name = useParticipantName();
+  const avatars = new Map(usePlayers().map((p) => [p.id, p.avatar]));
   const expansions = expansionEditsOf(rules, toPlay.expansions, changeRules);
   const exits = useStepExits(state, dispatch, toPlay.isRematch);
   const keepRules = useKeepRules(toPlay, rules);
@@ -106,7 +108,7 @@ export function useNewGameScreen(): NewGameScreenModel {
     expansions,
     table,
     participants: lineUpParticipants(seats, { rules, assignment, teamNames }).map((seat, i) => ({ ...seat, id: toParticipantId(`${i}`) })),
-    members: seats.map((seat) => ({ ...seat, name: name(seat) })),
+    members: seats.map((seat) => ({ ...seat, name: name(seat), avatar: seat.playerId && avatars.get(seat.playerId) })),
     button: { ...button, recap: isStartingHere && toPlay.isSettable ? rulesRecap(tr, rules, played) : undefined },
     back: exits.back,
     backLabel: toPlay.isRematch || state.trail.length > 1 ? tr.common.back : tr.newGame.changeGame,
