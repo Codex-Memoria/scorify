@@ -16,9 +16,9 @@ import { required } from '@/test/required';
 import { resetRouter, router } from '@/test/router';
 import { resetApp, testApp } from '@/test/testApp';
 
-/** The card of a theme, found by its name as a radio option. */
+/** The card of a theme, a radio option announced by its name alone. */
 function cardOf(id: ThemeId): TestInstance {
-  return screen.getByRole('radio', { name: new RegExp(`^${fr.themes.names[id]},`) });
+  return screen.getByRole('radio', { name: fr.themes.names[id] });
 }
 
 /** What the card draws in the miniature's place: the first thing in it. */

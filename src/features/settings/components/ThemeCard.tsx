@@ -7,7 +7,6 @@ import type { Theme } from '@/theme/theme.types';
 import { Pressable } from '@/ui/buttons/Pressable';
 import { Column } from '@/ui/layout/Column';
 import { Row } from '@/ui/layout/Row';
-import { Body } from '@/ui/typography/Body';
 import { Title } from '@/ui/typography/Title';
 import { useTextScale } from '@/ui/layout/useTextScale';
 import { ThemePreview } from './ThemePreview';
@@ -28,19 +27,18 @@ interface CheckBadgeProps {
   readonly stacked: boolean;
 }
 
-/** A theme as a radio option: its miniature, name, tagline and colours. */
+/** A theme as a radio option: its miniature, name and colours. */
 export function ThemeCard({ theme, on, onPress }: Readonly<ThemeCardProps>): React.JSX.Element {
   const th = useTheme();
   const tr = useT();
   const name = tr.themes.names[theme.id];
-  const tagline = tr.themes.taglines[theme.id];
   const layout = themeCardLayout(th, useTextScale());
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="radio"
       accessibilityState={{ checked: on }}
-      accessibilityLabel={`${name}, ${tagline}`}
+      accessibilityLabel={name}
       style={({ pressed }) => ({
         ...layout.frame,
         backgroundColor: th.colors.surface,
@@ -54,9 +52,6 @@ export function ThemeCard({ theme, on, onPress }: Readonly<ThemeCardProps>): Rea
         <Title size="title" fonts={theme.fonts}>
           {name}
         </Title>
-        <Body size="small" muted>
-          {tagline}
-        </Body>
         <Swatches theme={theme} />
       </Column>
       {on ? <CheckBadge stacked={layout.stacked} /> : null}
