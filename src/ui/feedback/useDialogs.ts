@@ -11,10 +11,12 @@ interface Choice<K extends string> {
   readonly selected?: boolean;
 }
 
-/** How a confirmation looks: the cancel button's own words, and red unless the action destroys nothing. */
+/** How a confirmation looks: the cancel button's own words, red unless the action destroys nothing, or both answers drawn alike. */
 export interface ConfirmLook {
   readonly cancelText?: string;
   readonly destructive?: boolean;
+  /** Draws yes and no alike, for a consent no button may push. */
+  readonly isEven?: boolean;
 }
 
 /** The app's dialogs, shown in its theme and language. */
@@ -36,10 +38,11 @@ export function useDialogs(): Dialogs {
 function dialogsOf(queue: DialogQueue, tr: Dict): Dialogs {
   return {
     async confirm(title, message, confirmText, look = {}) {
-      const { cancelText = tr.confirm.cancel, destructive = true } = look;
+      const { cancelText = tr.confirm.cancel, destructive = true, isEven = false } = look;
+      const plainStyle = isEven ? 'even' : 'default';
       const key = await queue.open(title, message, [
         { key: 'cancel', text: cancelText, style: 'cancel' },
-        { key: 'confirm', text: confirmText, style: destructive ? 'destructive' : 'default' },
+        { key: 'confirm', text: confirmText, style: destructive ? 'destructive' : plainStyle },
       ]);
       return key === 'confirm';
     },

@@ -1150,6 +1150,11 @@ const nl: Dict = {
     anyAge: 'Elke leeftijd',
   },
   telemetry: {
+    askTitle: 'Help je mee om Scorify te verbeteren?',
+    askMessage:
+      'Als je het goed vindt, stuurt de app ons technische fouten en enkele gebruiksstatistieken. Nooit de namen van je spelers of je scores.',
+    accept: 'Akkoord',
+    decline: 'Nee bedankt',
     section: 'Scorify verbeteren',
     errors: 'Fouten versturen',
     errorsSub: 'Technische meldingen, zonder namen of scores',

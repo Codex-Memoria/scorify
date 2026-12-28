@@ -1159,6 +1159,11 @@ const fr = {
     anyAge: 'Tout âge',
   },
   telemetry: {
+    askTitle: 'Un coup de main pour améliorer Scorify ?',
+    askMessage:
+      'Si tu es d’accord, l’app nous envoie ses erreurs techniques et quelques statistiques d’utilisation. Jamais les noms de tes joueurs ni tes scores.',
+    accept: 'D’accord',
+    decline: 'Non merci',
     section: 'Améliorer Scorify',
     errors: 'Envoyer les erreurs',
     errorsSub: 'Des messages techniques, sans noms ni scores',

@@ -3,6 +3,7 @@ import { describe, expect, it } from '@jest/globals';
 import { act } from '@testing-library/react-native';
 import { renderApp } from '@/test/render';
 import { required } from '@/test/required';
+import { variantOfAction } from '@/ui/feedback/dialogActions';
 import type { DialogAction, DialogQueue } from '@/ui/feedback/dialogQueue';
 import { useDialogQueue } from '@/ui/feedback/DialogProvider';
 import type { Dialogs } from '@/ui/feedback/useDialogs';
@@ -90,6 +91,12 @@ describe('useDialogs confirm', () => {
       { key: 'cancel', text: 'Revenir au tour', style: 'cancel' },
       { key: 'confirm', text: 'Terminer', style: 'default' },
     ]);
+  });
+
+  it('asks with two buttons drawn alike when no answer may be pushed', async () => {
+    const buttons = await buttonsOfConfirm({ cancelText: 'Non merci', destructive: false, isEven: true });
+
+    expect(new Set(buttons.map(({ style }) => variantOfAction(style)))).toEqual(new Set(['secondary']));
   });
 });
 

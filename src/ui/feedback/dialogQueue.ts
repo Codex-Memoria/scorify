@@ -2,7 +2,7 @@
 export interface DialogAction {
   readonly key: string;
   readonly text: string;
-  readonly style?: 'cancel' | 'destructive' | 'default';
+  readonly style?: 'cancel' | 'destructive' | 'default' | 'even';
   /** Marks the current option of a choice: the button is ticked and announced selected. */
   readonly selected?: boolean;
 }
