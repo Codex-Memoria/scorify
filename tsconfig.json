@@ -13,7 +13,8 @@
     // It also hides the ES2023+ APIs not verified on Hermes.
     "lib": ["DOM", "ES2022"],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@/assets/*": ["./assets/*"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx"]

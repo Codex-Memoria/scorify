@@ -1,0 +1,72 @@
+import type { ThemeSource } from '@/theme/theme.types';
+import { base } from './base.theme';
+
+/**
+ * 8-bit mood: square corners, thick outlines, hard offset shadows and a 16-colour palette.
+ * Titles in Pixelify Sans, as wide as the base display face (Fraunces).
+ */
+export const pixel: ThemeSource = {
+  ...base,
+  id: 'pixel',
+  dark: true,
+  fonts: { ...base.fonts, display: 'PixelifySans_700Bold', displayBold: 'PixelifySans_600SemiBold' },
+  colors: {
+    ...base.colors,
+    medalOnSurface: { gold: '#966614', silver: '#67717D', bronze: '#9E613F' },
+    bg: '#1A1C2C',
+    onBg: '#F4F4F4',
+    onBgMuted: '#94B0C2',
+    surface: '#F4F4F4',
+    cardBorder: '#1A1C2C',
+    surfaceAlt: '#E0E4EA',
+    text: '#1A1C2C',
+    textMuted: '#374B62',
+    border: '#C7CFD8',
+    inputBorder: '#1A1C2C',
+    placeholder: '#4B5363',
+    primary: '#FFCD75',
+    onPrimary: '#1A1C2C',
+    primaryRelief: '#B06A2B',
+    primarySoft: '#FFF0CF',
+    accent: '#2B49B4',
+    accentStrong: '#29366F',
+    hero: '#29366F',
+    // A shaded panel: the default light one lowers the stage text under 4.5:1 on this mid-tone stage.
+    stage: { panel: 'rgba(0,0,0,0.15)' },
+    rarity: { rare: '#8DC3FF', epic: '#D5AFFF' },
+    onHero: '#F4F4F4',
+    heroMuted: '#BCCED9',
+    heroSoft: 'rgba(244,244,244,0.12)',
+    heroSegText: '#EDEFF3',
+    backdrop: '#1A1C2C',
+    backdropText: '#B6C0CB',
+    track: '#C7CFD8',
+    danger: '#992740',
+    success: '#38B764',
+    successText: '#00602B',
+    // The cyan of the palette, beside the blue header and the gold primary.
+    runningCard: { bg: '#73EFF7', fg: '#1A1C2C' },
+    warningBg: '#FFF0CF',
+    warningText: '#5C3A12',
+    chipBg: '#E0E4EA',
+    chipText: '#1A1C2C',
+    tabBar: '#1A1C2C',
+    tabInactive: '#94B0C2',
+    tabActive: '#FFCD75',
+    players: [
+      { bg: '#41A6F6', fg: '#1A1C2C' },
+      { bg: '#38B764', fg: '#1A1C2C' },
+      { bg: '#EF7D57', fg: '#1A1C2C' },
+      { bg: '#B45FD6', fg: '#F4F4F4' },
+      { bg: '#B13E53', fg: '#F4F4F4' },
+      { bg: '#FFCD75', fg: '#1A1C2C' },
+      { bg: '#F4A6C8', fg: '#1A1C2C' },
+      { bg: '#73EFF7', fg: '#1A1C2C' },
+      { bg: '#A7F070', fg: '#1A1C2C' },
+      { bg: '#94B0C2', fg: '#1A1C2C' },
+    ],
+    guest: { bg: '#F4F4F4', fg: '#1A1C2C', border: '#566C86' },
+  },
+  radius: { card: 0, button: 0, control: 0, pill: 0, sheet: 0 },
+  shadow: { card: '4px 4px 0 #000000', raised: '6px 6px 0 #000000', button: '3px 3px 0 #000000' },
+};

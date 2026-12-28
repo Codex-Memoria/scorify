@@ -7,12 +7,14 @@ par leur numéro (`decision 0008`).
 | ------------------------------------------------ | ----------------------------------------------------------------------------------- |
 | [0001](0001-games-as-json.md)                    | Une partie est stockée entière, avec une copie de ses règles                        |
 | [0003](0003-teams-as-seats.md)                   | Une équipe est un siège comme un autre                                              |
+| [0005](0005-theme-tokens.md)                     | Les thèmes changent des jetons, jamais les composants                               |
 | [0006](0006-feature-layout.md)                   | Le code se range par fonctionnalité                                                 |
 | [0007](0007-screen-composition.md)               | Un écran assemble des composants nommés, sans logique ni style en ligne             |
 | [0008](0008-services.md)                         | Des couches qui ne dépendent que vers le bas, et des services qui portent le métier |
 | [0009](0009-feature-folders-and-store-slices.md) | Une fonctionnalité range ses vues par rôle ; le store se découpe en tranches        |
 | [0010](0010-shared-view-utils.md)                | Les fonctions pures de présentation partagées vivent dans `utils/`                  |
 | [0011](0011-avatar-colours.md)                   | La couleur d'un joueur est celle de son avatar                                      |
+| [0016](0016-themes-are-looks-only.md)            | Un thème ne change que l'apparence                                                  |
 | [0023](0023-one-title-drawn-by-place.md)         | Un seul titre par joueur, tiré parmi ceux que sa place permet                       |
 | [0025](0025-what-reaching-the-target-does.md)    | Ce que fait l'objectif atteint                                                      |
 | [0026](0026-totals-floored-at-zero.md)           | Un total peut avoir un plancher à zéro                                              |
@@ -29,6 +31,7 @@ par leur numéro (`decision 0008`).
 | [0042](0042-final-sheet-by-lines.md)             | Une feuille de fin par lignes                                                       |
 | [0043](0043-new-games-say-so.md)                 | Un jeu pas encore essayé à une table se dit nouveau                                 |
 | [0044](0044-rules-change-during-a-game.md)       | Les règles d'une partie se changent tant qu'elles ne faussent rien                  |
+| [0047](0047-reserved-font-names.md)              | Une police au nom réservé prend un nom propre à l'app                               |
 
 ## Les numéros qui manquent
 
