@@ -1,7 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import type { Theme } from '@/theme/theme.types';
-import { PodiumStepsMark } from '@/ui/PodiumStepsMark';
+import { ThemeMark } from '@/ui/brand/ThemeMark';
 
 /** The theme the miniature draws, in its own colours rather than the current theme's. */
 export interface ThemePreviewProps {
@@ -12,10 +12,10 @@ export interface ThemePreviewProps {
 export const THEME_PREVIEW_SIZE_PT = 96;
 /** The miniature's corner radius, shared by the « more themes » placeholder. */
 export const THEME_PREVIEW_RADIUS_PT = 10;
-/** The mark's height, which leaves a margin of the miniature around it. */
-const MARK_HEIGHT_PT = 60;
+/** The emblem's square box, which leaves a margin of the miniature around it. */
+const EMBLEM_SIZE_PT = 72;
 
-/** Miniature of a theme: the app's mark in the theme's colours, on its background. The theme card names it. */
+/** Miniature of a theme: its emblem on its background. The theme card names it. */
 export function ThemePreview({ theme }: Readonly<ThemePreviewProps>): React.JSX.Element {
   const c = theme.colors;
   return (
@@ -32,7 +32,7 @@ export function ThemePreview({ theme }: Readonly<ThemePreviewProps>): React.JSX.
         overflow: 'hidden',
       }}
     >
-      <PodiumStepsMark heightPt={MARK_HEIGHT_PT} ink={c.onBg} accent={c.stage.highlight} />
+      <ThemeMark themeId={theme.id} widthPt={EMBLEM_SIZE_PT} heightPt={EMBLEM_SIZE_PT} />
     </View>
   );
 }

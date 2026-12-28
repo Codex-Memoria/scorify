@@ -12,8 +12,10 @@
 **Décision.**
 
 - **Une seule mise en page**, dans cet ordre : le logo et le bouton Paramètres, les messages à lire, le titre, deux tuiles de
-  départ, la partie en cours, la revanche et les dernières parties. Un thème n'en change que les couleurs, la police et les
-  arrondis.
+  départ, la partie en cours, la revanche et les dernières parties. Un thème n'en change que les couleurs, la police, les
+  arrondis et l'emblème du logo.
+- **Le logo est l'emblème du thème suivi du nom de l'app.** L'emblème est une image, ou le symbole de Scorify dans les couleurs du
+  thème. Il est haut de 1,2 fois la taille des lettres et garde ses proportions. Le nom ne grandit pas avec le texte du téléphone.
 - **Les deux tuiles sont carrées et côte à côte.** Au palier `largest`, elles s'empilent sur toute la largeur, chacune haute de
   0,55 fois sa largeur : les deux restent au-dessus des onglets sur un écran de 360 × 740 dp.
 - **Le titre d'une tuile rétrécit, il ne coupe jamais un mot.** Il garde les lignes écrites dans le dictionnaire, ou tient sur une
@@ -28,5 +30,5 @@
 
 **Conséquences.**
 
-- Un nouveau thème n'a rien à fournir pour l'accueil.
+- Un nouveau thème fournit son emblème, ou une palette pour le symbole. Le compilateur refuse un thème qui n'a ni l'un ni l'autre.
 - Le test de contraste couvre chaque paire de couleurs de l'accueil dans chaque thème.

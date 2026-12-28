@@ -38,7 +38,7 @@ Chaque couche importe ses propres fichiers, et :
 | `utils`         | `theme`, `i18n`, `catalog`, `domain`, `lib`                                                       |
 | `services`      | `store`, `catalog`, `domain`, `lib`                                                               |
 | `store`         | `catalog`, `domain`, `lib`                                                                        |
-| `ui`            | `theme`, `i18n`, `lib`                                                                            |
+| `ui`            | `theme`, `i18n`, `lib` et le tracé du logo, `assets/brand`                                        |
 | `theme`, `i18n` | `lib`                                                                                             |
 | `platform`      | `services/ports` (types), `catalog`, `domain`, `lib`                                              |
 | `catalog`       | `domain`, `lib`                                                                                   |

@@ -1,12 +1,13 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { screen, userEvent } from '@testing-library/react-native';
+import { screen, userEvent, within } from '@testing-library/react-native';
 import type { TestInstance } from 'test-renderer';
 import ThemesScreen from '@/features/settings/screens/ThemesScreen';
 import fr from '@/i18n/fr';
 import { themeList, themes } from '@/theme/themes';
 import type { ThemeId } from '@/theme/theme.types';
 import { THEME_PREVIEW_SIZE_PT } from '@/features/settings/components/ThemePreview';
+import { argbOf } from '@/test/argbOf';
 import { atLargestText } from '@/test/atLargestText';
 import { atTextSize } from '@/test/atTextSize';
 import { hostChildren, styleOf } from '@/test/hostElements';
@@ -14,6 +15,7 @@ import { renderApp } from '@/test/render';
 import { renderInTheme } from '@/test/renderInTheme';
 import { required } from '@/test/required';
 import { resetRouter, router } from '@/test/router';
+import { symbolFills } from '@/test/symbolFills';
 import { resetApp, testApp } from '@/test/testApp';
 
 /** The card of a theme, a radio option announced by its name alone. */
@@ -55,25 +57,32 @@ describe('themes', () => {
     expect(router.back).toHaveBeenCalledTimes(1);
   });
 
-  it('draws the app’s mark in the colours of each theme, whichever is current, hidden from screen readers', async () => {
-    await renderInTheme('classic', <ThemesScreen />);
+  it('draws the emblem of each theme alone in its miniature, hidden from screen readers', async () => {
+    await renderApp(<ThemesScreen />);
 
-    for (const { id, colors } of themeList) {
-      const mark = required(hostChildren(miniatureOf(id))[0], `the mark of ${id}`);
-      const [second, first] = hostChildren(mark).map((step) => styleOf(step).backgroundColor);
+    for (const { id } of themeList) {
+      const emblem = required(hostChildren(miniatureOf(id))[0], `the emblem of ${id}`);
 
-      expect([id, mark.props['aria-hidden'], first, second]).toEqual([id, true, colors.onBg, colors.stage.highlight]);
+      expect([id, emblem.props['aria-hidden']]).toEqual([id, true]);
+      expect(within(miniatureOf(id)).queryByText(/./, { includeHiddenElements: true })).toBeNull();
     }
   });
 
-  it('fits the mark inside the miniature', async () => {
+  it('draws the symbol of contrast in its own colours, whichever theme is current', async () => {
+    await renderInTheme('classic', <ThemesScreen />);
+
+    const symbol = required(hostChildren(miniatureOf('contrast'))[0], 'the contrast symbol');
+
+    expect(symbolFills(symbol).get('middle-card')).toBe(argbOf(themes.contrast.colors.primary));
+  });
+
+  it('fits the emblem inside the miniature', async () => {
     await renderApp(<ThemesScreen />);
 
-    const mark = required(hostChildren(miniatureOf('classic'))[0], 'the mark');
-    const width = hostChildren(mark).reduce((sum, step) => sum + Number(styleOf(step).width), 2 * Number(styleOf(mark).gap));
+    const { width, height } = styleOf(required(hostChildren(miniatureOf('wood'))[0], 'the emblem'));
 
-    expect(width).toBeLessThan(THEME_PREVIEW_SIZE_PT);
-    expect(Number(styleOf(mark).height)).toBeLessThan(THEME_PREVIEW_SIZE_PT);
+    expect(Number(width)).toBeLessThan(THEME_PREVIEW_SIZE_PT);
+    expect(Number(height)).toBeLessThan(THEME_PREVIEW_SIZE_PT);
   });
 
   it('keeps the 96 pt miniature of every theme and names the theme without the app name', async () => {
