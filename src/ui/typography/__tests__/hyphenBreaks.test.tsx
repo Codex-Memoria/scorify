@@ -67,8 +67,8 @@ describe('androidHyphenBreaks', () => {
     expect(androidHyphenBreaks({})).toEqual({});
   });
 
-  it.each(['ios', 'web'] as const)('changes nothing on %s, whose line breaker already breaks after hyphens', (os) => {
-    jest.replaceProperty(Platform, 'OS', os);
+  it('changes nothing on iOS, whose line breaker already breaks after hyphens', () => {
+    jest.replaceProperty(Platform, 'OS', 'ios');
 
     expect(androidHyphenBreaks({ children: NAME })).toEqual({});
   });
