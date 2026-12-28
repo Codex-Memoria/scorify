@@ -104,4 +104,24 @@ Avant la première sortie, répétez un retour en arrière sur le canal `preview
 - **Chiffrement** : `ITSAppUsesNonExemptEncryption` vaut `false` dans `app.json`. L'app n'utilise que le HTTPS du système. À revoir si
   elle chiffre un jour des données elle-même.
 
+## Les fiches des magasins
+
+Les textes sont dans `docs/store/`, en français et en anglais. Un test compare leurs chiffres et leurs noms de jeux à ceux de l'app, et
+leur longueur aux limites des magasins. Les fichiers `ios_` ne servent que sur l'App Store.
+
+| Question                     | Réponse                                                                                                          |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Politique de confidentialité | https://codex-memoria.fr/projets/scorify/confidentialite-scorify/                                                |
+| Données collectées           | Un identifiant d'installation, envoyé à Expo pour chercher une mise à jour : ni suivi, ni lien avec une personne |
+| Données envoyées chiffrées   | Oui, en HTTPS                                                                                                    |
+| Suppression des données      | Dans l'app, « Effacer toutes mes données », ou en la désinstallant                                               |
+| Publicité, achats intégrés   | Aucun                                                                                                            |
+| Public                       | Tout public                                                                                                      |
+
+Ces réponses valent tant que `TELEMETRY_URL` est `null` (décision [0048](decisions/0048-telemetry-with-consent.md)). Le texte de la
+politique est celui de l'app, `privacy` dans `src/i18n/`. Quand il change, changez aussi la page du site.
+
+Une fois l'app en ligne, renseignez l'adresse de sa fiche dans `src/domain/feedback/reviewPages.ts` : « Noter Scorify » apparaît alors
+dans les paramètres.
+
 Un secret ne s'écrit jamais dans une issue, une pull request ou un commit. Un secret exposé se révoque.

@@ -1,0 +1,1 @@
+scoreboard,board game,card game,tally,points,hearts,darts,tarot,belote,petanque,family,podium

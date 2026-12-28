@@ -1,0 +1,17 @@
+Scorify keeps score for your board and card games, from the first round to the podium.
+
+• 45 games with their scoring rules explained, 18 of them where the app works out the score for you: Belote, Coinche, French Tarot, Manille, Hearts, Skyjo, Uno, Mille Bornes, Yahtzee, Mölkky, Pétanque, Darts, Table football, Table tennis…
+• A quick game for anything else, or a game you create.
+• Fix a past round, add or remove a player mid-game.
+• The table of rounds, the game’s chart, the final ranking and a title for those who earned one.
+• Statistics for each player.
+• 12 themes, light and dark, and 8 languages.
+
+FREE, NO ADS, NO ACCOUNT, OFFLINE
+No in-app purchases, no sign-up. Your players, games and scores stay on your phone. Export them to a file to back them up or move to a new phone, or erase everything from the settings.
+
+FOR EVERYONE
+Named controls for screen readers, your phone’s text size respected, touch targets at least 48 points tall, fewer animations when your phone asks for it, and a high-contrast theme.
+
+FREE SOFTWARE
+Scorify is made by Codex Memoria, a French non-profit. Its code is public, under the GNU AGPL licence.
