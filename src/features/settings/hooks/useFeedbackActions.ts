@@ -1,4 +1,5 @@
-import { Bug, Lightbulb } from 'lucide-react-native';
+import { useRouter } from 'expo-router';
+import { Bug, Compass, Lightbulb } from 'lucide-react-native';
 import { useAction } from '@/hooks/useAction';
 import { useSendFeedback } from '@/hooks/useSendFeedback';
 import { useServices } from '@/hooks/useServices';
@@ -7,12 +8,13 @@ import type { SettingsAction } from '@/features/settings/components/ActionRows';
 import type { ShowNotice } from '@/ui/feedback/NoticeBanner';
 
 /**
- * The help rows of the settings, which mail an idea or a bug to the team; none while there is no address to write to.
+ * The help rows of the settings: the guided tour again, then an idea or a bug mailed to the team once there is an address to write to.
  * @param showNotice - gives the address in the screen when no mail app takes the message; a message takes the previous notice down first.
  */
 export function useFeedbackActions(showNotice: ShowNotice): readonly SettingsAction[] {
-  const tr = useT().feedback;
-  const { feedback } = useServices();
+  const { feedback: tr, newGame } = useT();
+  const router = useRouter();
+  const { feedback, tour } = useServices();
   const send = useSendFeedback((address) => showNotice({ kind: 'info', title: tr.noMailTitle, message: tr.noMailBody(address) }));
 
   const [runFeedback] = useAction(async (kind: 'idea' | 'bug'): Promise<void> => {
@@ -21,9 +23,16 @@ export function useFeedbackActions(showNotice: ShowNotice): readonly SettingsAct
     showNotice(undefined);
     await send({ kind, subject, intro });
   });
-  if (feedback.supportEmail() === null) return [];
+  const restartTour = (): void => {
+    // The tour runs on the home, under this screen: its bubble shows once the home is back.
+    router.dismissAll();
+    tour.start(newGame.quickName);
+  };
+  const tourAction: SettingsAction = { key: 'tour', icon: Compass, title: tr.tour, sub: tr.tourSub, onPress: restartTour };
+  if (feedback.supportEmail() === null) return [tourAction];
 
   return [
+    tourAction,
     { key: 'idea', icon: Lightbulb, title: tr.idea, sub: tr.ideaSub, onPress: () => runFeedback('idea') },
     { key: 'bug', icon: Bug, title: tr.bug, sub: tr.bugSub, onPress: () => runFeedback('bug') },
   ];

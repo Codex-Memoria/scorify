@@ -37,7 +37,7 @@ export interface SettingsOverview {
   readonly logActions: readonly SettingsAction[];
   /** What the app may send, a switch for each purpose; none while there is no server to send to. */
   readonly telemetrySwitches: readonly TelemetrySwitch[];
-  /** Writing to the team; none while there is no address to write to. */
+  /** The guided tour again, then writing to the team once there is an address. */
   readonly helpActions: readonly SettingsAction[];
   /** The support address, when no mail app took the message. */
   readonly helpNotice: NoticeContent | undefined;

@@ -6,6 +6,7 @@ import type { SettingsAction } from '@/features/settings/components/ActionRows';
 import { openDialogs } from '@/test/a11y';
 import { TestProviders } from '@/test/render';
 import { required } from '@/test/required';
+import { resetRouter, router } from '@/test/router';
 import { resetApp, testApp } from '@/test/testApp';
 import type { NoticeContent } from '@/ui/feedback/NoticeBanner';
 
@@ -22,13 +23,31 @@ const actionOf = (actions: readonly SettingsAction[], key: string): SettingsActi
 
 beforeEach(() => {
   resetApp();
+  resetRouter();
 });
 
 describe('useFeedbackActions', () => {
-  it('offers nothing while there is no address to write to', async () => {
+  it('offers only the guided tour while there is no address to write to', async () => {
     const { result } = await renderHook(() => useFeedbackActions(nothingTold), { wrapper: TestProviders });
 
-    expect(result.current).toEqual([]);
+    expect(keysOf(result.current)).toEqual(['tour']);
+  });
+
+  it('goes back to the home and starts the tour', async () => {
+    const { result } = await renderHook(() => useFeedbackActions(nothingTold), { wrapper: TestProviders });
+
+    await act(async () => actionOf(result.current, 'tour').onPress());
+
+    expect(router.dismissAll).toHaveBeenCalledTimes(1);
+    expect(testApp().store.getState().tour?.steps[0]).toBe('settings');
+  });
+
+  it('names the trial game of the tour as a quick game', async () => {
+    const { result } = await renderHook(() => useFeedbackActions(nothingTold), { wrapper: TestProviders });
+
+    await act(async () => actionOf(result.current, 'tour').onPress());
+
+    expect(testApp().store.getState().tour?.gameName).toBe(fr.newGame.quickName);
   });
 
   it('offers to mail an idea or a bug when there is a support address', async () => {
@@ -36,7 +55,7 @@ describe('useFeedbackActions', () => {
 
     const { result } = await renderHook(() => useFeedbackActions(nothingTold), { wrapper: TestProviders });
 
-    expect(keysOf(result.current)).toEqual(['idea', 'bug']);
+    expect(keysOf(result.current)).toEqual(['tour', 'idea', 'bug']);
   });
 
   it('mails an idea under its own subject, without the diagnostics of a bug', async () => {

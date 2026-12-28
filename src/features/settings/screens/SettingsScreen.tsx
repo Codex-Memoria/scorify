@@ -17,7 +17,7 @@ interface SectionProps {
   readonly settings: SettingsOverview;
 }
 
-/** The settings: appearance, language, data, error log, what the app may send, help and about. */
+/** The settings: appearance, language, data, error log, what the app may send, help (the guided tour among it) and about. */
 export default function SettingsScreen(): React.JSX.Element {
   const tr = useT();
   const settings = useSettingsScreen();
@@ -46,12 +46,10 @@ export default function SettingsScreen(): React.JSX.Element {
         </SettingsSection>
       ) : null}
 
-      {settings.helpActions.length > 0 ? (
-        <SettingsSection title={tr.feedback.section}>
-          <ActionRows actions={settings.helpActions} />
-          {settings.helpNotice ? <NoticeBanner {...settings.helpNotice} /> : null}
-        </SettingsSection>
-      ) : null}
+      <SettingsSection title={tr.feedback.section}>
+        <ActionRows actions={settings.helpActions} />
+        {settings.helpNotice ? <NoticeBanner {...settings.helpNotice} /> : null}
+      </SettingsSection>
 
       <SettingsSection title={tr.settings.about}>
         <AboutCard version={settings.version} />
