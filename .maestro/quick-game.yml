@@ -1,0 +1,38 @@
+# A quick game from the first launch to its results: two guests, one round, finished by hand.
+# It reads the English texts, so the phone must be in English: maestro test .maestro/quick-game.yml
+appId: fr.codexmemoria.scorify
+---
+- launchApp:
+    clearState: true
+# A first launch offers the guided tour: refuse it, then close the bubble that tells where it waits.
+- tapOn: 'No thanks, I’ll manage'
+- tapOn: 'Done'
+- takeScreenshot: home
+- tapOn: 'Quick game'
+- runFlow:
+    file: add-guest.yml
+    env:
+      NAME: Ana
+- runFlow:
+    file: add-guest.yml
+    env:
+      NAME: Ben
+- takeScreenshot: players
+- tapOn: 'Choose the rules'
+- tapOn: 'Start the game'
+- tapOn: 'Round 1'
+- tapOn: 'Ana’s score'
+- inputText: '12'
+- tapOn: 'Ben’s score'
+- inputText: '7'
+- hideKeyboard
+- takeScreenshot: round
+- tapOn: 'Confirm round'
+- assertVisible: 'Round 2'
+- takeScreenshot: game
+- tapOn: 'Finish'
+# The question opens in a window of its own, which hides the game's own button from Maestro.
+- assertVisible: 'Finish the game\?'
+- tapOn: 'Finish'
+- assertVisible: 'Rematch'
+- takeScreenshot: ranking
