@@ -36,12 +36,13 @@ Une pull request de performance cite les temps de `npm run bench` avant et aprè
 
 1. **Une issue** décrit le besoin ou le problème. Pour un changement important, attendez l'accord d'un mainteneur sur
    l'approche.
-2. **Une branche** part de `develop`.
+2. **Une branche** part de `develop`, ou de `preview` pour corriger la version en bêta.
 3. **De petits commits**, un sujet par commit, qui compilent chacun seul. Le message est en anglais, au format
    [Conventional Commits](https://www.conventionalcommits.org/) : `fix(backup): merge the same players`.
-4. **Une pull request vers `develop`**, en français, dit quoi, pourquoi et ce qui a été vérifié. Elle se termine par
+4. **Une pull request vers cette branche**, en français, dit quoi, pourquoi et ce qui a été vérifié. Elle se termine par
    `Closes #N`.
-5. **La fusion** se fait en merge commit, une fois la CI verte. `main` ne reçoit que des versions, depuis `develop`.
+5. **La fusion** se fait en merge commit, une fois la CI verte. `main` ne reçoit que des versions, depuis `preview`.
+   [Publier Scorify](docs/RELEASING.md) décrit la suite.
 
 À chaque commit, un hook vérifie le message et met en forme les fichiers modifiés.
 

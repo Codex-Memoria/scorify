@@ -2,9 +2,9 @@ name: CI
 
 on:
   pull_request:
-    branches: [develop, main]
+    branches: [develop, preview, main]
   push:
-    branches: [develop, main]
+    branches: [develop, preview, main]
   workflow_dispatch:
 
 # A newer push to the same branch or pull request cancels the run in progress.
@@ -103,20 +103,20 @@ jobs:
         run: npx --no -- commitlint --from "$BASE" --to "$HEAD" --verbose
 
   source-branch:
-    name: Release comes from develop
+    name: Release comes from preview
     if: github.event_name == 'pull_request' && github.base_ref == 'main'
     runs-on: ubuntu-latest
     timeout-minutes: 2
     # It reads the event payload only: no token, no checkout.
     permissions: {}
     steps:
-      - name: Require develop of this repository as the head branch
+      - name: Require preview of this repository as the head branch
         env:
           HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
-        # A fork's own develop passes the branch name alone, so the repository is compared too.
+        # A fork's own preview passes the branch name alone, so the repository is compared too.
         run: |
-          if [ "$HEAD_REPO" != "$GITHUB_REPOSITORY" ] || [ "$HEAD_REF" != develop ]; then
-            echo "::error title=Wrong head branch::main only takes pull requests from develop of $GITHUB_REPOSITORY, not from $HEAD_REPO:$HEAD_REF."
+          if [ "$HEAD_REPO" != "$GITHUB_REPOSITORY" ] || [ "$HEAD_REF" != preview ]; then
+            echo "::error title=Wrong head branch::main only takes pull requests from preview of $GITHUB_REPOSITORY, not from $HEAD_REPO:$HEAD_REF."
             exit 1
           fi

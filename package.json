@@ -86,6 +86,7 @@
     "eslint": "^9.39.5",
     "eslint-config-expo": "~58.0.4",
     "eslint-plugin-oxlint": "~1.93.0",
+    "expo-build-properties": "~58.0.12",
     "expo-doctor": "^1.21.9",
     "husky": "^9.1.7",
     "jest": "~30.5.2",
