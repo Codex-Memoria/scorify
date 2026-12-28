@@ -2,6 +2,7 @@ import React from 'react';
 import { currentStep } from '@/domain/tour/tourState';
 import { TourDepartureVeil } from '@/features/tour/components/TourDepartureVeil';
 import { TourLayer } from '@/features/tour/components/TourLayer';
+import { useConsentQuestion } from '@/features/tour/hooks/useConsentQuestion';
 import { useEndTourAtHome } from '@/features/tour/hooks/useEndTourAtHome';
 import { useHeldLayer } from '@/features/tour/hooks/useHeldLayer';
 import { useOpenTrialBoard } from '@/features/tour/hooks/useOpenTrialBoard';
@@ -14,9 +15,10 @@ export interface TourHostProps {
   readonly isLaunched: boolean;
 }
 
-/** The guided tour at the root of the app (decision 0029): it offers the tour, holds the screen under its layer and ends it at the home. */
+/** The guided tour at the root of the app (decision 0029): it offers the tour, holds the screen under its layer, ends it at the home, then asks what the app may send. */
 export function TourHost({ isLaunched }: Readonly<TourHostProps>): React.JSX.Element | null {
   useTourOffer(isLaunched);
+  useConsentQuestion(isLaunched);
   useOpenTrialBoard();
   useEndTourAtHome();
   const tour = useTour();

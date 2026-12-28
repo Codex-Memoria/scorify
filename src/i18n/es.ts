@@ -1143,6 +1143,11 @@ const es: Dict = {
     anyAge: 'Todas las edades',
   },
   telemetry: {
+    askTitle: '¿Nos ayudas a mejorar Scorify?',
+    askMessage:
+      'Si te parece bien, la app nos envía sus errores técnicos y algunas estadísticas de uso. Nunca los nombres de tus jugadores ni tus puntos.',
+    accept: 'De acuerdo',
+    decline: 'No, gracias',
     section: 'Mejorar Scorify',
     errors: 'Enviar los errores',
     errorsSub: 'Mensajes técnicos, sin nombres ni puntos',
