@@ -1147,6 +1147,13 @@ const de: Dict = {
     forAge: (age) => `Ab ${age} Jahren`,
     anyAge: 'Jedes Alter',
   },
+  telemetry: {
+    section: 'Scorify verbessern',
+    errors: 'Fehler senden',
+    errorsSub: 'Technische Meldungen, ohne Namen oder Punkte',
+    usage: 'Statistiken senden',
+    usageSub: 'App-Starts, Partien und Sicherungen, ohne Namen oder Punkte',
+  },
   errorLog: {
     section: 'Diagnose',
     title: 'Fehlerprotokoll',

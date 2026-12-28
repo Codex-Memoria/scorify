@@ -1139,6 +1139,13 @@ const it: Dict = {
     forAge: (age) => `Dai ${age} anni`,
     anyAge: 'Ogni età',
   },
+  telemetry: {
+    section: 'Migliorare Scorify',
+    errors: 'Invia gli errori',
+    errorsSub: 'Messaggi tecnici, senza nomi né punteggi',
+    usage: 'Invia statistiche',
+    usageSub: 'Aperture dell’app, partite e backup, senza nomi né punteggi',
+  },
   errorLog: {
     section: 'Diagnostica',
     title: 'Registro errori',

@@ -1138,6 +1138,13 @@ const en: Dict = {
     forAge: (age) => `${age}+`,
     anyAge: 'Any age',
   },
+  telemetry: {
+    section: 'Improve Scorify',
+    errors: 'Send errors',
+    errorsSub: 'Technical messages, no names or scores',
+    usage: 'Send statistics',
+    usageSub: 'App starts, games and backups, no names or scores',
+  },
   errorLog: {
     section: 'Diagnostics',
     title: 'Error log',

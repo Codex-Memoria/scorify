@@ -1158,6 +1158,13 @@ const fr = {
     forAge: (age: number) => `Dès ${age} ans`,
     anyAge: 'Tout âge',
   },
+  telemetry: {
+    section: 'Améliorer Scorify',
+    errors: 'Envoyer les erreurs',
+    errorsSub: 'Des messages techniques, sans noms ni scores',
+    usage: 'Envoyer des statistiques',
+    usageSub: 'Ouvertures de l’app, parties et sauvegardes, sans noms ni scores',
+  },
   errorLog: {
     section: 'Diagnostic',
     title: 'Journal d’erreurs',

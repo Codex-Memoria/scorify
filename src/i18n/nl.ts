@@ -1149,6 +1149,13 @@ const nl: Dict = {
     forAge: (age) => `Vanaf ${age} jaar`,
     anyAge: 'Elke leeftijd',
   },
+  telemetry: {
+    section: 'Scorify verbeteren',
+    errors: 'Fouten versturen',
+    errorsSub: 'Technische meldingen, zonder namen of scores',
+    usage: 'Statistieken versturen',
+    usageSub: 'App-starts, potjes en back-ups, zonder namen of scores',
+  },
   errorLog: {
     section: 'Diagnose',
     title: 'Foutenlog',

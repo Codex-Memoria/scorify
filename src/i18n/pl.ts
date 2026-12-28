@@ -1147,6 +1147,13 @@ const pl: Dict = {
     forAge: (age) => `Od ${age} lat`,
     anyAge: 'Każdy wiek',
   },
+  telemetry: {
+    section: 'Ulepszanie Scorify',
+    errors: 'Wysyłaj błędy',
+    errorsSub: 'Komunikaty techniczne, bez imion i wyników',
+    usage: 'Wysyłaj statystyki',
+    usageSub: 'Uruchomienia aplikacji, partie i kopie zapasowe, bez imion i wyników',
+  },
   errorLog: {
     section: 'Diagnostyka',
     title: 'Dziennik błędów',
