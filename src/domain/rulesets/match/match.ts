@@ -94,12 +94,21 @@ export function pingPongState(points: readonly ParticipantId[], match: Readonly<
   return { sets, current, serverId: serverOf(current, sets.length, match), ...(winnerId === undefined ? {} : { winnerId }) };
 }
 
+/** The match `draft` holds between `ids`, as its points leave it. */
+export function pingPongStateOf(draft: Readonly<MatchDraft>, ids: PingPongMatch['ids']): PingPongState {
+  return pingPongState(draft.points, { ids, firstServerId: firstServerOf(draft, ids), bestOf: draft.length });
+}
+
+/** Who serves first: the side picked, the first one until then. */
+export function firstServerOf({ firstServerId }: Readonly<MatchDraft>, [first]: PingPongMatch['ids']): ParticipantId {
+  return firstServerId ?? first;
+}
+
 /** `draft` with a point more for `sideId`, its first server settled from then on; as it is once the match is won. */
 export function withPoint(draft: Readonly<MatchDraft>, sideId: ParticipantId, ids: PingPongMatch['ids']): MatchDraft {
-  const firstServerId = draft.firstServerId ?? ids[0];
-  const { winnerId } = pingPongState(draft.points, { ids, firstServerId, bestOf: draft.length });
+  const { winnerId } = pingPongStateOf(draft, ids);
 
-  return winnerId === undefined ? { ...draft, firstServerId, points: [...draft.points, sideId] } : draft;
+  return winnerId === undefined ? { ...draft, firstServerId: firstServerOf(draft, ids), points: [...draft.points, sideId] } : draft;
 }
 
 /** The finished sets and the one in progress, from the points in the order they were won. */
