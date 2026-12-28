@@ -25,9 +25,9 @@ export function SeatSheet({ sheet }: Readonly<SeatSheetProps>): React.JSX.Elemen
   const { current, next, select, scroller } = useSeatPages(sheet.seats);
   // Closed again with the next seat: its page starts on its boxes, not on the reminder.
   const [helpedSeat, setHelpedSeat] = useState<ParticipantId>();
-  const page = current ? sheet.linesOf(current.participant.id) : [];
+  const page = sheet.linesOf(current.participant.id);
   const goTo = (seat: ParticipantId): void => {
-    if (current) sheet.finishSeat(current.participant.id);
+    sheet.finishSeat(current.participant.id);
     select(seat);
   };
   const fields = useFieldChain(typedBoxIds(page));
@@ -47,22 +47,18 @@ export function SeatSheet({ sheet }: Readonly<SeatSheetProps>): React.JSX.Elemen
       isButtonHidden={isTyping}
       scrollRef={scroller}
     >
-      {current ? (
-        <>
-          <SeatSwitch seats={sheet.seats} current={current.participant.id} refused={sheet.refusedSeat} onSelect={select} />
-          <ScoringHelp
-            catalogId={sheet.catalogId}
-            sheet={{ lines: sheet.sheetLines, seatCount: sheet.seats.length }}
-            open={helpedSeat === current.participant.id}
-            onToggle={() => setHelpedSeat((seat) => (seat === current.participant.id ? undefined : current.participant.id))}
-            onOpenGuide={sheet.openGuide}
-          />
-          <SeatLinesCard
-            entry={{ seat: current, fields, allowNegative: sheet.allowNegative, onType: sheet.type }}
-            sections={sheetSections(tr, locale, { lines: page, values: sheet.valuesOf(current.participant.id) })}
-          />
-        </>
-      ) : null}
+      <SeatSwitch seats={sheet.seats} current={current.participant.id} refused={sheet.refusedSeat} onSelect={select} />
+      <ScoringHelp
+        catalogId={sheet.catalogId}
+        sheet={{ lines: sheet.sheetLines, seatCount: sheet.seats.length }}
+        open={helpedSeat === current.participant.id}
+        onToggle={() => setHelpedSeat((seat) => (seat === current.participant.id ? undefined : current.participant.id))}
+        onOpenGuide={sheet.openGuide}
+      />
+      <SeatLinesCard
+        entry={{ seat: current, fields, allowNegative: sheet.allowNegative, onType: sheet.type }}
+        sections={sheetSections(tr, locale, { lines: page, values: sheet.valuesOf(current.participant.id) })}
+      />
       <DealVerdict text={sheet.verdict.text} tone={sheet.verdict.tone} />
     </DealSheet>
   );
