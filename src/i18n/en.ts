@@ -1135,7 +1135,7 @@ const en: Dict = {
     errors: 'Send errors',
     errorsSub: 'Technical messages, no names or scores',
     usage: 'Send statistics',
-    usageSub: 'App starts, games and backups, no names or scores',
+    usageSub: 'Games played, number of players, length, changed rules and backups, no names or scores',
   },
   errorLog: {
     section: 'Diagnostics',

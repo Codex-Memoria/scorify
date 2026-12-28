@@ -1147,7 +1147,7 @@ const nl: Dict = {
     errors: 'Fouten versturen',
     errorsSub: 'Technische meldingen, zonder namen of scores',
     usage: 'Statistieken versturen',
-    usageSub: 'App-starts, potjes en back-ups, zonder namen of scores',
+    usageSub: 'Gespeelde spellen, aantal spelers, duur, gewijzigde regels en back-ups, zonder namen of scores',
   },
   errorLog: {
     section: 'Diagnose',

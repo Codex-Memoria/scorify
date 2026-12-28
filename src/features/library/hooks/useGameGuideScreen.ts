@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'expo-router';
 import { findAdded, getCatalogGame } from '@/catalog/entries';
 import { guideText } from '@/catalog/guides';
@@ -43,7 +43,7 @@ export function useGameGuideScreen(): GameGuideScreenState {
   const madeGame = useTemplate(templateId === undefined ? undefined : toTemplateId(templateId));
   const game = getCatalogGame(useRouteParam('catalogId'));
   const templates = useTemplates();
-  const { device, feedback } = useServices();
+  const { device, feedback, usage } = useServices();
   const [feedbackNotice, setFeedbackNotice] = useState<NoticeContent | undefined>();
   const send = useSendFeedback((address) =>
     setFeedbackNotice({ kind: 'info', title: tr.feedback.noMailTitle, message: tr.feedback.noMailBody(address) })
@@ -55,6 +55,10 @@ export function useGameGuideScreen(): GameGuideScreenState {
     const subject = tr.guide.feedbackSubject(guideText(game, locale).name);
     await send({ kind: 'game', subject, intro: tr.guide.feedbackBody, game: game.id });
   });
+  const guideOf = game?.id;
+  useEffect(() => {
+    if (guideOf !== undefined) usage.report({ name: 'guide_opened', game: guideOf, from: rulesOnly ? 'game' : 'library' });
+  }, [usage, guideOf, rulesOnly]);
   const template = madeGame ?? (game && findAdded(game, templates));
   const toPlay = madeGame ? { templateId: madeGame.id } : game && { catalogId: game.id };
   const toEdit = template ? { id: template.id } : game && { id: 'new', catalogId: game.id };
@@ -62,7 +66,9 @@ export function useGameGuideScreen(): GameGuideScreenState {
     guide: madeGame ? madeGameGuide(madeGame, tr) : game && catalogueGuide(game, tr, locale),
     rulesOnly,
     play: () => {
-      if (toPlay) router.replace({ pathname: '/game/new', params: toPlay });
+      if (!toPlay) return;
+      if (game) usage.report({ name: 'guide_played', game: game.id });
+      router.replace({ pathname: '/game/new', params: toPlay });
     },
     editRules: () => {
       if (toEdit) router.push({ pathname: '/games/[id]', params: toEdit });

@@ -1145,7 +1145,7 @@ const de: Dict = {
     errors: 'Fehler senden',
     errorsSub: 'Technische Meldungen, ohne Namen oder Punkte',
     usage: 'Statistiken senden',
-    usageSub: 'App-Starts, Partien und Sicherungen, ohne Namen oder Punkte',
+    usageSub: 'Gespielte Spiele, Spielerzahl, Dauer, geänderte Regeln und Sicherungen, ohne Namen oder Punkte',
   },
   errorLog: {
     section: 'Diagnose',

@@ -50,6 +50,7 @@ import { createTemplatesService } from './templates/createTemplatesService';
 import { createErrorReporter } from './telemetry/createErrorReporter';
 import type { TelemetryService } from './telemetry/createTelemetryService';
 import { createTelemetryService } from './telemetry/createTelemetryService';
+import type { UsageReporter } from './telemetry/createUsageReporter';
 import { createUsageReporter } from './telemetry/createUsageReporter';
 import type { TelemetrySetup } from './telemetry/telemetrySetup';
 import type { TourService } from './tour/createTourService';
@@ -70,6 +71,8 @@ export interface Services {
   readonly preferences: PreferencesService;
   readonly quickRules: QuickRulesService;
   readonly telemetry: TelemetryService;
+  /** What the screens tell of their use themselves; the other services tell of the rest. */
+  readonly usage: Pick<UsageReporter, 'report' | 'reportShare'>;
   readonly tour: TourService;
   readonly matchDrafts: MatchDraftsService;
   readonly roundDrafts: RoundDraftsService;
@@ -147,6 +150,7 @@ export function createServices(deps: ServicesDeps): Services {
     preferences,
     quickRules: createQuickRulesService({ ...deps, errors }),
     telemetry,
+    usage,
     tour,
     matchDrafts,
     roundDrafts,

@@ -1156,7 +1156,7 @@ const fr = {
     errors: 'Envoyer les erreurs',
     errorsSub: 'Des messages techniques, sans noms ni scores',
     usage: 'Envoyer des statistiques',
-    usageSub: 'Ouvertures de l’app, parties et sauvegardes, sans noms ni scores',
+    usageSub: 'Jeux joués, nombre de joueurs, durée, règles changées et sauvegardes, sans noms ni scores',
   },
   errorLog: {
     section: 'Diagnostic',

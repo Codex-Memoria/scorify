@@ -1140,7 +1140,7 @@ const es: Dict = {
     errors: 'Enviar los errores',
     errorsSub: 'Mensajes técnicos, sin nombres ni puntos',
     usage: 'Enviar estadísticas',
-    usageSub: 'Aperturas de la app, partidas y copias de seguridad, sin nombres ni puntos',
+    usageSub: 'Juegos jugados, número de jugadores, duración, reglas cambiadas y copias de seguridad, sin nombres ni puntos',
   },
   errorLog: {
     section: 'Diagnóstico',

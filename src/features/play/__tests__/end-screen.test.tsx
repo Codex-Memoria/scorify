@@ -18,6 +18,7 @@ import { firstOf, required } from '@/test/required';
 import { redirected, resetRouter, router, setParams } from '@/test/router';
 import { held } from '@/test/held';
 import { resetApp, testApp } from '@/test/testApp';
+import { allowUsage, usageSent } from '@/test/usageSent';
 import { seatIdsOf } from '@/test/seats';
 import { classic } from '@/theme/themes';
 
@@ -299,6 +300,16 @@ describe('end screen', () => {
     await userEvent.press(screen.getByRole('button', { name: 'Partager le résultat' }));
 
     await waitFor(() => expect(testApp().sharing.shared).toEqual(['Partager le résultat']));
+  });
+
+  it('tells that the result was shared, with the game alone', async () => {
+    allowUsage(testApp());
+    await finishedGame();
+    await renderApp(<EndScreen />);
+
+    await userEvent.press(screen.getByRole('button', { name: 'Partager le résultat' }));
+
+    await waitFor(() => expect(usageSent(testApp()).at(-1)).toEqual(['result_shared', { game: 'quick' }]));
   });
 
   it('goes home from the footer', async () => {

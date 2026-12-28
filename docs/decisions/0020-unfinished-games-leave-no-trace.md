@@ -10,6 +10,8 @@ statistiques.
 
 - **Une partie compte quand on la termine.** « Terminer » enregistre le classement du moment, et la partie reste dans l'historique.
 - **Une partie jamais terminée se supprime, et ne laisse rien** : ni état « abandonnée », ni compteur, ni saisie en cours.
+  Sur le téléphone, s'entend : avec l'accord de la personne, une statistique dit qu'une partie de ce jeu a été supprimée, et après
+  combien de tours environ (décision 0048).
 - **Une partie sans tour ne se termine pas** : l'app propose de la supprimer.
 - **Plusieurs parties en cours se suppriment d'un coup.** Chacune est supprimée comme une seule le serait : un échec n'arrête pas
   les autres, et l'erreur finale les nomme toutes.
