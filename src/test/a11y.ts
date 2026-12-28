@@ -25,6 +25,10 @@ export function modalOf(element: HostElement): HostElement {
   throw new Error('The element is in no view marked accessibilityViewIsModal');
 }
 
+/** The tour's layers on screen: full-screen views, modal for a screen reader, that hold the touches. */
+export const modalLayers = (shown: typeof screen): HostElement[] =>
+  shown.container.queryAll((node) => node.props.accessibilityViewIsModal === true && node.props.collapsable === false);
+
 /** The native modal holding `element`: what the system's Back button and the entry animation belong to. */
 export function modalHostOf(element: HostElement): HostElement {
   for (let node: HostElement | null = element; node; node = node.parent) {

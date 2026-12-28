@@ -40,6 +40,7 @@ describe('PREFERENCE_KEYS', () => {
       'scoringHelp',
       'sendErrors',
       'sendUsage',
+      'tourOffered',
     ]);
   });
 });
