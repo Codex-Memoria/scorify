@@ -15,7 +15,7 @@ encore publiée.
 ## Lire le code
 
 [L'architecture](docs/ARCHITECTURE.md) donne la carte du projet, et [CONTRIBUTING.md](CONTRIBUTING.md) la façon d'y
-participer.
+participer. [La page Accessibilité](docs/ACCESSIBILITY.md) dit ce qui est fait et ce qui reste à faire.
 
 ## Licence
 

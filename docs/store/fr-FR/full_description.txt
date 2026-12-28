@@ -1,0 +1,17 @@
+Scorify compte les points de vos jeux de société et de cartes, du premier tour jusqu’au podium.
+
+• 45 jeux avec leurs règles de score expliquées, dont 18 où l’app fait le calcul pour vous : Belote, Coinche, Tarot, Manille, Dame de pique, Skyjo, Uno, 1000 Bornes, Yams, Mölkky, Pétanque, Fléchettes, Baby-foot, Ping-pong…
+• Une partie rapide pour tout autre jeu, ou une fiche que vous créez.
+• Corrigez un tour passé, ajoutez ou retirez un joueur en cours de partie.
+• Le tableau des tours, la courbe de la partie, le classement final et un titre pour ceux qui l’ont mérité.
+• Les statistiques de chaque joueur.
+• 12 thèmes, clairs et sombres, et 8 langues.
+
+GRATUIT, SANS PUBLICITÉ, SANS COMPTE, HORS LIGNE
+Aucun achat intégré, aucune inscription. Vos joueurs, vos parties et vos scores restent sur votre téléphone. Exportez-les dans un fichier pour les sauvegarder ou changer de téléphone, ou effacez tout depuis les paramètres.
+
+POUR TOUT LE MONDE
+Des contrôles nommés pour les lecteurs d’écran, la taille de texte du téléphone respectée, des zones tactiles d’au moins 48 points de haut, moins d’animations quand le téléphone le demande et un thème à contraste élevé.
+
+UN LOGICIEL LIBRE
+Scorify est développé par l’association Codex Memoria. Son code est public, sous licence GNU AGPL.
