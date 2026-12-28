@@ -1139,6 +1139,13 @@ const it: Dict = {
     forAge: (age) => `Dai ${age} anni`,
     anyAge: 'Ogni età',
   },
+  telemetry: {
+    section: 'Migliorare Scorify',
+    errors: 'Invia gli errori',
+    errorsSub: 'Messaggi tecnici, senza nomi né punteggi',
+    usage: 'Invia statistiche',
+    usageSub: 'Aperture dell’app, partite e backup, senza nomi né punteggi',
+  },
   errorLog: {
     section: 'Diagnostica',
     title: 'Registro errori',
@@ -1162,13 +1169,13 @@ const it: Dict = {
     title: 'Privacy',
     row: 'Informativa sulla privacy',
     rowSub: 'Cosa fa (e non fa) Scorify con i tuoi dati',
-    updated: 'Aggiornata il 23 ottobre 2026',
+    updated: 'Aggiornata il 28 dicembre 2026',
     intro:
       'Scorify è gratuita, senza pubblicità e non richiede alcun account. Dai giocatori, per i giocatori: l’app tiene il punteggio, non raccoglie dati.',
     sections: [
       {
         title: 'Cosa resta sul tuo telefono',
-        body: 'Giocatori, giochi, punteggi, impostazioni e registro errori sono salvati solo sul tuo dispositivo. Scorify non ha alcun server che li riceva e non ne invia copie da nessuna parte. Solo i backup del tuo iPhone, se li hai attivati (iCloud, computer), e il trasferimento a un nuovo telefono Android che avvii tu possono includerli. Disinstallando l’app, o con «Cancella tutti i miei dati» nelle impostazioni, si cancella tutto.',
+        body: 'Giocatori, giochi, punteggi, impostazioni e registro errori sono salvati solo sul tuo dispositivo. Scorify non ha alcun server che li riceva e non ne invia copie da nessuna parte. Solo i backup del tuo iPhone, se li hai attivati (iCloud, computer), e il trasferimento a un nuovo telefono Android che avvii tu possono includerli. Disinstallando l’app si cancella tutto. «Cancella tutti i miei dati», nelle impostazioni, cancella tutto tranne le impostazioni stesse.',
       },
       {
         title: 'Cosa Scorify non fa',
@@ -1180,7 +1187,7 @@ const it: Dict = {
       },
       {
         title: 'Cosa scegli di condividere',
-        body: 'Esportare un backup, condividere un risultato come immagine o condividere il registro errori apre il menu di condivisione del telefono: scegli tu l’app e il destinatario. Il registro errori contiene solo messaggi tecnici e il modello del telefono, niente punteggi né nomi di giocatori.',
+        body: 'Esportare un backup, condividere un risultato come immagine o condividere il registro errori apre il menu di condivisione del telefono: scegli tu l’app e il destinatario. Il registro errori contiene solo messaggi tecnici con la loro ora e la schermata aperta, la versione dell’app e del sistema e il modello del telefono, niente punteggi né nomi di giocatori. Scriverci apre la tua app di posta, e non parte nulla finché non invii il messaggio. Se riguarda un bug o un gioco, contiene già la versione dell’app e del sistema, il modello del telefono se è Android, il tema, la lingua e il gioco in questione: puoi cancellarli. Come ogni email, ci dà il tuo indirizzo.',
       },
       { title: 'Minori', body: 'Scorify non raccoglie dati personali, compresi quelli dei minori.' },
       { title: 'Modifiche', body: 'Se questa informativa cambia, la nuova versione verrà pubblicata nell’app e su questa pagina, con la sua data.' },

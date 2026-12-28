@@ -1,4 +1,5 @@
-import type { AppDatabase, ErrorLog, GameDrafts } from '@/services/ports';
+import type { ErrorsService } from '@/services/errors/createErrorsService';
+import type { AppDatabase, GameDrafts } from '@/services/ports';
 import type { ErrorReporter } from '@/services/telemetry/createErrorReporter';
 import type { AppStore } from '@/store/store';
 
@@ -18,12 +19,12 @@ export interface ErasureServiceDeps {
   readonly db: Pick<AppDatabase, 'runInTransaction'>;
   readonly store: AppStore;
   readonly drafts: GameDrafts;
-  readonly errorLog: Pick<ErrorLog, 'clear'>;
+  readonly errors: Pick<ErrorsService, 'clear'>;
   readonly errorReporter: Pick<ErrorReporter, 'forget'>;
 }
 
 /** Builds the erasure service; the records go in one transaction, before the store shows it. */
-export function createErasureService({ db, store, drafts, errorLog, errorReporter }: ErasureServiceDeps): ErasureService {
+export function createErasureService({ db, store, drafts, errors, errorReporter }: ErasureServiceDeps): ErasureService {
   return {
     eraseAll: async () => {
       const { games } = store.getState();
@@ -32,7 +33,7 @@ export function createErasureService({ db, store, drafts, errorLog, errorReporte
       store.getState().hydrate({ players: [], templates: [], games: [] });
       errorReporter.forget();
       // Last: the screens show the erasure even when the log's file cannot be deleted and this throws.
-      errorLog.clear();
+      errors.clear();
     },
   };
 }

@@ -1138,6 +1138,13 @@ const en: Dict = {
     forAge: (age) => `${age}+`,
     anyAge: 'Any age',
   },
+  telemetry: {
+    section: 'Improve Scorify',
+    errors: 'Send errors',
+    errorsSub: 'Technical messages, no names or scores',
+    usage: 'Send statistics',
+    usageSub: 'App starts, games and backups, no names or scores',
+  },
   errorLog: {
     section: 'Diagnostics',
     title: 'Error log',
@@ -1161,12 +1168,12 @@ const en: Dict = {
     title: 'Privacy',
     row: 'Privacy policy',
     rowSub: 'What Scorify does (and does not do) with your data',
-    updated: 'Updated on 23 October 2026',
+    updated: 'Updated on 28 December 2026',
     intro: 'Scorify is free, ad-free and needs no account. By players, for players: the app keeps score, it does not collect data.',
     sections: [
       {
         title: 'What stays on your phone',
-        body: 'Players, games, scores, settings and the error log are stored only on your device. Scorify has no server to receive them and sends no copy anywhere. Only your iPhone’s own backups, if you turned them on (iCloud, computer), and a transfer to a new Android phone you start may include them. Uninstalling the app, or Erase all my data in the settings, deletes everything.',
+        body: 'Players, games, scores, settings and the error log are stored only on your device. Scorify has no server to receive them and sends no copy anywhere. Only your iPhone’s own backups, if you turned them on (iCloud, computer), and a transfer to a new Android phone you start may include them. Uninstalling the app deletes everything. Erase all my data, in the settings, deletes everything but the settings themselves.',
       },
       {
         title: 'What Scorify does not do',
@@ -1178,7 +1185,7 @@ const en: Dict = {
       },
       {
         title: 'What you choose to share',
-        body: 'Exporting a backup, sharing a result as an image or sharing the error log opens your phone’s share sheet: you choose the app and the recipient. The error log only holds technical messages and your phone’s model, no scores or player names.',
+        body: 'Exporting a backup, sharing a result as an image or sharing the error log opens your phone’s share sheet: you choose the app and the recipient. The error log only holds technical messages with their time and the screen that was open, the app and system versions, and your phone’s model, no scores or player names. Writing to us opens your mail app, and nothing leaves until you send the message. About a bug or a game, it already holds the app and system versions, your phone’s model if it runs Android, the theme, the language and the game concerned: you can delete them. Like any email, it gives us your address.',
       },
       { title: 'Children', body: 'Scorify collects no personal data, including children’s.' },
       { title: 'Changes', body: 'If this policy changes, the new version will be published in the app and on this page, with its date.' },

@@ -1147,6 +1147,13 @@ const de: Dict = {
     forAge: (age) => `Ab ${age} Jahren`,
     anyAge: 'Jedes Alter',
   },
+  telemetry: {
+    section: 'Scorify verbessern',
+    errors: 'Fehler senden',
+    errorsSub: 'Technische Meldungen, ohne Namen oder Punkte',
+    usage: 'Statistiken senden',
+    usageSub: 'App-Starts, Partien und Sicherungen, ohne Namen oder Punkte',
+  },
   errorLog: {
     section: 'Diagnose',
     title: 'Fehlerprotokoll',
@@ -1170,12 +1177,12 @@ const de: Dict = {
     title: 'Datenschutz',
     row: 'Datenschutzerklärung',
     rowSub: 'Was Scorify mit deinen Daten macht (und was nicht)',
-    updated: 'Aktualisiert am 23. Oktober 2026',
+    updated: 'Aktualisiert am 28. Dezember 2026',
     intro: 'Scorify ist kostenlos, werbefrei und braucht kein Konto. Von Spielern, für Spieler: Die App zählt Punkte, sie sammelt keine Daten.',
     sections: [
       {
         title: 'Was auf deinem Handy bleibt',
-        body: 'Spieler, Spiele, Punkte, Einstellungen und das Fehlerprotokoll werden nur auf deinem Gerät gespeichert. Scorify hat keinen Server, der sie empfängt, und schickt nirgendwohin eine Kopie. Nur die Sicherungen deines iPhones, wenn du sie eingeschaltet hast (iCloud, Computer), und eine Übertragung auf ein neues Android-Handy, die du startest, können sie enthalten. Wenn du die App deinstallierst oder in den Einstellungen „Alle meine Daten löschen“ wählst, wird alles gelöscht.',
+        body: 'Spieler, Spiele, Punkte, Einstellungen und das Fehlerprotokoll werden nur auf deinem Gerät gespeichert. Scorify hat keinen Server, der sie empfängt, und schickt nirgendwohin eine Kopie. Nur die Sicherungen deines iPhones, wenn du sie eingeschaltet hast (iCloud, Computer), und eine Übertragung auf ein neues Android-Handy, die du startest, können sie enthalten. Wenn du die App deinstallierst, wird alles gelöscht. „Alle meine Daten löschen“ in den Einstellungen löscht alles außer den Einstellungen selbst.',
       },
       {
         title: 'Was Scorify nicht macht',
@@ -1187,7 +1194,7 @@ const de: Dict = {
       },
       {
         title: 'Was du teilen willst',
-        body: 'Beim Exportieren einer Sicherung, beim Teilen eines Ergebnisses als Bild oder beim Teilen des Fehlerprotokolls öffnet sich das Teilen-Menü deines Handys: Du wählst die App und den Empfänger. Das Fehlerprotokoll enthält nur technische Meldungen und das Modell deines Handys, keine Punkte oder Spielernamen.',
+        body: 'Beim Exportieren einer Sicherung, beim Teilen eines Ergebnisses als Bild oder beim Teilen des Fehlerprotokolls öffnet sich das Teilen-Menü deines Handys: Du wählst die App und den Empfänger. Das Fehlerprotokoll enthält nur technische Meldungen mit ihrer Uhrzeit und dem geöffneten Bildschirm, die Version der App und des Systems und das Modell deines Handys, keine Punkte oder Spielernamen. Wenn du uns schreibst, öffnet sich deine Mail-App, und nichts wird verschickt, bevor du die Nachricht sendest. Bei einem Fehler oder einem Spiel enthält sie schon die Version der App und des Systems, das Modell deines Handys, wenn es mit Android läuft, das Design, die Sprache und das betreffende Spiel: Du kannst sie löschen. Wie jede E-Mail zeigt sie uns deine Adresse.',
       },
       { title: 'Kinder', body: 'Scorify erhebt keine personenbezogenen Daten, auch nicht von Kindern.' },
       {

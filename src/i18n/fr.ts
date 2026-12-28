@@ -1158,6 +1158,13 @@ const fr = {
     forAge: (age: number) => `Dès ${age} ans`,
     anyAge: 'Tout âge',
   },
+  telemetry: {
+    section: 'Améliorer Scorify',
+    errors: 'Envoyer les erreurs',
+    errorsSub: 'Des messages techniques, sans noms ni scores',
+    usage: 'Envoyer des statistiques',
+    usageSub: 'Ouvertures de l’app, parties et sauvegardes, sans noms ni scores',
+  },
   errorLog: {
     section: 'Diagnostic',
     title: 'Journal d’erreurs',
@@ -1181,13 +1188,13 @@ const fr = {
     title: 'Confidentialité',
     row: 'Politique de confidentialité',
     rowSub: 'Ce que Scorify fait (et ne fait pas) de tes données',
-    updated: 'Mise à jour le 23 octobre 2026',
+    updated: 'Mise à jour le 28 décembre 2026',
     intro:
       'Scorify est gratuit, sans publicité et sans compte. Par les joueurs, pour les joueurs : l’app sert à compter les points, pas à collecter des données.',
     sections: [
       {
         title: 'Ce qui reste sur ton téléphone',
-        body: 'Joueurs, jeux, parties, scores, réglages et journal d’erreurs sont enregistrés uniquement sur ton appareil. Scorify n’a pas de serveur pour les recevoir et n’en envoie aucune copie. Seules les sauvegardes de ton iPhone que tu as activées (iCloud, ordinateur) et le transfert vers un nouveau téléphone Android que tu lances peuvent les inclure. Désinstaller l’app, ou « Effacer toutes mes données » dans les réglages, efface tout.',
+        body: 'Joueurs, jeux, parties, scores, réglages et journal d’erreurs sont enregistrés uniquement sur ton appareil. Scorify n’a pas de serveur pour les recevoir et n’en envoie aucune copie. Seules les sauvegardes de ton iPhone que tu as activées (iCloud, ordinateur) et le transfert vers un nouveau téléphone Android que tu lances peuvent les inclure. Désinstaller l’app efface tout. « Effacer toutes mes données », dans les réglages, efface tout sauf les réglages eux-mêmes.',
       },
       {
         title: 'Ce que Scorify ne fait pas',
@@ -1199,7 +1206,7 @@ const fr = {
       },
       {
         title: 'Ce que tu choisis de partager',
-        body: 'Exporter une sauvegarde, partager un résultat en image ou partager le journal d’erreurs ouvre le partage de ton téléphone : c’est toi qui choisis l’app et le destinataire. Le journal d’erreurs contient uniquement des messages techniques et le modèle de ton téléphone, sans scores ni noms de joueurs.',
+        body: 'Exporter une sauvegarde, partager un résultat en image ou partager le journal d’erreurs ouvre le partage de ton téléphone : c’est toi qui choisis l’app et le destinataire. Le journal d’erreurs contient uniquement des messages techniques avec leur heure et l’écran ouvert, la version de l’app et du système, et le modèle de ton téléphone, sans scores ni noms de joueurs. Nous écrire ouvre ton app mail, et rien ne part avant que tu envoies le message. Pour un bug ou un jeu, il contient déjà la version de l’app et du système, le modèle de ton téléphone s’il est sous Android, le thème, la langue et le jeu concerné : tu peux les effacer. Comme tout mail, il nous donne ton adresse.',
       },
       { title: 'Enfants', body: 'Scorify ne collecte aucune donnée personnelle, y compris celles des enfants.' },
       { title: 'Changements', body: 'Si cette politique change, la nouvelle version sera publiée dans l’app et sur cette page, avec sa date.' },
