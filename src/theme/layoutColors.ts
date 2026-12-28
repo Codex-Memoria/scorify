@@ -1,14 +1,8 @@
-import { AA_TEXT_CONTRAST, GRAPHIC_CONTRAST, blend, contrastRatio, isDark, legibleOn } from './color';
+import { AA_TEXT_CONTRAST, GRAPHIC_CONTRAST, blend, contrastRatio, legibleOn } from './color';
 import type { LayoutColors, StageColors, ThemeSource } from './theme.types';
 
 /** How much of the page's ink tints the home's buttons. */
 const HOME_ACTION_TINT = 0.12;
-
-/** The ends a start tile's fill is shaded toward: the colours of no theme, only the extremes of lightness. */
-const TOWARD_LIGHT = '#FFFFFF';
-const TOWARD_DARK = '#000000';
-/** How far a start tile's fill moves away from its ink for the colour a skin draws with. */
-const START_TILE_SHADE = 0.12;
 
 /**
  * The colours of the pieces the home and the podium draw: the home's badge and buttons, which sit on
@@ -30,8 +24,6 @@ export function layoutColors(c: ThemeSource['colors'], stage: StageColors): Layo
     runningLine: c.runningLook?.line ?? runningCard.fg,
     // The replay card is a surface card: its badge is the running one where that stands out from the surface, else the running card's own pair.
     replayBadge: contrastRatio(runningBadge.bg, c.surface) >= GRAPHIC_CONTRAST ? runningBadge : runningCard,
-    // The one colour a start-tile skin may draw with: the tile's fill shaded away from its title's ink.
-    startTileShade: { fromGame: shadeAwayFrom(c.onHero, c.hero), quick: shadeAwayFrom(c.onPrimary, c.primary) },
     // Both tiles get an edge in the page's ink (held to 4.5:1 on the page) as soon as one fill is under 3:1 against it.
     startTileEdge: edgeWhereEitherBlends([c.hero, c.primary], c.bg, c.onBg),
     // A soft tint of the page's ink, which reads on any page, dark or light.
@@ -45,9 +37,4 @@ export function layoutColors(c: ThemeSource['colors'], stage: StageColors): Layo
 /** The page's ink where either of `fills` blends into `page`; nothing where both stand out, so the pair stays identical. */
 function edgeWhereEitherBlends(fills: readonly string[], page: string, ink: string): string | undefined {
   return fills.some((fill) => contrastRatio(fill, page) < GRAPHIC_CONTRAST) ? ink : undefined;
-}
-
-/** `fill` moved away from `ink`, toward white under a dark ink and black under a light one, so `ink` reads at least as well over it. */
-function shadeAwayFrom(ink: string, fill: string): string {
-  return blend(fill, isDark(ink) ? TOWARD_LIGHT : TOWARD_DARK, START_TILE_SHADE);
 }

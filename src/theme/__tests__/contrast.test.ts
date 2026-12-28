@@ -30,9 +30,6 @@ const TEXT_PAIRS: [string, (c: Theme['colors']) => [string, string]][] = [
   ['strong chip on the header', (c) => [c.heroStrongChip.fg, c.heroStrongChip.bg]],
   ["text on the winner's colour", (c) => [c.stage.onHighlight, c.stage.highlight]],
   ['selected chip', (c) => [c.selected.fg, c.selected.bg]],
-  // A start tile's skin draws only in this shade, so the title is read over it as well as over the fill.
-  ['saved-games tile title on its skin', (c) => [c.onHero, c.startTileShade.fromGame]],
-  ['quick tile title on its skin', (c) => [c.onPrimary, c.startTileShade.quick]],
   ['text on a primary tint', (c) => [c.text, c.primaryTint]],
   ['muted text on a primary tint', (c) => [c.textMuted, c.primaryTint]],
   ['text on a strong primary tint', (c) => [c.text, c.primaryTintStrong]],

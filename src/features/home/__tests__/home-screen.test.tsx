@@ -349,14 +349,14 @@ describe('the answer about what the app may send', () => {
 });
 
 describe('the edge of the start tiles', () => {
-  it.each(themeList.map((th) => [th.id, th.colors.startTileEdge] as const))(
-    'is drawn on %s only where a tile blends into the page',
-    async (id, edge) => {
+  it.each(themeList.map((th) => [th.id, th.colors] as const))(
+    'is the theme’s on %s where a tile blends into the page, else in the fill of the tile',
+    async (id, { startTileEdge, hero, primary }) => {
       await renderInTheme(id, <HomeScreen />);
 
       const drawn = screen.queryAllByTestId('tile-edge').map((line) => StyleSheet.flatten(line.props.style).borderColor);
 
-      expect(drawn).toEqual(edge === undefined ? [] : [edge, edge]);
+      expect(drawn).toEqual(startTileEdge === undefined ? [hero, primary] : [startTileEdge, startTileEdge]);
     }
   );
 });

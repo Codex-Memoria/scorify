@@ -181,8 +181,6 @@ export interface Theme {
     readonly runningLine: LayoutColors['runningLine'];
     /** The round badge of the replay card: the running badge where it stands out from a card, else the running card's own pair. */
     readonly replayBadge: LayoutColors['replayBadge'];
-    /** What a skin on each home start tile draws with: the tile's fill shaded away from its title's ink. */
-    readonly startTileShade: LayoutColors['startTileShade'];
     /** The edge of both home start tiles, set when either fill blends into the page. */
     readonly startTileEdge: LayoutColors['startTileEdge'];
     /** The themes and settings buttons of the home. */
@@ -273,7 +271,6 @@ export interface LayoutColors {
   readonly runningLabel: string;
   readonly runningLine: string;
   readonly replayBadge: PlayerColor;
-  readonly startTileShade: { readonly fromGame: string; readonly quick: string };
   /** The edge of both start tiles, set only when either fill is under 3:1 against the page. */
   readonly startTileEdge: string | undefined;
   /** A fill, the icon's colour, and the colour of a word beside it, which must read as text. */
@@ -290,7 +287,6 @@ type DerivedColor =
   | 'runningLabel'
   | 'runningLine'
   | 'replayBadge'
-  | 'startTileShade'
   | 'startTileEdge'
   | 'homeAction'
   | 'podiumRest'
