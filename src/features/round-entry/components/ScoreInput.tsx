@@ -28,9 +28,12 @@ export interface ScoreInputProps extends Pick<
   readonly bold?: boolean;
   /** A deduced score, a suggestion until the seat's own is typed. */
   readonly italic?: boolean;
+  /** Faded and locked when false, for a field the sheet computes (belote's card points under a capot: all of the deal or none). */
+  readonly editable?: boolean;
   readonly placeholder?: string;
   readonly onFocus?: () => void;
   readonly onBlur?: () => void;
+  readonly onEndEditing?: () => void;
 }
 
 /** The outline, fill and ink of a score field; `thick` draws the theme's thick outline. */
@@ -42,7 +45,15 @@ export interface ScoreInputFrame {
 }
 
 /** A score typed in a centred box, in the theme's mono face. */
-export function ScoreInput({ widthPt, flexible = false, heightPt, frame, italic = false, ...field }: Readonly<ScoreInputProps>): React.JSX.Element {
+export function ScoreInput({
+  widthPt,
+  flexible = false,
+  heightPt,
+  frame,
+  italic = false,
+  editable = true,
+  ...field
+}: Readonly<ScoreInputProps>): React.JSX.Element {
   const th = useTheme();
   const { border, bg, ink, thick } = frame ?? plainFrame(th);
   return (
@@ -50,6 +61,7 @@ export function ScoreInput({ widthPt, flexible = false, heightPt, frame, italic 
       {...field}
       variant="score"
       selectTextOnFocus
+      editable={editable}
       style={{
         ...(flexible ? { flex: 1, minWidth: widthPt } : { width: widthPt }),
         ...(heightPt !== undefined && { minHeight: heightPt }),
@@ -58,6 +70,7 @@ export function ScoreInput({ widthPt, flexible = false, heightPt, frame, italic 
         backgroundColor: bg,
         fontStyle: italic ? 'italic' : 'normal',
         color: ink,
+        opacity: editable ? 1 : th.opacity.disabled,
       }}
     />
   );
