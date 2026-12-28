@@ -20,6 +20,7 @@ module.exports = {
     'src/**/*.{ts,tsx}',
     '!src/**/__tests__/**',
     '!src/test/**',
+    '!src/bench/**',
     '!src/catalog/games/**',
     '!src/catalog/translations/**',
     '!src/i18n/??.ts',

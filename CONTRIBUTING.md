@@ -15,6 +15,8 @@ npm run check
 
 `npm run check` lance tout ce que la CI vérifie, sauf les messages de commit.
 
+Une pull request de performance cite les temps de `npm run bench` avant et après.
+
 | Commande                | Rôle                                               |
 | ----------------------- | -------------------------------------------------- |
 | `npm run lint`          | Oxlint, ESLint, puis le contrôle du React Compiler |
@@ -23,6 +25,7 @@ npm run check
 | `npm test`              | Tests Jest                                         |
 | `npm run test:coverage` | Tests avec les seuils de couverture                |
 | `npm run deadcode`      | Fichiers, exports et dépendances inutilisés        |
+| `npm run bench`         | Temps de calcul sur 500 puis 1 000 parties         |
 | `npm run doctor`        | Cohérence des dépendances avec le SDK Expo         |
 
 ## De l'issue à la fusion

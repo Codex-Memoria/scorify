@@ -21,6 +21,8 @@ const ALLOWED = {
   catalog: ['domain', 'lib'],
   domain: ['lib'],
   lib: [],
+  // The measures time pure work only: no store, service or adapter in what they time.
+  bench: ['domain', 'lib'],
 };
 
 /** A feature missing from this list may import no feature, itself included. */

@@ -77,6 +77,7 @@ src/
 ├── i18n/            un dictionnaire par langue
 ├── lib/             utilitaires purs génériques
 ├── test/            faux et outils de test partagés
+├── bench/           mesures de ce qui grandit avec l'historique (npm run bench)
 ├── __tests__/       les règles de ce document, devenues tests
 └── composition.ts   racine de composition
 ```
