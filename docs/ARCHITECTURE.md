@@ -231,11 +231,11 @@ flowchart LR
   base -.->|"si la personne exporte"| choix
 ```
 
-| Envoi        | Quand                                  | Contenu                                                                                                                       |
-| ------------ | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Mise à jour  | À l'ouverture                          | Version, système, identifiant de la mise à jour installée, identifiant aléatoire de l'installation                            |
-| Erreurs      | Quand une erreur survient, avec accord | L'erreur telle que le journal la note, la version, la mise à jour installée et le système (`domain/telemetry/errorReport.ts`) |
-| Statistiques | Pendant l'usage, avec accord           | Un événement d'une liste fermée et un identifiant tiré à chaque lancement (`domain/telemetry/usageEvent.ts`)                  |
+| Envoi        | Quand                                  | Contenu                                                                                                                                                                |
+| ------------ | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Mise à jour  | À l'ouverture                          | Version, système, identifiant de la mise à jour installée, identifiant aléatoire de l'installation                                                                     |
+| Erreurs      | Quand une erreur survient, avec accord | L'erreur telle que le journal la note, sans identifiant de partie ni de joueur, la version, la mise à jour installée et le système (`domain/telemetry/errorReport.ts`) |
+| Statistiques | Pendant l'usage, avec accord           | Un événement d'une liste fermée et un identifiant tiré à chaque lancement (`domain/telemetry/usageEvent.ts`)                                                           |
 
 Comme toute connexion, chacune montre l'adresse IP du téléphone à celui qui la reçoit. Aucune ne contient un nom ni un score.
 

@@ -24,6 +24,7 @@ export interface ErrorReporterDeps {
   readonly storage: KeyValueStorage;
   readonly store: AppStore;
   readonly transport: TelemetryTransport;
+  readonly newId: () => string;
 }
 
 /** Where the reports to send again are stored. */
@@ -36,7 +37,7 @@ const MAX_KEPT = 5;
 const MAX_SENT = 10;
 
 /** Builds the error reporter, which listens to the error log from then on. */
-export function createErrorReporter({ telemetrySetup, errorLog, errors, storage, store, transport }: ErrorReporterDeps): ErrorReporter {
+export function createErrorReporter({ telemetrySetup, errorLog, errors, storage, store, transport, newId }: ErrorReporterDeps): ErrorReporter {
   let kept: readonly string[] = [];
   let sent = 0;
   let hasSentKept = false;
@@ -71,7 +72,7 @@ export function createErrorReporter({ telemetrySetup, errorLog, errors, storage,
     const signature = `${entry.message}\n${entry.stack ?? ''}`;
     if (url === null || isStoring || sent >= MAX_SENT || seen.has(signature) || !isAllowed()) return;
     seen.add(signature);
-    const report = errorReportOf(entry, build);
+    const report = errorReportOf(entry, build, newId());
     // Before it is sent: a fatal error stops the app before the server answers.
     keep([...kept, report].slice(-MAX_KEPT));
     void send(url, report);
