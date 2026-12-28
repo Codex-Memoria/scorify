@@ -16,7 +16,7 @@ export interface SeatCardProps {
   /** Right after the name: the leader mark, the dealer. */
   readonly badges?: React.ReactNode;
   /** At the end of the band, drawn in the band's ink. */
-  readonly renderTrailing?: (ink: string) => React.ReactNode;
+  readonly renderTrailing: (ink: string) => React.ReactNode;
   readonly children?: React.ReactNode;
 }
 
@@ -37,7 +37,7 @@ export function SeatCard({ seat, name, badges, renderTrailing, children }: Reado
   const th = useTheme();
   const band = playerColor(th, seat.color);
   const stacked = useTextScale() !== 'regular';
-  const bandProps = { seat, name, ink: band.fg, badges, trailing: renderTrailing?.(band.fg) };
+  const bandProps = { seat, name, ink: band.fg, badges, trailing: renderTrailing(band.fg) };
   return (
     <Card style={{ overflow: 'hidden' }}>
       <Column style={{ minHeight: th.size.control, backgroundColor: band.bg }}>
@@ -63,11 +63,9 @@ function InlineBand({ seat, name, ink, badges, trailing }: Readonly<BandProps>):
           {badges}
         </Row>
       </Row>
-      {trailing ? (
-        <Row align="center" justify="flex-end" gap="md" style={{ marginLeft: 'auto' }}>
-          {trailing}
-        </Row>
-      ) : null}
+      <Row align="center" justify="flex-end" gap="md" style={{ marginLeft: 'auto' }}>
+        {trailing}
+      </Row>
     </Row>
   );
 }
@@ -80,16 +78,12 @@ function StackedBand({ seat, name, ink, badges, trailing }: Readonly<BandProps>)
         <BandAvatars seat={seat} />
         <SeatName name={name} ink={ink} />
       </Row>
-      {badges || trailing ? (
-        <Row wrap align="center" justify="space-between" columnGap="md" rowGap="xs">
-          {badges}
-          {trailing ? (
-            <Row wrap align="center" justify="flex-end" gap="md" style={{ marginLeft: 'auto' }}>
-              {trailing}
-            </Row>
-          ) : null}
+      <Row wrap align="center" justify="space-between" columnGap="md" rowGap="xs">
+        {badges}
+        <Row wrap align="center" justify="flex-end" gap="md" style={{ marginLeft: 'auto' }}>
+          {trailing}
         </Row>
-      ) : null}
+      </Row>
     </Column>
   );
 }
