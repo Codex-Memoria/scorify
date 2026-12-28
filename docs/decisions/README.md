@@ -18,6 +18,7 @@ par leur numéro (`decision 0008`).
 | [0013](0013-dialogs-as-bottom-sheets.md)         | Une question se pose dans une feuille du bas, aux boutons empilés                   |
 | [0014](0014-screen-sizes-and-text-tiers.md)      | Les tailles d'écran garanties et les trois paliers de texte                         |
 | [0016](0016-themes-are-looks-only.md)            | Un thème ne change que l'apparence                                                  |
+| [0017](0017-player-detail-sheet.md)              | La fin d'une partie est une liste classée, et chaque place ouvre sa feuille         |
 | [0020](0020-unfinished-games-leave-no-trace.md)  | Une partie qui n'est pas terminée ne laisse pas de trace                            |
 | [0021](0021-one-games-list.md)                   | Les jeux forment une seule liste, « Tes jeux » puis « Tous les jeux »               |
 | [0023](0023-one-title-drawn-by-place.md)         | Un seul titre par joueur, tiré parmi ceux que sa place permet                       |
