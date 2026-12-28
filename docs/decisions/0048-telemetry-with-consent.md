@@ -16,6 +16,8 @@ secret.
 - **Jamais un nom, un score, ni un texte saisi.** Un jeu est nommé par son identifiant du catalogue, ou `custom`.
 - **Aucun identifiant durable.** Un identifiant tiré à chaque lancement, jamais enregistré, relie les événements de ce lancement.
   Pour savoir si les gens reviennent, l'ouverture porte une tranche d'ancienneté (« 7 à 29 jours »), calculée sur le téléphone.
+- **Une erreur part sous un identifiant à elle**, tiré pour elle seule : rien ne relie deux erreurs, ni une erreur aux statistiques.
+  Les identifiants des parties et des joueurs sont retirés de son texte, car ils ne changent jamais.
 - **Une erreur est gardée sur le téléphone avant de partir**, car une erreur fatale arrête l'app avant la réponse. Celle que le
   serveur n'a pas prise repart une fois, au lancement suivant. Une statistique perdue l'est pour de bon.
 - **L'adresse du serveur est dans le code** (`domain/telemetry/telemetryUrl.ts`). Tant qu'elle vaut `null`, l'app ne pose pas la
@@ -30,5 +32,7 @@ taille de l'écran.
   dans les huit langues et les déclarations faites aux magasins d'applications.
 - L'en-tête `X-Scorify-Client` écarte les robots, sans rien prouver : n'importe qui peut écrire au serveur, qui limite le débit et
   la taille.
+- Les erreurs et les statistiques partent au même format et se lisent au même endroit (`domain/telemetry/rybbitBody.ts`). Une erreur
+  y tient en 4 096 caractères : une longue pile d'appels est coupée.
 - Un message d'erreur ne contient jamais un texte saisi. Un test joue une partie et cherche les noms et les scores dans tout ce
   qui part.

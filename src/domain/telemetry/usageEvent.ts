@@ -1,6 +1,7 @@
 import type { ImportMode } from '@/domain/backup/backup';
 import type { Game, Player } from '@/domain/game/types';
 import type { EpochMs } from '@/lib/epoch';
+import { rybbitBodyOf } from './rybbitBody';
 
 /** How long the user has had Scorify, in days, as a band wide enough to describe many people. */
 export type Seniority = '0' | '1-6' | '7-29' | '30-89' | '90-364' | '365+';
@@ -14,9 +15,6 @@ export type UsageEvent =
   | { readonly name: 'backup_exported' }
   | { readonly name: 'backup_restored'; readonly mode: ImportMode };
 
-/** The site the app is in Rybbit. */
-const SITE_ID = '1';
-
 const DAY_MS = 86_400_000;
 
 /** Each band with the day it ends before. */
@@ -28,15 +26,9 @@ const BANDS: readonly (readonly [endDay: number, band: Seniority])[] = [
   [365, '90-364'],
 ];
 
-/** The body that tells Rybbit of `event`; it refuses a field it does not know and takes the properties as JSON text. */
+/** The body that tells Rybbit of `event`, linked to the others of the launch. */
 export function usagePayloadOf({ name, ...properties }: UsageEvent, launchId: string): string {
-  return JSON.stringify({
-    type: 'custom_event',
-    site_id: SITE_ID,
-    event_name: name,
-    anonymous_id: launchId,
-    properties: JSON.stringify(properties),
-  });
+  return rybbitBodyOf({ type: 'custom_event', name, senderId: launchId, properties });
 }
 
 /** How long the user has had Scorify: since their oldest player or game, or since today without any. */

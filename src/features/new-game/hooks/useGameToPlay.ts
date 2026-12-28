@@ -39,7 +39,8 @@ export function useGameToPlay(): StartableGame {
         return;
       }
       const identity = template ?? (entry && catalogDraft(entry, locale));
-      if (!identity) throw new Error(`No saved game to keep the rules of ${toPlay.gameName} in`);
+      // Without the game's name, which the user may have typed: the message can be sent (decision 0048).
+      if (!identity) throw new Error('No saved game to keep the rules in');
       const { name, catalogId } = identity;
       await templates.save({ ...rules, name, id: template?.id, ...(catalogId === undefined ? {} : { catalogId }) });
     },

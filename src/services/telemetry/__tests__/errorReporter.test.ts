@@ -25,8 +25,12 @@ async function relaunched(before: TestApp): Promise<TestApp> {
 }
 
 const record = (message: string): void => app.errorLog.record('error', new Error(message));
-const errorsSentBy = ({ transport }: TestApp) =>
-  transport.posts.filter(({ url }) => url === `${SERVER}/errors`).map(({ body }) => String(body.message).replace('Error: ', ''));
+/** What the errors an app sent say. */
+const reportsOf = ({ transport }: TestApp) =>
+  transport.posts
+    .filter(({ url }) => url === `${SERVER}/errors`)
+    .map(({ body }) => JSON.parse(String(body.properties)) as Readonly<Record<string, unknown>>);
+const errorsSentBy = (sender: TestApp) => reportsOf(sender).map((report) => String(report.message).replace('Error: ', ''));
 
 beforeEach(() => {
   app = appOf(true);
@@ -39,13 +43,23 @@ describe('the error reporter', () => {
     record('boom');
     await settle();
 
-    expect(app.transport.posts.filter(({ url }) => url.endsWith('/errors'))).toEqual([
-      {
-        url: `${SERVER}/errors`,
-        body: expect.objectContaining({ kind: 'error', message: 'Error: boom', screen: '/history', version: '1.0.0-test', system: 'android 36' }),
-      },
+    expect(reportsOf(app)).toEqual([
+      expect.objectContaining({ kind: 'error', message: 'Error: boom', screen: '/history', version: '1.0.0-test', system: 'android 36' }),
     ]);
     expect(app.storage.get('keptErrors')).toBeNull();
+  });
+
+  it('sends each error under an id of its own, which links it to no other nor to the usage', async () => {
+    app.services.telemetry.reportOpening();
+    record('boom');
+    record('bang');
+    await settle();
+
+    const senders = app.transport.posts.map(({ body }) => body.anonymous_id);
+
+    // The yes and the opening share the id of the launch.
+    expect(senders).toHaveLength(4);
+    expect(new Set(senders).size).toBe(3);
   });
 
   it('sends nothing without a yes', () => {
