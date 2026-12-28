@@ -218,6 +218,10 @@ textes et des valeurs, et prennent leurs couleurs, leurs tailles et leurs espace
 - **`ui/layout/`** : l'écran, son en-tête, son pied de page et ses rangées. `Screen` s'occupe du clavier
   ([décision 0012](decisions/0012-keyboard-owned-by-the-screen.md)), et `useTextScale` dit quelle mise en page prendre quand le
   texte est agrandi ([décision 0014](decisions/0014-screen-sizes-and-text-tiers.md)).
+- **`ui/forms/`** : ce qui se saisit et se choisit : champs, interrupteurs, choix, filtres.
+- **`ui/feedback/`** : ce que l'app répond. Un écran pose ses questions par `useDialogs`, dans une feuille du bas
+  ([décision 0013](decisions/0013-dialogs-as-bottom-sheets.md)) ; une information se lit dans un bandeau. Les lecteurs d'écran
+  l'annoncent.
 - **`ui/display/`** : ce qui montre sans agir, comme l'avatar.
 - **`ui/scenes/`** : les fonds dessinés de certains thèmes.
 - **`ui/tour/`** : les repères que la visite guidée pointe.
