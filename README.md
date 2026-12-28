@@ -21,3 +21,6 @@ participer. [La page Accessibilité](docs/ACCESSIBILITY.md) dit ce qui est fait 
 
 Le code est sous licence [GNU AGPL v3](LICENSE) ou ultérieure. Les images et les polices ont leurs propres
 conditions, dans [assets/README.md](assets/README.md).
+
+Le nom Scorify et son logo ne font pas partie de cette licence. Vous pouvez modifier et redistribuer le code, sous un autre nom et avec un
+autre logo.

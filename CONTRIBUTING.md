@@ -63,3 +63,12 @@ les [décisions](docs/decisions/README.md) pour comprendre un choix.
 Ne proposez que ce que vous avez le droit de partager. Pour une image, une police, un son ou un texte que vous n'avez
 pas créé, donnez son origine et sa licence. Les règles d'un jeu s'expliquent avec vos mots, sans copier celles de
 l'éditeur.
+
+Vous gardez les droits sur votre contribution. En la proposant :
+
+- vous la placez sous la licence de Scorify, la [GNU AGPL v3](LICENSE) ou ultérieure ;
+- vous autorisez aussi l'association Codex Memoria à la reproduire, à l'adapter et à la distribuer dans Scorify, y compris sur Google
+  Play, l'App Store et les autres magasins d'applications, selon leurs conditions.
+
+Cette autorisation est gratuite et non exclusive. Elle vaut pour le monde entier et pour la durée légale des droits d'auteur. Elle existe
+parce que les conditions de l'App Store peuvent être jugées incompatibles avec l'AGPL.
