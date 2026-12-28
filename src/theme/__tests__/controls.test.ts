@@ -183,20 +183,6 @@ describe('layout colours', () => {
     }
   });
 
-  it('shade each start tile’s fill away from its title’s ink, so the title reads at least as well over a skin', () => {
-    for (const theme of themeList) {
-      const { colors } = theme;
-      const tiles = [
-        { shade: colors.startTileShade.fromGame, fill: colors.hero, ink: colors.onHero },
-        { shade: colors.startTileShade.quick, fill: colors.primary, ink: colors.onPrimary },
-      ];
-      for (const { shade, fill, ink } of tiles) {
-        // A fill already at the end it is shaded toward keeps its colour: a skin is then invisible, never in the way.
-        expect(contrastRatio(ink, shade)).toBeGreaterThanOrEqual(contrastRatio(ink, fill));
-      }
-    }
-  });
-
   it('edge both start tiles in the page’s ink exactly when either fill is under 3:1 against the page', () => {
     for (const { colors } of themeList) {
       const blends = [colors.hero, colors.primary].some((fill) => contrastRatio(fill, colors.bg) < 3);

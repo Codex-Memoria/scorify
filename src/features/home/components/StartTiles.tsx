@@ -1,6 +1,7 @@
 import React from 'react';
 import type { TileShape } from '@/features/home/components/StartTile';
 import { StartTile } from '@/features/home/components/StartTile';
+import { TILE_SCENES } from '@/features/home/utils/tileScenes';
 import { useTourTarget } from '@/hooks/useTourTarget';
 import { useT } from '@/i18n';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -18,6 +19,7 @@ export interface StartTilesProps {
 export function StartTiles({ onChooseGame, onQuickGame }: Readonly<StartTilesProps>): React.JSX.Element {
   const th = useTheme();
   const tr = useT();
+  const scenes = TILE_SCENES[th.id];
   const fromGameTarget = useTourTarget('home.fromGame');
   const quickTarget = useTourTarget('home.quick');
   const isStacked = useTextScale() === 'largest';
@@ -33,6 +35,7 @@ export function StartTiles({ onChooseGame, onQuickGame }: Readonly<StartTilesPro
         shape={shape}
         fill={th.colors.hero}
         ink={th.colors.onHero}
+        scene={scenes.fromGame}
         onPress={onChooseGame}
       />
       <StartTile
@@ -42,6 +45,7 @@ export function StartTiles({ onChooseGame, onQuickGame }: Readonly<StartTilesPro
         shape={shape}
         fill={th.colors.primary}
         ink={th.colors.onPrimary}
+        scene={scenes.quick}
         onPress={onQuickGame}
       />
     </Pair>
