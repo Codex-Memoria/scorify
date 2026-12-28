@@ -143,6 +143,22 @@ cycles. Un dossier absent de la table n'importe aucune couche : l'ajouter est un
 Les tours sont la source, le reste s'en déduit : supprimer un lancer de Mölkky fait rejouer tous les suivants (`withRounds`).
 Un changement de table passe par `withTable`, qui garde le donneur du tour à venir.
 
+## Le catalogue et les textes
+
+`catalog/` décrit les jeux livrés avec l'app, `i18n/` tous les textes de l'interface, dans huit langues.
+
+- **`catalog/games/`** : un fichier par jeu, avec ses règles, sa fiche en français et en anglais, et ce que dit la boîte.
+  `list.ts` les ordonne et dit lesquels sont proposés ([décision 0043](decisions/0043-new-games-say-so.md)).
+- **`catalog/translations/`** : les fiches des six autres langues, une par fichier.
+- **`catalog/scoring/`** : ce que vaut chaque ligne d'une feuille de fin.
+- **`i18n/<langue>.ts`** : un dictionnaire par langue. Le français donne le type `Dict` que les autres remplissent.
+
+**Pour ajouter un jeu**, créez son fichier dans `games/`, inscrivez-le dans `list.ts`, puis traduisez sa fiche. Les fiches sont
+écrites avec nos mots : ni texte ni image d'un éditeur.
+
+`lib/format.ts` écrit les nombres et les dates de chaque langue sans `Intl` : le résultat ne dépend pas du moteur JavaScript
+du téléphone.
+
 ## Invariants
 
 Ce qui n'arrive jamais. « Vérifié » nomme l'outil qui le refuse ; le reste tient à la relecture.
@@ -157,4 +173,5 @@ Ce qui n'arrive jamais. « Vérifié » nomme l'outil qui le refuse ; le reste t
 | Un service ne produit jamais de texte affiché : une règle enfreinte lève une `DomainError`.    | relecture           |
 | Tout ce qui est relu de la base ou d'une sauvegarde est validé avant usage.                    | relecture           |
 | Un identifiant de partie ne passe jamais pour celui d'un joueur : ils sont typés par entité.   | TypeScript          |
+| Un texte ou une fiche existe dans les huit langues.                                            | TypeScript          |
 | Une décision citée dans le code ou la documentation existe.                                    | `decisions.test.ts` |

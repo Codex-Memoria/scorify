@@ -17,6 +17,7 @@ par leur numéro (`decision 0008`).
 | [0025](0025-what-reaching-the-target-does.md)    | Ce que fait l'objectif atteint                                                      |
 | [0026](0026-totals-floored-at-zero.md)           | Un total peut avoir un plancher à zéro                                              |
 | [0027](0027-finish-order-counting.md)            | Une partie peut être un ordre d'arrivée                                             |
+| [0028](0028-quick-buttons-setting.md)            | Les boutons rapides sont un réglage du jeu, à part du pas                           |
 | [0032](0032-a-game-keeps-its-catalogue-id.md)    | Une partie garde l'identifiant de sa fiche du catalogue                             |
 | [0034](0034-older-version-newer-data.md)         | Une donnée que l'app ne sait pas lire est refusée, jamais devinée                   |
 | [0036](0036-commit-tooling.md)                   | L'outillage de commit                                                               |
@@ -26,6 +27,7 @@ par leur numéro (`decision 0008`).
 | [0040](0040-belote-round-keeps-its-deal.md)      | Une manche de Belote garde sa donne                                                 |
 | [0041](0041-babyfoot-rules-by-event.md)          | Un match de baby-foot se compte par événements                                      |
 | [0042](0042-final-sheet-by-lines.md)             | Une feuille de fin par lignes                                                       |
+| [0043](0043-new-games-say-so.md)                 | Un jeu pas encore essayé à une table se dit nouveau                                 |
 | [0044](0044-rules-change-during-a-game.md)       | Les règles d'une partie se changent tant qu'elles ne faussent rien                  |
 
 ## Les numéros qui manquent

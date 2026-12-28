@@ -1,4 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
+import { templateFromCatalog } from '@/catalog/entries';
+import { CATALOG } from '@/catalog/list';
 import type { Decoded } from '@/domain/decode/reader';
 import { decodeGame } from '@/domain/decode/decodeGame';
 import { decodePlayer } from '@/domain/decode/decodePlayer';
@@ -6,6 +8,7 @@ import { decodeTemplate } from '@/domain/decode/decodeTemplate';
 import { decodeAll, parseJson } from '@/domain/decode/reader';
 import { QUICK_RULES } from '@/domain/game/scoring';
 import { checkEnd } from '@/domain/game/endConditions';
+import { toTemplateId } from '@/domain/game/ids';
 import { MAX_PLAYERS } from '@/domain/game/playerRange';
 
 /** The decoded value; fails the test on a refusal. */
@@ -117,6 +120,14 @@ describe('decoders', () => {
     const coinche = { ...game, rulesSnapshot: { ...QUICK_RULES, calculator: 'coinche', coinche: { capotScore: 'bidPlusPoints' } } };
 
     expect(valueOf(decodeGame(coinche)).rulesSnapshot.coinche).toEqual({ capotScore: 'bidPlusPoints' });
+  });
+
+  it('accept every catalogue game', () => {
+    const refused = CATALOG.map((entry) => templateFromCatalog({ entry, id: toTemplateId(entry.id), locale: 'fr', createdAtMs: 0 })).filter(
+      (template) => !decodeTemplate(JSON.parse(JSON.stringify(template))).ok
+    );
+
+    expect(refused.map(({ id }) => id)).toEqual([]);
   });
 
   it('keep the catalogue id of a game, read a game without one, and refuse one that is not text', () => {
