@@ -189,6 +189,21 @@ des téléphones l'ont déjà exécutée.
 Les tests remplacent la base par `test/memoryDatabase.ts`. Un même test de contrat s'exécute sur les deux, pour qu'elles se
 comportent pareil.
 
+## L'état de l'app et les services
+
+Le store garde en mémoire tout ce que l'app affiche. Les services sont les seuls à l'écrire, et toujours dans cet ordre : la base
+d'abord, le store ensuite. Un écran ne montre donc jamais une donnée qui n'est pas enregistrée.
+
+- **`services/createServices.ts`** construit tous les services et donne à chacun ceux dont il a besoin.
+- **`services/games/`** : les parties. Un fichier par famille d'actions (tours, sièges, règles, début et fin). Les changements
+  passent un par un dans une file : deux appuis rapides ne s'écrasent pas.
+- **`services/drafts/`** : ce qui est tapé sur une feuille de saisie, gardé à chaque frappe. Fermer l'app ne perd rien.
+- **`services/backup/`** : la sauvegarde. Un import s'écrit en une seule transaction : il passe en entier, ou pas du tout.
+- **`services/titles/`** : les titres des parties qui n'en ont pas encore. Sur un long historique, le calcul rend régulièrement la
+  main à l'écran.
+
+Les tests de services partent de `test/testApp.ts` : le vrai store et les vrais services, sur une base et un téléphone en mémoire.
+
 ## Invariants
 
 Ce qui n'arrive jamais. « Vérifié » nomme l'outil qui le refuse ; le reste tient à la relecture.
@@ -201,6 +216,7 @@ Ce qui n'arrive jamais. « Vérifié » nomme l'outil qui le refuse ; le reste t
 | Seul `app/_layout.tsx` lit `composition.ts`.                                                   | ESLint                 |
 | Aucun export ne reste sans utilisateur.                                                        | knip                   |
 | Un service ne produit jamais de texte affiché : une règle enfreinte lève une `DomainError`.    | relecture              |
+| Le store ne montre que ce que la base a enregistré.                                            | relecture              |
 | Tout ce qui est relu de la base ou d'une sauvegarde est validé avant usage.                    | relecture              |
 | Un identifiant de partie ne passe jamais pour celui d'un joueur : ils sont typés par entité.   | TypeScript             |
 | Un texte ou une fiche existe dans les huit langues.                                            | TypeScript             |

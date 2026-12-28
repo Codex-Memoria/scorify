@@ -13,7 +13,7 @@ import type { Past } from './titleHistory';
 import { createResultLog, pastResults } from './titleHistory';
 import type { PlaceRule, Placing } from './titlePlacing';
 import { meetsPlace, placingOf } from './titlePlacing';
-import { memoryFactor, repeatsLastTitle } from './titleMemory';
+import { memoryFactor, repeatsLastTitle, titleMemoryOf } from './titleMemory';
 import { chooseTitles } from './titleRule';
 
 /**
@@ -73,15 +73,15 @@ export function awardTitles(game: Scored, random: () => number, past: Past): Tit
   if (game.rounds.length === 0 || game.participants.length < 2) return [];
   const t = titleTimeline(game, past);
   const seats = finalRows(t).map(({ participant, rank }) => {
-    const earlier = past.get(participant.id);
+    const memory = titleMemoryOf(past.get(participant.id));
     return {
       participantId: participant.id,
       rank,
       band: placingOf(t, participant.id).band,
       candidates: qualifiedTitles(t, participant.id).map((title) => ({
         title,
-        memory: memoryFactor(earlier, title.def.id),
-        isRepeat: repeatsLastTitle(earlier, title.def.id),
+        memory: memoryFactor(memory, title.def.id),
+        isRepeat: repeatsLastTitle(memory, title.def.id),
       })),
     };
   });
@@ -139,25 +139,21 @@ export function titlesOnSave(next: FinishedGame, saved: Game | undefined, games:
 const awaitsTitles = (game: Game): game is FinishedGame => game.status === 'finished' && !game.titles && game.rounds.length > 0;
 
 /**
- * Finished games that have no titles yet, given theirs oldest first so each draw sees the titles
- * before it. Run once at start on such games, so screens never work them out again.
+ * Finished games that have no titles yet, given theirs oldest first so each draw sees the titles before it. A long
+ * history takes seconds: games come one at a time, for a caller that must leave the screen its turn between two.
  */
-export function backfillTitles(games: readonly Game[]): FinishedGame[] {
-  // Most starts find every game settled: nothing to rank then.
-  if (!games.some(awaitsTitles)) return [];
-  const settled: FinishedGame[] = [];
+export function* backfillTitles(games: readonly Game[]): Generator<FinishedGame, void, void> {
+  // Most histories hold every title: nothing to rank then.
+  if (!games.some(awaitsTitles)) return;
   // Each game reads its players' results so far, not the whole history.
   const log = createResultLog();
   for (const game of playedNewestFirst(games).reverse()) {
-    const done = awaitsTitles(game) ? { ...game, titles: settleFrom(game, log.pastOf(game)) } : game;
-    if (done !== game) settled.push(done);
-    log.record(done);
+    if (!awaitsTitles(game)) {
+      log.record(game);
+      continue;
+    }
+    const settled = { ...game, titles: settleFrom(game, log.pastOf(game)) };
+    log.record(settled);
+    yield settled;
   }
-  return settled;
-}
-
-/** `games` in the same order, the finished ones that had no titles given theirs (see backfillTitles). */
-export function withBackfilledTitles(games: readonly Game[]): Game[] {
-  const settled = new Map(backfillTitles(games).map((g) => [g.id, g]));
-  return games.map((g) => settled.get(g.id) ?? g);
 }

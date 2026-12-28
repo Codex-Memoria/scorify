@@ -13,26 +13,37 @@ export const RECENT_FACTOR = 0.25;
 /** The multiplier for a title the player never received. */
 export const NEVER_FACTOR = 2;
 
-/**
- * Whether title `id` is the one the player received in the newest of their earlier games.
- * @param past - the player's earlier games, newest first; undefined for a guest or a team, which have no memory
- */
-export const repeatsLastTitle = (past: readonly PastResult[] | undefined, id: TitleId): boolean => past?.[0]?.title === id;
+/** The titles a player received, read from their history once for every title a seat may draw. */
+export interface TitleMemory {
+  /** The title of each of the player's `RECENT_GAMES` newest games, newest first, undefined for a game that gave none. */
+  readonly recent: readonly (TitleId | undefined)[];
+  /** Every title the player ever received. */
+  readonly received: ReadonlySet<TitleId>;
+}
 
 /**
- * Whether title `id` is new to the player: none of their earlier games gave it.
- * @param past - the player's earlier games, newest first; undefined for a guest or a team, which have no history to be first in
+ * What a player remembers of their titles, undefined for a guest or a team, which have no memory.
+ * @param past - the player's earlier games, newest first; undefined for a guest or a team
  */
-export const isFirstTimeTitle = (past: readonly PastResult[] | undefined, id: TitleId): boolean =>
-  past !== undefined && past.every((r) => r.title !== id);
+export function titleMemoryOf(past: readonly PastResult[] | undefined): TitleMemory | undefined {
+  if (!past) return undefined;
+  const received = new Set<TitleId>();
+  for (const { title } of past) if (title !== undefined) received.add(title);
 
-/**
- * The multiplier of title `id` for a player.
- * @param past - the player's earlier games, newest first; undefined for a guest or a team, which have no memory
- */
-export function memoryFactor(past: readonly PastResult[] | undefined, id: TitleId): number {
-  if (!past) return 1;
-  const recent = past.slice(0, RECENT_GAMES).filter((r) => r.title === id).length;
-  if (recent > 0) return RECENT_FACTOR ** recent;
-  return past.some((r) => r.title === id) ? 1 : NEVER_FACTOR;
+  return { recent: past.slice(0, RECENT_GAMES).map(({ title }) => title), received };
+}
+
+/** Whether title `id` is the one the player received in the newest of their earlier games. */
+export const repeatsLastTitle = (memory: TitleMemory | undefined, id: TitleId): boolean => memory?.recent[0] === id;
+
+/** Whether title `id` is new to the player: none of their earlier games gave it. */
+export const isFirstTimeTitle = (memory: TitleMemory | undefined, id: TitleId): boolean => memory !== undefined && !memory.received.has(id);
+
+/** The multiplier of title `id` for a player. */
+export function memoryFactor(memory: TitleMemory | undefined, id: TitleId): number {
+  if (!memory) return 1;
+  const times = memory.recent.filter((title) => title === id).length;
+  if (times > 0) return RECENT_FACTOR ** times;
+
+  return memory.received.has(id) ? 1 : NEVER_FACTOR;
 }
