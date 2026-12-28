@@ -35,6 +35,7 @@ import type {
 /** Reads back the rules quick games start from (QuickRulesService), or the refusal. */
 export const decodeQuickRules = (raw: string): Decoded<Rules> => decodeStored(raw, 'Quick game rules', rulesOf);
 
+/** The rules held by a saved record, a game or a template. Throws `Refused` when a field cannot be played. */
 export const rulesOf = (v: unknown): Rules => recordOf(v, rulesIn);
 
 /**

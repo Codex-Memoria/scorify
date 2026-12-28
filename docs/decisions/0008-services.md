@@ -44,6 +44,7 @@ Chaque couche importe ses propres fichiers, et :
 | `catalog`       | `domain`, `lib`                                                                                   |
 | `domain`        | `lib`                                                                                             |
 | `lib`           | rien                                                                                              |
+| `bench`         | `domain`, `lib`                                                                                   |
 
 `services`, `catalog`, `domain` et `lib` n'importent aucun paquet : ni React, ni Expo.
 
