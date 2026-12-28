@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, screen, userEvent } from '@testing-library/react-native';
+import { AccessibilityInfo } from 'react-native';
 import { RulesCard } from '@/components/RulesCard';
 import type { EndOpening } from '@/domain/game/rulesAmendment';
 import { QUICK_RULES } from '@/domain/game/scoring';
@@ -105,6 +106,15 @@ describe('the rules card of a saved game', () => {
     await choose(fr.darts.noVisitLimit);
 
     expect(rules().darts).not.toHaveProperty('visits');
+  });
+
+  it('says a darts game opens on the keypad while a screen reader runs', async () => {
+    jest.spyOn(AccessibilityInfo, 'isScreenReaderEnabled').mockResolvedValue(true);
+
+    await showCard({ calculator: 'darts', targetScore: 501 });
+
+    expect(await screen.findByText(fr.darts.inputScreenReaderHint)).toBeOnTheScreen();
+    expect(screen.queryByText(fr.darts.inputHint)).not.toBeOnTheScreen();
   });
 });
 

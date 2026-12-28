@@ -89,6 +89,23 @@ describe('Belote and Coinche variants', () => {
     );
   });
 
+  it('goes back to the first base of a failed Coinche contract', async () => {
+    await testApp().services.templates.save({
+      ...QUICK_RULES,
+      id: toTemplateId('t1'),
+      name: 'Coinche',
+      calculator: 'coinche',
+      coinche: { failedBase: 162 },
+    });
+    await renderApp(<TemplateEditor />);
+    expect(screen.getByRole('radio', { name: fr.coincheVariants.failedBase(162) })).toBeChecked();
+
+    await userEvent.press(screen.getByRole('radio', { name: fr.coincheVariants.failedBase(160) }));
+    await userEvent.press(screen.getByRole('button', { name: 'OK' }));
+
+    await waitFor(() => expect(testApp().store.getState().templates[0]?.coinche).toEqual({ failedBase: 160 }));
+  });
+
   it('shows a made capot bid at 250 alone, and saves the choice to add the points made', async () => {
     await testApp().services.templates.save({ ...QUICK_RULES, id: toTemplateId('t1'), name: 'Coinche', calculator: 'coinche' });
     await renderApp(<TemplateEditor />);
