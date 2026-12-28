@@ -7,3 +7,5 @@ ios
 package-lock.json
 expo-env.d.ts
 ideas/
+# Written by npm run licences.
+assets/licences.json
