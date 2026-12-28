@@ -7,6 +7,7 @@ import { PALETTE_SIZE, withLiveColors } from '@/domain/game/colors';
 import type { GameId, PlayerId, TemplateId } from '@/domain/game/ids';
 import type { TemplatePlays } from '@/domain/game/order';
 import type { Game, GameRound, GameTemplate, Player } from '@/domain/game/types';
+import type { TourState } from '@/domain/tour/tourState';
 import { useAppState } from './StoreProvider';
 
 /**
@@ -22,6 +23,11 @@ export function useIsReady(): boolean {
 /** How many records the start left out that the user has not been told about. */
 export function useUnreadableRecords(): number {
   return useAppState((s) => s.unreadableRecords);
+}
+
+/** The guided tour under way and its step, undefined while none runs. */
+export function useTour(): TourState | undefined {
+  return useAppState((s) => s.tour);
 }
 
 /** Whether the home says that the answer about what the app may send was noted. */

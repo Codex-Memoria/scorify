@@ -22,6 +22,9 @@ export const KEEP_SCREEN_ON: Preference<'on' | 'off'> = { key: 'keepScreenOn', v
 /** Whether the phone vibrates on a choice or a saved round (on by default). */
 export const HAPTICS: Preference<'on' | 'off'> = { key: 'haptics', values: ['on', 'off'], fallback: 'on' };
 
+/** Whether the guided tour was offered yet: `pending` until the answer, whichever it is (decision 0029). */
+export const TOUR_OFFERED: Preference<'pending' | 'done'> = { key: 'tourOffered', values: ['pending', 'done'], fallback: 'pending' };
+
 /** Whether the user was asked what the app may send: `pending` until the answer, whichever it is (decision 0048). */
 export const CONSENT_QUESTION: Preference<'pending' | 'done'> = { key: 'consentQuestion', values: ['pending', 'done'], fallback: 'pending' };
 
@@ -37,6 +40,7 @@ const PREFERENCES = {
   scoringHelp: SCORING_HELP,
   keepScreenOn: KEEP_SCREEN_ON,
   haptics: HAPTICS,
+  tourOffered: TOUR_OFFERED,
   consentQuestion: CONSENT_QUESTION,
   sendErrors: SEND_ERRORS,
   sendUsage: SEND_USAGE,

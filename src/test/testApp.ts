@@ -1,3 +1,4 @@
+import { TOUR_OFFERED } from '@/domain/preferences';
 import type { Services } from '@/services/createServices';
 import { createServices } from '@/services/createServices';
 import type { DemoDataSource } from '@/services/ports';
@@ -73,12 +74,20 @@ export interface TestAppOptions {
   readonly nowMs?: number;
   /** The demo data a first launch writes; none by default. */
   readonly demoData?: DemoDataSource;
+  /** Whether the guided tour was already offered, which keeps its question off every screen; true by default. */
+  readonly tourOffered?: boolean;
   /** The phone's languages, most preferred first; French by default. */
   readonly phoneLanguages?: readonly string[];
 }
 
 /** A test app whose store is empty and not ready: `services.app.start()` loads it, as on a phone. */
-export function createTestApp({ meta, nowMs = TEST_DAY_MS, demoData = null, phoneLanguages = ['fr'] }: TestAppOptions = {}): TestApp {
+export function createTestApp({
+  meta,
+  nowMs = TEST_DAY_MS,
+  demoData = null,
+  phoneLanguages = ['fr'],
+  tourOffered = true,
+}: TestAppOptions = {}): TestApp {
   const store = createAppStore();
   const ports: TestPorts = {
     db: createMemoryDatabase(meta),
@@ -95,6 +104,11 @@ export function createTestApp({ meta, nowMs = TEST_DAY_MS, demoData = null, phon
     transport: createMemoryTelemetry(),
     storage: createMemoryStorage(),
   };
+  if (tourOffered) {
+    ports.storage.set(TOUR_OFFERED.key, 'done');
+    // A screen test never starts the app, which is what loads the stored preferences into the store.
+    store.getState().setPreference(TOUR_OFFERED.key, 'done');
+  }
   const clock = { nowMs };
   const chance = { value: 0.5 };
   const services = createServices({

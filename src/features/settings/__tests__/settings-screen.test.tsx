@@ -97,10 +97,11 @@ describe('the chevron of the rows', () => {
 });
 
 describe('the help section', () => {
-  it('is left out while there is no address to write to', async () => {
+  it('stays when the app has no address to write to, for the guided tour it holds', async () => {
     await renderApp(<SettingsScreen />);
 
-    expect(screen.queryByRole('header', { name: fr.feedback.section })).not.toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: fr.feedback.section })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: new RegExp(fr.feedback.tour) })).toHaveProp('accessibilityHint', fr.feedback.tourSub);
   });
 });
 

@@ -11,6 +11,7 @@ import type { GameScreenModel } from '@/features/play/hooks/useGameScreen';
 import { useGameScreen } from '@/features/play/hooks/useGameScreen';
 import { GameMenu } from '@/components/GameMenu';
 import { useT } from '@/i18n';
+import { useTourTarget } from '@/hooks/useTourTarget';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Button } from '@/ui/buttons/Button';
 import { Footer } from '@/ui/layout/Footer';
@@ -72,6 +73,7 @@ function GameFooter({ screen }: Readonly<GameFooterProps>): React.JSX.Element {
   const tr = useT();
   const finishStyle = useFooterActionStyle(0.36);
   const nextRoundStyle = useFooterActionStyle();
+  const nextRoundTarget = useTourTarget('game.nextRound');
   const onStage = screen.mode === 'podium';
   return (
     <Footer tone={onStage ? 'stage' : 'surface'}>
@@ -82,6 +84,7 @@ function GameFooter({ screen }: Readonly<GameFooterProps>): React.JSX.Element {
         icon={screen.countsRounds ? <Plus size={th.size.iconLg} color={th.colors.onPrimary} strokeWidth={th.stroke.bold} /> : null}
         onPress={screen.enterNextRound}
         style={nextRoundStyle}
+        tourTarget={nextRoundTarget}
       />
     </Footer>
   );

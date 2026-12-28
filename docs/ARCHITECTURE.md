@@ -227,7 +227,8 @@ textes et des valeurs, et prennent leurs couleurs, leurs tailles et leurs espace
   l'annoncent.
 - **`ui/display/`** : ce qui montre sans agir, comme l'avatar.
 - **`ui/scenes/`** : les fonds dessinés de certains thèmes.
-- **`ui/tour/`** : les repères que la visite guidée pointe.
+- **`ui/tour/`** : les repères que la visite guidée pointe
+  ([décision 0029](decisions/0029-guided-tour-on-real-screens.md)).
 
 Les composants sont compilés par le React Compiler, qui évite les rendus inutiles. `npm run lint` échoue s'il doit en laisser un de
 côté. Les tests affichent un composant avec `renderApp` (`test/render.tsx`), compilé comme dans l'app.

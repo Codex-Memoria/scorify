@@ -20,6 +20,8 @@ const LEDGER_KEY = 'tourTrial';
 
 const stepsOfTour = (): readonly string[] => testApp().store.getState().tour?.steps ?? [];
 const stepOfTour = (): TourStepId => currentStep(required(testApp().store.getState().tour, 'the tour'));
+/** Goes on from the step shown, as the bubble's button does. */
+const goOn = (): void => testApp().services.tour.next(stepOfTour());
 const playerNames = (): readonly string[] =>
   testApp()
     .store.getState()
@@ -57,8 +59,8 @@ async function reachLastRound(name = 'Zoe'): Promise<GameId> {
   runTourOnPlayerStep();
   await savePlayer(name);
   const { id } = await madeTrial();
-  testApp().services.tour.next();
-  testApp().services.tour.next();
+  goOn();
+  goOn();
   return id;
 }
 
@@ -104,9 +106,9 @@ describe('tour service', () => {
     tour.start(GAME_NAME);
     const lastIndex = stepsOfTour().length - 1;
 
-    for (let step = 0; step < lastIndex; step++) tour.next();
+    for (let step = 0; step < lastIndex; step++) goOn();
     expect(testApp().store.getState().tour?.index).toBe(lastIndex);
-    tour.next();
+    goOn();
 
     expect(testApp().store.getState().tour).toBeUndefined();
   });
@@ -114,7 +116,7 @@ describe('tour service', () => {
   it('is quit at any step', async () => {
     const { tour } = testApp().services;
     tour.start(GAME_NAME);
-    tour.next();
+    goOn();
 
     await tour.quit();
 

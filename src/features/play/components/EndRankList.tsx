@@ -4,6 +4,7 @@ import type { Title as EarnedTitle } from '@/domain/awards/awardTitles';
 import type { RankingEntry } from '@/domain/game/scoring';
 import type { FinishedGame, Participant } from '@/domain/game/types';
 import { useT } from '@/i18n';
+import { useTourTarget } from '@/hooks/useTourTarget';
 import { useTitleNames } from '@/features/play/hooks/useTitleNames';
 import { useTheme } from '@/theme/ThemeProvider';
 import { withAlpha } from '@/theme/color';
@@ -54,12 +55,13 @@ const GLOW_ALPHA = 0.12;
  */
 export function EndRankList({ game, ranking, titles, openRow, onOpen, onClose, onRegister }: Readonly<EndRankListProps>): React.JSX.Element {
   const th = useTheme();
+  const tourTarget = useTourTarget('end.ranking');
   const titleBySeat = new Map(titles.map((title) => [title.participantId, title]));
   const titleOf = (row: RankingEntry): EarnedTitle | undefined => titleBySeat.get(row.participant.id);
   const lastRank = Math.max(...ranking.map((row) => row.rank));
   return (
     <>
-      <Column style={{ borderRadius: th.radius.card, backgroundColor: th.colors.stage.panel, overflow: 'hidden' }}>
+      <Column {...tourTarget} style={{ borderRadius: th.radius.card, backgroundColor: th.colors.stage.panel, overflow: 'hidden' }}>
         {ranking.map((row, i) => (
           <RankLine
             key={row.participant.id}

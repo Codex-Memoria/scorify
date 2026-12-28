@@ -32,6 +32,6 @@ export function watchTour({ store, apply, makeTrial }: TourWatchDeps): void {
     if (!tour) return;
     const step = currentStep(tour);
     if (step === 'createPlayer' && state.players !== before.players) watchPlayers(tour, before.players, state.players);
-    if (step === 'lastRound' && tour.trial && becameFinished(before.games, state.games, tour.trial.gameId)) apply({ type: 'next' });
+    if (step === 'lastRound' && tour.trial && becameFinished(before.games, state.games, tour.trial.gameId)) apply({ type: 'next', from: step });
   });
 }
