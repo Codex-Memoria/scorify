@@ -4,7 +4,7 @@ const SCRIPTS = '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}';
 /** Prettier skips what .prettierignore lists and, with --ignore-unknown, the formats it does not know. */
 const PRETTIER = 'prettier --write --ignore-unknown';
 
-/** Without the last flag, Oxlint exits 1 when every staged script sits under its ignorePatterns (.claude/). */
+/** Without the last flag, Oxlint exits 1 when every staged script sits under its ignorePatterns. */
 const OXLINT = 'oxlint --max-warnings 0 --no-error-on-unmatched-pattern';
 
 /**

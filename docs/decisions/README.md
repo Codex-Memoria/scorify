@@ -5,14 +5,28 @@ par leur numéro (`decision 0008`).
 
 | N°                                               | Décision                                                                            |
 | ------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| [0001](0001-games-as-json.md)                    | Une partie est stockée entière, avec une copie de ses règles                        |
+| [0003](0003-teams-as-seats.md)                   | Une équipe est un siège comme un autre                                              |
 | [0006](0006-feature-layout.md)                   | Le code se range par fonctionnalité                                                 |
 | [0007](0007-screen-composition.md)               | Un écran assemble des composants nommés, sans logique ni style en ligne             |
 | [0008](0008-services.md)                         | Des couches qui ne dépendent que vers le bas, et des services qui portent le métier |
 | [0009](0009-feature-folders-and-store-slices.md) | Une fonctionnalité range ses vues par rôle ; le store se découpe en tranches        |
 | [0010](0010-shared-view-utils.md)                | Les fonctions pures de présentation partagées vivent dans `utils/`                  |
+| [0011](0011-avatar-colours.md)                   | La couleur d'un joueur est celle de son avatar                                      |
+| [0023](0023-one-title-drawn-by-place.md)         | Un seul titre par joueur, tiré parmi ceux que sa place permet                       |
+| [0025](0025-what-reaching-the-target-does.md)    | Ce que fait l'objectif atteint                                                      |
+| [0026](0026-totals-floored-at-zero.md)           | Un total peut avoir un plancher à zéro                                              |
+| [0027](0027-finish-order-counting.md)            | Une partie peut être un ordre d'arrivée                                             |
+| [0032](0032-a-game-keeps-its-catalogue-id.md)    | Une partie garde l'identifiant de sa fiche du catalogue                             |
+| [0034](0034-older-version-newer-data.md)         | Une donnée que l'app ne sait pas lire est refusée, jamais devinée                   |
 | [0036](0036-commit-tooling.md)                   | L'outillage de commit                                                               |
 | [0037](0037-test-strategy-and-thresholds.md)     | La stratégie de test et les seuils                                                  |
 | [0038](0038-branches-protections-and-ci.md)      | Les branches, leurs protections et la CI                                            |
+| [0039](0039-calculator-table.md)                 | Une table dit ce qu'est chaque calculateur                                          |
+| [0040](0040-belote-round-keeps-its-deal.md)      | Une manche de Belote garde sa donne                                                 |
+| [0041](0041-babyfoot-rules-by-event.md)          | Un match de baby-foot se compte par événements                                      |
+| [0042](0042-final-sheet-by-lines.md)             | Une feuille de fin par lignes                                                       |
+| [0044](0044-rules-change-during-a-game.md)       | Les règles d'une partie se changent tant qu'elles ne faussent rien                  |
 
 ## Les numéros qui manquent
 

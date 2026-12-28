@@ -5,6 +5,5 @@ coverage
 android
 ios
 package-lock.json
-.claude/
 expo-env.d.ts
 ideas/

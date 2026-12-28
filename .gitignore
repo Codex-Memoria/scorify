@@ -43,11 +43,5 @@ coverage/
 /ios
 /android
 
-# Working copies of parallel agent sessions
-.claude/worktrees/
-
-# Personal Claude Code settings of each contributor
-.claude/settings.local.json
-
 # Local drafts, kept out of the repository and of every check
 ideas/

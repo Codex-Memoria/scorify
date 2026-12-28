@@ -5,8 +5,14 @@ module.exports = {
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/src/$1',
   },
-  collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/**/__tests__/**'],
+  collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/**/__tests__/**', '!src/test/**'],
   coverageThreshold: {
+    './src/domain/': {
+      statements: 99,
+      branches: 97,
+      functions: 99,
+      lines: 99,
+    },
     './src/lib/': {
       statements: 98,
       branches: 97,
