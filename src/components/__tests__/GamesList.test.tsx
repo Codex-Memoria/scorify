@@ -9,6 +9,7 @@ import { QUICK_RULES } from '@/domain/game/scoring';
 import { useGamesList } from '@/hooks/useGamesList';
 import fr from '@/i18n/fr';
 import { renderApp } from '@/test/render';
+import { resetRouter, router } from '@/test/router';
 import { resetApp, testApp } from '@/test/testApp';
 import type { GameEntry } from '@/utils/gameSections';
 
@@ -28,6 +29,7 @@ const search = (query: string): Promise<void> => fireEvent.changeText(screen.get
 
 beforeEach(() => {
   resetApp();
+  resetRouter();
 });
 
 describe('GamesList', () => {
@@ -56,6 +58,24 @@ describe('GamesList', () => {
     expect(screen.getByText(fr.catalog.none)).toBeOnTheScreen();
     expect(screen.queryByRole('header', { name: fr.games.all })).not.toBeOnTheScreen();
     expect(screen.getByLabelText(fr.catalog.search)).toBeOnTheScreen();
+  });
+
+  it('offers to ask the team for the game searched, named as it was typed', async () => {
+    testApp().telemetrySetup.url = 'https://telemetry.test';
+    await renderApp(<Harness onOpen={() => {}} />);
+    await search(' Quilles finlandaises ');
+
+    await userEvent.press(screen.getByRole('button', { name: fr.message.propose('Quilles finlandaises') }));
+
+    expect(router.push).toHaveBeenCalledWith({ pathname: '/message', params: { kind: 'missingGame', text: 'Quilles finlandaises' } });
+  });
+
+  it('offers nothing to ask for while there is no server to take it', async () => {
+    await renderApp(<Harness onOpen={() => {}} />);
+
+    await search('zzzz');
+
+    expect(screen.queryByRole('button', { name: fr.message.propose('zzzz') })).not.toBeOnTheScreen();
   });
 
   it('hands the game pressed to its caller', async () => {

@@ -50,10 +50,11 @@ export interface TextFieldProps extends Pick<
  * - `formLarge`: the same box one control high, in a larger semibold cut, for the field a screen is about;
  * - `heading`: no frame, in the display face, as a name heading a card;
  * - `heroTitle`: underlined, in the display face, on the dark header band;
+ * - `message`: the bordered box several lines high, for a text of a few sentences;
  * - `bare`: no frame, inside a box its parent draws, as a search box;
  * - `score`: centred digits in the mono face, in a box one control high.
  */
-export type TextFieldVariant = 'form' | 'formLarge' | 'heading' | 'heroTitle' | 'bare' | 'score';
+export type TextFieldVariant = 'form' | 'formLarge' | 'heading' | 'heroTitle' | 'message' | 'bare' | 'score';
 
 interface FieldLook {
   readonly font: FontName;
@@ -64,6 +65,9 @@ interface FieldLook {
 
 /** The underline of a title typed on the header: the winner's colour, half seen. */
 const HERO_UNDERLINE_ALPHA = 0.5;
+
+/** The height of a message's box, in controls: room for four or five lines before it grows. */
+const MESSAGE_CONTROLS = 3;
 
 /** Each variant's faces, placeholder colour and frame, worked out from the theme. */
 const LOOKS: Readonly<Record<TextFieldVariant, (th: Theme) => FieldLook>> = {
@@ -92,6 +96,11 @@ const LOOKS: Readonly<Record<TextFieldVariant, (th: Theme) => FieldLook>> = {
       fontSize: th.type.largeTitle,
       paddingVertical: th.space.xs,
     },
+  }),
+  message: (th) => ({
+    ...bodyFaces(th, th.fonts.body),
+    // Android centres the text of a tall field.
+    style: { ...boxOf(th), minHeight: th.size.control * MESSAGE_CONTROLS, padding: th.space.md, fontSize: th.type.callout, textAlignVertical: 'top' },
   }),
   bare: (th) => ({
     ...bodyFaces(th, th.fonts.body),
@@ -122,6 +131,7 @@ export function TextField({
   return (
     <TextInput
       {...input}
+      multiline={variant === 'message'}
       accessibilityLabel={label}
       accessibilityHint={hint}
       placeholderTextColor={look.placeholder}

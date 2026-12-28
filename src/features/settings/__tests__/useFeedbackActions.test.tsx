@@ -60,12 +60,12 @@ describe('useFeedbackActions', () => {
     expect(keysOf(result.current)).toEqual(['tour', 'rate']);
   });
 
-  it('offers to mail an idea or a bug when there is a support address', async () => {
+  it('offers to tell an idea, a missing game or a bug when there is a support address', async () => {
     testApp().feedbackSetup.supportEmail = 'team@scorify.test';
 
     const { result } = await renderHook(() => useFeedbackActions(nothingTold), { wrapper: TestProviders });
 
-    expect(keysOf(result.current)).toEqual(['tour', 'idea', 'bug']);
+    expect(keysOf(result.current)).toEqual(['tour', 'idea', 'missingGame', 'bug']);
   });
 
   it('opens the store page, not the review window, when the user rates the app', async () => {
@@ -89,6 +89,17 @@ describe('useFeedbackActions', () => {
     expect(mail).toContain(`subject=${fr.feedback.ideaSubject}`);
     expect(mail).toContain(fr.feedback.ideaBody);
     expect(mail).not.toContain('Theme:');
+  });
+
+  it('opens the page of the app for a message once there is a server to take it', async () => {
+    testApp().feedbackSetup.supportEmail = 'team@scorify.test';
+    testApp().telemetrySetup.url = 'https://telemetry.test';
+    const { result } = await renderHook(() => useFeedbackActions(nothingTold), { wrapper: TestProviders });
+
+    await act(async () => actionOf(result.current, 'missingGame').onPress());
+
+    expect(router.push).toHaveBeenCalledWith({ pathname: '/message', params: { kind: 'missingGame' } });
+    expect(testApp().feedback.mails).toEqual([]);
   });
 
   it('gives the address in the screen when no mail app can take the message', async () => {

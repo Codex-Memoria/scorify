@@ -25,8 +25,12 @@ secret.
   Les identifiants des parties et des joueurs sont retirés de son texte, car ils ne changent jamais.
 - **Une erreur est gardée sur le téléphone avant de partir**, car une erreur fatale arrête l'app avant la réponse. Celle que le
   serveur n'a pas prise repart une fois, au lancement suivant. Une statistique perdue l'est pour de bon.
+- **Un message à l'équipe part quand la personne appuie sur « Envoyer »**, même sans accord sur les statistiques : l'appui vaut accord
+  pour ce message-là. L'écran dit ce qui part avec. Le message a son propre identifiant : rien ne le relie au reste, et il s'efface
+  seul. S'il n'arrive pas, le texte reste à l'écran.
+- **Le mail reste proposé**, car l'app ne peut pas recevoir de réponse.
 - **L'adresse du serveur est dans le code** (`domain/telemetry/telemetryUrl.ts`). Tant qu'elle vaut `null`, l'app ne pose pas la
-  question et n'envoie rien.
+  question, n'envoie rien, et un message à l'équipe s'écrit par mail.
 
 Écartés : une clé de signature, qui serait publique avec le code ; un module d'analyse tout fait, qui envoie aussi la langue et la
 taille de l'écran.
@@ -41,5 +45,6 @@ taille de l'écran.
   finie compte deux fois comme finie, et `game_reopened` dit combien en retirer.
 - Les erreurs et les statistiques partent au même format et se lisent au même endroit (`domain/telemetry/rybbitBody.ts`). Une erreur
   y tient en 4 096 caractères : une longue pile d'appels est coupée.
+- Un message à l'équipe est le seul texte libre reçu : il peut contenir un nom malgré la consigne, et s'efface à la main dans ce cas.
 - Un message d'erreur ne contient jamais un texte saisi. Un test joue une partie et cherche les noms et les scores dans tout ce
   qui part.

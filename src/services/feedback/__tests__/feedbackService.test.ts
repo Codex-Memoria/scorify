@@ -109,6 +109,21 @@ describe('feedback service', () => {
     ]);
   });
 
+  it('takes messages only once there is a server, each sent under an id of its own', async () => {
+    const app = createTestApp();
+    const message = { kind: 'idea', text: 'Un mode nuit', theme: 'classic', locale: 'fr' } as const;
+
+    expect([app.services.feedback.takesMessages(), await app.services.feedback.sendMessage(message)]).toEqual([false, 'notTaken']);
+    app.telemetrySetup.url = 'https://telemetry.test';
+    expect(app.services.feedback.takesMessages()).toBe(true);
+    await app.services.feedback.sendMessage(message);
+    await app.services.feedback.sendMessage(message);
+
+    const [first, second] = app.transport.posts;
+    expect(first?.url).toBe('https://telemetry.test/messages');
+    expect(first?.body.anonymous_id).not.toBe(second?.body.anonymous_id);
+  });
+
   it('says when no mail app took the message', async () => {
     const app = createTestApp();
     app.feedbackSetup.supportEmail = 'team@scorify.test';

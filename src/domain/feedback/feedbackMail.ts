@@ -1,5 +1,8 @@
-/** What a message to the team is about. */
-export type FeedbackKind = 'idea' | 'bug' | 'game';
+/** What a message to the team is about: `game` is a catalogue game to correct, `missingGame` one to add. */
+export type FeedbackKind = 'idea' | 'bug' | 'game' | 'missingGame';
+
+/** Whether a message goes with the build and the look of the app, which help reproduce what it reports. */
+export const carriesBuild = (kind: FeedbackKind): boolean => kind === 'bug' || kind === 'game';
 
 /** A message to the team, written in the user's language. */
 export interface FeedbackMail {
@@ -20,6 +23,6 @@ export interface FeedbackMail {
 export function feedbackMailUrl(address: string, mail: Readonly<FeedbackMail>, build: readonly string[]): string {
   const game = mail.game === undefined ? [] : [`Game: ${mail.game}`];
   const diagnostics = [...build, `Theme: ${mail.theme}`, `Language: ${mail.locale}`, ...game].join('\n');
-  const body = mail.kind === 'idea' ? `${mail.intro}\n\n` : `${mail.intro}\n\n\n---\n${diagnostics}`;
+  const body = carriesBuild(mail.kind) ? `${mail.intro}\n\n\n---\n${diagnostics}` : `${mail.intro}\n\n`;
   return `mailto:${address}?subject=${encodeURIComponent(mail.subject)}&body=${encodeURIComponent(body)}`;
 }
