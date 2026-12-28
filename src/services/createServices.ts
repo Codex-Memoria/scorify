@@ -135,7 +135,7 @@ export function createServices(deps: ServicesDeps): Services {
     templates,
     games,
     backup: createBackupService({ ...deps, drafts, errors, usage }),
-    erasure: createErasureService({ ...deps, drafts, errorReporter }),
+    erasure: createErasureService({ ...deps, drafts, errors, errorReporter }),
     errors,
     feedback: createFeedbackService(deps),
     preferences,
