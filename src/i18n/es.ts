@@ -1161,6 +1161,33 @@ const es: Dict = {
     unreadable: (count: number) =>
       `${n(count, 'registro ilegible descartado', 'registros ilegibles descartados')}. Comparte el registro de errores desde los ajustes para informar del problema.`,
   },
+  howItWorks: {
+    title: 'Cómo funciona',
+    rowSub: 'Lo que Scorify hace en tu móvil y en línea',
+    intro: 'Scorify lo hace todo en tu móvil. Así funciona, sin tecnicismos.',
+    sections: [
+      {
+        title: 'Una partida',
+        body: 'Cuando confirmas una ronda, Scorify la guarda y vuelve a calcular los totales y la clasificación a partir de todas las rondas. Por eso, al corregir o borrar una ronda se actualiza todo. Si la app se cierra mientras anotas, encuentras lo que habías escrito.',
+      },
+      {
+        title: 'Tus datos',
+        body: 'Jugadores, juegos y partidas se guardan en una base de datos, en tu móvil. Scorify no guarda ninguna copia en línea. Para no perderlos con tu móvil, exporta una copia de seguridad desde los ajustes.',
+      },
+      {
+        title: 'Internet',
+        body: 'Todo el juego funciona sin conexión. Al abrirse, Scorify solo pregunta a Expo, el servicio que distribuye sus actualizaciones, si hay una corrección. Se descarga mientras juegas y se aplica la próxima vez que abres la app. La política de privacidad dice exactamente qué envía esta petición.',
+      },
+      {
+        title: 'Cuando algo falla',
+        body: 'Scorify anota el error en un registro, en tu móvil. No contiene nombres ni puntos, y no sale nada si no lo compartes.',
+      },
+      {
+        title: 'El código',
+        body: 'El código de Scorify es libre: cualquiera puede leer cómo está hecha la app y comprobar lo que envía, en github.com/Codex-Memoria/scorify.',
+      },
+    ],
+  },
   licences: {
     title: 'Licencias',
     rowSub: 'El software y las fuentes que usa Scorify',

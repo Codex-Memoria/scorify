@@ -1167,6 +1167,33 @@ const pl: Dict = {
     unreadable: (count: number) =>
       `${n(count, 'nieczytelny rekord', 'nieczytelne rekordy', 'nieczytelnych rekordów')} pominięto. Udostępnij dziennik błędów z ustawień, aby to zgłosić.`,
   },
+  howItWorks: {
+    title: 'Jak to działa',
+    rowSub: 'Co Scorify robi na Twoim telefonie i w sieci',
+    intro: 'Scorify robi wszystko na Twoim telefonie. Oto jak, prostymi słowami.',
+    sections: [
+      {
+        title: 'Partia',
+        body: 'Gdy zatwierdzasz rundę, Scorify ją zapisuje, a potem na nowo liczy sumy i ranking ze wszystkich rund. Dlatego poprawienie lub usunięcie rundy aktualizuje wszystko. Jeśli aplikacja zamknie się podczas wpisywania, znajdziesz to, co było już wpisane.',
+      },
+      {
+        title: 'Twoje dane',
+        body: 'Gracze, gry i partie są zapisane w bazie danych na Twoim telefonie. Scorify nie trzyma ich kopii w sieci. Aby nie stracić ich razem z telefonem, wyeksportuj kopię zapasową w ustawieniach.',
+      },
+      {
+        title: 'Internet',
+        body: 'Cała gra działa bez sieci. Przy otwarciu Scorify pyta tylko Expo, usługę, która dostarcza aktualizacje, czy jest jakaś poprawka. Pobiera się ona podczas gry i działa od następnego otwarcia aplikacji. Polityka prywatności mówi dokładnie, co wysyła to zapytanie.',
+      },
+      {
+        title: 'Gdy coś pójdzie nie tak',
+        body: 'Scorify zapisuje błąd w dzienniku na Twoim telefonie. Nie ma w nim imion ani wyników i nic nie wychodzi, dopóki go nie udostępnisz.',
+      },
+      {
+        title: 'Kod',
+        body: 'Kod Scorify to wolne oprogramowanie: każdy może przeczytać, jak zbudowana jest aplikacja, i sprawdzić, co wysyła, na github.com/Codex-Memoria/scorify.',
+      },
+    ],
+  },
   licences: {
     title: 'Licencje',
     rowSub: 'Oprogramowanie i czcionki używane przez Scorify',

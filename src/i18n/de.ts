@@ -1166,6 +1166,33 @@ const de: Dict = {
     unreadable: (count: number) =>
       `${n(count, 'Eintrag war', 'Einträge waren')} unlesbar und wurde${count === 1 ? '' : 'n'} übersprungen. Teile das Fehlerprotokoll in den Einstellungen, um es zu melden.`,
   },
+  howItWorks: {
+    title: 'So funktioniert’s',
+    rowSub: 'Was Scorify auf deinem Handy und online macht',
+    intro: 'Scorify macht alles auf deinem Handy. Hier steht wie, ohne Fachbegriffe.',
+    sections: [
+      {
+        title: 'Eine Partie',
+        body: 'Wenn du eine Runde bestätigst, speichert Scorify sie und berechnet dann die Summen und die Rangliste aus allen Runden neu. Deshalb ist alles wieder aktuell, wenn du eine Runde korrigierst oder löschst. Schließt sich die App während der Eingabe, findest du wieder, was du getippt hattest.',
+      },
+      {
+        title: 'Deine Daten',
+        body: 'Spieler, Spiele und Partien liegen in einer Datenbank auf deinem Handy. Scorify behält keine Kopie im Internet. Damit du sie nicht mit deinem Handy verlierst, exportiere in den Einstellungen eine Sicherung.',
+      },
+      {
+        title: 'Internet',
+        body: 'Das ganze Spiel funktioniert ohne Netz. Beim Öffnen fragt Scorify nur bei Expo, dem Dienst, der die Updates verteilt, ob es eine Korrektur gibt. Sie wird geladen, während du spielst, und gilt ab dem nächsten Öffnen. Die Datenschutzerklärung sagt genau, was diese Anfrage übermittelt.',
+      },
+      {
+        title: 'Wenn etwas schiefgeht',
+        body: 'Scorify notiert den Fehler in einem Protokoll auf deinem Handy. Es enthält weder Namen noch Punkte, und nichts wird verschickt, wenn du es nicht teilst.',
+      },
+      {
+        title: 'Der Code',
+        body: 'Der Code von Scorify ist freie Software: Jeder kann nachlesen, wie die App gebaut ist, und prüfen, was sie sendet, auf github.com/Codex-Memoria/scorify.',
+      },
+    ],
+  },
   licences: {
     title: 'Lizenzen',
     rowSub: 'Software und Schriften, die Scorify verwendet',

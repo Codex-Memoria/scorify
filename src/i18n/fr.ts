@@ -1177,6 +1177,33 @@ const fr = {
     unreadable: (count: number) =>
       `${n(count, 'élément illisible a été écarté', 'éléments illisibles ont été écartés')}. Partagez le journal d’erreurs depuis les réglages pour le signaler.`,
   },
+  howItWorks: {
+    title: 'Comment ça marche',
+    rowSub: 'Ce que Scorify fait sur ton téléphone, et en ligne',
+    intro: 'Scorify fait tout sur ton téléphone. Voici comment, sans jargon.',
+    sections: [
+      {
+        title: 'Une partie',
+        body: 'Quand tu valides une manche, Scorify l’enregistre, puis recalcule les totaux et le classement à partir de toutes les manches. C’est pour cela que corriger ou supprimer une manche remet tout à jour. Si l’app se ferme pendant une saisie, tu retrouves ce que tu avais tapé.',
+      },
+      {
+        title: 'Tes données',
+        body: 'Joueurs, jeux et parties sont rangés dans une base de données, sur ton téléphone. Scorify n’en garde aucune copie en ligne. Pour ne pas les perdre avec ton téléphone, exporte une sauvegarde depuis les paramètres.',
+      },
+      {
+        title: 'Internet',
+        body: 'Tout le jeu marche sans réseau. À l’ouverture, Scorify demande seulement à Expo, le service qui distribue ses mises à jour, s’il y a une correction. Elle se télécharge pendant que tu joues et s’applique à l’ouverture suivante. La politique de confidentialité dit exactement ce que cette demande transmet.',
+      },
+      {
+        title: 'Quand quelque chose ne va pas',
+        body: 'Scorify note l’erreur dans un journal, sur ton téléphone. Il ne contient ni nom ni score, et rien ne part si tu ne le partages pas.',
+      },
+      {
+        title: 'Le code',
+        body: 'Le code de Scorify est libre : chacun peut lire comment l’app est faite et vérifier ce qu’elle envoie, sur github.com/Codex-Memoria/scorify.',
+      },
+    ],
+  },
   licences: {
     title: 'Licences',
     rowSub: 'Les logiciels et les polices que Scorify utilise',

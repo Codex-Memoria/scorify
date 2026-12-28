@@ -1168,6 +1168,33 @@ const nl: Dict = {
     unreadable: (count: number) =>
       `${n(count, 'onleesbaar item is', 'onleesbare items zijn')} overgeslagen. Deel het foutenlogboek via de instellingen om het te melden.`,
   },
+  howItWorks: {
+    title: 'Hoe het werkt',
+    rowSub: 'Wat Scorify doet op je telefoon en online',
+    intro: 'Scorify doet alles op je telefoon. Zo werkt het, zonder vaktaal.',
+    sections: [
+      {
+        title: 'Een potje',
+        body: 'Als je een ronde bevestigt, slaat Scorify die op en berekent daarna de totalen en de stand opnieuw uit alle rondes. Daarom klopt alles weer als je een ronde verbetert of verwijdert. Sluit de app tijdens het invoeren, dan vind je terug wat je had getypt.',
+      },
+      {
+        title: 'Je gegevens',
+        body: 'Spelers, spellen en potjes staan in een database op je telefoon. Scorify bewaart er online geen kopie van. Exporteer een back-up via de instellingen, zodat je ze niet samen met je telefoon kwijtraakt.',
+      },
+      {
+        title: 'Internet',
+        body: 'Het hele spel werkt zonder netwerk. Bij het openen vraagt Scorify alleen aan Expo, de dienst die de updates verspreidt, of er een verbetering is. Die wordt gedownload terwijl je speelt en geldt vanaf de volgende keer dat je de app opent. Het privacybeleid zegt precies wat dit verzoek meestuurt.',
+      },
+      {
+        title: 'Als er iets misgaat',
+        body: 'Scorify noteert de fout in een log op je telefoon. Daar staan geen namen of scores in, en er gaat niets weg als je het niet deelt.',
+      },
+      {
+        title: 'De code',
+        body: 'De code van Scorify is vrije software: iedereen kan lezen hoe de app is gemaakt en nagaan wat hij verstuurt, op github.com/Codex-Memoria/scorify.',
+      },
+    ],
+  },
   licences: {
     title: 'Licenties',
     rowSub: 'De software en lettertypen die Scorify gebruikt',

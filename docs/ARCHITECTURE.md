@@ -211,6 +211,41 @@ d'abord, le store ensuite. Un écran ne montre donc jamais une donnée qui n'est
 
 Les tests de services partent de `test/testApp.ts` : le vrai store et les vrais services, sur une base et un téléphone en mémoire.
 
+## Ce qui sort du téléphone
+
+Tout le jeu marche sans réseau. L'app ne se connecte d'elle-même que pour deux choses : chercher une mise à jour et, avec l'accord de la
+personne, envoyer les erreurs et les statistiques.
+
+```mermaid
+flowchart LR
+  subgraph telephone [Le téléphone]
+    app[L'app]
+    base[(Joueurs, jeux, parties)]
+    journal[Journal d'erreurs]
+    app <--> base
+    app --> journal
+  end
+  app -->|"à l'ouverture"| expo[Expo : mises à jour]
+  app -.->|"avec accord, inactif aujourd'hui"| recepteur[Serveur de l'association]
+  journal -.->|"si la personne le partage"| choix[L'app qu'elle choisit]
+  base -.->|"si la personne exporte"| choix
+```
+
+| Envoi        | Quand                                  | Contenu                                                                                                                       |
+| ------------ | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Mise à jour  | À l'ouverture                          | Version, système, identifiant de la mise à jour installée, identifiant aléatoire de l'installation                            |
+| Erreurs      | Quand une erreur survient, avec accord | L'erreur telle que le journal la note, la version, la mise à jour installée et le système (`domain/telemetry/errorReport.ts`) |
+| Statistiques | Pendant l'usage, avec accord           | Un événement d'une liste fermée et un identifiant tiré à chaque lancement (`domain/telemetry/usageEvent.ts`)                  |
+
+Comme toute connexion, chacune montre l'adresse IP du téléphone à celui qui la reçoit. Aucune ne contient un nom ni un score.
+
+**L'adresse du serveur de l'association est vide aujourd'hui** (`TELEMETRY_URL`) : la question n'est pas posée et rien ne part vers lui.
+La [décision 0048](decisions/0048-telemetry-with-consent.md) dit ce que l'app promet.
+
+**Le code étant public, l'app ne contient aucun secret**, et le serveur ne se fie à rien de ce qu'il reçoit : il n'accepte que ces deux
+envois et en limite le débit et la taille. Son installation n'est pas décrite ici. Une faille se signale comme le dit
+[SECURITY.md](../SECURITY.md).
+
 ## Les composants d'interface
 
 `ui/` contient les briques communes à tous les écrans. Elles ne connaissent ni les parties, ni les joueurs : elles reçoivent des

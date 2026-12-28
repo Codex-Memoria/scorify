@@ -1156,6 +1156,33 @@ const en: Dict = {
     unreadable: (count: number) =>
       `${n(count, 'record was', 'records were')} unreadable and left out. Share the error log from the settings to report it.`,
   },
+  howItWorks: {
+    title: 'How it works',
+    rowSub: 'What Scorify does on your phone, and online',
+    intro: 'Scorify does everything on your phone. Here is how, in plain words.',
+    sections: [
+      {
+        title: 'A game',
+        body: 'When you confirm a round, Scorify saves it, then works out the totals and the ranking again from every round. That is why correcting or deleting a round updates everything. If the app closes while you are entering scores, you find what you had typed.',
+      },
+      {
+        title: 'Your data',
+        body: 'Players, games and scores are kept in a database on your phone. Scorify keeps no copy online. To avoid losing them with your phone, export a backup from the settings.',
+      },
+      {
+        title: 'Internet',
+        body: 'Everything in the game works offline. When it opens, Scorify only asks Expo, the service that delivers its updates, whether there is a fix. It downloads while you play and applies the next time you open the app. The privacy policy says exactly what this request sends.',
+      },
+      {
+        title: 'When something goes wrong',
+        body: 'Scorify notes the error in a log on your phone. It holds no names or scores, and nothing leaves unless you share it.',
+      },
+      {
+        title: 'The code',
+        body: 'Scorify’s code is free software: anyone can read how the app is made and check what it sends, at github.com/Codex-Memoria/scorify.',
+      },
+    ],
+  },
   licences: {
     title: 'Licences',
     rowSub: 'The software and fonts Scorify uses',
