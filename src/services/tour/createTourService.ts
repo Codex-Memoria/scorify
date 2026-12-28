@@ -1,4 +1,5 @@
 import type { PlayerId } from '@/domain/game/ids';
+import type { TourStepId } from '@/domain/tour/tourSteps';
 import { DECLINED_STEPS, tourStepsFor } from '@/domain/tour/tourSteps';
 import type { TourAction, TourState } from '@/domain/tour/tourState';
 import { tourReducer } from '@/domain/tour/tourState';
@@ -20,8 +21,8 @@ export interface TourService {
   start(gameName: string): void;
   /** Starts the single bubble that tells a refusal where the tour waits, replacing a tour already running as `start` does. */
   decline(): void;
-  /** Goes to the next step, or ends the tour after the last. */
-  next(): void;
+  /** Goes to the step after `from`, or ends the tour after the last; does nothing once the tour is past `from`. */
+  next(from: TourStepId): void;
   /** Ends the tour and deletes its trial game; the player created for it stays. A failure is logged, never thrown. */
   quit(): Promise<void>;
   /**
@@ -96,7 +97,7 @@ export function createTourService(context: TourServiceDeps): TourService {
       replaceBy({ type: 'start', steps: tourStepsFor({ hasRunningGame }), gameName });
     },
     decline: () => replaceBy({ type: 'start', steps: DECLINED_STEPS }),
-    next: () => apply({ type: 'next' }),
+    next: (from) => apply({ type: 'next', from }),
     quit,
     leave: (dropPlayer) => {
       apply({ type: 'leave', dropPlayer });

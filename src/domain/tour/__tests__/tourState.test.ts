@@ -6,6 +6,8 @@ import { required } from '@/test/required';
 
 const started = (): TourState => required(tourReducer(undefined, { type: 'start', steps: ['settings', 'quick', 'history'] }), 'the tour started');
 const startedOnPlayer = (): TourState => required(tourReducer(undefined, { type: 'start', steps: ['createPlayer', 'games'] }), 'the tour started');
+/** The tour on the step after the one it shows. */
+const goneOn = (state: TourState): TourState => required(tourReducer(state, { type: 'next', from: currentStep(state) }), 'the next step');
 const ALICE = toPlayerId('alice');
 const TRIAL = { gameId: toGameId('trial'), cast: { first: 'Alice', second: 'Bob', guest: 'Eve' } };
 
@@ -15,7 +17,7 @@ describe('tourReducer', () => {
   });
 
   it('starts again from the first step over a tour under way', () => {
-    const second = tourReducer(started(), { type: 'next' });
+    const second = goneOn(started());
 
     const restarted = tourReducer(second, { type: 'start', steps: ['settings', 'quick'] });
 
@@ -23,11 +25,17 @@ describe('tourReducer', () => {
   });
 
   it('goes through the steps in order and ends after the last', () => {
-    const second = required(tourReducer(started(), { type: 'next' }), 'the second step');
-    const third = required(tourReducer(second, { type: 'next' }), 'the third step');
+    const second = goneOn(started());
+    const third = goneOn(second);
 
     expect([currentStep(second), currentStep(third)]).toEqual(['quick', 'history']);
-    expect(tourReducer(third, { type: 'next' })).toBeUndefined();
+    expect(tourReducer(third, { type: 'next', from: 'history' })).toBeUndefined();
+  });
+
+  it('stays on the step it reached when it is asked again to leave the one before', () => {
+    const second = goneOn(started());
+
+    expect(tourReducer(second, { type: 'next', from: 'settings' })).toBe(second);
   });
 
   it('is quit at any step', () => {
@@ -35,7 +43,7 @@ describe('tourReducer', () => {
   });
 
   it('has nothing to go on to without a tour', () => {
-    expect(tourReducer(undefined, { type: 'next' })).toBeUndefined();
+    expect(tourReducer(undefined, { type: 'next', from: 'settings' })).toBeUndefined();
   });
 
   it('is no tour when started on no step', () => {
@@ -51,7 +59,7 @@ describe('tourReducer', () => {
 
   it('ends with the player created on the last step', () => {
     const onLast = required(tourReducer(undefined, { type: 'start', steps: ['history', 'createPlayer'] }), 'the tour started');
-    const last = required(tourReducer(onLast, { type: 'next' }), 'the last step');
+    const last = goneOn(onLast);
 
     expect(tourReducer(last, { type: 'playerCreated', playerId: ALICE })).toBeUndefined();
   });
@@ -63,7 +71,7 @@ describe('tourReducer', () => {
   it('keeps the name of its trial game through the steps', () => {
     const named = required(tourReducer(undefined, { type: 'start', steps: ['settings', 'quick'], gameName: 'Quick game' }), 'the tour started');
 
-    expect(required(tourReducer(named, { type: 'next' }), 'the second step').gameName).toBe('Quick game');
+    expect(goneOn(named).gameName).toBe('Quick game');
   });
 
   it('holds the trial game made for the player it went on with', () => {
@@ -111,7 +119,7 @@ describe('tourReducer, leaving the trial game', () => {
 
 describe('hasClosingButton', () => {
   it('is true on the last step, whose button ends the tour', () => {
-    const last = required(tourReducer(required(tourReducer(started(), { type: 'next' }), 'second'), { type: 'next' }), 'third');
+    const last = goneOn(goneOn(started()));
 
     expect([hasClosingButton(started()), hasClosingButton(last)]).toEqual([false, true]);
   });

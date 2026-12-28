@@ -33,7 +33,8 @@ export interface TourState {
  */
 export type TourAction =
   | { readonly type: 'start'; readonly steps: readonly TourStepId[]; readonly gameName?: string }
-  | { readonly type: 'next' }
+  /** `from` is the step shown when it was asked. */
+  | { readonly type: 'next'; readonly from: TourStepId }
   | { readonly type: 'playerCreated'; readonly playerId: PlayerId }
   | { readonly type: 'trialMade'; readonly playerId: PlayerId; readonly trial: TrialTable }
   | { readonly type: 'leave'; readonly dropPlayer: boolean }
@@ -47,7 +48,8 @@ export function tourReducer(state: Readonly<TourState> | undefined, action: Read
         ? { steps: action.steps, index: 0, ...(action.gameName === undefined ? {} : { gameName: action.gameName }) }
         : undefined;
     case 'next':
-      return advance(state, {});
+      // Asked twice from one step, as by a quick double press, it goes on once.
+      return state && currentStep(state) === action.from ? advance(state, {}) : state;
     case 'playerCreated':
       return advance(state, { playerId: action.playerId });
     case 'trialMade':
