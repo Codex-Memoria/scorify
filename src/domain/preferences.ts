@@ -25,6 +25,9 @@ export const HAPTICS: Preference<'on' | 'off'> = { key: 'haptics', values: ['on'
 /** Whether the guided tour was offered yet: `pending` until the answer, whichever it is (decision 0029). */
 export const TOUR_OFFERED: Preference<'pending' | 'done'> = { key: 'tourOffered', values: ['pending', 'done'], fallback: 'pending' };
 
+/** Whether the store review was requested yet: `pending` until the phone took the request, then never again (decision 0046). */
+export const REVIEW_REQUEST: Preference<'pending' | 'done'> = { key: 'reviewRequest', values: ['pending', 'done'], fallback: 'pending' };
+
 /** Whether the user was asked what the app may send: `pending` until the answer, whichever it is (decision 0048). */
 export const CONSENT_QUESTION: Preference<'pending' | 'done'> = { key: 'consentQuestion', values: ['pending', 'done'], fallback: 'pending' };
 
@@ -41,6 +44,7 @@ const PREFERENCES = {
   keepScreenOn: KEEP_SCREEN_ON,
   haptics: HAPTICS,
   tourOffered: TOUR_OFFERED,
+  reviewRequest: REVIEW_REQUEST,
   consentQuestion: CONSENT_QUESTION,
   sendErrors: SEND_ERRORS,
   sendUsage: SEND_USAGE,

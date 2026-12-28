@@ -12,6 +12,8 @@ import type { NoticeContent } from '@/ui/feedback/NoticeBanner';
 
 const keysOf = (actions: readonly { key: string }[]): string[] => actions.map((a) => a.key);
 
+const REVIEW_PAGE = 'https://store.test/scorify';
+
 const nothingTold = (): void => undefined;
 
 /** The action with this key, which a test presses. */
@@ -27,7 +29,7 @@ beforeEach(() => {
 });
 
 describe('useFeedbackActions', () => {
-  it('offers only the guided tour while there is no address to write to', async () => {
+  it('offers only the guided tour while there is neither a store page nor an address to write to', async () => {
     const { result } = await renderHook(() => useFeedbackActions(nothingTold), { wrapper: TestProviders });
 
     expect(keysOf(result.current)).toEqual(['tour']);
@@ -50,12 +52,30 @@ describe('useFeedbackActions', () => {
     expect(testApp().store.getState().tour?.gameName).toBe(fr.newGame.quickName);
   });
 
+  it('offers to rate the app once it has a store page', async () => {
+    testApp().feedbackSetup.reviewPage = REVIEW_PAGE;
+
+    const { result } = await renderHook(() => useFeedbackActions(nothingTold), { wrapper: TestProviders });
+
+    expect(keysOf(result.current)).toEqual(['tour', 'rate']);
+  });
+
   it('offers to mail an idea or a bug when there is a support address', async () => {
     testApp().feedbackSetup.supportEmail = 'team@scorify.test';
 
     const { result } = await renderHook(() => useFeedbackActions(nothingTold), { wrapper: TestProviders });
 
     expect(keysOf(result.current)).toEqual(['tour', 'idea', 'bug']);
+  });
+
+  it('opens the store page, not the review window, when the user rates the app', async () => {
+    testApp().feedbackSetup.reviewPage = REVIEW_PAGE;
+    const { result } = await renderHook(() => useFeedbackActions(nothingTold), { wrapper: TestProviders });
+
+    await act(async () => actionOf(result.current, 'rate').onPress());
+
+    await waitFor(() => expect(testApp().links.opened).toEqual([REVIEW_PAGE]));
+    expect(testApp().feedback.reviews.requested).toBe(0);
   });
 
   it('mails an idea under its own subject, without the diagnostics of a bug', async () => {

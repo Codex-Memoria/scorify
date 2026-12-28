@@ -43,8 +43,8 @@ export interface TestPorts {
   readonly sharing: MemorySharing;
   readonly backupFiles: MemoryBackupFiles;
   readonly feedback: MemoryFeedback;
-  /** Where mail to the team goes; a test app starts with no address, a test sets one. */
-  readonly feedbackSetup: { supportEmail: string | null };
+  /** Where mail to the team goes and where reviews are written; a test app starts with neither, a test sets them. */
+  readonly feedbackSetup: { supportEmail: string | null; reviewPage: string | null };
   /** Where what the user agrees to send goes; a test app starts with no server, a test sets one. */
   readonly telemetrySetup: TelemetrySetup & { url: string | null };
   readonly transport: MemoryTelemetry;
@@ -99,7 +99,7 @@ export function createTestApp({
     sharing: createMemorySharing(),
     backupFiles: createMemoryBackupFiles(),
     feedback: createMemoryFeedback(),
-    feedbackSetup: { supportEmail: null },
+    feedbackSetup: { supportEmail: null, reviewPage: null },
     telemetrySetup: { url: null, build: { version: '1.0.0-test', update: 'embedded', system: 'android 36' } },
     transport: createMemoryTelemetry(),
     storage: createMemoryStorage(),

@@ -36,6 +36,7 @@ describe('PREFERENCE_KEYS', () => {
       'consentQuestion',
       'haptics',
       'keepScreenOn',
+      'reviewRequest',
       'roundHighlights',
       'scoringHelp',
       'sendErrors',

@@ -15,6 +15,7 @@ export type SettingKey =
   | 'keptErrors'
   | 'quickRules'
   | 'tourOffered'
+  | 'reviewRequest'
   | 'tourTrial'
   | `round:${string}`
   | `match:${string}`
