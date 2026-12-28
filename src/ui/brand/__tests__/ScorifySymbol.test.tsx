@@ -41,6 +41,12 @@ describe('ScorifySymbol', () => {
   });
 });
 
+describe('SCORIFY_SYMBOL', () => {
+  it('gives every shape its part in the one-colour icon, which scripts/make-icons.py cuts from it', () => {
+    expect(SHAPES.filter(({ mono }) => !['solid', 'hole', 'none'].includes(mono))).toEqual([]);
+  });
+});
+
 describe('symbolInk', () => {
   it('refuses a colour the palette lacks', () => {
     expect(() => symbolInk(BRAND_PALETTE, 'purple')).toThrow('The Scorify symbol has no colour named purple.');
