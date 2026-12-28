@@ -53,6 +53,8 @@ export interface TestApp extends TestPorts {
   readonly clock: { nowMs: number };
   /** The chance the services draw, a number in [0, 1); a test sets it by hand. */
   readonly chance: { value: number };
+  /** The phone's languages, most preferred first. */
+  readonly phoneLanguages: readonly string[];
 }
 
 /** The day test apps start on: 21 September 2026 at noon, in the test runner's time zone. */
@@ -66,10 +68,12 @@ export interface TestAppOptions {
   readonly nowMs?: number;
   /** The demo data a first launch writes; none by default. */
   readonly demoData?: DemoDataSource;
+  /** The phone's languages, most preferred first; French by default. */
+  readonly phoneLanguages?: readonly string[];
 }
 
 /** A test app whose store is empty and not ready: `services.app.start()` loads it, as on a phone. */
-export function createTestApp({ meta, nowMs = TEST_DAY_MS, demoData = null }: TestAppOptions = {}): TestApp {
+export function createTestApp({ meta, nowMs = TEST_DAY_MS, demoData = null, phoneLanguages = ['fr'] }: TestAppOptions = {}): TestApp {
   const store = createAppStore();
   const ports: TestPorts = {
     db: createMemoryDatabase(meta),
@@ -96,7 +100,7 @@ export function createTestApp({ meta, nowMs = TEST_DAY_MS, demoData = null }: Te
     version: '1.0.0-test',
   });
 
-  return { ...ports, store, services, clock, chance };
+  return { ...ports, store, services, clock, chance, phoneLanguages };
 }
 
 let current: TestApp | undefined;

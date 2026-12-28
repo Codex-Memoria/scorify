@@ -16,6 +16,21 @@ jest.mock('react-native-gesture-handler/lib/module/handlers/gestures/installUIRu
 // Gesture handler recognises Jest by NODE_ENV: a shell exporting another value hides its hook gestures from the testID registry
 // and sends them to Worklets, whose JavaScript build cannot run them.
 process.env.NODE_ENV = 'test';
+// Gesture handler's swipeable shares values with the UI runtime as it renders: in tests a row is its content with
+// its actions already uncovered beside it, and closing it does nothing.
+jest.mock('react-native-gesture-handler/ReanimatedSwipeable', () => {
+  const React = jest.requireActual<typeof import('react')>('react');
+  return {
+    __esModule: true,
+    default: ({
+      children,
+      renderRightActions,
+    }: {
+      children: React.ReactNode;
+      renderRightActions?: (progress: unknown, drag: unknown, methods: { close: () => void }) => React.ReactNode;
+    }) => React.createElement(React.Fragment, null, children, renderRightActions?.(undefined, undefined, { close: () => undefined })),
+  };
+});
 // Screens navigate through a recording stand-in (src/test/router.ts) that tests drive and read.
 jest.mock('expo-router', () => jest.requireActual('@/test/router'));
 jest.mock('react-native-safe-area-context', () => jest.requireActual<{ default: unknown }>('react-native-safe-area-context/jest/mock').default);
