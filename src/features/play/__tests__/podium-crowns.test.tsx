@@ -5,6 +5,7 @@ import { toGameId, toParticipantId } from '@/domain/game/ids';
 import { QUICK_RULES, ranking } from '@/domain/game/scoring';
 import type { FinishedGame } from '@/domain/game/types';
 import { PodiumStage } from '@/features/play/components/PodiumStage';
+import { ShareCard } from '@/features/play/components/ShareCard';
 import { podiumEntries } from '@/features/play/utils/podiumPlaces';
 import fr from '@/i18n/fr';
 import { renderInTheme } from '@/test/renderInTheme';
@@ -48,6 +49,13 @@ async function crownsOf(scores: readonly number[], phase: 'live' | 'final'): Pro
   return crownsOnScreen();
 }
 
+/** The crowns the share card of a game with these scores draws, left to right. */
+async function cardCrownsOf(scores: readonly number[]): Promise<string[]> {
+  const game = gameOf(scores);
+  await renderInTheme('classic', <ShareCard game={game} ranking={ranking(game)} titles={[]} />);
+  return crownsOnScreen();
+}
+
 const { highlight, silver, bronze } = classic.colors.stage;
 
 describe('podium crowns', () => {
@@ -73,5 +81,27 @@ describe('podium crowns', () => {
       `crown 32 ${highlight} ${highlight}`,
       `crown 22 ${bronze} ${bronze}`,
     ]);
+  });
+});
+
+describe('share card crowns', () => {
+  it('crowns the three places like the podium, gold, silver and bronze, the first one larger', async () => {
+    expect(await cardCrownsOf([40, 30, 20, 10])).toEqual([
+      `crown 22 ${silver} ${silver}`,
+      `crown 32 ${highlight} ${highlight}`,
+      `crown 22 ${bronze} ${bronze}`,
+    ]);
+  });
+
+  it('crowns every seat tied for first in gold, and the next seat ranked third in bronze', async () => {
+    expect(await cardCrownsOf([40, 40, 20, 10])).toEqual([
+      `crown 32 ${highlight} ${highlight}`,
+      `crown 32 ${highlight} ${highlight}`,
+      `crown 22 ${bronze} ${bronze}`,
+    ]);
+  });
+
+  it('draws no crown on the empty step of a game of two seats', async () => {
+    expect(await cardCrownsOf([40, 30])).toEqual([`crown 22 ${silver} ${silver}`, `crown 32 ${highlight} ${highlight}`]);
   });
 });
