@@ -1,23 +1,23 @@
-import type { FeedbackMail } from '@/domain/feedback/feedbackMail';
+import { useRouter } from 'expo-router';
+import type { FeedbackMessage } from '@/hooks/useMailTeam';
+import { useMailTeam } from '@/hooks/useMailTeam';
 import { useServices } from '@/hooks/useServices';
-import { useI18n } from '@/i18n';
-import { useTheme } from '@/theme/ThemeProvider';
-
-/** What the screen says of a message; the theme and language are added on the way. */
-export type FeedbackMessage = Pick<FeedbackMail, 'kind' | 'subject' | 'intro' | 'game'>;
 
 /**
- * Opens the mail app on a message to the team.
+ * Lets the user write to the team: on the app's own page while there is a server to take the message, by mail otherwise.
  * @param onNoMailApp - gets the team's address when no mail app takes the message, to be shown to the user.
  */
 export function useSendFeedback(onNoMailApp: (address: string) => void): (message: FeedbackMessage) => Promise<void> {
-  const th = useTheme();
-  const { locale } = useI18n();
+  const router = useRouter();
   const { feedback } = useServices();
+  const mail = useMailTeam(onNoMailApp);
 
   return async (message) => {
-    const address = feedback.supportEmail();
-    const outcome = await feedback.send({ ...message, theme: th.id, locale });
-    if (outcome === 'noMailApp' && address) onNoMailApp(address);
+    if (!feedback.takesMessages()) {
+      await mail(message);
+      return;
+    }
+    const { kind, game } = message;
+    router.push({ pathname: '/message', params: { kind, ...(game === undefined ? {} : { game }) } });
   };
 }

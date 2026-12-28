@@ -5,9 +5,11 @@ import { GameEntryCard } from '@/components/GameEntryCard';
 import type { GamesListModel } from '@/hooks/useGamesList';
 import { useT } from '@/i18n';
 import { useTheme } from '@/theme/ThemeProvider';
+import { TextLink } from '@/ui/buttons/TextLink';
 import { FilterControl } from '@/ui/forms/FilterControl';
 import { SearchField } from '@/ui/forms/SearchField';
 import { Column } from '@/ui/layout/Column';
+import { Row } from '@/ui/layout/Row';
 import type { Tone } from '@/ui/layout/tone';
 import { Body } from '@/ui/typography/Body';
 import { Label } from '@/ui/typography/Label';
@@ -33,6 +35,12 @@ interface SectionTitleProps {
   readonly tone: GamesListProps['tone'];
 }
 
+interface NoGamesProps {
+  readonly query: string;
+  readonly onPropose: GamesListModel['propose'];
+  readonly tone: GamesListProps['tone'];
+}
+
 type SectionInfo = Readonly<{ section: SectionListData<GameEntry, GamesSection> }>;
 
 /**
@@ -53,7 +61,7 @@ export function GamesList({ list, onOpen, tone, footer }: Readonly<GamesListProp
       renderSectionHeader={renderSectionHeader}
       ItemSeparatorComponent={ItemGap}
       ListHeaderComponent={<SearchBar list={list} />}
-      ListEmptyComponent={<NoGames />}
+      ListEmptyComponent={<NoGames query={list.query.trim()} onPropose={list.propose} tone={tone} />}
       ListFooterComponent={footer}
       stickySectionHeadersEnabled={false}
       keyboardShouldPersistTaps="handled"
@@ -93,7 +101,18 @@ function ItemGap(): React.JSX.Element {
   return <View style={{ height: th.space.sm }} />;
 }
 
-function NoGames(): React.JSX.Element {
+/** No game matches: the one searched can be asked for, which is how the catalogue learns what it lacks. */
+function NoGames({ query, onPropose, tone }: NoGamesProps): React.JSX.Element {
   const tr = useT();
-  return <Body muted>{tr.catalog.none}</Body>;
+
+  return (
+    <Column gap="md">
+      <Body muted>{tr.catalog.none}</Body>
+      {onPropose ? (
+        <Row>
+          <TextLink label={tr.message.propose(query)} onPress={onPropose} tone={tone} size="callout" weight="semi" />
+        </Row>
+      ) : null}
+    </Column>
+  );
 }

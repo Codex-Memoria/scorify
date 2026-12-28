@@ -149,6 +149,7 @@ function RootStack(): React.JSX.Element {
           <Stack.Screen name="how-it-works" />
           <Stack.Screen name="privacy" />
           <Stack.Screen name="licences" />
+          <Stack.Screen name="message" />
           <Stack.Screen name="game/[id]/end" options={{ gestureEnabled: false }} />
         </Stack>
       </ScreensUnderTour>

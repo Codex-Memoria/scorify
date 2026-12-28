@@ -69,6 +69,17 @@ describe('game guide', () => {
     expect(mail).toContain('Game: cascadia');
   });
 
+  it('opens the page of the app on the game once there is a server to take the message', async () => {
+    setParams({ catalogId: 'cascadia' });
+    testApp().feedbackSetup.supportEmail = 'team@scorify.test';
+    testApp().telemetrySetup.url = 'https://telemetry.test';
+    await renderApp(<GameGuideSheet />);
+
+    await userEvent.press(screen.getByRole('link', { name: fr.guide.sendFeedback }));
+
+    await waitFor(() => expect(router.push).toHaveBeenCalledWith({ pathname: '/message', params: { kind: 'game', game: 'cascadia' } }));
+  });
+
   it('gives the team’s address in the page when no mail app can take the message about a game, said as it appears', async () => {
     const said = heardAnnouncements();
     setParams({ catalogId: 'cascadia' });
