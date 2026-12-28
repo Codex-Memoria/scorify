@@ -17,6 +17,7 @@ par leur numéro (`decision 0008`).
 | [0012](0012-keyboard-owned-by-the-screen.md)     | L'écran s'occupe du clavier, et son pied de page le suit                            |
 | [0013](0013-dialogs-as-bottom-sheets.md)         | Une question se pose dans une feuille du bas, aux boutons empilés                   |
 | [0014](0014-screen-sizes-and-text-tiers.md)      | Les tailles d'écran garanties et les trois paliers de texte                         |
+| [0015](0015-one-home-for-every-theme.md)         | Un seul accueil pour tous les thèmes                                                |
 | [0016](0016-themes-are-looks-only.md)            | Un thème ne change que l'apparence                                                  |
 | [0017](0017-player-detail-sheet.md)              | La fin d'une partie est une liste classée, et chaque place ouvre sa feuille         |
 | [0020](0020-unfinished-games-leave-no-trace.md)  | Une partie qui n'est pas terminée ne laisse pas de trace                            |
