@@ -16,9 +16,12 @@ export interface DealSheetProps {
   readonly saving: boolean;
   readonly onValidate: () => void;
   readonly onCancel: () => void;
-  /** Reopens the round in free entry, for what the sheet cannot express. */
-  readonly onFreeEntry: () => void;
-  readonly freeEntryLabel: string;
+  /** Reopens the round in free entry, for what the sheet cannot express; none where a typed round would break what the sheet records. */
+  readonly onFreeEntry?: () => void;
+  /** What the way to free entry says, a round's scores unless given. */
+  readonly freeEntryLabel?: string;
+  /** What the validate button waits for, written under its label; a press still reaches `onValidate`, which says more. */
+  readonly validateReason?: string | undefined;
   /** Takes the validate button away, for a sheet whose keyboard leads on by itself. */
   readonly isButtonHidden?: boolean;
   /** The form's scroll view, for a sheet that brings its top back. */
@@ -28,7 +31,7 @@ export interface DealSheetProps {
 
 /**
  * The frame of a calculator or end-of-game sheet: a dark header band, a form scrolling above the keyboard,
- * a free-entry link, the validate button.
+ * a free-entry link where allowed, the validate button.
  */
 export function DealSheet({
   title,
@@ -39,6 +42,7 @@ export function DealSheet({
   onCancel,
   onFreeEntry,
   freeEntryLabel,
+  validateReason,
   isButtonHidden = false,
   scrollRef,
   children,
@@ -60,6 +64,7 @@ export function DealSheet({
             paddingTop="md"
             paddingX="lg"
             paddingBottom="md"
+            reason={validateReason}
           />
         )
       }
@@ -69,7 +74,7 @@ export function DealSheet({
       gap="lg"
     >
       {children}
-      <TextLink label={freeEntryLabel} onPress={onFreeEntry} tone="page" />
+      {onFreeEntry ? <TextLink label={freeEntryLabel ?? tr.tarot.freeEntry} onPress={onFreeEntry} tone="page" /> : null}
     </Screen>
   );
 }
