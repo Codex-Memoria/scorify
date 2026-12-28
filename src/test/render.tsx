@@ -31,12 +31,12 @@ function LocalizedTheme({ storage, children }: Readonly<Required<TestProvidersPr
   );
 }
 
-/** The app's providers as in the root layout, over the current test app: in French and in the classic theme, unless `storage` holds another setting. */
+/** The app's providers as in the root layout, over the current test app: in the phone's language and the classic theme, unless `storage` holds another setting. */
 export function TestProviders({ storage: given, children }: Readonly<TestProvidersProps>): React.JSX.Element {
-  const { store, services, storage: kept } = testApp();
+  const { store, services, phoneLanguages, storage: kept } = testApp();
   const [storage] = useState(() => given ?? kept);
   const [localeStore] = useState(() =>
-    createLocaleStore({ systemLanguages: () => ['fr'], onForeground: () => () => undefined, ...storedLocaleSetting(storage) })
+    createLocaleStore({ systemLanguages: () => phoneLanguages, onForeground: () => () => undefined, ...storedLocaleSetting(storage) })
   );
 
   return (
