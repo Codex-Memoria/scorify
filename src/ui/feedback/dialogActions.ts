@@ -3,7 +3,7 @@ import type { DialogAction } from './dialogQueue';
 import type { ModalPlacement } from './placementLayout';
 
 /** Lower comes first: what destroys, then the other actions, and the cancel last. */
-const RANK: Readonly<Record<NonNullable<DialogAction['style']> | 'none', number>> = { destructive: 0, default: 1, none: 1, cancel: 2 };
+const RANK: Readonly<Record<NonNullable<DialogAction['style']> | 'none', number>> = { destructive: 0, default: 1, even: 1, none: 1, cancel: 2 };
 
 /**
  * A dialog's actions in the order its sheet stacks them. The cancel comes last, so the button
@@ -21,9 +21,9 @@ export function placementOfActions(actions: readonly DialogAction[]): ModalPlace
   return actions.length > 1 ? 'bottom' : 'center';
 }
 
-/** The theme's button kind that draws an action. */
+/** The theme's button kind that draws an action; an `even` one looks like the cancel under it, so neither answer is pushed. */
 export function variantOfAction(style: DialogAction['style']): ButtonVariant {
   if (style === 'destructive') return 'danger';
-  if (style === 'cancel') return 'secondary';
+  if (style === 'cancel' || style === 'even') return 'secondary';
   return 'primary';
 }

@@ -48,6 +48,7 @@ describe('variantOfAction', () => {
   it.each<[DialogAction['style'], ButtonVariant]>([
     ['destructive', 'danger'],
     ['cancel', 'secondary'],
+    ['even', 'secondary'],
     ['default', 'primary'],
     [undefined, 'primary'],
   ])('draws a %s action as the %s button', (style, variant) => {
