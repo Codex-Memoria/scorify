@@ -42,6 +42,7 @@ Une pull request de performance cite les temps de `npm run bench` avant et aprè
 4. **Une pull request vers cette branche**, en français, dit quoi, pourquoi et ce qui a été vérifié. Elle se termine par
    `Closes #N`.
 5. **La fusion** se fait en merge commit, une fois la CI verte. `main` ne reçoit que des versions, depuis `preview`.
+   [Publier Scorify](docs/RELEASING.md) décrit la suite.
 
 À chaque commit, un hook vérifie le message et met en forme les fichiers modifiés.
 

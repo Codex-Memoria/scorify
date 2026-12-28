@@ -1,0 +1,107 @@
+# Publier Scorify
+
+Ce guide est pour les mainteneurs. Les choix qu'il applique sont dans les décisions
+[0038](decisions/0038-branches-protections-and-ci.md) et [0049](decisions/0049-one-native-build-approved-release.md).
+
+## Mise à jour à distance ou nouvelle build ?
+
+Une mise à jour à distance remplace le JavaScript et les images. Elle se télécharge à l'ouverture de l'app et s'applique à
+l'ouverture suivante. Elle n'atteint que les builds de la même version, au même code natif.
+
+Une nouvelle version passe par les magasins. La mise à jour à distance sert à corriger celle que les gens ont déjà.
+
+| Changement                                       | Ce qu'il faut      |
+| ------------------------------------------------ | ------------------ |
+| Correction d'un écran, d'une règle, d'un texte   | Une mise à jour    |
+| Nouvelle version, ou autre forme des données     | Une nouvelle build |
+| Dépendance native, `app.json`, permission, icône | Une nouvelle build |
+
+## Les branches
+
+| Branche   | Contient                              | Une fusion y déclenche                                |
+| --------- | ------------------------------------- | ----------------------------------------------------- |
+| `develop` | Le développement                      | Rien                                                  |
+| `preview` | La version en bêta et ses corrections | Rien : la mise à jour des testeurs se lance à la main |
+| `main`    | La version sortie                     | Après approbation : une build Android `production`    |
+
+EAS tient le numéro de build et l'augmente à chaque build. La version affichée porte le suffixe `-beta` sur le canal `preview`.
+
+## Ouvrir une bêta
+
+1. Sur une branche, changez `version` dans `app.json` et dans `package.json`, puis fusionnez-la dans `develop`.
+2. Ouvrez une pull request de `develop` vers `preview`, puis fusionnez-la.
+3. Dans l'onglet Actions, choisissez CD, puis « Run workflow » sur `preview` avec la tâche `build`.
+4. Envoyez la build Android aux testeurs :
+   `npx eas-cli@28.5.0 submit --platform android --profile preview --latest`
+5. Construisez et envoyez la build iOS à TestFlight :
+   `npx eas-cli@28.5.0 build --platform ios --profile preview --auto-submit`
+
+## Corriger pendant la bêta
+
+1. Créez une branche depuis `preview` et ouvrez sa pull request vers `preview`.
+2. Quand plusieurs corrections sont prêtes, envoyez-les ensemble : onglet Actions, CD, « Run workflow » sur `preview` avec la tâche
+   `update`. Si le code natif a changé, refaites plutôt les étapes 3 à 5 ci-dessus.
+3. Ouvrez une pull request de `preview` vers `develop`, pour que la correction ne se perde pas.
+
+## Sortir la version
+
+1. Ouvrez une pull request de `preview` vers `main`, attendez la CI et fusionnez-la.
+2. Le workflow CD attend une approbation : ouvrez son exécution, « Review deployments », `production`. Il met la build Android en file
+   d'attente. Sans approbation, rien ne part.
+3. Envoyez la build Android : `npx eas-cli@28.5.0 submit --platform android --profile production --latest`. Google Play reçoit un
+   brouillon, à ouvrir au public dans la Play Console.
+4. Construisez et envoyez la build iOS : `npx eas-cli@28.5.0 build --platform ios --profile production --auto-submit`, puis
+   soumettez-la dans App Store Connect.
+
+## Corriger la version sortie
+
+1. Corrigez-la sur `preview` et faites-la essayer aux testeurs, comme pendant une bêta. `preview` ne doit rien contenir d'autre que des
+   corrections.
+2. Ouvrez une pull request de `preview` vers `main` et fusionnez-la.
+3. Si le code natif n'a pas changé, rejetez la build que le workflow CD propose. Lancez « Run workflow » sur `main` avec la tâche
+   `update`, puis approuvez-la.
+4. Si le code natif a changé, augmentez `version` avant la fusion, puis reprenez à l'étape 2 de « Sortir la version ».
+
+Une mise à jour à distance garde la `version` de la build qu'elle corrige : avec un autre numéro, elle n'atteindrait personne.
+
+## En cas de problème
+
+**Une mise à jour à distance est mauvaise.** Revenez en arrière : `npx eas-cli@28.5.0 update:rollback`. La commande demande le canal, puis
+s'il faut reprendre la mise à jour précédente ou la version livrée dans la build. Chaque téléphone la reçoit à l'ouverture suivante.
+Le retour automatique ne suffit pas : il ne joue que si l'app plante avant son premier affichage.
+
+**Une build est mauvaise.** Un magasin ne reprend pas une version installée.
+
+1. Arrêtez sa diffusion : dans la Play Console, suspendez le déploiement ; dans App Store Connect, mettez la publication progressive en
+   pause.
+2. Si le code natif n'est pas en cause, corrigez-la par une mise à jour à distance.
+3. Sinon, sortez une version au numéro supérieur.
+
+**Une mise à jour à distance ne change jamais la forme des données.** Une app revenue en arrière refuse d'ouvrir une base plus récente
+qu'elle (décision [0034](decisions/0034-older-version-newer-data.md)) et cache les parties écrites sous la nouvelle forme.
+
+Avant la première sortie, répétez un retour en arrière sur le canal `preview`.
+
+## La première fois
+
+- **Jetons Expo** : chaque environnement GitHub a le sien, dans un secret nommé `EXPO_TOKEN`. Le jeton d'un robot vaut pour tout le
+  compte Expo : c'est le rôle du robot qui le limite.
+
+  | Environnement | Robot Expo      | Rôle            |
+  | ------------- | --------------- | --------------- |
+  | `preview`     | `gh-preview`    | Developer       |
+  | `production`  | `gh-production` | Release Manager |
+
+  Une autre app reprend les mêmes robots, avec un jeton de plus pour chacun. Ne mettez pas ces jetons dans les secrets du dépôt : toute
+  branche pourrait alors les lire.
+
+- **Canal de production** : une fois créé par la première build ou la première mise à jour, protégez-le avec
+  `npx eas-cli@28.5.0 channel:protect production`. Sans cela, le jeton de `preview` pourrait y publier une mise à jour sans
+  approbation. Il faut être Owner, Admin ou Release Manager.
+- **Google Play** : l'app existe déjà dans la Play Console, et EAS garde sa clé de signature et son numéro de build. Enregistrez la clé du
+  compte de service chez Expo avec `npx eas-cli@28.5.0 credentials`, si elle n'y est pas.
+- **App Store** : le premier envoi se fait en mode interactif. Il demande la connexion au compte Apple et peut créer l'app.
+- **Chiffrement** : `ITSAppUsesNonExemptEncryption` vaut `false` dans `app.json`. L'app n'utilise que le HTTPS du système. À revoir si
+  elle chiffre un jour des données elle-même.
+
+Un secret ne s'écrit jamais dans une issue, une pull request ou un commit. Un secret exposé se révoque.

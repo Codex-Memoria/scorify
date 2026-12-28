@@ -1,0 +1,82 @@
+name: CD
+
+on:
+  # A merge into `main` offers the build of a release, which waits for a maintainer's approval (decisions 0038 and 0049).
+  push:
+    branches: [main]
+  # By hand from the Actions tab: an update carries several fixes at once, to the testers from preview, to everyone from main.
+  workflow_dispatch:
+    inputs:
+      task:
+        description: What to run
+        type: choice
+        options: [update, build]
+        default: update
+
+# The GitHub token only checks out the code; EAS is reached with EXPO_TOKEN.
+permissions:
+  contents: read
+
+env:
+  # Pinned so that a new EAS CLI never changes how the app ships without a reviewed commit.
+  EAS_VERSION: 28.5.0
+  # The build profile, the update channel and the EAS environment share one name (eas.json).
+  TARGET: ${{ github.ref_name == 'main' && 'production' || 'preview' }}
+
+jobs:
+  update:
+    name: Over-the-air update
+    if: inputs.task == 'update' && contains(fromJSON('["refs/heads/preview","refs/heads/main"]'), github.ref)
+    # The environment holds EXPO_TOKEN and says which branch may read it; `production` also asks for an approval (decision 0049).
+    environment: ${{ github.ref_name == 'main' && 'production' || 'preview' }}
+    # A run in progress is never cancelled in the middle of a publication.
+    concurrency:
+      group: cd-update-${{ github.ref_name }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      # Before the token is set: the dependencies' install scripts cannot read it.
+      - run: npm ci
+      - uses: expo/expo-github-action@fff17c9d151baaa36bea7a3c408ba2345fd38b7e # v9.0.3
+        with:
+          eas-version: ${{ env.EAS_VERSION }}
+          # eas-cli runs with the token: it comes from npm, never from a restored cache.
+          eas-cache: false
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Publish the update
+        run: eas update --channel "$TARGET" --environment "$TARGET" --message="CD run $GITHUB_RUN_NUMBER on $GITHUB_REF_NAME" --non-interactive
+
+  build:
+    name: Android build
+    if: github.event_name == 'push' || (inputs.task == 'build' && contains(fromJSON('["refs/heads/preview","refs/heads/main"]'), github.ref))
+    environment: ${{ github.ref_name == 'main' && 'production' || 'preview' }}
+    concurrency:
+      group: cd-build-${{ github.ref_name }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: expo/expo-github-action@fff17c9d151baaa36bea7a3c408ba2345fd38b7e # v9.0.3
+        with:
+          eas-version: ${{ env.EAS_VERSION }}
+          eas-cache: false
+          token: ${{ secrets.EXPO_TOKEN }}
+      # EAS compiles on its own servers: the job only queues the build.
+      - name: Queue the build
+        run: eas build --platform android --profile "$TARGET" --non-interactive --no-wait
