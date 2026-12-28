@@ -1177,6 +1177,12 @@ const fr = {
     unreadable: (count: number) =>
       `${n(count, 'élément illisible a été écarté', 'éléments illisibles ont été écartés')}. Partagez le journal d’erreurs depuis les réglages pour le signaler.`,
   },
+  licences: {
+    title: 'Licences',
+    rowSub: 'Les logiciels et les polices que Scorify utilise',
+    intro:
+      'Le code de Scorify est libre, sous licence GNU AGPL, version 3 ou ultérieure : github.com/Codex-Memoria/scorify. L’app utilise aussi les logiciels et les polices ci-dessous, chacun sous sa licence.',
+  },
   privacy: {
     title: 'Confidentialité',
     row: 'Politique de confidentialité',

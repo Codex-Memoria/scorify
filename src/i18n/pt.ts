@@ -1163,6 +1163,12 @@ const pt: Dict = {
     unreadable: (count: number) =>
       `${n(count, 'registo ilegível foi ignorado', 'registos ilegíveis foram ignorados')}. Partilhe o registo de erros nas definições para o comunicar.`,
   },
+  licences: {
+    title: 'Licenças',
+    rowSub: 'O software e os tipos de letra que o Scorify usa',
+    intro:
+      'O código do Scorify é livre, sob a licença GNU AGPL, versão 3 ou posterior: github.com/Codex-Memoria/scorify. A app também usa o software e os tipos de letra abaixo, cada um sob a sua própria licença.',
+  },
   privacy: {
     title: 'Privacidade',
     row: 'Política de privacidade',
