@@ -120,6 +120,13 @@ export function resetApp(options?: TestAppOptions): TestApp {
   return current;
 }
 
+/** Replaces the app screens render with by one that has not started: its store is empty and not ready, as a phone at launch. */
+export function resetAppBeforeStart(options?: TestAppOptions): TestApp {
+  current = createTestApp(options);
+
+  return current;
+}
+
 /** The app screens render with (src/test/render.tsx), built ready and empty on first use. */
 export function testApp(): TestApp {
   return current ?? resetApp();
