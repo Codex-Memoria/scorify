@@ -14,7 +14,10 @@
     "lib": ["DOM", "ES2022"],
     "paths": {
       "@/*": ["./src/*"],
-      "@/assets/*": ["./assets/*"]
+      "@/assets/*": ["./assets/*"],
+      // Its exports send the react-native condition to its TypeScript sources, which do not build
+      // under exactOptionalPropertyTypes; its published declarations type the same API.
+      "react-native-view-shot": ["./node_modules/react-native-view-shot/lib/index.d.ts"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx"]

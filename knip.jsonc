@@ -2,7 +2,7 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "project": ["src/**/*.{ts,tsx,js}"],
   // The screens come in later batches: until then, these layers have no other user than their tests.
-  "entry": ["src/{catalog,domain,i18n,theme}/**/*.{ts,tsx}"],
+  "entry": ["src/{catalog,domain,i18n,platform,services,theme}/**/*.{ts,tsx}"],
   // The font packages are only read by scripts/subset-fonts.py, which knip does not parse; the app loads the subsets.
   "ignoreDependencies": ["@expo-google-fonts/.+"],
   // A module's contract types stay exported even when only its own signatures use them.

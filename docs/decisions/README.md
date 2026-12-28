@@ -21,6 +21,7 @@ par leur numéro (`decision 0008`).
 | [0027](0027-finish-order-counting.md)            | Une partie peut être un ordre d'arrivée                                             |
 | [0028](0028-quick-buttons-setting.md)            | Les boutons rapides sont un réglage du jeu, à part du pas                           |
 | [0032](0032-a-game-keeps-its-catalogue-id.md)    | Une partie garde l'identifiant de sa fiche du catalogue                             |
+| [0033](0033-one-prefix-for-stored-keys.md)       | Les réglages ont un préfixe commun, et une liste fermée                             |
 | [0034](0034-older-version-newer-data.md)         | Une donnée que l'app ne sait pas lire est refusée, jamais devinée                   |
 | [0036](0036-commit-tooling.md)                   | L'outillage de commit                                                               |
 | [0037](0037-test-strategy-and-thresholds.md)     | La stratégie de test et les seuils                                                  |

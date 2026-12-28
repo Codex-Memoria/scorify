@@ -22,3 +22,17 @@ export class DomainError extends Error {
     this.name = 'DomainError';
   }
 }
+
+/**
+ * A database whose schema version is above the last step this app knows: a newer version wrote it,
+ * so it is neither read nor written, and the start screen asks for an update (decision 0034).
+ */
+export class NewerDatabaseError extends Error {
+  constructor(
+    readonly foundVersion: number,
+    readonly knownVersion: number
+  ) {
+    super(`Database version ${foundVersion} is above the last known step ${knownVersion}`);
+    this.name = 'NewerDatabaseError';
+  }
+}
