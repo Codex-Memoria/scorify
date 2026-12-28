@@ -2,6 +2,7 @@ import type { Backup, BackupData, ImportMode, ParsedBackup } from '@/domain/back
 import { applyBackup, changedItems, createBackup, dataInconsistency } from '@/domain/backup/backup';
 import { withMissingTitles } from '@/services/titles/withMissingTitles';
 import type { ErrorsService } from '@/services/errors/createErrorsService';
+import type { UsageReporter } from '@/services/telemetry/createUsageReporter';
 import type { AppDatabase, BackupFiles, GameDrafts } from '@/services/ports';
 import type { AppStore } from '@/store/store';
 
@@ -24,6 +25,7 @@ export interface BackupServiceDeps {
   readonly store: AppStore;
   readonly drafts: GameDrafts;
   readonly errors: Pick<ErrorsService, 'record'>;
+  readonly usage: Pick<UsageReporter, 'report'>;
   readonly nowMs: () => number;
 }
 
@@ -31,7 +33,7 @@ export interface BackupServiceDeps {
 type KeptIds = Readonly<Record<'players' | 'templates' | 'games', ReadonlySet<string>>>;
 
 /** Builds the backup service; an import is written in one transaction before the store shows it. */
-export function createBackupService({ db, backupFiles, store, drafts, errors, nowMs }: BackupServiceDeps): BackupService {
+export function createBackupService({ db, backupFiles, store, drafts, errors, usage, nowMs }: BackupServiceDeps): BackupService {
   /** Turns the database from `current` into `next`, deleting what `keep` lacks and writing only what changed. */
   const writeChanges = (current: Readonly<BackupData>, next: Readonly<BackupData>, keep: KeptIds): Promise<void> =>
     db.runInTransaction(async (tx) => {
@@ -62,7 +64,12 @@ export function createBackupService({ db, backupFiles, store, drafts, errors, no
 
   return {
     create,
-    share: (dialogTitle) => backupFiles.share(create(), dialogTitle),
+    share: async (dialogTitle) => {
+      const result = await backupFiles.share(create(), dialogTitle);
+      usage.report({ name: 'backup_exported' });
+
+      return result;
+    },
     pick: async () => {
       const picked = await backupFiles.pick();
       // The user is told the file is damaged; the log keeps which record and field, for a bug report.
@@ -81,6 +88,8 @@ export function createBackupService({ db, backupFiles, store, drafts, errors, no
       store.getState().hydrate(next);
       // After the commit and the store, so a draft that fails to clear leaves neither stale.
       for (const g of current.games) if (!keep.games.has(g.id)) drafts.clear(g.id);
+      usage.report({ name: 'backup_restored', mode });
+
       return next.games.length;
     },
   };

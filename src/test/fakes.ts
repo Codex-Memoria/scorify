@@ -1,6 +1,17 @@
 import type { LogEntry } from '@/lib/errorLogFormat';
+import { describeError } from '@/lib/errorLogFormat';
 import type { Backup, ParsedBackup } from '@/domain/backup/backup';
-import type { AppLifecycle, BackupFiles, ErrorLog, ExternalLinks, Haptics, ImageSharing, KeyValueStorage, ScreenWake } from '@/services/ports';
+import type {
+  AppLifecycle,
+  BackupFiles,
+  ErrorLog,
+  ExternalLinks,
+  Haptics,
+  ImageSharing,
+  KeyValueStorage,
+  ScreenWake,
+  TelemetryTransport,
+} from '@/services/ports';
 
 /** An error log in memory: its entries, the screen they name, and the titles it was shared under. */
 export interface MemoryErrorLog extends ErrorLog {
@@ -14,18 +25,24 @@ export function createMemoryErrorLog(): MemoryErrorLog {
   const shared: string[] = [];
   let screen: string | undefined;
   let hasRecorded = false;
+  const listeners: ((entry: LogEntry) => void)[] = [];
   return {
     entries,
     shared,
     record: (kind, error) => {
       hasRecorded = true;
-      entries.push({ kind, error, ...(screen === undefined ? {} : { screen }) });
+      const shown = screen === undefined ? {} : { screen };
+      entries.push({ kind, error, ...shown });
+      listeners.forEach((listener) => listener({ at: '2026-09-21T10:00:00.000Z', kind, ...shown, ...describeError(error) }));
     },
     setScreen: (route) => {
       screen = route;
     },
     count: () => entries.length,
     hasRecorded: () => hasRecorded,
+    onRecorded: (listener) => {
+      listeners.push(listener);
+    },
     clear: () => {
       entries.length = 0;
     },
@@ -150,6 +167,26 @@ export function createMemoryBackupFiles(): MemoryBackupFiles {
     pick: async () => files.next,
   };
   return files;
+}
+
+/** A telemetry server in memory: what it was sent, and whether it takes it. */
+export interface MemoryTelemetry extends TelemetryTransport {
+  readonly posts: { readonly url: string; readonly body: Readonly<Record<string, unknown>> }[];
+  readonly state: { takes: boolean };
+}
+
+/** A telemetry server that takes everything until a test says otherwise. */
+export function createMemoryTelemetry(): MemoryTelemetry {
+  const posts: MemoryTelemetry['posts'] = [];
+  const state = { takes: true };
+  return {
+    posts,
+    state,
+    post: async (url, body) => {
+      posts.push({ url, body: JSON.parse(body) as Record<string, unknown> });
+      return state.takes ? 'taken' : 'notTaken';
+    },
+  };
 }
 
 /** Settings storage in memory, its values open to tests. */

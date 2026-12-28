@@ -50,6 +50,15 @@ describe('erasing all data', () => {
     expect(app.errorLog.count()).toBe(0);
   });
 
+  it('forgets the errors kept to be sent', async () => {
+    const app = await startedApp();
+    app.storage.set('keptErrors', '["{}"]');
+
+    await app.services.erasure.eraseAll();
+
+    expect(app.storage.get('keptErrors')).toBeNull();
+  });
+
   it('shows the store erased and rethrows when the error log cannot be cleared', async () => {
     const app = await startedApp();
     const cause = new Error('read-only file system');

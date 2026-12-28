@@ -24,6 +24,11 @@ export function useUnreadableRecords(): number {
   return useAppState((s) => s.unreadableRecords);
 }
 
+/** Whether the home says that the answer about what the app may send was noted. */
+export function useIsConsentNoted(): boolean {
+  return useAppState((s) => s.isConsentNoted);
+}
+
 /** The registered players, in name order. */
 export function usePlayers(): readonly Player[] {
   return useAppState((s) => s.players);

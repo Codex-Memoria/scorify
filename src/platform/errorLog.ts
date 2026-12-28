@@ -47,6 +47,7 @@ export function createErrorLog(): PhoneErrorLog {
   let storedLines = 0;
   /** Set when the file may differ from the entries (damaged lines, no final line break, a failed write): the next write replaces it whole. */
   let mustRewrite = false;
+  const listeners: ((entry: LogEntry) => void)[] = [];
 
   const entryOf = (kind: LogEntry['kind'], detail: ErrorDescription): LogEntry => ({
     at: new Date().toISOString(),
@@ -102,6 +103,7 @@ export function createErrorLog(): PhoneErrorLog {
     const entry = entryOf(kind, detail);
     entries = appendEntry(load(), entry);
     save(entry, entries);
+    listeners.forEach((listener) => listener(entry));
   }
 
   const record = (kind: LogEntry['kind'], value: unknown): void => log(kind, describeError(value));
@@ -113,6 +115,9 @@ export function createErrorLog(): PhoneErrorLog {
     },
     count: () => load().length,
     hasRecorded: () => hasRecorded,
+    onRecorded(listener) {
+      listeners.push(listener);
+    },
     clear() {
       try {
         const file = logFile();

@@ -22,12 +22,24 @@ export const KEEP_SCREEN_ON: Preference<'on' | 'off'> = { key: 'keepScreenOn', v
 /** Whether the phone vibrates on a choice or a saved round (on by default). */
 export const HAPTICS: Preference<'on' | 'off'> = { key: 'haptics', values: ['on', 'off'], fallback: 'on' };
 
+/** Whether the user was asked what the app may send: `pending` until the answer, whichever it is (decision 0048). */
+export const CONSENT_QUESTION: Preference<'pending' | 'done'> = { key: 'consentQuestion', values: ['pending', 'done'], fallback: 'pending' };
+
+/** Whether the app may send its technical errors (never without the user's yes). */
+export const SEND_ERRORS: Preference<'on' | 'off'> = { key: 'sendErrors', values: ['on', 'off'], fallback: 'off' };
+
+/** Whether the app may send usage statistics (never without the user's yes). */
+export const SEND_USAGE: Preference<'on' | 'off'> = { key: 'sendUsage', values: ['on', 'off'], fallback: 'off' };
+
 /** Every preference by its key; the keys of this table are the PreferenceKey union. */
 const PREFERENCES = {
   roundHighlights: ROUND_HIGHLIGHTS,
   scoringHelp: SCORING_HELP,
   keepScreenOn: KEEP_SCREEN_ON,
   haptics: HAPTICS,
+  consentQuestion: CONSENT_QUESTION,
+  sendErrors: SEND_ERRORS,
+  sendUsage: SEND_USAGE,
 } as const satisfies Readonly<Record<string, Preference<string>>>;
 
 /** Every preference's key, which the app loads from storage at launch. */

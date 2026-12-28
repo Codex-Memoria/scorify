@@ -15,6 +15,9 @@ export interface AppSlice {
   /** Records the start left out of the load that the user has not seen; 0 once shown. */
   readonly unreadableRecords: number;
   setUnreadableRecords(count: number): void;
+  /** Whether the home says that the answer about what the app may send was noted. */
+  readonly isConsentNoted: boolean;
+  setConsentNoted(isNoted: boolean): void;
   /** Replaces players, templates and games in one update, in the slices' order, drops the round to put back, and marks the app ready (decision 0009). */
   hydrate(data: Readonly<BackupData>): void;
 }
@@ -27,6 +30,8 @@ export const createAppSlice: StateCreator<AppSlice & DataSlices, [], [], AppSlic
   preferences: {},
   unreadableRecords: 0,
   setUnreadableRecords: (unreadableRecords) => set({ unreadableRecords }),
+  isConsentNoted: false,
+  setConsentNoted: (isConsentNoted) => set({ isConsentNoted }),
   setPreference: (key, value) => set((s) => ({ preferences: { ...s.preferences, [key]: value } })),
   hydrate: ({ players, templates, games }) =>
     set({

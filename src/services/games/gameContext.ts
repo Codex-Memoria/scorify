@@ -18,7 +18,7 @@ export interface GameContext extends GamesServiceDeps {
 
 /** The games service's context over `deps`: each change is saved before the store shows it. */
 export function createGameContext(deps: GamesServiceDeps): GameContext {
-  const { db, store } = deps;
+  const { db, store, usage } = deps;
   const findGame = (id: GameId): Game | undefined => store.getState().games.find((g) => g.id === id);
   return {
     ...deps,
@@ -28,10 +28,13 @@ export function createGameContext(deps: GamesServiceDeps): GameContext {
       return game;
     },
     putGame: async (next, removal) => {
-      const game: Game = isFinished(next) ? { ...next, titles: titlesOnSave(next, findGame(next.id), store.getState().games) } : next;
+      const before = findGame(next.id);
+      const game: Game = isFinished(next) ? { ...next, titles: titlesOnSave(next, before, store.getState().games) } : next;
       await db.saveGame(game);
       if (removal) store.getState().putGameWithRemovedRound(game, removal.removedRound);
       else store.getState().putGame(game);
+      usage.reportGame(game, before);
+
       return game;
     },
   };
