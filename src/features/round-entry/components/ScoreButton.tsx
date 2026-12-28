@@ -17,14 +17,14 @@ export interface ScoreButtonProps {
   readonly color: number;
   /** `outline` is the same button on the card's surface, for what scores less often than a goal; `solid` by default. */
   readonly tone?: 'solid' | 'outline';
-  /** How tall the button is: `goal` for what scores most, `side` for what scores less often. */
+  /** How tall the button is: `goal` for what scores most, `side` for what scores less often, `lane` in a counter's row. */
   readonly height: keyof typeof MIN_HEIGHT_PT;
   readonly disabled: boolean;
   readonly onPress: () => void;
 }
 
 /** All at least the touch target, so a point is scored without looking. */
-const MIN_HEIGHT_PT = { goal: 56, side: 52 } as const;
+const MIN_HEIGHT_PT = { goal: 56, side: 52, lane: 48 } as const;
 
 /** The big button that scores a point or a goal for a side, in the side's colour so it is hit from afar. */
 export function ScoreButton({
@@ -61,7 +61,7 @@ export function ScoreButton({
       })}
     >
       <Row align="center" gap="sm">
-        <Title size="titleLarge" color={ink}>
+        <Title size={height === 'lane' ? 'titleMedium' : 'titleLarge'} color={ink}>
           {label}
         </Title>
         {detail ? (
