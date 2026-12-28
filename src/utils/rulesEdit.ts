@@ -39,34 +39,33 @@ export interface RulesEdit {
   readonly setDartsVisits: (visits: number | undefined) => void;
 }
 
-/** What the rules card shows and does for `rules`, adjusted from `defaults`; each change goes to `onChange`. */
-export function rulesEditOf(rules: Readonly<Rules>, defaults: Readonly<Rules>, fromTemplate: boolean, onChange: (rules: Rules) => void): RulesEdit {
-  const setTarget = (target: number | undefined) => onChange(withTarget(rules, target));
-  const setRoundLimit = (limit: number | undefined) => onChange(withRoundLimit(rules, limit));
+/** A change of the rules, applied to them as they stand: two quick presses each build on the one before, drawn or not. */
+export type ApplyRulesChange = (change: (rules: Rules) => Rules) => void;
+
+/** What the rules card shows and does for `rules`, adjusted from `defaults`; each change goes to `apply`. */
+export function rulesEditOf(rules: Readonly<Rules>, defaults: Readonly<Rules>, fromTemplate: boolean, apply: ApplyRulesChange): RulesEdit {
   return {
     rules,
     fromTemplate,
     savedTarget: defaults.targetScore,
     change: rulesChange(rules, defaults),
     counting: countingOf(rules),
-    setCounting: (counting) => onChange(withCounting(rules, counting)),
-    setPressWorth: (step) => onChange(withPressWorth(rules, step)),
-    setTarget,
-    addTarget: () => setTarget(firstTarget(rules)),
+    setCounting: (counting) => apply((latest) => withCounting(latest, counting)),
+    setPressWorth: (step) => apply((latest) => withPressWorth(latest, step)),
+    setTarget: (target) => apply((latest) => withTarget(latest, target)),
+    addTarget: () => apply((latest) => withTarget(latest, firstTarget(latest))),
     // A step needs a target or a limit to start from; adding one is its own control.
-    stepTarget: (direction) => {
-      if (rules.targetScore !== undefined) setTarget(nextTarget(rules, rules.targetScore, direction));
-    },
-    setTargetEnd: (targetEnd) => onChange(withTargetEnd(rules, targetEnd)),
-    setFloorAtZero: (floored) => onChange(withFloorAtZero(rules, floored)),
-    setRoundLimit,
-    addRoundLimit: () => setRoundLimit(DEFAULT_ROUND_LIMIT),
-    stepRoundLimit: (direction) => {
-      if (rules.maxRounds !== undefined) setRoundLimit(stepRoundLimit(rules.maxRounds, direction));
-    },
-    setWinCondition: (winCondition) => onChange({ ...rules, winCondition }),
-    setDarts: (change) => onChange({ ...rules, darts: { ...rules.darts, ...change } }),
-    setBabyfoot: (change) => onChange({ ...rules, babyfoot: { ...rules.babyfoot, ...change } }),
-    setDartsVisits: (visits) => onChange(withVisitLimit(rules, visits)),
+    stepTarget: (direction) =>
+      apply((latest) => (latest.targetScore === undefined ? latest : withTarget(latest, nextTarget(latest, latest.targetScore, direction)))),
+    setTargetEnd: (targetEnd) => apply((latest) => withTargetEnd(latest, targetEnd)),
+    setFloorAtZero: (floored) => apply((latest) => withFloorAtZero(latest, floored)),
+    setRoundLimit: (limit) => apply((latest) => withRoundLimit(latest, limit)),
+    addRoundLimit: () => apply((latest) => withRoundLimit(latest, DEFAULT_ROUND_LIMIT)),
+    stepRoundLimit: (direction) =>
+      apply((latest) => (latest.maxRounds === undefined ? latest : withRoundLimit(latest, stepRoundLimit(latest.maxRounds, direction)))),
+    setWinCondition: (winCondition) => apply((latest) => ({ ...latest, winCondition })),
+    setDarts: (change) => apply((latest) => ({ ...latest, darts: { ...latest.darts, ...change } })),
+    setBabyfoot: (change) => apply((latest) => ({ ...latest, babyfoot: { ...latest.babyfoot, ...change } })),
+    setDartsVisits: (visits) => apply((latest) => withVisitLimit(latest, visits)),
   };
 }

@@ -241,6 +241,9 @@ Un écran se compose de trois sortes de fichiers, rangés dans le dossier de sa 
 Ce que plusieurs fonctionnalités partagent va dans `components/`, `hooks/` et `utils/`, à la racine de `src/`. `useAction` lance une
 action une seule fois à la fois : deux appuis ne créent pas deux parties, et un échec s'affiche.
 
+Un réglage décrit son changement, il ne calcule pas le résultat depuis ce qui est affiché. Le changement s'applique à la dernière
+valeur (`useLatestState`, ou le réducteur de l'écran) : deux appuis plus rapides que l'affichage comptent bien pour deux.
+
 Les tests d'écran partent de `renderApp`, sur le vrai store et les vrais services de `testApp()`. La navigation est remplacée par
 `test/router.ts`, qui note où l'écran est allé.
 

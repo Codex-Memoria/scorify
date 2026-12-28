@@ -106,7 +106,7 @@ export function useTemplateEditorScreen(): TemplateEditorScreenState {
     counting: countingOf(draft),
     canChooseCounting: canChooseCounting(draft),
     setCounting: (counting) => set(withDraftCounting(latest(), counting)),
-    pointRace: pointRaceOf(draft, latest, update),
+    pointRace: rulesEditOf(draft, draft, true, update),
     switchTarget: (on) => update((d) => targetSwitched(d, on)),
     switchRoundLimit: (on) => update(roundLimitSwitched(on)),
     ...useSteppers(latest, update),
@@ -121,18 +121,6 @@ function useRefusalTexts(refused: DomainErrorKey | undefined): Pick<TemplateEdit
   const tr = useT();
 
   return { saveError: refused && tr.errors[refused], isLineNameRefused: refused === 'sheetLineNameRequired' };
-}
-
-/** The point race as drawn, its changes starting from the draft as it stands: two quick presses move the target two steps. */
-function pointRaceOf(drawn: TemplateDraft, latest: () => TemplateDraft, update: UpdateDraft): PointRaceEdit {
-  const edit = (): PointRaceEdit => rulesEditOf(latest(), latest(), true, update);
-
-  return {
-    rules: drawn,
-    setPressWorth: (step) => edit().setPressWorth(step),
-    stepTarget: (direction) => edit().stepTarget(direction),
-    addTarget: () => edit().addTarget(),
-  };
 }
 
 /**
