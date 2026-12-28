@@ -1,0 +1,10 @@
+# Adds a guest named ${NAME} on the new game screen.
+appId: fr.codexmemoria.scorify
+---
+- tapOn: 'Add'
+- tapOn: 'Guest'
+- tapOn: 'First name'
+- inputText: ${NAME}
+- tapOn:
+    text: 'Add'
+    index: 1
