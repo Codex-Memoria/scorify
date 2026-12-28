@@ -160,6 +160,8 @@ const fr = {
     name: 'Nom de joueur',
     avatar: 'Avatar',
     avatarNote: 'Sa couleur dans les parties est celle de son avatar.',
+    color: 'Couleur',
+    colorA11y: (place: number, count: number) => `Couleur ${place} sur ${count}`,
     addButton: 'Ajouter le joueur',
     deleteButton: 'Supprimer ce joueur',
   },
