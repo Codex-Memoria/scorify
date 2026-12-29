@@ -27,7 +27,7 @@ describe('the telemetry transport', () => {
         method: 'POST',
         body: '{"a":1}',
         credentials: 'omit',
-        headers: { 'Content-Type': 'application/json', 'X-Scorify-Client': 'app', 'User-Agent': 'Scorify/1.2.0' },
+        headers: { 'Content-Type': 'application/json', 'X-Telemetry-Client': 'scorify', 'User-Agent': 'Scorify/1.2.0' },
       })
     );
   });
