@@ -5,6 +5,7 @@ import type { Bands } from './band';
 import { bandOf } from './band';
 import type { EndUsage, GameUsage, RoundsBand } from './gameUsage';
 import { rybbitBodyOf } from './rybbitBody';
+import type { RybbitSiteId } from './rybbitSite';
 
 /** How long the user has had Scorify, in days, as a band wide enough to describe many people. */
 export type Seniority = '0' | '1-6' | '7-29' | '30-89' | '90-364' | '365+';
@@ -31,6 +32,12 @@ export type UsageEvent =
   | { readonly name: 'backup_exported' }
   | { readonly name: 'backup_restored'; readonly mode: ImportMode };
 
+/** What an event is sent under: the site of the build's environment, and the id of the launch. */
+export interface UsageOrigin {
+  readonly siteId: RybbitSiteId;
+  readonly launchId: string;
+}
+
 const DAY_MS = 86_400_000;
 
 const DAYS: Bands<Seniority> = {
@@ -45,8 +52,8 @@ const DAYS: Bands<Seniority> = {
 };
 
 /** The body that tells Rybbit of `event`, linked to the others of the launch. */
-export function usagePayloadOf({ name, ...properties }: UsageEvent, launchId: string): string {
-  return rybbitBodyOf({ type: 'custom_event', name, senderId: launchId, properties });
+export function usagePayloadOf({ name, ...properties }: UsageEvent, { siteId, launchId }: UsageOrigin): string {
+  return rybbitBodyOf({ type: 'custom_event', siteId, name, senderId: launchId, properties });
 }
 
 /** How long the user has had Scorify: since their oldest player or game, or since today without any. */

@@ -1,6 +1,7 @@
 import { Platform } from 'react-native';
 import { REVIEW_PAGES } from '@/domain/feedback/reviewPages';
 import { SUPPORT_EMAIL } from '@/domain/feedback/supportEmail';
+import { rybbitSiteOf } from '@/domain/telemetry/rybbitSite';
 import { TELEMETRY_URL } from '@/domain/telemetry/telemetryUrl';
 import { createBackupFiles } from '@/platform/backupFile';
 import { createDatabase } from '@/platform/database';
@@ -10,7 +11,7 @@ import { externalLinks } from '@/platform/externalLinks';
 import { createHaptics } from '@/platform/haptics';
 import { createFeedbackChannels } from '@/platform/feedback';
 import { createKvStorage } from '@/platform/kvStorage';
-import { installedBuild } from '@/platform/buildInfo';
+import { installedBuild, updateChannel } from '@/platform/buildInfo';
 import { createTelemetryTransport } from '@/platform/telemetryTransport';
 import { createScreenWake } from '@/platform/screenWake';
 import { createResultSharing } from '@/platform/shareResult';
@@ -63,7 +64,7 @@ export const services: Services = createServices({
     supportEmail: SUPPORT_EMAIL,
     reviewPage: Platform.select({ ...REVIEW_PAGES, default: null }),
   },
-  telemetrySetup: { url: TELEMETRY_URL, build: installedBuild() },
+  telemetrySetup: { url: TELEMETRY_URL, siteId: rybbitSiteOf(updateChannel()), build: installedBuild() },
   transport: createTelemetryTransport({ version: displayVersion() }),
   storage,
   version: displayVersion(),

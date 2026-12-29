@@ -54,6 +54,20 @@ describe('the telemetry service', () => {
     expect(app.store.getState().isConsentNoted).toBe(false);
   });
 
+  it('sends the errors, the usage and the messages to the site of its environment', async () => {
+    Object.assign(app.telemetrySetup, { url: 'https://telemetry.test', siteId: '2' });
+    app.services.telemetry.answer(true);
+
+    app.errorLog.record('error', new Error('boom'));
+    await app.services.feedback.sendMessage({ kind: 'idea', text: 'A night mode', theme: 'classic', locale: 'en' });
+
+    expect(app.transport.posts.map(({ url, body }) => [url, body.site_id])).toEqual([
+      ['https://telemetry.test/usage', '2'],
+      ['https://telemetry.test/errors', '2'],
+      ['https://telemetry.test/messages', '2'],
+    ]);
+  });
+
   it('lets out no name and no score, whatever happens in a game', async () => {
     app.telemetrySetup.url = 'https://telemetry.test';
     await app.services.app.start();
