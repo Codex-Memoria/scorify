@@ -151,7 +151,8 @@ function Page({ width, scrollRef, children }: Readonly<PageProps>): React.JSX.El
   const ownRef = useRef<ScrollViewInstance>(null);
   const list = scrollRef ?? ownRef;
   return (
-    <ScrollIntoViewProvider scrollIntoView={(view) => scrollIntoView(list.current, view)}>
+    // The end screen's footer clears the navigation bar: nothing covers the page.
+    <ScrollIntoViewProvider scrollIntoView={(view) => scrollIntoView(list.current, view, 0)}>
       <ScrollView ref={list} nestedScrollEnabled style={{ width }} contentContainerStyle={{ padding: th.space.xl, gap: th.space.xl }}>
         {children}
       </ScrollView>
