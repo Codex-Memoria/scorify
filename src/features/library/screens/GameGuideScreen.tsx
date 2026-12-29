@@ -11,7 +11,7 @@ import { useT } from '@/i18n';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Chip } from '@/ui/display/Chip';
 import type { NoticeContent } from '@/ui/feedback/NoticeBanner';
-import { NoticeBanner } from '@/ui/feedback/NoticeBanner';
+import { NoticeInSight } from '@/ui/feedback/NoticeInSight';
 import { Card } from '@/ui/layout/Card';
 import { Column } from '@/ui/layout/Column';
 import { Row } from '@/ui/layout/Row';
@@ -168,7 +168,7 @@ function UnconfirmedNote({ onSendFeedback, feedbackNotice }: Readonly<Unconfirme
         </Body>
         {onSendFeedback ? <GuideLink icon={Mail} label={tr.guide.sendFeedback} onPress={onSendFeedback} /> : null}
       </Card>
-      {feedbackNotice ? <NoticeBanner {...feedbackNotice} /> : null}
+      {feedbackNotice ? <NoticeInSight {...feedbackNotice} /> : null}
     </Column>
   );
 }
