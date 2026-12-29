@@ -7,7 +7,7 @@ const MESSAGE: TeamMessage = { kind: 'idea', text: 'Un mode nuit', theme: 'class
 
 /** The body that sends `message`, its properties read back from their JSON text. */
 function readBody(message: TeamMessage) {
-  const { properties, ...event } = JSON.parse(teamMessageBodyOf(message, BUILD, 'message-1')) as { properties: string };
+  const { properties, ...event } = JSON.parse(teamMessageBodyOf(message, { siteId: '2', build: BUILD }, 'message-1')) as { properties: string };
 
   return { event, text: properties, properties: JSON.parse(properties) as unknown };
 }
@@ -16,7 +16,7 @@ describe('the body of a message to the team', () => {
   it('holds an idea alone, under an id of its own', () => {
     const { event, properties } = readBody(MESSAGE);
 
-    expect(event).toEqual({ type: 'custom_event', site_id: '1', event_name: 'message', anonymous_id: 'message-1' });
+    expect(event).toEqual({ type: 'custom_event', site_id: '2', event_name: 'message', anonymous_id: 'message-1' });
     expect(properties).toEqual({ kind: 'idea', message: 'Un mode nuit' });
   });
 

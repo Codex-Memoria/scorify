@@ -1,4 +1,4 @@
-import type { InstalledBuild } from '@/domain/telemetry/errorReport';
+import type { ReportOrigin } from '@/domain/telemetry/errorReport';
 import { rybbitBodyOf } from '@/domain/telemetry/rybbitBody';
 import type { FeedbackKind } from './feedbackMail';
 import { carriesBuild } from './feedbackMail';
@@ -23,8 +23,8 @@ const HALF_CHARACTER = /[\uD800-\uDFFF]/gu;
  * The body that sends `message` under `messageId`, which nothing else carries: it is linked neither to the usage nor to another
  * message, and can be erased alone. A report on a bug or a game carries the build, as its mail does.
  */
-export function teamMessageBodyOf({ kind, text, game, theme, locale }: TeamMessage, build: InstalledBuild, messageId: string): string {
+export function teamMessageBodyOf({ kind, text, game, theme, locale }: TeamMessage, { siteId, build }: ReportOrigin, messageId: string): string {
   const properties = { kind, message: text.replace(HALF_CHARACTER, '').trim(), game, ...(carriesBuild(kind) && { ...build, theme, locale }) };
 
-  return rybbitBodyOf({ type: 'custom_event', name: 'message', senderId: messageId, properties });
+  return rybbitBodyOf({ type: 'custom_event', siteId, name: 'message', senderId: messageId, properties });
 }

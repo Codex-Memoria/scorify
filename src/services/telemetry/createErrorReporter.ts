@@ -68,11 +68,11 @@ export function createErrorReporter({ telemetrySetup, errorLog, errors, storage,
   };
 
   const reportEntry = (entry: LogEntry): void => {
-    const { url, build } = telemetrySetup;
+    const { url } = telemetrySetup;
     const signature = `${entry.message}\n${entry.stack ?? ''}`;
     if (url === null || isStoring || sent >= MAX_SENT || seen.has(signature) || !isAllowed()) return;
     seen.add(signature);
-    const report = errorReportOf(entry, build, newId());
+    const report = errorReportOf(entry, telemetrySetup, newId());
     // Before it is sent: a fatal error stops the app before the server answers.
     keep([...kept, report].slice(-MAX_KEPT));
     void send(url, report);

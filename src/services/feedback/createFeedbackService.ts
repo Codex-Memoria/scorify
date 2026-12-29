@@ -84,10 +84,10 @@ export function createFeedbackService({
     },
     takesMessages: () => telemetrySetup.url !== null,
     sendMessage: async (message) => {
-      const { url, build } = telemetrySetup;
+      const { url } = telemetrySetup;
       if (url === null) return 'notTaken';
 
-      return transport.post(`${url}/messages`, teamMessageBodyOf(message, build, newId()));
+      return transport.post(`${url}/messages`, teamMessageBodyOf(message, telemetrySetup, newId()));
     },
     send: async (mail) => {
       const address = feedbackSetup.supportEmail;
