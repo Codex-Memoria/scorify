@@ -28,11 +28,11 @@ describe('NoticeBanner', () => {
   });
 
   it('sets its title apart, and says the title then the message as one text', async () => {
-    await renderApp(<NoticeBanner kind="info" title="Aucune app mail" message="Écrivez-nous à team@scorify.test." />);
+    await renderApp(<NoticeBanner kind="info" title="Aucune app mail" message="Écris-nous à team@scorify.test." />);
 
-    const notice = screen.getByLabelText('Aucune app mail. Écrivez-nous à team@scorify.test.');
+    const notice = screen.getByLabelText('Aucune app mail. Écris-nous à team@scorify.test.');
     expect(within(notice).getByText('Aucune app mail')).toHaveStyle({ fontFamily: classic.fonts.bodyBold });
-    expect(within(notice).getByText(/Écrivez-nous/)).toBeOnTheScreen();
+    expect(within(notice).getByText(/Écris-nous/)).toBeOnTheScreen();
   });
 
   it('offers its action as a button, which runs it', async () => {

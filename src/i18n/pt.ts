@@ -23,7 +23,7 @@ const pt: Dict = {
     back: 'Voltar',
     cancel: 'Cancelar',
     close: 'Fechar',
-    tapToClose: 'Toque para fechar',
+    tapToClose: 'Toca para fechar',
     ok: 'Feito',
     next: 'Próximo',
     save: 'Guardar',
@@ -1182,7 +1182,7 @@ const pt: Dict = {
     retry: 'Tentar de novo',
     unreadableTitle: 'Dados ignorados',
     unreadable: (count: number) =>
-      `${n(count, 'registo ilegível foi ignorado', 'registos ilegíveis foram ignorados')}. Partilhe o registo de erros nas definições para o comunicar.`,
+      `${n(count, 'registo ilegível foi ignorado', 'registos ilegíveis foram ignorados')}. Partilha o registo de erros nas definições para o comunicar.`,
   },
   howItWorks: {
     title: 'Como funciona',
