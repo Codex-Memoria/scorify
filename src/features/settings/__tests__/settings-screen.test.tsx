@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import { screen, userEvent, waitFor, within } from '@testing-library/react-native';
 import SettingsScreen from '@/features/settings/screens/SettingsScreen';
 import { createBackup } from '@/domain/backup/backup';
+import en from '@/i18n/en';
 import fr from '@/i18n/fr';
 import { heardAnnouncements, openDialogs } from '@/test/a11y';
 import { renderApp } from '@/test/render';
@@ -51,12 +52,27 @@ describe('settings', () => {
     expect(openDialogs(screen)).toEqual([]);
   });
 
-  it('switches the language to the one picked', async () => {
+  it('shows only that the app follows the language of the phone, until another is chosen', async () => {
     await renderApp(<SettingsScreen />);
 
-    await userEvent.press(screen.getByRole('radio', { name: 'Deutsch' }));
+    expect(screen.getByRole('button', { name: `${fr.settings.language}. ${fr.settings.languageSystem}` })).toBeOnTheScreen();
+    expect(screen.queryByText('Deutsch')).not.toBeOnTheScreen();
+  });
 
-    expect(screen.getByRole('radio', { name: 'Deutsch', checked: true })).toBeOnTheScreen();
+  it('shows only the language chosen, by its own name', async () => {
+    testApp().storage.set('locale', 'en');
+    await renderApp(<SettingsScreen />);
+
+    expect(screen.getByRole('button', { name: `${en.settings.language}. English` })).toBeOnTheScreen();
+    expect(screen.queryByText('Deutsch')).not.toBeOnTheScreen();
+  });
+
+  it('opens the languages from the language row', async () => {
+    await renderApp(<SettingsScreen />);
+
+    await userEvent.press(screen.getByRole('button', { name: new RegExp(`^${fr.settings.language}`) }));
+
+    expect(router.push).toHaveBeenCalledWith('/language');
   });
 
   it('opens the themes from the theme row', async () => {

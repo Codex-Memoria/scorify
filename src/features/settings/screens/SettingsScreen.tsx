@@ -5,7 +5,6 @@ import { Screen } from '@/ui/layout/Screen';
 import { Body } from '@/ui/typography/Body';
 import { AboutCard } from '@/features/settings/components/AboutCard';
 import { ActionRows } from '@/features/settings/components/ActionRows';
-import { LanguagePicker } from '@/features/settings/components/LanguagePicker';
 import { LinkCard } from '@/features/settings/components/LinkCard';
 import { PageHero } from '@/features/settings/components/PageHero';
 import { SettingsSection } from '@/features/settings/components/SettingsSection';
@@ -26,7 +25,11 @@ export default function SettingsScreen(): React.JSX.Element {
       <AppearanceSection settings={settings} />
 
       <SettingsSection title={tr.settings.language}>
-        <LanguagePicker label={tr.settings.language} options={settings.languages} selected={settings.language} onSelect={settings.setLanguage} />
+        <LinkCard
+          title={settings.languageName}
+          accessibilityLabel={`${tr.settings.language}. ${settings.languageName}`}
+          onPress={settings.openLanguages}
+        />
       </SettingsSection>
 
       <SettingsSection title={tr.settings.data} note={tr.settings.dataText}>
