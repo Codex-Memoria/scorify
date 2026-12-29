@@ -1,16 +1,13 @@
 import { useState } from 'react';
 import { useRouter } from 'expo-router';
 import { BookOpen, Scale, ShieldCheck } from 'lucide-react-native';
-import type { LocaleSetting } from '@/i18n';
 import { LANGUAGE_NAMES, useI18n } from '@/i18n';
-import { entriesOf } from '@/lib/records';
 import { useServices } from '@/hooks/useServices';
 import { HAPTICS, KEEP_SCREEN_ON, ROUND_HIGHLIGHTS } from '@/domain/preferences';
 import { usePreference } from '@/hooks/usePreference';
 import { useTheme } from '@/theme/ThemeProvider';
 import type { NoticeContent } from '@/ui/feedback/NoticeBanner';
 import type { SettingsAction } from '@/features/settings/components/ActionRows';
-import type { LanguageOption } from '@/features/settings/components/LanguagePicker';
 import { useGoBack } from '@/features/settings/hooks/useGoBack';
 import { useBackupActions } from '@/features/settings/hooks/useBackupActions';
 import { useEraseAction } from '@/features/settings/hooks/useEraseAction';
@@ -28,9 +25,8 @@ export interface SettingsOverview {
   readonly setKeepScreenOn: (on: boolean) => void;
   readonly highlightsOn: boolean;
   readonly setHighlightsOn: (on: boolean) => void;
-  readonly languages: readonly LanguageOption[];
-  readonly language: LocaleSetting;
-  readonly setLanguage: (value: LocaleSetting) => void;
+  /** The language chosen, by its own name, or that the app follows the phone's. */
+  readonly languageName: string;
   readonly dataActions: readonly SettingsAction[];
   /** What the last backup or erase action tells: its result, or why a file cannot be imported. */
   readonly dataNotice: NoticeContent | undefined;
@@ -44,6 +40,7 @@ export interface SettingsOverview {
   readonly aboutActions: readonly SettingsAction[];
   readonly version: string;
   readonly openThemes: () => void;
+  readonly openLanguages: () => void;
   readonly back: () => void;
 }
 
@@ -52,7 +49,7 @@ export function useSettingsScreen(): SettingsOverview {
   const th = useTheme();
   const router = useRouter();
   const back = useGoBack();
-  const { tr, setting, setSetting } = useI18n();
+  const { tr, setting } = useI18n();
   const { device } = useServices();
   const [highlights, setHighlights] = usePreference(ROUND_HIGHLIGHTS);
   const [keepScreenOn, setKeepScreenOn] = usePreference(KEEP_SCREEN_ON);
@@ -71,9 +68,7 @@ export function useSettingsScreen(): SettingsOverview {
     setKeepScreenOn: (on) => setKeepScreenOn(on ? 'on' : 'off'),
     highlightsOn: highlights === 'on',
     setHighlightsOn: (on) => setHighlights(on ? 'on' : 'off'),
-    languages: languageOptions(tr.settings.languageSystem),
-    language: setting,
-    setLanguage: setSetting,
+    languageName: setting === 'system' ? tr.settings.languageSystem : LANGUAGE_NAMES[setting],
     dataActions,
     dataNotice,
     logActions: useErrorLogActions(),
@@ -94,12 +89,7 @@ export function useSettingsScreen(): SettingsOverview {
     ],
     version: device.version,
     openThemes: () => router.push('/themes'),
+    openLanguages: () => router.push('/language'),
     back,
   };
-}
-
-/** The phone's language first, then every language by its own name. */
-function languageOptions(systemLabel: string): LanguageOption[] {
-  const named = entriesOf(LANGUAGE_NAMES).map(([value, label]) => ({ value, label }));
-  return [{ value: 'system', label: systemLabel }, ...named];
 }

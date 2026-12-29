@@ -12,13 +12,6 @@ beforeEach(() => {
 });
 
 describe('useSettingsScreen', () => {
-  it('lists the phone language first, then each language by its own name', async () => {
-    const { result } = await renderHook(() => useSettingsScreen(), { wrapper: TestProviders });
-
-    expect(result.current.languages[0]).toEqual({ value: 'system', label: 'Langue du téléphone' });
-    expect(result.current.languages).toContainEqual({ value: 'de', label: 'Deutsch' });
-  });
-
   it.each([
     ['round highlights', 'highlightsOn', 'setHighlightsOn', 'roundHighlights'],
     ['keep screen on', 'keepScreenOn', 'setKeepScreenOn', 'keepScreenOn'],

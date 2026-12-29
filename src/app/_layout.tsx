@@ -146,6 +146,7 @@ function RootStack(): React.JSX.Element {
           ))}
           <Stack.Screen name="game/[id]/round" options={roundEntryOptions(th, statusBarPt)} />
           <Stack.Screen name="settings" />
+          <Stack.Screen name="language" />
           <Stack.Screen name="how-it-works" />
           <Stack.Screen name="privacy" />
           <Stack.Screen name="licences" />
