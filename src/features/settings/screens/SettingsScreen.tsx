@@ -1,6 +1,5 @@
 import React from 'react';
 import { useT } from '@/i18n';
-import { NoticeBanner } from '@/ui/feedback/NoticeBanner';
 import { Screen } from '@/ui/layout/Screen';
 import { Body } from '@/ui/typography/Body';
 import { AboutCard } from '@/features/settings/components/AboutCard';
@@ -8,6 +7,7 @@ import { ActionRows } from '@/features/settings/components/ActionRows';
 import { LanguagePicker } from '@/features/settings/components/LanguagePicker';
 import { LinkCard } from '@/features/settings/components/LinkCard';
 import { PageHero } from '@/features/settings/components/PageHero';
+import { SettingsNotice } from '@/features/settings/components/SettingsNotice';
 import { SettingsSection } from '@/features/settings/components/SettingsSection';
 import { ToggleCard } from '@/features/settings/components/ToggleCard';
 import type { SettingsOverview } from '@/features/settings/hooks/useSettingsScreen';
@@ -31,7 +31,7 @@ export default function SettingsScreen(): React.JSX.Element {
 
       <SettingsSection title={tr.settings.data} note={tr.settings.dataText}>
         <ActionRows actions={settings.dataActions} />
-        {settings.dataNotice ? <NoticeBanner {...settings.dataNotice} /> : null}
+        {settings.dataNotice ? <SettingsNotice {...settings.dataNotice} /> : null}
       </SettingsSection>
 
       <SettingsSection title={tr.errorLog.section} note={tr.errorLog.note}>
@@ -48,7 +48,7 @@ export default function SettingsScreen(): React.JSX.Element {
 
       <SettingsSection title={tr.feedback.section}>
         <ActionRows actions={settings.helpActions} />
-        {settings.helpNotice ? <NoticeBanner {...settings.helpNotice} /> : null}
+        {settings.helpNotice ? <SettingsNotice {...settings.helpNotice} /> : null}
       </SettingsSection>
 
       <SettingsSection title={tr.settings.about}>

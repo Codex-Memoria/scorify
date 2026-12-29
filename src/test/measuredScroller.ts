@@ -1,6 +1,7 @@
 import { jest } from '@jest/globals';
 import type { RefObject } from 'react';
 import type { ScrollViewInstance } from 'react-native';
+import { ScrollView } from 'react-native';
 import { measurableAt } from './measuredViews';
 import { required } from './required';
 
@@ -28,4 +29,23 @@ export function measuredScroller(handle: RefObject<ScrollViewInstance | null>, {
   });
   const content = measurableAt({ x: 0, y: 40, width: 360, height: 1200 });
   return Object.assign(scroller, { getInnerViewRef: () => content });
+}
+
+/**
+ * Measures the scroll view of a screen that hands out no ref, before it renders, as `measuredScroller` does with one.
+ * @returns where the screen is sent; `stopMeasuringPage` takes the rects back after the test.
+ */
+export function measurePageAt({ viewport, block }: Readonly<Rects>): jest.Mocked<ScrollViewInstance['scrollTo']> {
+  const { measureInWindow, getInnerViewRef, scrollTo } = ScrollView.prototype;
+  jest.mocked<MeasureInWindow>(measureInWindow).mockImplementation(function (this: unknown, callback) {
+    callback(...(this instanceof ScrollView ? viewport : block));
+  });
+  jest.mocked<() => unknown>(getInnerViewRef).mockReturnValue(measurableAt({ x: 0, y: 40, width: 360, height: 1200 }));
+  return jest.mocked(scrollTo);
+}
+
+/** Takes back what `measurePageAt` gave the mocked views, which share their methods across tests. */
+export function stopMeasuringPage(): void {
+  const { measureInWindow, getInnerViewRef, scrollTo } = ScrollView.prototype;
+  for (const method of [measureInWindow, getInnerViewRef, scrollTo]) jest.mocked(method).mockReset();
 }
