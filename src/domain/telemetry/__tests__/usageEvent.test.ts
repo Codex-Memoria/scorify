@@ -7,9 +7,9 @@ const daysAgo = (days: number): number => NOW_MS - days * DAY_MS;
 
 describe('the payload of a usage event', () => {
   it('names the event and the launch, its properties as JSON text', () => {
-    expect(JSON.parse(usagePayloadOf({ name: 'result_shared', game: 'skyjo' }, 'launch-1'))).toEqual({
+    expect(JSON.parse(usagePayloadOf({ name: 'result_shared', game: 'skyjo' }, { siteId: '2', launchId: 'launch-1' }))).toEqual({
       type: 'custom_event',
-      site_id: '1',
+      site_id: '2',
       event_name: 'result_shared',
       anonymous_id: 'launch-1',
       properties: '{"game":"skyjo"}',

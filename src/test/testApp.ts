@@ -100,7 +100,7 @@ export function createTestApp({
     backupFiles: createMemoryBackupFiles(),
     feedback: createMemoryFeedback(),
     feedbackSetup: { supportEmail: null, reviewPage: null },
-    telemetrySetup: { url: null, build: { version: '1.0.0-test', update: 'embedded', system: 'android 36' } },
+    telemetrySetup: { url: null, siteId: '3', build: { version: '1.0.0-test', update: 'embedded', system: 'android 36' } },
     transport: createMemoryTelemetry(),
     storage: createMemoryStorage(),
   };

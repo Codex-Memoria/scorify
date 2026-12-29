@@ -8,7 +8,7 @@ const AT = '2026-09-21T10:00:00.000Z';
 
 /** The report of `entry`, its properties read back from their JSON text. */
 function readReport(entry: LogEntry) {
-  const { properties, ...event } = JSON.parse(errorReportOf(entry, BUILD, 'report-1')) as { properties: string };
+  const { properties, ...event } = JSON.parse(errorReportOf(entry, { siteId: '2', build: BUILD }, 'report-1')) as { properties: string };
 
   return { event, text: properties, properties: JSON.parse(properties) as Record<string, unknown> };
 }
@@ -19,7 +19,7 @@ describe('the report of an error', () => {
 
     const { event, properties } = readReport(entry);
 
-    expect(event).toEqual({ type: 'error', site_id: '1', event_name: 'TypeError', anonymous_id: 'report-1' });
+    expect(event).toEqual({ type: 'error', site_id: '2', event_name: 'TypeError', anonymous_id: 'report-1' });
     expect(properties).toEqual({ ...entry, ...BUILD });
   });
 
