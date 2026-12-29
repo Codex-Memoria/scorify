@@ -1,12 +1,16 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { screen, userEvent, waitFor, within } from '@testing-library/react-native';
+import { act, fireEvent, screen, userEvent, waitFor, within } from '@testing-library/react-native';
 import SettingsScreen from '@/features/settings/screens/SettingsScreen';
 import { createBackup } from '@/domain/backup/backup';
 import fr from '@/i18n/fr';
 import { heardAnnouncements, openDialogs } from '@/test/a11y';
+import type { HostElement } from '@/test/hostElements';
+import type { Rects } from '@/test/measuredScroller';
+import { measurePageAt, stopMeasuringPage } from '@/test/measuredScroller';
 import { renderApp } from '@/test/render';
 import { CHEVRON_ICON_ID } from '@/test/lucide.mock';
+import { required } from '@/test/required';
 import { resetRouter, router } from '@/test/router';
 import { resetApp, testApp } from '@/test/testApp';
 
@@ -160,6 +164,59 @@ describe('feedback', () => {
     expect(await screen.findByLabelText(label)).toHaveProp('accessibilityRole', 'text');
     expect(said).toContain(label);
     expect(openDialogs(screen)).toEqual([]);
+  });
+});
+
+describe('a notice laid out below the part of the settings that shows', () => {
+  /** The page from 100 to 500 pt with its content starting at 40, and a notice whose last 20 pt are under it. */
+  const NOTICE_UNDER_PAGE: Rects = { viewport: [0, 100, 360, 400], block: [0, 440, 360, 80] };
+
+  /** Lays out the block a notice sits in: a layout event does not bubble up from the notice. */
+  const layOut = (notice: HostElement): Promise<void> => {
+    let block: HostElement | null = notice;
+    while (block && !block.props.onLayout) block = block.parent;
+
+    return fireEvent(required(block, 'the notice follows its layout'), 'layout');
+  };
+
+  afterEach(stopMeasuringPage);
+
+  it('is brought into sight once an import is refused', async () => {
+    const scrollTo = measurePageAt(NOTICE_UNDER_PAGE);
+    testApp().backupFiles.next = { ok: false, error: 'invalid', cause: new Error('bad') };
+    await renderApp(<SettingsScreen />);
+    await userEvent.press(screen.getByRole('button', { name: /Importer une sauvegarde/ }));
+
+    await layOut(await screen.findByRole('alert', { name: fr.backup.errors.invalid }));
+
+    await waitFor(() => expect(scrollTo).toHaveBeenCalledWith({ y: 80, animated: false }));
+  });
+
+  it('is brought into sight once no mail app takes a message', async () => {
+    const scrollTo = measurePageAt(NOTICE_UNDER_PAGE);
+    testApp().feedbackSetup.supportEmail = 'team@scorify.test';
+    testApp().feedback.openMail = async () => 'noMailApp';
+    await renderApp(<SettingsScreen />);
+    await userEvent.press(screen.getByRole('button', { name: /Signaler un bug/ }));
+
+    await layOut(await screen.findByLabelText(new RegExp(`^${fr.feedback.noMailTitle}`)));
+
+    await waitFor(() => expect(scrollTo).toHaveBeenCalledWith({ y: 80, animated: false }));
+  });
+
+  it('leaves the user where they scrolled when the page lays out again', async () => {
+    const scrollTo = measurePageAt(NOTICE_UNDER_PAGE);
+    testApp().backupFiles.next = { ok: false, error: 'invalid', cause: new Error('bad') };
+    await renderApp(<SettingsScreen />);
+    await userEvent.press(screen.getByRole('button', { name: /Importer une sauvegarde/ }));
+    const notice = await screen.findByRole('alert', { name: fr.backup.errors.invalid });
+    await layOut(notice);
+    await waitFor(() => expect(scrollTo).toHaveBeenCalledTimes(1));
+
+    await layOut(notice);
+    await act(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
+
+    expect(scrollTo).toHaveBeenCalledTimes(1);
   });
 });
 

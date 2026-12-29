@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { View } from 'react-native';
 import type { YamsBox, YamsEntry } from '@/domain/game/types';
 import { boxValues } from '@/domain/rulesets/yams/yams';
@@ -8,7 +8,7 @@ import { Pressable } from '@/ui/buttons/Pressable';
 import { optionFrame } from '@/ui/forms/optionFrame';
 import { Column } from '@/ui/layout/Column';
 import { GridRows } from '@/ui/layout/GridRows';
-import { useScrollIntoView } from '@/ui/layout/ScrollIntoViewProvider';
+import { useBringIntoSight } from '@/ui/layout/useBringIntoSight';
 import { Body } from '@/ui/typography/Body';
 import { Score } from '@/ui/typography/Score';
 
@@ -39,23 +39,12 @@ const VALUES_PER_ROW = 6;
 export function YamsValues({ box, entry, onPoints, onToggleCross }: Readonly<YamsValuesProps>): React.JSX.Element {
   const th = useTheme();
   const tr = useT();
-  const scrollIntoView = useScrollIntoView();
-  const block = useRef<React.ComponentRef<typeof View>>(null);
+  const { viewRef, bringIntoSight } = useBringIntoSight();
   const name = tr.yams.boxes[box];
   const picked = entry?.box === box ? entry.points : null;
   const values = boxValues(box).filter((value) => value > 0);
   return (
-    <View
-      ref={block}
-      collapsable={false}
-      // A frame after the layout: Android clamps a scroll to the content's height, which grows only then.
-      onLayout={() =>
-        requestAnimationFrame(() => {
-          if (block.current) void scrollIntoView?.(block.current);
-        })
-      }
-      style={{ gap: th.space.sm, paddingBottom: th.space.sm }}
-    >
+    <View ref={viewRef} collapsable={false} onLayout={bringIntoSight} style={{ gap: th.space.sm, paddingBottom: th.space.sm }}>
       <Column accessibilityRole="radiogroup" accessibilityLabel={tr.yams.valuesLabel(name)} gap="xs">
         <GridRows items={values} perRow={Math.min(values.length, VALUES_PER_ROW)} gap="xs">
           {(value) => <ValueButton key={value} value={value} box={name} isPicked={picked === value} onPress={() => onPoints(value)} />}

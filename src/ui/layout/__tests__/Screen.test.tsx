@@ -8,6 +8,7 @@ import type { HostElement } from '@/test/hostElements';
 import { measuredScroller } from '@/test/measuredScroller';
 import { measurableAt } from '@/test/measuredViews';
 import { renderApp } from '@/test/render';
+import { withInsets } from '@/test/withInsets';
 import { classic } from '@/theme/themes';
 import { Screen } from '@/ui/layout/Screen';
 import { useScrollIntoView } from '@/ui/layout/ScrollIntoViewProvider';
@@ -111,6 +112,26 @@ describe('Screen', () => {
 
     await waitFor(() => expect(shown).toEqual([{ x: 20, y: 360, width: 100, height: 140 }]));
     expect(scroller.scrollTo).toHaveBeenCalledWith({ y: 80, animated: false });
+  });
+
+  it.each([
+    { page: 'a page without a footer', footer: undefined, y: 114 },
+    { page: 'a page whose footer clears the navigation bar itself', footer: <Text>Pied</Text>, y: 80 },
+  ])('stops a view brought into sight above the navigation bar in $page', async ({ footer, y }) => {
+    const scrollRef = React.createRef<ScrollViewInstance>();
+    const Phone = withInsets({ bottom: 34 });
+    await renderApp(
+      <Phone>
+        <Screen scroll scrollRef={scrollRef} footer={footer}>
+          <ScrollProbe at={{ x: 20, y: 380, width: 100, height: 140 }} onShown={() => undefined} />
+        </Screen>
+      </Phone>
+    );
+    const scroller = measuredScroller(scrollRef, { viewport: [0, 100, 360, 400], block: [0, 380, 360, 140] });
+
+    await userEvent.press(screen.getByRole('button', { name: 'Montrer' }));
+
+    await waitFor(() => expect(scroller.scrollTo).toHaveBeenCalledWith({ y, animated: false }));
   });
 
   it('offers no scrolling into sight to the content of a page that does not scroll', async () => {

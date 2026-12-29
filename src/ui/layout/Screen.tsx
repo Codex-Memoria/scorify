@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import type { ScrollViewInstance, ViewStyle } from 'react-native';
 import { KeyboardAvoidingView, ScrollView, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme/ThemeProvider';
 import type { Theme } from '@/theme/theme.types';
 import { FocusedFieldProvider } from './FocusedFieldProvider';
@@ -8,6 +9,7 @@ import { ScrollIntoViewProvider } from './ScrollIntoViewProvider';
 import { scrollIntoView } from './scrollIntoView';
 import type { SpacingProps } from './spacingStyle';
 import { spacingStyle } from './spacingStyle';
+import { useIsOnTabBar } from './TabBarProvider';
 import { useRevealFocusedField } from './useRevealFocusedField';
 import { useStatusBarHeight } from './useStatusBarHeight';
 import type { Tone } from './tone';
@@ -45,6 +47,8 @@ interface ScreenBodyProps {
   readonly scroll: boolean;
   readonly scrollRef: React.Ref<ScrollViewInstance> | undefined;
   readonly pinnedChild: number | undefined;
+  /** Whether a footer sits under the content, which then clears the system's navigation bar. */
+  readonly hasFooter: boolean;
   readonly style: ViewStyle;
   readonly children: React.ReactNode;
 }
@@ -68,7 +72,7 @@ export function Screen({
   return (
     <ScreenFrame background={backgroundOf(th, tone)} avoidKeyboard={avoidKeyboard}>
       {header}
-      <ScreenBody scroll={scroll} scrollRef={scrollRef} pinnedChild={pinnedChild} style={content}>
+      <ScreenBody scroll={scroll} scrollRef={scrollRef} pinnedChild={pinnedChild} hasFooter={Boolean(footer)} style={content}>
         {children}
       </ScreenBody>
       {footer}
@@ -111,10 +115,10 @@ function ScreenFrame({ background, avoidKeyboard, children }: Readonly<ScreenFra
   );
 }
 
-function ScreenBody({ scroll, scrollRef, pinnedChild, style, children }: Readonly<ScreenBodyProps>): React.JSX.Element {
+function ScreenBody({ scroll, scrollRef, pinnedChild, hasFooter, style, children }: Readonly<ScreenBodyProps>): React.JSX.Element {
   if (scroll) {
     return (
-      <ScrollingBody scrollRef={scrollRef} pinnedChild={pinnedChild} style={style}>
+      <ScrollingBody scrollRef={scrollRef} pinnedChild={pinnedChild} hasFooter={hasFooter} style={style}>
         {children}
       </ScrollingBody>
     );
@@ -123,12 +127,15 @@ function ScreenBody({ scroll, scrollRef, pinnedChild, style, children }: Readonl
 }
 
 /** The scroll view, which keeps the field being typed in above the footer (see `useRevealFocusedField`) and can bring a view into sight. */
-function ScrollingBody({ scrollRef, pinnedChild, style, children }: Readonly<Omit<ScreenBodyProps, 'scroll'>>): React.JSX.Element {
+function ScrollingBody({ scrollRef, pinnedChild, hasFooter, style, children }: Readonly<Omit<ScreenBodyProps, 'scroll'>>): React.JSX.Element {
   const scroller = useRef<ScrollViewInstance>(null);
   const reveal = useRevealFocusedField(scroller);
+  const isOnTabBar = useIsOnTabBar();
+  const navigationBarPt = useSafeAreaInsets().bottom;
+  const coveredBottomPt = hasFooter || isOnTabBar ? 0 : navigationBarPt;
   return (
     <FocusedFieldProvider tracker={reveal.tracker}>
-      <ScrollIntoViewProvider scrollIntoView={(view) => scrollIntoView(scroller.current, view)}>
+      <ScrollIntoViewProvider scrollIntoView={(view) => scrollIntoView(scroller.current, view, coveredBottomPt)}>
         <ScrollView
           ref={(node) => {
             scroller.current = node;
