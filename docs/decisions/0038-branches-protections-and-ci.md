@@ -15,7 +15,8 @@ publiée sur les stores, elle, ne se reprend pas.
   contrôle de plus refuse une pull request vers `main` qui ne vient pas de `preview`.
 - **Une fusion est un merge commit.** Les commits d'une branche restent lisibles un par un, et `git log --first-parent` donne
   la liste des pull requests.
-- **La CI ne reçoit aucun secret** et n'a que le droit de lire le code. Chaque action est fixée par l'empreinte de son commit,
+- **La CI ne reçoit aucun secret** et n'a que le droit de lire le code. Seul le workflow Release écrit dans le dépôt, pour y poser les
+  étiquettes ([décision 0050](0050-versions-from-commits.md)) ; il n'installe aucune dépendance. Chaque action est fixée par l'empreinte de son commit,
   que Dependabot met à jour.
 
 **Conséquences.**

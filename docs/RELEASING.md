@@ -1,12 +1,22 @@
 # Publier Scorify
 
 Ce guide est pour les mainteneurs. Les choix qu'il applique sont dans les décisions
-[0038](decisions/0038-branches-protections-and-ci.md) et [0049](decisions/0049-one-native-build-approved-release.md).
+[0038](decisions/0038-branches-protections-and-ci.md), [0049](decisions/0049-one-native-build-approved-release.md) et
+[0050](decisions/0050-versions-from-commits.md).
+
+```mermaid
+flowchart LR
+  develop -- pull request --> preview
+  preview -- pull request --> main
+  fix[correction] -- pull request --> preview
+  preview -. v1.5.0-rc1, rc2, rc3 .-> testers[bêta-testeurs]
+  main -. v1.5.0 .-> stores[magasins]
+```
 
 ## Mise à jour à distance ou nouvelle build ?
 
 Une mise à jour à distance remplace le JavaScript et les images. Elle se télécharge à l'ouverture de l'app et s'applique à
-l'ouverture suivante. Elle n'atteint que les builds de la même version, au même code natif.
+l'ouverture suivante. Elle n'atteint que les builds de la même version, à la correction près (1.5.1 atteint 1.5.0), au même code natif.
 
 Une nouvelle version passe par les magasins. La mise à jour à distance sert à corriger celle que les gens ont déjà.
 
@@ -18,18 +28,19 @@ Une nouvelle version passe par les magasins. La mise à jour à distance sert à
 
 ## Les branches
 
-| Branche   | Contient                              | Une fusion y déclenche                                |
-| --------- | ------------------------------------- | ----------------------------------------------------- |
-| `develop` | Le développement                      | Rien                                                  |
-| `preview` | La version en bêta et ses corrections | Rien : la mise à jour des testeurs se lance à la main |
-| `main`    | La version sortie                     | Après approbation : une build Android `production`    |
+| Branche   | Contient                              | Une fusion y déclenche                                                          |
+| --------- | ------------------------------------- | ------------------------------------------------------------------------------- |
+| `develop` | Le développement                      | Rien                                                                            |
+| `preview` | La version en bêta et ses corrections | Une pré-version GitHub, `v1.5.0-rc1` puis `rc2`. Rien ne part vers les testeurs |
+| `main`    | La version sortie                     | La version GitHub, `v1.5.0`. Après approbation : une build Android `production` |
 
 EAS tient le numéro de build et l'augmente à chaque build. La version affichée porte le suffixe `-beta` sur le canal `preview`.
 
 ## Ouvrir une bêta
 
-1. Sur une branche, changez `version` dans `app.json` et dans `package.json`, puis fusionnez-la dans `develop`.
-2. Ouvrez une pull request de `develop` vers `preview`, puis fusionnez-la.
+1. Sur une branche partie de `develop`, lancez `npm run release:version`, qui déduit la version des commits et l'écrit. Fusionnez-la dans
+   `develop`.
+2. Ouvrez une pull request de `develop` vers `preview`, puis fusionnez-la. GitHub crée la pré-version `rc1`.
 3. Dans l'onglet Actions, choisissez CD, puis « Run workflow » sur `preview` avec la tâche `build`.
 4. Envoyez la build Android aux testeurs :
    `npx eas-cli@28.5.0 submit --platform android --profile preview --latest`
@@ -38,14 +49,15 @@ EAS tient le numéro de build et l'augmente à chaque build. La version affiché
 
 ## Corriger pendant la bêta
 
-1. Créez une branche depuis `preview` et ouvrez sa pull request vers `preview`.
+1. Créez une branche depuis `preview` et ouvrez sa pull request vers `preview`. Sa fusion crée la pré-version suivante. Si la CI refuse le
+   numéro, lancez `npm run release:version` sur la branche.
 2. Quand plusieurs corrections sont prêtes, envoyez-les ensemble : onglet Actions, CD, « Run workflow » sur `preview` avec la tâche
    `update`. Si le code natif a changé, refaites plutôt les étapes 3 à 5 ci-dessus.
 3. Ouvrez une pull request de `preview` vers `develop`, pour que la correction ne se perde pas.
 
 ## Sortir la version
 
-1. Ouvrez une pull request de `preview` vers `main`, attendez la CI et fusionnez-la.
+1. Ouvrez une pull request de `preview` vers `main`, attendez la CI et fusionnez-la. GitHub crée la version et ses notes.
 2. Le workflow CD attend une approbation : ouvrez son exécution, « Review deployments », `production`. Il met la build Android en file
    d'attente. Sans approbation, rien ne part.
 3. Envoyez la build Android : `npx eas-cli@28.5.0 submit --platform android --profile production --latest`. Google Play reçoit un
@@ -55,14 +67,12 @@ EAS tient le numéro de build et l'augmente à chaque build. La version affiché
 
 ## Corriger la version sortie
 
-1. Corrigez-la sur `preview` et faites-la essayer aux testeurs, comme pendant une bêta. `preview` ne doit rien contenir d'autre que des
-   corrections.
+1. Corrigez-la sur `preview`, avec `npm run release:version` dans la même branche, et faites-la essayer aux testeurs, comme pendant une
+   bêta. `preview` ne doit rien contenir d'autre que des corrections : une nouveauté changerait le deuxième nombre.
 2. Ouvrez une pull request de `preview` vers `main` et fusionnez-la.
 3. Si le code natif n'a pas changé, rejetez la build que le workflow CD propose. Lancez « Run workflow » sur `main` avec la tâche
    `update`, puis approuvez-la.
-4. Si le code natif a changé, augmentez `version` avant la fusion, puis reprenez à l'étape 2 de « Sortir la version ».
-
-Une mise à jour à distance garde la `version` de la build qu'elle corrige : avec un autre numéro, elle n'atteindrait personne.
+4. Si le code natif a changé, reprenez à l'étape 2 de « Sortir la version ».
 
 ## En cas de problème
 
