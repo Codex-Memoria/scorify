@@ -13,8 +13,8 @@ const TIMEOUT_MS = 5000;
 export function createTelemetryTransport({ version }: TelemetryTransportOptions): TelemetryTransport {
   const headers = {
     'Content-Type': 'application/json',
-    // Public: it keeps robots out and proves nothing (decision 0048).
-    'X-Scorify-Client': 'app',
+    // Which app sends, to a server that others may share. Public: it keeps robots out and proves nothing (decision 0048).
+    'X-Telemetry-Client': 'scorify',
     // The system's own agent would name the phone's version.
     'User-Agent': `Scorify/${version}`,
   };

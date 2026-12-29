@@ -42,8 +42,8 @@ taille de l'écran.
 
 - Renseigner l'adresse demande, dans la même pull request, de mettre à jour la politique de confidentialité, les textes de l'app
   dans les huit langues et les déclarations faites aux magasins d'applications.
-- L'en-tête `X-Scorify-Client` écarte les robots, sans rien prouver : n'importe qui peut écrire au serveur, qui limite le débit et
-  la taille.
+- L'en-tête `X-Telemetry-Client: scorify` dit quelle app envoie. Il écarte les robots, sans rien prouver : n'importe qui peut écrire
+  au serveur, qui limite le débit et la taille.
 - Les parties laissées ouvertes ne se disent pas : ce sont celles commencées, ni finies, ni supprimées. Une partie rouverte puis
   finie compte deux fois comme finie, et `game_reopened` dit combien en retirer.
 - Les erreurs et les statistiques partent au même format et se lisent au même endroit (`domain/telemetry/rybbitBody.ts`). Une erreur
