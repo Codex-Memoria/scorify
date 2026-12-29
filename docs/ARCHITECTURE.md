@@ -241,6 +241,9 @@ flowchart LR
 Comme toute connexion, chacune montre l'adresse IP du téléphone à celui qui la reçoit. Aucune ne contient un nom ni un score, sauf un message où
 la personne en écrirait un.
 
+Ces trois derniers envois disent aussi de quel environnement ils viennent, production, test ou développement, pour que les essais ne se
+mélangent pas à l'usage réel (`domain/telemetry/rybbitSite.ts`).
+
 **L'adresse du serveur de l'association est vide aujourd'hui** (`TELEMETRY_URL`) : la question n'est pas posée et rien ne part vers lui.
 La [décision 0048](decisions/0048-telemetry-with-consent.md) dit ce que l'app promet.
 

@@ -29,6 +29,9 @@ secret.
   pour ce message-là. L'écran dit ce qui part avec. Le message a son propre identifiant : rien ne le relie au reste, et il s'efface
   seul. S'il n'arrive pas, le texte reste à l'écran.
 - **Le mail reste proposé**, car l'app ne peut pas recevoir de réponse.
+- **Les testeurs et les développeurs sont comptés à part.** Chaque envoi porte le numéro de son environnement, déduit du canal de
+  mise à jour de la build : production, test (`preview`) ou développement (tout le reste, dont une build sans canal). Une mise à jour à
+  distance n'y change rien (`domain/telemetry/rybbitSite.ts`).
 - **L'adresse du serveur est dans le code** (`domain/telemetry/telemetryUrl.ts`). Tant qu'elle vaut `null`, l'app ne pose pas la
   question, n'envoie rien, et un message à l'équipe s'écrit par mail.
 
