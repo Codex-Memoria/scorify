@@ -9,6 +9,7 @@ import GameGuideSheet from '@/features/library/screens/GameGuideScreen';
 import fr from '@/i18n/fr';
 import { heardAnnouncements } from '@/test/a11y';
 import { atLargestText } from '@/test/atLargestText';
+import { layOutAround, measurePageAt, stopMeasuringPage } from '@/test/measuredScroller';
 import { renderApp } from '@/test/render';
 import { required } from '@/test/required';
 import { resetRouter, router, setParams } from '@/test/router';
@@ -20,6 +21,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  stopMeasuringPage();
   jest.restoreAllMocks();
 });
 
@@ -93,6 +95,19 @@ describe('game guide', () => {
     expect(await screen.findByLabelText(label)).toBeOnTheScreen();
     expect(said).toContain(label);
     expect(screen.queryByRole('button', { name: fr.common.ok })).toBeNull();
+  });
+
+  it('brings the team’s address into sight when it lands under the footer', async () => {
+    const scrollTo = measurePageAt({ viewport: [0, 100, 360, 400], block: [0, 440, 360, 80] });
+    setParams({ catalogId: 'cascadia' });
+    testApp().feedbackSetup.supportEmail = 'team@scorify.test';
+    testApp().feedback.openMail = async () => 'noMailApp';
+    await renderApp(<GameGuideSheet />);
+    await userEvent.press(screen.getByRole('link', { name: fr.guide.sendFeedback }));
+
+    await layOutAround(await screen.findByLabelText(new RegExp(`^${fr.feedback.noMailTitle}`)));
+
+    await waitFor(() => expect(scrollTo).toHaveBeenCalledWith({ y: 80, animated: false }));
   });
 
   it('says nothing of the kind for a game already played at a table', async () => {
