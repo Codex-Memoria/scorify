@@ -1154,7 +1154,7 @@ const pt: Dict = {
   telemetry: {
     askTitle: 'Ajudas-nos a melhorar o Scorify?',
     askMessage:
-      'Se concordares, a app envia-nos os seus erros técnicos e algumas estatísticas de utilização. Nunca os nomes dos teus jogadores nem os teus pontos.',
+      'Se concordares, a app envia-nos os seus erros técnicos e algumas estatísticas de utilização. Nunca os nomes dos teus jogadores nem os teus pontos. Podes mudar de ideias, ou aceitar só uma das duas coisas, nas definições.',
     accept: 'De acordo',
     decline: 'Não, obrigado',
     notedTitle: 'Está anotado!',
@@ -1232,19 +1232,19 @@ const pt: Dict = {
       { title: 'O que o Scorify não faz', body: 'Sem anúncios, sem rastreio, sem venda de dados, sem conta. Sem compras na app.' },
       {
         title: 'Atualizações',
-        body: 'Ao arrancar, a app pergunta à Expo, uma empresa americana, se há uma correção. A Expo recebe a versão da app, o sistema operativo, o id da atualização instalada, um id aleatório desta instalação e, como em qualquer ligação, o teu endereço IP. Nenhum jogador nem nenhum jogo é transmitido.',
+        body: 'Ao arrancar, a app pergunta à Expo, uma empresa americana, se há uma correção. A Expo recebe a versão da app, o sistema operativo, o id da atualização instalada, um id aleatório desta instalação e, como em qualquer ligação, o teu endereço IP. Se a app falhou ao arrancar, a Expo recebe também a mensagem técnica do erro e os ids das atualizações que não arrancaram. Nenhum jogador nem nenhum jogo é transmitido.\n\nEsta verificação serve para corrigir a app sem esperar pela loja: é o nosso interesse legítimo.',
       },
       {
         title: 'O que podes aceitar enviar',
-        body: 'Nada disto sai sem o teu acordo, e podes mudar de ideias nas definições.\n\nOs erros: a mensagem técnica e o sítio do código onde aconteceu, a hora, o ecrã aberto, a versão da app, a sua atualização e o sistema.\n\nAs estatísticas: o teu acordo, a abertura da app e a sua versão, os jogos jogados e as suas fichas consultadas, as regras alteradas, a partilha de um resultado, as cópias de segurança. O número de jogadores, de rondas, de minutos e de partidas já jogadas desse jogo, e há quanto tempo tens a app, são enviados por intervalos, como «3 a 4 jogadores».\n\nNunca um nome, uma pontuação ou o nome de um jogo que criaste. Um id aleatório liga as estatísticas de uma mesma abertura da app e muda a cada abertura.',
+        body: 'Nada disto sai sem o teu acordo (é o teu consentimento que nos autoriza), e podes retirá-lo a qualquer momento nas definições. Os erros servem para corrigir a app; as estatísticas, para saber que jogos e que definições melhorar.\n\nOs erros: a mensagem técnica e o sítio do código onde aconteceu, a hora, o ecrã aberto, a versão da app, a sua atualização e o sistema.\n\nAs estatísticas: o teu acordo, a abertura da app e a sua versão, os jogos jogados, terminados, apagados ou retomados, a forma como a partida terminou, as fichas de jogos consultadas, as regras alteradas (quais, e se a partida fica mais curta ou mais longa), a partilha de um resultado, as cópias de segurança. O número de jogadores, de rondas, de minutos e de partidas já jogadas desse jogo, e há quanto tempo tens a app, são enviados por intervalos, como «3 a 4 jogadores».\n\nNunca um nome, uma pontuação ou o nome de um jogo que criaste. Um id aleatório liga as estatísticas de uma mesma abertura da app e muda a cada abertura.',
       },
       {
         title: 'Quando nos escreves na app',
-        body: 'A tua mensagem sai quando tocas em «Enviar», com o jogo em causa. Se for sobre um erro ou um jogo, a versão da app, a sua atualização, o sistema, o tema e a língua também vão. Não ponhas nela nome, morada nem telefone.',
+        body: 'A tua mensagem sai quando tocas em «Enviar», com o jogo em causa. Se for sobre um erro ou um jogo, a versão da app, a sua atualização, o sistema, o tema e a língua também vão. Não ponhas nela nome, morada nem telefone.\n\nLemos a tua mensagem para lhe dar seguimento; és tu que escolhes enviá-la.',
       },
       {
         title: 'Para onde vai, e durante quanto tempo',
-        body: 'Passa pela Cloudflare, uma empresa americana, que vê o teu endereço IP, e chega ao nosso servidor, que não o regista.\n\nOs relatórios de erro são apagados automaticamente ao fim de 90 dias, as estatísticas e as mensagens ao fim de 12 meses. Cópias de segurança cifradas, usadas apenas em caso de avaria, podem subsistir até mais 45 dias.',
+        body: 'Passa, cifrado, pela Cloudflare, uma empresa americana, que vê passar o teu endereço IP e o conteúdo do envio, e chega ao nosso servidor, na União Europeia, que não regista o teu endereço IP.\n\nA Expo e a Cloudflare podem tratar estes dados nos Estados Unidos. Ambas declaram aderir ao Quadro de Privacidade de Dados UE-EUA, que a Comissão Europeia considerou adequado.\n\nOs relatórios de erro são apagados automaticamente ao fim de 90 dias, as estatísticas e as mensagens ao fim de 12 meses. Cópias de segurança cifradas, usadas apenas em caso de avaria, podem subsistir até mais 45 dias.\n\nSe nos escreveres por email, apagamos a nossa conversa, o mais tardar, 12 meses depois da última mensagem.',
       },
       {
         title: 'O que escolhes partilhar',
@@ -1252,11 +1252,11 @@ const pt: Dict = {
       },
       {
         title: 'Crianças',
-        body: 'A app não te pergunta quem és, nem a tua idade, nem a tua morada. Se tens menos de 15 anos, pergunta ao teu pai ou à tua mãe antes de aceitares um envio ou de nos escreveres.',
+        body: 'A app não te pergunta quem és, nem a tua idade, nem a tua morada. Se tens menos de 15 anos (16 em alguns países, como a Alemanha, os Países Baixos ou a Polónia), pergunta ao teu pai ou à tua mãe antes de aceitares um envio ou de nos escreveres.',
       },
       {
         title: 'Os teus direitos',
-        body: 'O Scorify é editado pela associação Codex Memoria: contact@codex-memoria.fr.\n\nOs erros e as estatísticas não têm nada que nos diga que vêm de ti: não os conseguimos encontrar, e apagam-se sozinhos. Se nos escreveste, diz-nos quando e o que escreveste, e apagamos a tua mensagem. Se veio da app, as suas cópias de segurança desaparecem em 45 dias.\n\nTambém podes apresentar queixa à CNIL, a autoridade francesa de proteção de dados.',
+        body: 'O Scorify é editado pela associação Codex Memoria: contact@codex-memoria.fr.\n\nOs erros e as estatísticas não têm nada que nos diga que vêm de ti: não os conseguimos encontrar, e apagam-se sozinhos. Se nos escreveste, podes pedir para ver a tua mensagem, corrigi-la, receber uma cópia ou apagá-la: diz-nos quando e o que escreveste. Quando apagamos uma mensagem enviada pela app, as suas cópias de segurança desaparecem em 45 dias.\n\nTambém podes apresentar queixa à CNIL, a autoridade francesa de proteção de dados, ou à autoridade do teu país.',
       },
       { title: 'Alterações', body: 'Se esta política mudar, a nova versão será publicada na app e nesta página, com a respetiva data.' },
     ],

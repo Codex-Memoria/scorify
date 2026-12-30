@@ -1147,7 +1147,8 @@ const en: Dict = {
   },
   telemetry: {
     askTitle: 'Lend a hand to improve Scorify?',
-    askMessage: 'If you agree, the app sends us its technical errors and a few usage statistics. Never your players’ names or your scores.',
+    askMessage:
+      'If you agree, the app sends us its technical errors and a few usage statistics. Never your players’ names or your scores. You can change your mind, or accept only one of the two, in the settings.',
     accept: 'I agree',
     decline: 'No thanks',
     notedTitle: 'Noted!',
@@ -1225,19 +1226,19 @@ const en: Dict = {
       { title: 'What Scorify does not do', body: 'No ads, no tracking, no selling of data, no account. No in-app purchases.' },
       {
         title: 'Updates',
-        body: 'At start-up, the app asks Expo, an American company, whether there is a fix. Expo receives the app version, the operating system, the id of the installed update, a random id for this installation and, like any connection, your IP address. No player or game is sent.',
+        body: 'At start-up, the app asks Expo, an American company, whether there is a fix. Expo receives the app version, the operating system, the id of the installed update, a random id for this installation and, like any connection, your IP address. If the app crashed at start-up, Expo also receives the technical message of the error and the ids of the updates that failed to start. No player or game is sent.\n\nThis check lets us fix the app without waiting for the store: it is our legitimate interest.',
       },
       {
         title: 'What you can agree to send',
-        body: 'None of this leaves without your agreement, and you can change your mind in the settings.\n\nErrors: the technical message and where it happened in the code, the time, the screen that was open, the app version, its update and the system.\n\nStatistics: your agreement, opening the app and its version, the games played and the guides read, the rules changed, sharing a result, backups. The number of players, rounds, minutes and earlier plays of that game, and how long you have had the app, are sent as ranges, such as “3 to 4 players”.\n\nNever a name, a score, or the name of a game you made. A random id links the statistics of a single opening of the app, and changes each time you open it.',
+        body: 'None of this leaves without your agreement (your consent is what allows us to receive it), and you can withdraw it at any time in the settings. Errors help us fix the app, statistics tell us which games and settings to improve.\n\nErrors: the technical message and where it happened in the code, the time, the screen that was open, the app version, its update and the system.\n\nStatistics: your agreement, opening the app and its version, the games played, finished, deleted or resumed, how the game ended, the game guides read, the rules changed (which ones, and whether they make the game shorter or longer), sharing a result, backups. The number of players, rounds, minutes and earlier plays of that game, and how long you have had the app, are sent as ranges, such as “3 to 4 players”.\n\nNever a name, a score, or the name of a game you made. A random id links the statistics of a single opening of the app, and changes each time you open it.',
       },
       {
         title: 'When you write to us from the app',
-        body: 'Your message leaves when you press “Send”, with the game concerned. About a bug or a game, the app version, its update, the system, the theme and the language go too. Do not put a name, an address or a phone number in it.',
+        body: 'Your message leaves when you press “Send”, with the game concerned. About a bug or a game, the app version, its update, the system, the theme and the language go too. Do not put a name, an address or a phone number in it.\n\nWe read your message to act on it; sending it is your choice.',
       },
       {
         title: 'Where it goes, and for how long',
-        body: 'It goes through Cloudflare, an American company, which sees your IP address, then reaches our server, which does not record it.\n\nError reports are erased automatically after 90 days, statistics and messages after 12 months. Encrypted backup copies, only used after a failure, may remain for up to 45 more days.',
+        body: 'It goes, encrypted, through Cloudflare, an American company, which sees your IP address and what is sent pass through, then reaches our server, in the European Union, which does not record your IP address.\n\nExpo and Cloudflare may process this data in the United States. Both state that they take part in the EU–US Data Privacy Framework, which the European Commission has found adequate.\n\nError reports are erased automatically after 90 days, statistics and messages after 12 months. Encrypted backup copies, only used after a failure, may remain for up to 45 more days.\n\nIf you write to us by email, we erase our exchange no later than 12 months after its last message.',
       },
       {
         title: 'What you choose to share',
@@ -1245,11 +1246,11 @@ const en: Dict = {
       },
       {
         title: 'Children',
-        body: 'The app does not ask who you are, your age or your address. If you are under 15, ask a parent before you agree to send anything or write to us.',
+        body: 'The app does not ask who you are, your age or your address. If you are under 15 (16 in some countries, such as Germany, the Netherlands or Poland), ask a parent before you agree to send anything or write to us.',
       },
       {
         title: 'Your rights',
-        body: 'Scorify is published by the non-profit Codex Memoria: contact@codex-memoria.fr.\n\nErrors and statistics hold nothing that tells us they come from you: we cannot find them, and they are erased on their own. If you wrote to us, tell us when and what you wrote, and we will erase your message. If it came from the app, its backup copies disappear within 45 days.\n\nYou can also complain to the CNIL, the French data protection authority.',
+        body: 'Scorify is published by the non-profit Codex Memoria: contact@codex-memoria.fr.\n\nErrors and statistics hold nothing that tells us they come from you: we cannot find them, and they are erased on their own. If you wrote to us, you can ask to see your message, correct it, get a copy of it or have it erased: tell us when and what you wrote. When we erase a message sent from the app, its backup copies disappear within 45 days.\n\nYou can also complain to the CNIL, the French data protection authority, or to the authority of your country.',
       },
       { title: 'Changes', body: 'If this policy changes, the new version will be published in the app and on this page, with its date.' },
     ],

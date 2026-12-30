@@ -1157,7 +1157,7 @@ const pl: Dict = {
   telemetry: {
     askTitle: 'Pomożesz ulepszyć Scorify?',
     askMessage:
-      'Jeśli się zgodzisz, aplikacja wyśle nam swoje błędy techniczne i kilka statystyk użytkowania. Nigdy imion Twoich graczy ani wyników.',
+      'Jeśli się zgodzisz, aplikacja wyśle nam swoje błędy techniczne i kilka statystyk użytkowania. Nigdy imion Twoich graczy ani wyników. W ustawieniach możesz zmienić zdanie albo zgodzić się tylko na jedno z dwojga.',
     accept: 'Zgadzam się',
     decline: 'Nie, dziękuję',
     notedTitle: 'Zapisano!',
@@ -1236,19 +1236,19 @@ const pl: Dict = {
       { title: 'Czego Scorify nie robi', body: 'Bez reklam, bez śledzenia, bez sprzedaży danych, bez konta. Bez zakupów w aplikacji.' },
       {
         title: 'Aktualizacje',
-        body: 'Przy starcie aplikacja pyta Expo, amerykańską firmę, czy jest jakaś poprawka. Expo otrzymuje wersję aplikacji, system operacyjny, identyfikator zainstalowanej aktualizacji, losowy identyfikator tej instalacji oraz, jak przy każdym połączeniu, Twój adres IP. Żaden gracz ani żadna partia nie są przekazywane.',
+        body: 'Przy starcie aplikacja pyta Expo, amerykańską firmę, czy jest jakaś poprawka. Expo otrzymuje wersję aplikacji, system operacyjny, identyfikator zainstalowanej aktualizacji, losowy identyfikator tej instalacji oraz, jak przy każdym połączeniu, Twój adres IP. Jeśli aplikacja uległa awarii przy starcie, Expo otrzymuje też komunikat techniczny błędu i identyfikatory aktualizacji, które się nie uruchomiły. Żaden gracz ani żadna partia nie są przekazywane.\n\nTo sprawdzenie pozwala poprawić aplikację bez czekania na sklep: to nasz prawnie uzasadniony interes.',
       },
       {
         title: 'Na wysłanie czego możesz się zgodzić',
-        body: 'Nic z tego nie wychodzi bez Twojej zgody, a zdanie możesz zmienić w ustawieniach.\n\nBłędy: komunikat techniczny i miejsce w kodzie, którego dotyczy, godzina, otwarty ekran, wersja aplikacji, jej aktualizacja i system.\n\nStatystyki: Twoja zgoda, otwarcie aplikacji i jej wersja, rozegrane gry i przeglądane opisy gier, zmienione zasady, udostępnienie wyniku, kopie zapasowe. Liczba graczy, rund, minut i wcześniejszych partii tej gry oraz to, od jak dawna masz aplikację, są wysyłane w przedziałach, na przykład „od 3 do 4 graczy”.\n\nNigdy imię, wynik ani nazwa gry utworzonej przez Ciebie. Losowy identyfikator łączy statystyki z jednego otwarcia aplikacji i zmienia się przy każdym otwarciu.',
+        body: 'Nic z tego nie wychodzi bez Twojej zgody (to ona nas do tego upoważnia), a możesz ją wycofać w każdej chwili w ustawieniach. Błędy pomagają nam poprawiać aplikację, a statystyki pokazują, które gry i ustawienia ulepszyć.\n\nBłędy: komunikat techniczny i miejsce w kodzie, którego dotyczy, godzina, otwarty ekran, wersja aplikacji, jej aktualizacja i system.\n\nStatystyki: Twoja zgoda, otwarcie aplikacji i jej wersja, gry rozegrane, zakończone, usunięte lub wznowione, sposób zakończenia partii, przeglądane opisy gier, zmienione zasady (które i czy partia staje się przez to krótsza, czy dłuższa), udostępnienie wyniku, kopie zapasowe. Liczba graczy, rund, minut i wcześniejszych partii tej gry oraz to, od jak dawna masz aplikację, są wysyłane w przedziałach, na przykład „od 3 do 4 graczy”.\n\nNigdy imię, wynik ani nazwa gry utworzonej przez Ciebie. Losowy identyfikator łączy statystyki z jednego otwarcia aplikacji i zmienia się przy każdym otwarciu.',
       },
       {
         title: 'Gdy piszesz do nas z aplikacji',
-        body: 'Wiadomość wychodzi, gdy naciśniesz „Wyślij”, razem z informacją o grze, której dotyczy. W przypadku błędu lub gry wysyłane są też wersja aplikacji, jej aktualizacja, system, motyw i język. Nie wpisuj imienia, adresu ani numeru telefonu.',
+        body: 'Wiadomość wychodzi, gdy naciśniesz „Wyślij”, razem z informacją o grze, której dotyczy. W przypadku błędu lub gry wysyłane są też wersja aplikacji, jej aktualizacja, system, motyw i język. Nie wpisuj imienia, adresu ani numeru telefonu.\n\nCzytamy Twoją wiadomość, żeby się nią zająć; to Ty decydujesz, czy ją wysłać.',
       },
       {
         title: 'Dokąd to trafia i na jak długo',
-        body: 'Dane przechodzą przez Cloudflare, amerykańską firmę, która widzi Twój adres IP, a potem trafiają na nasz serwer, który go nie zapisuje.\n\nRaporty o błędach są usuwane automatycznie po 90 dniach, a statystyki i wiadomości po 12 miesiącach. Zaszyfrowane kopie zapasowe, używane tylko w razie awarii, mogą istnieć do 45 dni dłużej.',
+        body: 'Dane przechodzą, zaszyfrowane, przez Cloudflare, amerykańską firmę, która widzi Twój adres IP i przesyłaną treść, a potem trafiają na nasz serwer w Unii Europejskiej, który nie zapisuje Twojego adresu IP.\n\nExpo i Cloudflare mogą przetwarzać te dane w Stanach Zjednoczonych. Obie firmy deklarują udział w Ramach ochrony danych UE–USA (Data Privacy Framework), które Komisja Europejska uznała za odpowiednie.\n\nRaporty o błędach są usuwane automatycznie po 90 dniach, a statystyki i wiadomości po 12 miesiącach. Zaszyfrowane kopie zapasowe, używane tylko w razie awarii, mogą istnieć do 45 dni dłużej.\n\nJeśli piszesz do nas e-mailem, usuwamy naszą korespondencję najpóźniej 12 miesięcy po ostatniej wiadomości.',
       },
       {
         title: 'Co sam udostępniasz',
@@ -1256,11 +1256,11 @@ const pl: Dict = {
       },
       {
         title: 'Dzieci',
-        body: 'Aplikacja nie pyta, kim jesteś, ile masz lat ani gdzie mieszkasz. Jeśli nie masz jeszcze 15 lat, zapytaj rodzica, zanim zgodzisz się na wysyłanie albo do nas napiszesz.',
+        body: 'Aplikacja nie pyta, kim jesteś, ile masz lat ani gdzie mieszkasz. Jeśli nie masz jeszcze 15 lat (16 lat w niektórych krajach, na przykład w Niemczech, Holandii lub Polsce), zapytaj rodzica, zanim zgodzisz się na wysyłanie albo do nas napiszesz.',
       },
       {
         title: 'Twoje prawa',
-        body: 'Scorify wydaje stowarzyszenie Codex Memoria: contact@codex-memoria.fr.\n\nBłędy i statystyki nie zawierają niczego, co mówiłoby nam, że pochodzą od Ciebie: nie możemy ich odnaleźć i usuwają się same. Jeśli chcesz, żebyśmy usunęli Twoją wiadomość, podaj nam jej datę i treść, a usuniemy ją. Jeśli wyszła z aplikacji, jej kopie zapasowe znikają w ciągu 45 dni.\n\nMożesz też złożyć skargę do CNIL, francuskiego organu ochrony danych.',
+        body: 'Scorify wydaje stowarzyszenie Codex Memoria: contact@codex-memoria.fr.\n\nBłędy i statystyki nie zawierają niczego, co mówiłoby nam, że pochodzą od Ciebie: nie możemy ich odnaleźć i usuwają się same. Jeśli do nas napiszesz, możesz poprosić o wgląd w swoją wiadomość, jej poprawienie, otrzymanie kopii lub usunięcie: podaj nam jej datę i treść. Gdy usuwamy wiadomość wysłaną z aplikacji, jej kopie zapasowe znikają w ciągu 45 dni.\n\nMożesz też złożyć skargę do CNIL, francuskiego organu ochrony danych, lub do organu ochrony danych w swoim kraju.',
       },
       { title: 'Zmiany', body: 'Jeśli ta polityka się zmieni, nowa wersja zostanie opublikowana w aplikacji i na tej stronie, wraz z datą.' },
     ],

@@ -1152,7 +1152,7 @@ const es: Dict = {
   telemetry: {
     askTitle: '¿Nos ayudas a mejorar Scorify?',
     askMessage:
-      'Si te parece bien, la app nos envía sus errores técnicos y algunas estadísticas de uso. Nunca los nombres de tus jugadores ni tus puntos.',
+      'Si te parece bien, la app nos envía sus errores técnicos y algunas estadísticas de uso. Nunca los nombres de tus jugadores ni tus puntos. Puedes cambiar de opinión, o aceptar solo una de las dos cosas, en los ajustes.',
     accept: 'De acuerdo',
     decline: 'No, gracias',
     notedTitle: '¡Anotado!',
@@ -1230,19 +1230,19 @@ const es: Dict = {
       { title: 'Lo que Scorify no hace', body: 'Sin anuncios, sin rastreo, sin venta de datos, sin cuenta. Sin compras dentro de la app.' },
       {
         title: 'Actualizaciones',
-        body: 'Al arrancar, la app pregunta a Expo, una empresa estadounidense, si hay una corrección. Expo recibe la versión de la app, el sistema operativo, el identificador de la actualización instalada, un identificador aleatorio de esta instalación y, como en cualquier conexión, tu dirección IP. No se envía ningún jugador ni ninguna partida.',
+        body: 'Al arrancar, la app pregunta a Expo, una empresa estadounidense, si hay una corrección. Expo recibe la versión de la app, el sistema operativo, el identificador de la actualización instalada, un identificador aleatorio de esta instalación y, como en cualquier conexión, tu dirección IP. Si la app se cerró por un error al arrancar, Expo recibe también el mensaje técnico del error y los identificadores de las actualizaciones que no arrancaron. No se envía ningún jugador ni ninguna partida.\n\nEsta comprobación sirve para corregir la app sin esperar a la tienda: es nuestro interés legítimo.',
       },
       {
         title: 'Lo que puedes aceptar enviar',
-        body: 'Nada de esto sale sin tu acuerdo, y puedes cambiar de opinión en los ajustes.\n\nLos errores: el mensaje técnico y el lugar del código donde ocurrió, la hora, la pantalla abierta, la versión de la app, su actualización y el sistema.\n\nLas estadísticas: tu acuerdo, la apertura de la app y su versión, los juegos jugados y sus fichas consultadas, las reglas cambiadas, compartir un resultado, las copias de seguridad. El número de jugadores, de rondas, de minutos y de partidas ya jugadas a ese juego, y el tiempo que llevas con la app, se envían por tramos, como «de 3 a 4 jugadores».\n\nNunca un nombre, unos puntos ni el nombre de un juego que hayas creado. Un identificador aleatorio une las estadísticas de una misma apertura de la app y cambia en cada apertura.',
+        body: 'Nada de esto sale sin tu acuerdo (es tu consentimiento lo que nos autoriza), y puedes retirarlo en cualquier momento en los ajustes. Los errores sirven para corregir la app; las estadísticas, para saber qué juegos y qué ajustes mejorar.\n\nLos errores: el mensaje técnico y el lugar del código donde ocurrió, la hora, la pantalla abierta, la versión de la app, su actualización y el sistema.\n\nLas estadísticas: tu acuerdo, la apertura de la app y su versión, los juegos jugados, terminados, borrados o retomados, la forma en que terminó la partida, las fichas de juegos consultadas, las reglas cambiadas (cuáles, y si la partida se vuelve más corta o más larga), compartir un resultado, las copias de seguridad. El número de jugadores, de rondas, de minutos y de partidas ya jugadas a ese juego, y el tiempo que llevas con la app, se envían por tramos, como «de 3 a 4 jugadores».\n\nNunca un nombre, unos puntos ni el nombre de un juego que hayas creado. Un identificador aleatorio une las estadísticas de una misma apertura de la app y cambia en cada apertura.',
       },
       {
         title: 'Cuando nos escribes desde la app',
-        body: 'Tu mensaje sale cuando pulsas «Enviar», con el juego en cuestión. Si trata de un error o de un juego, también salen la versión de la app, su actualización, el sistema, el tema y el idioma. No pongas en él ni nombre, ni dirección, ni teléfono.',
+        body: 'Tu mensaje sale cuando pulsas «Enviar», con el juego en cuestión. Si trata de un error o de un juego, también salen la versión de la app, su actualización, el sistema, el tema y el idioma. No pongas en él ni nombre, ni dirección, ni teléfono.\n\nLeemos tu mensaje para darle respuesta o tenerlo en cuenta; tú decides si lo envías.',
       },
       {
         title: 'Adónde va y cuánto tiempo se guarda',
-        body: 'Pasa por Cloudflare, una empresa estadounidense, que ve tu dirección IP, y llega a nuestro servidor, que no la registra.\n\nLos informes de error se borran automáticamente a los 90 días; las estadísticas y los mensajes, a los 12 meses. Pueden quedar copias de seguridad cifradas, usadas solo en caso de avería, hasta 45 días más.',
+        body: 'Pasa, cifrado, por Cloudflare, una empresa estadounidense, que ve pasar tu dirección IP y el contenido del envío, y llega a nuestro servidor, en la Unión Europea, que no registra tu dirección IP.\n\nExpo y Cloudflare pueden tratar estos datos en Estados Unidos. Ambas declaran adherirse al Marco de Privacidad de Datos UE-EE. UU., que la Comisión Europea ha considerado adecuado.\n\nLos informes de error se borran automáticamente a los 90 días; las estadísticas y los mensajes, a los 12 meses. Pueden quedar copias de seguridad cifradas, usadas solo en caso de avería, hasta 45 días más.\n\nSi nos escribes por correo, borramos nuestra conversación como máximo 12 meses después del último mensaje.',
       },
       {
         title: 'Lo que tú decides compartir',
@@ -1250,11 +1250,11 @@ const es: Dict = {
       },
       {
         title: 'Menores',
-        body: 'La app no te pregunta quién eres, ni tu edad ni tu dirección. Si tienes menos de 15 años, pregunta a tu padre o a tu madre antes de aceptar un envío o de escribirnos.',
+        body: 'La app no te pregunta quién eres, ni tu edad ni tu dirección. Si tienes menos de 15 años (16 en algunos países, como Alemania, los Países Bajos o Polonia), pregunta a tu padre o a tu madre antes de aceptar un envío o de escribirnos.',
       },
       {
         title: 'Tus derechos',
-        body: 'Scorify lo publica la asociación Codex Memoria: contact@codex-memoria.fr.\n\nLos errores y las estadísticas no contienen nada que nos diga que vienen de ti: no podemos encontrarlos, y se borran solos. Si nos escribiste, dinos cuándo y qué escribiste, y borraremos tu mensaje. Si venía de la app, sus copias de seguridad desaparecen en 45 días.\n\nTambién puedes reclamar ante la CNIL, la autoridad francesa de protección de datos.',
+        body: 'Scorify lo publica la asociación Codex Memoria: contact@codex-memoria.fr.\n\nLos errores y las estadísticas no contienen nada que nos diga que vienen de ti: no podemos encontrarlos, y se borran solos. Si nos escribiste, puedes pedir ver tu mensaje, corregirlo, recibir una copia o que lo borremos: dinos cuándo y qué escribiste. Cuando borramos un mensaje enviado desde la app, sus copias de seguridad desaparecen en 45 días.\n\nTambién puedes reclamar ante la CNIL, la autoridad francesa de protección de datos, o ante la autoridad de tu país.',
       },
       { title: 'Cambios', body: 'Si esta política cambia, la nueva versión se publicará en la app y en esta página, con su fecha.' },
     ],

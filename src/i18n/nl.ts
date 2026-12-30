@@ -1159,7 +1159,7 @@ const nl: Dict = {
   telemetry: {
     askTitle: 'Help je mee om Scorify te verbeteren?',
     askMessage:
-      'Als je het goed vindt, stuurt de app ons technische fouten en enkele gebruiksstatistieken. Nooit de namen van je spelers of je scores.',
+      'Als je het goed vindt, stuurt de app ons technische fouten en enkele gebruiksstatistieken. Nooit de namen van je spelers of je scores. In de instellingen kun je je keuze wijzigen of maar een van de twee toestaan.',
     accept: 'Akkoord',
     decline: 'Nee bedankt',
     notedTitle: 'Genoteerd!',
@@ -1237,19 +1237,19 @@ const nl: Dict = {
       { title: 'Wat Scorify niet doet', body: 'Geen reclame, geen tracking, geen verkoop van gegevens, geen account. Geen in-app-aankopen.' },
       {
         title: 'Updates',
-        body: 'Bij het opstarten vraagt de app aan Expo, een Amerikaans bedrijf, of er een verbetering is. Expo ontvangt de app-versie, het besturingssysteem, de id van de geïnstalleerde update, een willekeurige id van deze installatie en, zoals bij elke verbinding, je IP-adres. Er worden geen spelers of potjes doorgegeven.',
+        body: 'Bij het opstarten vraagt de app aan Expo, een Amerikaans bedrijf, of er een verbetering is. Expo ontvangt de app-versie, het besturingssysteem, de id van de geïnstalleerde update, een willekeurige id van deze installatie en, zoals bij elke verbinding, je IP-adres. Als de app bij het opstarten is vastgelopen, ontvangt Expo ook de technische foutmelding en de id’s van de updates die niet zijn gestart. Er worden geen spelers of potjes doorgegeven.\n\nMet deze controle kunnen we de app verbeteren zonder op de store te wachten: dat is ons gerechtvaardigd belang.',
       },
       {
         title: 'Wat je kunt versturen als je akkoord gaat',
-        body: 'Niets hiervan gaat weg zonder jouw akkoord, en je kunt je keuze wijzigen in de instellingen.\n\nFouten: de technische melding en de plek in de code waar het gebeurde, het tijdstip, het geopende scherm, de versie van de app, de update ervan en het systeem.\n\nStatistieken: je akkoord, het openen van de app en de versie ervan, de gespeelde spellen en de bekeken uitleg ervan, de gewijzigde regels, het delen van een uitslag, de back-ups. Het aantal spelers, rondes, minuten en eerdere potjes van dat spel, en hoe lang je de app al hebt, worden in groepen verstuurd, zoals ‘3 tot 4 spelers’.\n\nNooit een naam, een score of de naam van een spel dat je zelf hebt gemaakt. Een willekeurige id verbindt de statistieken van één keer openen van de app en verandert bij elke keer openen.',
+        body: 'Niets hiervan gaat weg zonder jouw akkoord (jouw toestemming geeft ons het recht het te ontvangen), en je kunt die op elk moment intrekken in de instellingen. Met de fouten verbeteren we de app, met de statistieken zien we welke spellen en instellingen beter kunnen.\n\nFouten: de technische melding en de plek in de code waar het gebeurde, het tijdstip, het geopende scherm, de versie van de app, de update ervan en het systeem.\n\nStatistieken: je akkoord, het openen van de app en de versie ervan, de gespeelde, afgeronde, verwijderde of hervatte spellen, hoe het potje is geëindigd, de bekeken speluitleg, de gewijzigde regels (welke, en of het potje daardoor korter of langer wordt), het delen van een uitslag, de back-ups. Het aantal spelers, rondes, minuten en eerdere potjes van dat spel, en hoe lang je de app al hebt, worden in groepen verstuurd, zoals ‘3 tot 4 spelers’.\n\nNooit een naam, een score of de naam van een spel dat je zelf hebt gemaakt. Een willekeurige id verbindt de statistieken van één keer openen van de app en verandert bij elke keer openen.',
       },
       {
         title: 'Als je ons vanuit de app schrijft',
-        body: 'Je bericht gaat weg als je op ‘Versturen’ tikt, samen met het spel in kwestie. Gaat het over een fout of een spel, dan gaan ook de versie van de app, de update ervan, het systeem, het thema en de taal mee. Zet er geen naam, adres of telefoonnummer in.',
+        body: 'Je bericht gaat weg als je op ‘Versturen’ tikt, samen met het spel in kwestie. Gaat het over een fout of een spel, dan gaan ook de versie van de app, de update ervan, het systeem, het thema en de taal mee. Zet er geen naam, adres of telefoonnummer in.\n\nWe lezen je bericht om er iets mee te doen; jij kiest of je het verstuurt.',
       },
       {
         title: 'Waar het heen gaat, en hoe lang het blijft',
-        body: 'Het gaat via Cloudflare, een Amerikaans bedrijf dat je IP-adres ziet, en komt dan aan op onze server, die het niet opslaat.\n\nFoutmeldingen worden na 90 dagen automatisch gewist, statistieken en berichten na 12 maanden. Versleutelde back-ups, die alleen bij een storing worden gebruikt, kunnen tot 45 dagen langer blijven bestaan.',
+        body: 'Het gaat versleuteld via Cloudflare, een Amerikaans bedrijf dat je IP-adres en de inhoud van de verzending voorbij ziet komen, en komt dan aan op onze server in de Europese Unie, die je IP-adres niet opslaat.\n\nExpo en Cloudflare kunnen deze gegevens in de Verenigde Staten verwerken. Beide verklaren deel te nemen aan het EU-VS-kader voor gegevensbescherming (Data Privacy Framework), dat de Europese Commissie passend heeft verklaard.\n\nFoutmeldingen worden na 90 dagen automatisch gewist, statistieken en berichten na 12 maanden. Versleutelde back-ups, die alleen bij een storing worden gebruikt, kunnen tot 45 dagen langer blijven bestaan.\n\nAls je ons mailt, wissen we onze uitwisseling uiterlijk 12 maanden na het laatste bericht.',
       },
       {
         title: 'Wat je zelf deelt',
@@ -1257,11 +1257,11 @@ const nl: Dict = {
       },
       {
         title: 'Kinderen',
-        body: 'De app vraagt niet wie je bent, hoe oud je bent of waar je woont. Ben je jonger dan 15, vraag het dan aan een ouder voordat je akkoord gaat met versturen of ons schrijft.',
+        body: 'De app vraagt niet wie je bent, hoe oud je bent of waar je woont. Ben je jonger dan 15 (16 in sommige landen, zoals Duitsland, Nederland of Polen), vraag het dan aan een ouder voordat je akkoord gaat met versturen of ons schrijft.',
       },
       {
         title: 'Je rechten',
-        body: 'Scorify wordt uitgegeven door de vereniging Codex Memoria: contact@codex-memoria.fr.\n\nFouten en statistieken bevatten niets waaruit blijkt dat ze van jou komen: we kunnen ze niet terugvinden, en ze worden vanzelf gewist. Heb je ons geschreven, vertel ons dan wanneer en wat, en we wissen je bericht. Kwam het uit de app, dan verdwijnen de back-ups ervan binnen 45 dagen.\n\nJe kunt ook een klacht indienen bij de CNIL, de Franse privacytoezichthouder.',
+        body: 'Scorify wordt uitgegeven door de vereniging Codex Memoria: contact@codex-memoria.fr.\n\nFouten en statistieken bevatten niets waaruit blijkt dat ze van jou komen: we kunnen ze niet terugvinden, en ze worden vanzelf gewist. Heb je ons geschreven, dan kun je vragen om je bericht in te zien, te verbeteren, te ontvangen of te laten wissen: vertel ons wanneer en wat je hebt geschreven. Als we een bericht wissen dat uit de app kwam, verdwijnen de back-ups ervan binnen 45 dagen.\n\nJe kunt ook een klacht indienen bij de CNIL, de Franse privacytoezichthouder, of bij de toezichthouder van je eigen land.',
       },
       { title: 'Wijzigingen', body: 'Als dit beleid verandert, wordt de nieuwe versie met datum in de app en op deze pagina gepubliceerd.' },
     ],

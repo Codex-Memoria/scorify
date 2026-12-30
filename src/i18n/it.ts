@@ -1149,7 +1149,7 @@ const it: Dict = {
   telemetry: {
     askTitle: 'Ci dai una mano a migliorare Scorify?',
     askMessage:
-      'Se sei d’accordo, l’app ci invia i suoi errori tecnici e alcune statistiche di utilizzo. Mai i nomi dei tuoi giocatori né i tuoi punteggi.',
+      'Se sei d’accordo, l’app ci invia i suoi errori tecnici e alcune statistiche di utilizzo. Mai i nomi dei tuoi giocatori né i tuoi punteggi. Puoi cambiare idea, o accettare solo una delle due cose, nelle impostazioni.',
     accept: 'D’accordo',
     decline: 'No grazie',
     notedTitle: 'Fatto!',
@@ -1230,19 +1230,19 @@ const it: Dict = {
       },
       {
         title: 'Aggiornamenti',
-        body: 'All’avvio l’app chiede a Expo, una società americana, se c’è una correzione. Expo riceve la versione dell’app, il sistema operativo, l’id dell’aggiornamento installato, un id casuale di questa installazione e, come per qualsiasi connessione, il tuo indirizzo IP. Nessun giocatore e nessuna partita viene trasmessa.',
+        body: 'All’avvio l’app chiede a Expo, una società americana, se c’è una correzione. Expo riceve la versione dell’app, il sistema operativo, l’id dell’aggiornamento installato, un id casuale di questa installazione e, come per qualsiasi connessione, il tuo indirizzo IP. Se l’app si è chiusa per un errore all’avvio, Expo riceve anche il messaggio tecnico dell’errore e gli id degli aggiornamenti che non si sono avviati. Nessun giocatore e nessuna partita viene trasmessa.\n\nQuesto controllo serve a correggere l’app senza aspettare lo store: è il nostro legittimo interesse.',
       },
       {
         title: 'Cosa puoi accettare di inviare',
-        body: 'Niente di tutto questo parte senza il tuo consenso, e puoi cambiare idea nelle impostazioni.\n\nGli errori: il messaggio tecnico e il punto del codice in cui è avvenuto, l’ora, la schermata aperta, la versione dell’app, il suo aggiornamento e il sistema.\n\nLe statistiche: il tuo consenso, l’apertura dell’app e la sua versione, i giochi giocati e le loro schede consultate, le regole cambiate, la condivisione di un risultato, i backup. Il numero di giocatori, di turni, di minuti e di partite già giocate a quel gioco, e da quanto tempo hai l’app, partono per fasce, come «da 3 a 4 giocatori».\n\nMai un nome, un punteggio o il nome di un gioco creato da te. Un id casuale collega le statistiche di una stessa apertura dell’app e cambia a ogni apertura.',
+        body: 'Niente di tutto questo parte senza il tuo consenso, che è ciò che ci autorizza a riceverlo, e puoi revocarlo in qualsiasi momento nelle impostazioni. Gli errori servono a correggere l’app, le statistiche a sapere quali giochi e quali impostazioni migliorare.\n\nGli errori: il messaggio tecnico e il punto del codice in cui è avvenuto, l’ora, la schermata aperta, la versione dell’app, il suo aggiornamento e il sistema.\n\nLe statistiche: il tuo consenso, l’apertura dell’app e la sua versione, i giochi giocati, finiti, eliminati o ripresi, il modo in cui la partita è finita, le schede dei giochi consultate, le regole cambiate (quali, e se la partita diventa più corta o più lunga), la condivisione di un risultato, i backup. Il numero di giocatori, di turni, di minuti e di partite già giocate a quel gioco, e da quanto tempo hai l’app, partono per fasce, come «da 3 a 4 giocatori».\n\nMai un nome, un punteggio o il nome di un gioco creato da te. Un id casuale collega le statistiche di una stessa apertura dell’app e cambia a ogni apertura.',
       },
       {
         title: 'Quando ci scrivi dall’app',
-        body: 'Il tuo messaggio parte quando premi «Invia», con il gioco in questione. Per un bug o un gioco partono anche la versione dell’app, il suo aggiornamento, il sistema, il tema e la lingua. Non scrivere né nome, né indirizzo, né telefono.',
+        body: 'Il tuo messaggio parte quando premi «Invia», con il gioco in questione. Per un bug o un gioco partono anche la versione dell’app, il suo aggiornamento, il sistema, il tema e la lingua. Non scrivere né nome, né indirizzo, né telefono.\n\nLeggiamo il tuo messaggio per dargli seguito; sei tu a scegliere se inviarlo.',
       },
       {
         title: 'Dove vanno questi dati, e per quanto tempo',
-        body: 'Passano da Cloudflare, una società americana, che vede il tuo indirizzo IP, poi arrivano sul nostro server, che non lo registra.\n\nLe segnalazioni di errore vengono cancellate automaticamente dopo 90 giorni, le statistiche e i messaggi dopo 12 mesi. Copie di backup cifrate, usate solo in caso di guasto, possono restare fino a 45 giorni in più.',
+        body: 'Passano, cifrati, da Cloudflare, una società americana, che vede passare il tuo indirizzo IP e il contenuto dell’invio, poi arrivano sul nostro server, nell’Unione europea, che non registra il tuo indirizzo IP.\n\nExpo e Cloudflare possono trattare questi dati negli Stati Uniti. Entrambe dichiarano di aderire al quadro UE-USA per la protezione dei dati (Data Privacy Framework), che la Commissione europea ha giudicato adeguato.\n\nLe segnalazioni di errore vengono cancellate automaticamente dopo 90 giorni, le statistiche e i messaggi dopo 12 mesi. Copie di backup cifrate, usate solo in caso di guasto, possono restare fino a 45 giorni in più.\n\nSe ci scrivi per email, cancelliamo la nostra conversazione al più tardi 12 mesi dopo l’ultimo messaggio.',
       },
       {
         title: 'Cosa scegli di condividere',
@@ -1250,11 +1250,11 @@ const it: Dict = {
       },
       {
         title: 'Minori',
-        body: 'L’app non ti chiede chi sei, né la tua età, né il tuo indirizzo. Se hai meno di 15 anni, chiedi a un genitore prima di accettare un invio o di scriverci.',
+        body: 'L’app non ti chiede chi sei, né la tua età, né il tuo indirizzo. Se hai meno di 15 anni (16 in alcuni paesi, come la Germania, i Paesi Bassi o la Polonia), chiedi a un genitore prima di accettare un invio o di scriverci.',
       },
       {
         title: 'I tuoi diritti',
-        body: 'Scorify è pubblicata dall’associazione Codex Memoria: contact@codex-memoria.fr.\n\nGli errori e le statistiche non contengono nulla che ci dica che vengono da te: non possiamo ritrovarli, e si cancellano da soli. Se ci hai scritto, dicci quando e cosa avevi scritto, e cancelleremo il tuo messaggio. Se veniva dall’app, le sue copie di backup scompaiono entro 45 giorni.\n\nPuoi anche presentare un reclamo alla CNIL, l’autorità francese per la protezione dei dati.',
+        body: 'Scorify è pubblicata dall’associazione Codex Memoria: contact@codex-memoria.fr.\n\nGli errori e le statistiche non contengono nulla che ci dica che vengono da te: non possiamo ritrovarli, e si cancellano da soli. Se ci hai scritto, puoi chiedere di vedere il tuo messaggio, di correggerlo, di riceverne una copia o di farlo cancellare: dicci quando e cosa avevi scritto. Quando cancelliamo un messaggio inviato dall’app, le sue copie di backup scompaiono entro 45 giorni.\n\nPuoi anche presentare un reclamo alla CNIL, l’autorità francese per la protezione dei dati, o all’autorità del tuo paese.',
       },
       { title: 'Modifiche', body: 'Se questa informativa cambia, la nuova versione verrà pubblicata nell’app e su questa pagina, con la sua data.' },
     ],
