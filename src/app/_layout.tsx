@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import type { ErrorBoundaryProps, NativeStackNavigationOptions } from 'expo-router';
 import { Stack, useSegments } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
+import { getFocusedRouteNameFromRoute } from 'expo-router/react-navigation';
 import * as SplashScreen from 'expo-splash-screen';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -22,6 +22,7 @@ import { useAppFonts } from '@/hooks/useAppFonts';
 import { useAppStartup } from '@/hooks/useAppStartup';
 import { localeStore, services, store, themePreference } from '@/composition';
 import { ServicesProvider } from '@/components/ServicesProvider';
+import { statusBarStyleOf, topColorOf } from '@/components/statusBarStyle';
 import { useServices } from '@/hooks/useServices';
 import { StoreProvider } from '@/store/StoreProvider';
 import { useIsReady } from '@/store/selectors';
@@ -45,8 +46,16 @@ export function ErrorBoundary(props: ErrorBoundaryProps): React.JSX.Element {
   );
 }
 
+type Sheet = readonly [route: string, detents: readonly number[]];
+
+/** The free round entry: a page on iOS, a sheet on Android. */
+const ROUND_ROUTE = 'game/[id]/round';
+
+/** The one sheet that opens on a `Hero`, which keeps clear of the status bar by itself. */
+const PER_POINT_ROUTE = 'game/[id]/per-point';
+
 /** The routes shown as sheets, with the heights an iOS sheet stops at (share of the screen). */
-const SHEETS: readonly (readonly [route: string, detents: readonly number[]])[] = [
+const SHEETS: readonly Sheet[] = [
   ['games/choose', [0.82, 1]],
   ['games/guide', [0.9, 1]],
   ['game/[id]/tarot', [0.95, 1]],
@@ -64,7 +73,7 @@ const SHEETS: readonly (readonly [route: string, detents: readonly number[]])[] 
   ['game/[id]/babyfoot', [0.95, 1]],
   ['game/[id]/ping-pong', [0.95, 1]],
   ['game/[id]/mene', [0.95, 1]],
-  ['game/[id]/per-point', [0.95, 1]],
+  [PER_POINT_ROUTE, [0.95, 1]],
   ['game/[id]/final', [0.95, 1]],
   ['game/[id]/order', [0.6, 1]],
   ['game/[id]/rules', [0.95, 1]],
@@ -136,15 +145,20 @@ function RootStack(): React.JSX.Element {
   const handleLaunched = useCallback(() => setIsLaunched(true), []);
   return (
     <>
-      {/* Screens start under a dark header band and want light icons; the home and Thèmes sit on the page and set their own. */}
-      <StatusBar style="light" />
       <ScreensUnderTour>
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: th.colors.bg } }} screenLayout={layOutWithDialogs}>
+        <Stack
+          screenOptions={({ route }) => ({
+            headerShown: false,
+            contentStyle: { backgroundColor: th.colors.bg },
+            statusBarStyle: statusBarStyleOf(shownScreenOf(route), { isLaunched, colors: th.colors }),
+          })}
+          screenLayout={layOutWithDialogs}
+        >
           <Stack.Screen name="(tabs)" />
           {SHEETS.map(([name, detents]) => (
-            <Stack.Screen key={name} name={name} options={sheetOptions(th, detents)} />
+            <Stack.Screen key={name} name={name} options={sheetOptions(th, statusBarPt, [name, detents])} />
           ))}
-          <Stack.Screen name="game/[id]/round" options={roundEntryOptions(th, statusBarPt)} />
+          <Stack.Screen name={ROUND_ROUTE} options={roundEntryOptions(th, statusBarPt)} />
           <Stack.Screen name="settings" />
           <Stack.Screen name="language" />
           <Stack.Screen name="how-it-works" />
@@ -161,14 +175,19 @@ function RootStack(): React.JSX.Element {
   );
 }
 
+/** The name of the screen a route of the stack shows: the chosen tab's, for the tabs. */
+function shownScreenOf(route: Readonly<{ name: string }>): string {
+  return getFocusedRouteNameFromRoute(route) ?? route.name;
+}
+
 /** The stack calls it as a function, not as a component: `ScreenWithDialogs` holds the hook. */
 function layOutWithDialogs({ children }: Readonly<ScreenWithDialogsProps>): React.JSX.Element {
   return <ScreenWithDialogs>{children}</ScreenWithDialogs>;
 }
 
 /** A sheet's presentation: Android form sheets render blank or freeze with our flex layouts, so a full-screen modal there. */
-function sheetOptions(th: Theme, detents: readonly number[]): NativeStackNavigationOptions {
-  if (Platform.OS === 'android') return androidSheetOptions(th);
+function sheetOptions(th: Theme, statusBarPt: number, [route, detents]: Sheet): NativeStackNavigationOptions {
+  if (Platform.OS === 'android') return androidSheetOptions(th, statusBarPt, route);
   return {
     presentation: 'formSheet',
     sheetGrabberVisible: false,
@@ -183,10 +202,13 @@ function sheetOptions(th: Theme, detents: readonly number[]): NativeStackNavigat
  * button left it closed and the app frozen on a tester's iPhone (decision 0029).
  */
 function roundEntryOptions(th: Theme, statusBarPt: number): NativeStackNavigationOptions {
-  if (!isRoundEntryAPage()) return androidSheetOptions(th);
+  if (!isRoundEntryAPage()) return androidSheetOptions(th, statusBarPt, ROUND_ROUTE);
   return { presentation: 'card', contentStyle: { backgroundColor: th.colors.hero, paddingTop: statusBarPt } };
 }
 
-function androidSheetOptions(th: Theme): NativeStackNavigationOptions {
-  return { presentation: 'modal', contentStyle: { backgroundColor: th.colors.surface } };
+/** An Android sheet fills the screen, status bar included: its header is pushed below, and its colour runs on behind the clock. */
+function androidSheetOptions(th: Theme, statusBarPt: number, route: string): NativeStackNavigationOptions {
+  const paddingTop = route === PER_POINT_ROUTE ? 0 : statusBarPt;
+
+  return { presentation: 'modal', contentStyle: { backgroundColor: topColorOf(route, th.colors), paddingTop } };
 }

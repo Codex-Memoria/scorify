@@ -8,8 +8,6 @@ import { LAUNCH_ANIMATION_MS } from '@/ui/feedback/launchAnimation';
 
 /** The phone's reduce-motion setting, as Reanimated reads it. */
 let mockReducedMotion = false;
-/** The styles of the status bars on screen, in the order they mounted. */
-const mockBars: string[] = [];
 /** How many times the native splash screen was told to hide. */
 let mockSplashHides = 0;
 
@@ -18,22 +16,6 @@ jest.mock('react-native-reanimated', () => {
   const actual = jest.requireActual<{ default: object }>('react-native-reanimated');
   const { View } = jest.requireActual<typeof import('react-native')>('react-native');
   return { __esModule: true, ...actual, default: { ...actual.default, View }, useReducedMotion: () => mockReducedMotion };
-});
-
-// A bar counts while it is mounted, as the real one holds its style while it is.
-jest.mock('expo-status-bar', () => {
-  const { useEffect } = jest.requireActual<typeof import('react')>('react');
-  return {
-    StatusBar: ({ style }: { readonly style: string }) => {
-      useEffect(() => {
-        mockBars.push(style);
-        return () => {
-          mockBars.splice(mockBars.indexOf(style), 1);
-        };
-      }, [style]);
-      return null;
-    },
-  };
 });
 
 jest.mock('expo-splash-screen', () => ({
@@ -59,7 +41,6 @@ beforeEach(() => {
 afterEach(() => {
   jest.useRealTimers();
   mockReducedMotion = false;
-  mockBars.length = 0;
   mockSplashHides = 0;
   failures.length = 0;
   goneCount = 0;

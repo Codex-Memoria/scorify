@@ -5,7 +5,6 @@ import { base } from './base.theme';
 export const wood: ThemeSource = {
   ...base,
   id: 'wood',
-  dark: true,
   fonts: { ...base.fonts, display: 'Alegreya_800ExtraBold', displayBold: 'Alegreya_700Bold' },
   colors: {
     ...base.colors,

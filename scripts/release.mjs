@@ -1,25 +1,55 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { releaseNotes } from './release-notes.mjs';
 
 /**
- * Deduces the version to release from the commits since the last one (decision 0050), in the folder it runs from.
+ * Deduces the version to release, and its notes, from the commits since the last one (decision 0050), in the folder it runs from.
  *   node scripts/release.mjs bump       writes it in app.json, package.json and package-lock.json
  *   node scripts/release.mjs check      fails unless they hold it
  *   node scripts/release.mjs candidate  prints the tag of the next release candidate, after the same check
  *   node scripts/release.mjs final      prints the tag of the release, after the same check
+ *   node scripts/release.mjs notes TAG  prints the notes, in Markdown, of the current commit released under that tag
  */
 
 const FINAL_TAG = /^v(\d+)\.(\d+)\.(\d+)$/;
+const CANDIDATE_TAG = /^v\d+\.\d+\.\d+-rc\d+$/;
 /** The app's version, the first field so named in app.json. */
 const APP_VERSION = /("version": ")([^"]+)(")/;
 const BREAKING = /^\w+(\([^)]*\))?!:|^BREAKING[ -]CHANGE: /m;
 const FEATURE = /^feat(\([^)]*\))?: /;
+const FIX = /^fix(\([^)]*\))?: /;
+/** The title GitHub gives a merge, with the branch it brings. */
+const PULL_REQUEST = /^Merge pull request #(\d+) from [^/\s]+\/(\S+)$/;
+/** Merged into one another, they only carry pull requests already counted. */
+const LONG_LIVED_BRANCHES = ['develop', 'preview', 'main'];
 
 /**
  * @param {...string} args - the arguments of git
  * @returns {string[]} the lines it prints
  */
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).split('\n').filter(Boolean);
+
+/**
+ * @param {string} format - what to print of each commit, in the placeholders of git
+ * @param {...string} args - the other arguments of git log
+ * @returns {string[]} one text per commit, newest first
+ */
+const log = (format, ...args) =>
+  execFileSync('git', ['log', `--format=${format}%x00`, ...args], { encoding: 'utf8' })
+    .split('\0')
+    .map((text) => text.trim())
+    .filter(Boolean);
+
+/**
+ * @param {readonly string[]} messages - commits, each with its body
+ * @returns {import('./release-notes.mjs').Change} the strongest change among them
+ */
+function strongestChange(messages) {
+  if (messages.some((message) => BREAKING.test(message))) return 'breaking';
+  if (messages.some((message) => FEATURE.test(message))) return 'feature';
+
+  return messages.some((message) => FIX.test(message)) ? 'fix' : 'internal';
+}
 
 /**
  * The last version released, candidates left out.
@@ -42,8 +72,9 @@ function lastReleased(tags) {
  * @returns {string} the version
  */
 function versionAfter([major, minor, patch], messages) {
-  if (messages.some((message) => BREAKING.test(message))) return `${major + 1}.0.0`;
-  if (messages.some((message) => FEATURE.test(message))) return `${major}.${minor + 1}.0`;
+  const change = strongestChange(messages);
+  if (change === 'breaking') return `${major + 1}.0.0`;
+  if (change === 'feature') return `${major}.${minor + 1}.0`;
 
   return `${major}.${minor}.${patch + 1}`;
 }
@@ -60,10 +91,7 @@ function versionToRelease(tags, current) {
   if (!released) return current;
   const range = `v${released.join('.')}..HEAD`;
   // A merge commit only repeats what its branch holds.
-  const messages = execFileSync('git', ['log', '--no-merges', '--format=%B%x00', range], { encoding: 'utf8' })
-    .split('\0')
-    .map((message) => message.trim())
-    .filter(Boolean);
+  const messages = log('%B', '--no-merges', range);
   if (messages.length === 0) throw new Error(`Nothing to release: no commit in ${range}`);
 
   return versionAfter(released, messages);
@@ -82,6 +110,26 @@ function candidateTag(version, tags) {
   const numbers = tags.filter((tag) => tag.startsWith(prefix)).map((tag) => Number(tag.slice(prefix.length)));
 
   return `${prefix}${Math.max(0, ...numbers) + 1}`;
+}
+
+/**
+ * The pull requests a version brings: those no earlier release holds and, for a candidate, no earlier candidate either.
+ * @param {string} tag - the tag of the version
+ * @param {readonly string[]} tags - every tag of the repository
+ * @returns {import('./release-notes.mjs').PullRequest[]} the pull requests, newest first
+ */
+function pullRequestsIn(tag, tags) {
+  const candidate = CANDIDATE_TAG.test(tag);
+  const earlier = tags.filter((other) => other !== tag && (FINAL_TAG.test(other) || (candidate && CANDIDATE_TAG.test(other))));
+
+  // One git call each: a release holds tens of pull requests.
+  return log('%H%n%s%n%b', '--merges', 'HEAD', '--not', ...earlier).flatMap((merge) => {
+    const [commit, subject, title] = merge.split('\n');
+    const [, number, branch] = PULL_REQUEST.exec(subject) ?? [];
+    if (!number || LONG_LIVED_BRANCHES.includes(branch)) return [];
+
+    return [{ number: Number(number), title, change: strongestChange(log('%B', '--no-merges', `${commit}^1..${commit}^2`)) }];
+  });
 }
 
 const appJson = readFileSync('app.json', 'utf8');
@@ -115,6 +163,12 @@ switch (command) {
     check();
     console.log(`v${version}`);
     break;
+  case 'notes': {
+    const tag = process.argv[3] ?? '';
+    if (!FINAL_TAG.test(tag) && !CANDIDATE_TAG.test(tag)) throw new Error(`Not the tag of a version: ${tag || 'none'}`);
+    console.log(releaseNotes({ tag, candidate: CANDIDATE_TAG.test(tag), pullRequests: pullRequestsIn(tag, tags) }));
+    break;
+  }
   default:
-    throw new Error(`Unknown command: ${command ?? 'none'}. Use bump, check, candidate or final.`);
+    throw new Error(`Unknown command: ${command ?? 'none'}. Use bump, check, candidate, final or notes.`);
 }

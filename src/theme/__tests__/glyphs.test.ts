@@ -16,8 +16,8 @@ const FONTS = join(ROOT, 'assets/fonts/subset');
 /**
  * The letters a language writes in the app: its dictionary, its catalogue texts and its translated
  * game guides (src/catalog/translations, for the languages other than French and English). Punctuation,
- * symbols and spaces a font lacks (« », −, ✕, the narrow no-break space) are drawn by the system
- * face without breaking a word, and the ordinal signs ª º sit apart from the number they follow.
+ * symbols a font lacks (« », −, ✕) are drawn by the system face without breaking a word, and the
+ * ordinal signs ª º sit apart from the number they follow.
  */
 function lettersOf(locale: Locale): Set<string> {
   const catalogue = readdirSync(join(ROOT, 'src/catalog/games')).map((name) => readFileSync(join(ROOT, 'src/catalog/games', name), 'utf8'));
@@ -44,11 +44,14 @@ const codePoints = new Map(keysOf(fontAssets).map((font) => [font, fontCodePoint
 const missing = (font: FontName, letters: Iterable<string>): string[] =>
   [...letters].filter((ch) => !codePoints.get(font)?.has(ch.codePointAt(0) ?? 0));
 
-/** The star, card suits and arrows the app writes as text: a font without one has the system draw it, in its emoji face and its own colour. */
-const SIGNS = { '★': 0x2605, '♠': 0x2660, '♣': 0x2663, '♥': 0x2665, '♦': 0x2666, '↑': 0x2191, '↓': 0x2193, '→': 0x2192 };
+/**
+ * What every font draws itself. The system draws a missing star, suit or arrow in its emoji face and its own colour, and
+ * a missing narrow no-break space in its text face, along with the « ! » or « ? » that follows it.
+ */
+const SIGNS = { 'U+202F': 0x202f, '★': 0x2605, '♠': 0x2660, '♣': 0x2663, '♥': 0x2665, '♦': 0x2666, '↑': 0x2191, '↓': 0x2193, '→': 0x2192 };
 
 describe('bundled fonts', () => {
-  it.each(readdirSync(FONTS).filter((name) => name.endsWith('.ttf')))('%s draws the star, the card suits and the arrows', (file) => {
+  it.each(readdirSync(FONTS).filter((name) => name.endsWith('.ttf')))('%s draws the signs of the app itself', (file) => {
     const drawn = fontCodePoints(readFileSync(join(FONTS, file)));
     const lacking = Object.entries(SIGNS).filter(([, codePoint]) => !drawn.has(codePoint));
     expect(lacking.map(([sign]) => sign)).toEqual([]);

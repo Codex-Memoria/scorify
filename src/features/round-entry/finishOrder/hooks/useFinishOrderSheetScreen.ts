@@ -22,6 +22,7 @@ import type { Dict } from '@/i18n';
 import { useT } from '@/i18n';
 import { formatList } from '@/lib/format';
 import { announce } from '@/ui/feedback/useAnnounce';
+import { seatWordingOf } from '@/utils/seatWording';
 
 /** What the finish order sheet shows and what its controls do. */
 export interface FinishOrderSheet {
@@ -93,7 +94,7 @@ export function useFinishOrderSheetScreen(): FinishOrderSheet | UnavailableSheet
 
   const ids = game.participants.map((p) => p.id);
   const missingIn = (placed: FinishOrder): string | undefined =>
-    isOrderComplete(ids, placed) ? undefined : tr.finishOrder.remaining(tr.common.players(seatsStillPlaying(ids, placed).length));
+    isOrderComplete(ids, placed) ? undefined : tr.finishOrder.remaining(seatWordingOf(tr, game)(seatsStillPlaying(ids, placed).length));
   const reason = missingIn(order);
   const place = (seat: ParticipantId): void => {
     const next = change((placed) => placeSeat(placed, seat, tied.latest()));

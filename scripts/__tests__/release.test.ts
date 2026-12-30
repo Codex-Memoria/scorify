@@ -20,8 +20,15 @@ const writeVersion = (version: string): void => {
 
 const commit = (message: string): void => git('commit', '--allow-empty', '-m', message);
 
-const release = (command: string) => {
-  const { status, stdout, stderr } = spawnSync('node', [SCRIPT, command], { cwd: repository, encoding: 'utf8' });
+const mergePullRequest = (number: number, branch: string, title: string, messages: readonly string[]): void => {
+  git('switch', '-C', branch);
+  messages.forEach(commit);
+  git('switch', 'main');
+  git('merge', '--no-ff', branch, '-m', `Merge pull request #${number} from Codex-Memoria/${branch}`, '-m', title);
+};
+
+const release = (...command: readonly string[]) => {
+  const { status, stdout, stderr } = spawnSync('node', [SCRIPT, ...command], { cwd: repository, encoding: 'utf8' });
 
   return { ok: status === 0, printed: stdout.trim(), stderr };
 };
@@ -117,5 +124,49 @@ describe('the tag', () => {
     git('tag', 'v1.0.0-rc3');
 
     expect(release('final').printed).toBe('v1.0.0');
+  });
+});
+
+describe('the notes', () => {
+  it('sort the pull requests by their strongest commit, and fold what nobody sees', () => {
+    mergePullRequest(1, 'jmou/timer', 'Un minuteur', ['test: cover the timer', 'feat: add a timer', 'fix: stop the timer']);
+    mergePullRequest(2, 'jmou/order', "L'ordre des joueurs", ['fix: keep the order']);
+    mergePullRequest(3, 'jmou/tools', 'Outils à jour', ['build: bump the tools']);
+    mergePullRequest(4, 'jmou/rounds', 'Les anciennes sauvegardes sont refusées', ['feat!: store the rounds apart']);
+
+    const { printed } = release('notes', 'v1.0.0-rc1');
+
+    expect(printed.match(/^(?:##|<summary>|- ).*/gm)).toEqual([
+      '## ⚠️ À savoir avant de mettre à jour',
+      '- Les anciennes sauvegardes sont refusées (#4)',
+      '## ✨ Nouveautés',
+      '- Un minuteur (#1)',
+      '## 🐛 Corrections',
+      "- L'ordre des joueurs (#2)",
+      '<summary>Sous le capot (1)</summary>',
+      '- Outils à jour (#3)',
+    ]);
+    expect(printed).toContain('/v1.0.0-rc1/assets/images/icon.png');
+  });
+
+  it('of a candidate start at the one before, those of a release at the last release', () => {
+    mergePullRequest(1, 'jmou/old', 'Déjà sorti', ['feat: add a timer']);
+    git('tag', 'v1.0.0');
+    mergePullRequest(2, 'jmou/first', 'Premier essai', ['fix: keep the order']);
+    git('tag', 'v1.0.1-rc1');
+    mergePullRequest(3, 'jmou/second', 'Second essai', ['fix: stop the timer']);
+    mergePullRequest(4, 'preview', 'Version 1.0.1', ['fix: name the round']);
+
+    const candidate = release('notes', 'v1.0.1-rc2').printed;
+    const final = release('notes', 'v1.0.1').printed;
+
+    expect(candidate.match(/#\d+/g)).toEqual(['#3']);
+    expect(candidate).toContain('pré-version');
+    expect(final.match(/#\d+/g)).toEqual(['#3', '#2']);
+    expect(final).not.toContain('pré-version');
+  });
+
+  it('are refused for a tag that names no version', () => {
+    expect(release('notes', 'latest').stderr).toContain('Not the tag of a version: latest');
   });
 });

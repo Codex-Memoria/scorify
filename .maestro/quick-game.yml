@@ -7,6 +7,8 @@ appId: fr.codexmemoria.scorify
 # A first launch offers the guided tour: refuse it, then close the bubble that tells where it waits.
 - tapOn: 'No thanks, I’ll manage'
 - tapOn: 'Done'
+# The question about errors and statistics comes next, over the home: refuse, so that the check sends nothing.
+- tapOn: 'No thanks'
 - takeScreenshot: home
 - tapOn: 'Quick game'
 - runFlow:

@@ -44,6 +44,7 @@ const fr = {
     deletedPlayer: 'Joueur supprimé',
     tie: 'Égalité',
     players: (count: number) => n(count, 'joueur', 'joueurs'),
+    teams: (count: number) => n(count, 'équipe', 'équipes'),
     points: (count: number) => pts(count),
     games: (count: number) => n(count, 'partie', 'parties'),
     duration: (minutes: number) => writtenDuration(minutes, { minute: 'min', hour: 'h', day: 'j' }),
@@ -1168,7 +1169,7 @@ const fr = {
   telemetry: {
     askTitle: 'Un coup de main pour améliorer Scorify ?',
     askMessage:
-      'Si tu es d’accord, l’app nous envoie ses erreurs techniques et quelques statistiques d’utilisation. Jamais les noms de tes joueurs ni tes scores.',
+      'Si tu es d’accord, l’app nous envoie ses erreurs techniques et quelques statistiques d’utilisation. Jamais les noms de tes joueurs ni tes scores. Tu peux changer d’avis, ou n’accepter que l’un des deux, dans les paramètres.',
     accept: 'D’accord',
     decline: 'Non merci',
     notedTitle: 'C’est noté !',
@@ -1213,11 +1214,11 @@ const fr = {
       },
       {
         title: 'Internet',
-        body: 'Tout le jeu marche sans réseau. À l’ouverture, Scorify demande seulement à Expo, le service qui distribue ses mises à jour, s’il y a une correction. Elle se télécharge pendant que tu joues et s’applique à l’ouverture suivante. La politique de confidentialité dit exactement ce que cette demande transmet.',
+        body: 'Tout le jeu marche sans réseau. À l’ouverture, Scorify demande à Expo, le service qui distribue ses mises à jour, s’il y a une correction. Elle se télécharge pendant que tu joues et s’applique à l’ouverture suivante. Si tu es d’accord, l’app nous envoie aussi ses erreurs et quelques statistiques. La politique de confidentialité dit exactement ce qui part.',
       },
       {
         title: 'Quand quelque chose ne va pas',
-        body: 'Scorify note l’erreur dans un journal, sur ton téléphone. Il ne contient ni nom ni score, et rien ne part si tu ne le partages pas.',
+        body: 'Scorify note l’erreur dans un journal, sur ton téléphone. Il ne contient ni nom ni score. Rien n’en part, sauf si tu le partages ou si tu as accepté d’envoyer les erreurs.',
       },
       {
         title: 'Le code',
@@ -1235,27 +1236,46 @@ const fr = {
     title: 'Confidentialité',
     row: 'Politique de confidentialité',
     rowSub: 'Ce que Scorify fait (et ne fait pas) de tes données',
-    updated: 'Mise à jour le 28 décembre 2026',
+    updated: 'Mise à jour le 30 décembre 2026',
     intro:
-      'Scorify est gratuit, sans publicité et sans compte. Par les joueurs, pour les joueurs : l’app sert à compter les points, pas à collecter des données.',
+      'Scorify est gratuit, sans publicité et sans compte. Tes joueurs, tes parties et tes scores restent sur ton téléphone. Cette page dit ce qui en sort, quand et pourquoi.',
     sections: [
       {
         title: 'Ce qui reste sur ton téléphone',
-        body: 'Joueurs, jeux, parties, scores, réglages et journal d’erreurs sont enregistrés uniquement sur ton appareil. Scorify n’a pas de serveur pour les recevoir et n’en envoie aucune copie. Seules les sauvegardes de ton iPhone que tu as activées (iCloud, ordinateur) et le transfert vers un nouveau téléphone Android que tu lances peuvent les inclure. Désinstaller l’app efface tout. « Effacer toutes mes données », dans les réglages, efface tout sauf les réglages eux-mêmes.',
+        body: 'Joueurs, jeux, parties, scores et réglages sont enregistrés sur ton appareil. L’app ne nous envoie jamais d’elle-même un joueur ni un score. Le journal d’erreurs y reste aussi, sauf si tu acceptes d’envoyer les erreurs. Seules les sauvegardes de ton iPhone que tu as activées (iCloud, ordinateur) et le transfert vers un nouveau téléphone Android que tu lances peuvent les inclure. Désinstaller l’app efface tout. « Effacer toutes mes données », dans les paramètres, efface tout sauf tes réglages.',
       },
       {
         title: 'Ce que Scorify ne fait pas',
-        body: 'Pas de publicité, pas de mesure d’audience, pas de pistage, pas de revente de données, pas de compte ni d’inscription. Aucun achat intégré.',
+        body: 'Pas de publicité, pas de pistage, pas de revente de données, pas de compte. Aucun achat intégré.',
       },
       {
         title: 'Mises à jour',
-        body: 'Pour recevoir les corrections sans repasser par le store, l’app interroge le service de mises à jour d’Expo (expo.dev) au démarrage. Cette requête transmet des informations techniques (version de l’app, système, identifiant de la mise à jour installée, et un identifiant aléatoire propre à cette installation, qui ne dit rien de toi) et, comme toute connexion, ton adresse IP. Elle ne contient aucune de tes parties ni aucun joueur.',
+        body: 'Au démarrage, l’app demande à Expo, une société américaine, s’il existe une correction. Expo reçoit la version de l’app, le système, l’identifiant de la mise à jour installée, un identifiant aléatoire propre à cette installation et, comme pour toute connexion, ton adresse IP. Si l’app a planté au démarrage, Expo reçoit aussi le message technique de l’erreur et l’identifiant des mises à jour qui n’ont pas démarré. Aucun joueur ni aucune partie n’est transmis.\n\nCette vérification sert à corriger l’app sans attendre le magasin : c’est notre intérêt légitime.',
+      },
+      {
+        title: 'Ce que tu peux accepter d’envoyer',
+        body: 'Rien de ceci ne part sans ton accord (c’est ton consentement qui nous y autorise), et tu peux le retirer à tout moment dans les paramètres. Les erreurs servent à corriger l’app, les statistiques à savoir quels jeux et quels réglages améliorer.\n\nLes erreurs : le message technique et l’endroit du code concerné, l’heure, l’écran ouvert, la version de l’app, sa mise à jour et le système.\n\nLes statistiques : ton accord, l’ouverture de l’app et sa version, les jeux joués, finis, supprimés ou repris, la façon dont la partie s’est terminée, les fiches de jeux consultées, les règles changées (lesquelles, et si la partie en devient plus courte ou plus longue), le partage d’un résultat, les sauvegardes. Le nombre de joueurs, de tours, de minutes et de parties déjà jouées à ce jeu, et ton ancienneté, partent par tranches, comme « 3 à 4 joueurs ».\n\nJamais un nom, un score, ni le nom d’un jeu que tu as créé. Un identifiant tiré au hasard relie les statistiques d’une même ouverture de l’app, et change à chaque ouverture.',
+      },
+      {
+        title: 'Quand tu nous écris depuis l’app',
+        body: 'Ton message part quand tu appuies sur « Envoyer », avec le jeu concerné. Pour un bug ou un jeu, la version de l’app, sa mise à jour, le système, le thème et la langue partent aussi. N’y mets ni nom, ni adresse, ni téléphone.\n\nNous lisons ton message pour y donner suite ; c’est toi qui choisis de l’envoyer.',
+      },
+      {
+        title: 'Où vont ces envois, et combien de temps',
+        body: 'Ils passent, chiffrés, par Cloudflare, une société américaine, qui voit passer ton adresse IP et le contenu de l’envoi, puis arrivent sur notre serveur, dans l’Union européenne, qui n’enregistre pas ton adresse IP.\n\nExpo et Cloudflare peuvent traiter ces données aux États-Unis. Toutes deux déclarent adhérer au cadre de protection des données UE–États-Unis, que la Commission européenne a jugé adéquat.\n\nLes rapports d’erreur sont effacés automatiquement après 90 jours, les statistiques et les messages après 12 mois. Des copies de sauvegarde chiffrées, utilisées uniquement en cas de panne, peuvent subsister jusqu’à 45 jours de plus.\n\nSi tu nous écris par mail, nous effaçons nos échanges au plus tard 12 mois après le dernier.',
       },
       {
         title: 'Ce que tu choisis de partager',
-        body: 'Exporter une sauvegarde, partager un résultat en image ou partager le journal d’erreurs ouvre le partage de ton téléphone : c’est toi qui choisis l’app et le destinataire. Le journal d’erreurs contient uniquement des messages techniques avec leur heure et l’écran ouvert, la version de l’app et du système, et le modèle de ton téléphone, sans scores ni noms de joueurs. Nous écrire ouvre ton app mail, et rien ne part avant que tu envoies le message. Pour un bug ou un jeu, il contient déjà la version de l’app et du système, le modèle de ton téléphone s’il est sous Android, le thème, la langue et le jeu concerné : tu peux les effacer. Comme tout mail, il nous donne ton adresse.',
+        body: 'Exporter une sauvegarde, partager un résultat en image ou partager le journal d’erreurs ouvre le partage de ton téléphone : c’est toi qui choisis l’app et le destinataire. Le journal d’erreurs contient uniquement des messages techniques avec leur heure et l’écran ouvert, la version de l’app et du système et, sous Android, le modèle de ton téléphone, sans scores ni noms de joueurs. Nous écrire par mail ouvre ton app mail, et rien ne part avant que tu envoies le message. Pour un bug ou un jeu, il contient déjà la version de l’app et du système, le modèle de ton téléphone s’il est sous Android, le thème, la langue et le jeu concerné : tu peux les effacer. Comme tout mail, il nous donne ton adresse.',
       },
-      { title: 'Enfants', body: 'Scorify ne collecte aucune donnée personnelle, y compris celles des enfants.' },
+      {
+        title: 'Enfants',
+        body: 'L’app ne te demande ni qui tu es, ni ton âge, ni ton adresse. Si tu as moins de 15 ans (16 ans dans certains pays, comme l’Allemagne, les Pays-Bas ou la Pologne), demande à un parent avant d’accepter un envoi ou de nous écrire.',
+      },
+      {
+        title: 'Tes droits',
+        body: 'Scorify est édité par l’association Codex Memoria : contact@codex-memoria.fr.\n\nLes erreurs et les statistiques ne contiennent rien qui nous dise qu’elles viennent de toi : nous ne pouvons pas les retrouver, elles s’effacent toutes seules. Si tu nous as écrit, tu peux demander à voir ton message, à le corriger, à le récupérer ou à le faire effacer : dis-nous quand et ce que tu avais écrit. Quand nous effaçons un message envoyé depuis l’app, ses copies de sauvegarde disparaissent dans les 45 jours.\n\nTu peux aussi saisir la CNIL, ou l’autorité de protection des données de ton pays.',
+      },
       { title: 'Changements', body: 'Si cette politique change, la nouvelle version sera publiée dans l’app et sur cette page, avec sa date.' },
     ],
   },

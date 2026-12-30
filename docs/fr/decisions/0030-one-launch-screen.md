@@ -10,8 +10,9 @@ sans jamais retenir la personne si elle ne se charge pas.
 
 - **Un seul écran pour tous les thèmes** : fond `#F1F6F5`, logo au centre, 3 s à chaque ouverture, puis un fondu vers l'accueil.
 - **L'animation est un WebP**, lu par `expo-image`, déjà dans l'app : `assets/splash/launch.webp`, 540 × 960 px, jouée une fois.
-- **L'image du système est la première de l'animation** (`launch-first.png`), posée au même endroit et à la même échelle. L'écran
-  natif se retire quand cette première image est affichée, donc sans vide entre les deux.
+- **L'image du système est la première de l'animation, sans ses trois points** (`launch-first.png`), posée au même endroit et à la même
+  échelle. Les points indiquent un chargement : immobiles, ils feraient croire que l'app est figée. L'écran natif se retire quand la
+  première image de l'animation est affichée, donc sans vide entre les deux.
 - **Les 3 s comptent à partir de la première image**, et non du montage : décoder le WebP prend un moment.
 - **Rien ne retient la personne.** Si l'animation échoue, ou si sa première image n'arrive pas en 4 s, l'écran part et l'erreur est
   notée.

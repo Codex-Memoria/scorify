@@ -1,5 +1,4 @@
 import React from 'react';
-import { StatusBar } from 'expo-status-bar';
 import { HomeHeader } from '@/features/home/components/HomeHeader';
 import { RecentGames } from '@/features/home/components/RecentGames';
 import { ReplayCard } from '@/features/home/components/ReplayCard';
@@ -19,11 +18,9 @@ export default function HomeScreen(): React.JSX.Element {
   const th = useTheme();
   const tr = useT();
   const home = useHomeScreen();
-  const { running, recent, unreadableNotice: notice, blockGap, statusBarStyle } = home;
+  const { running, recent, unreadableNotice: notice, blockGap } = home;
   return (
     <Screen scroll paddingBottom="xxl">
-      {/* The home sits on the page, not under a dark band: the icons read on it while it is shown. */}
-      {statusBarStyle ? <StatusBar style={statusBarStyle} /> : null}
       <ThemeBackdrop seed={3} />
       {/* The header's padding is out here: it measures the width it can use. */}
       <Column paddingX="xl" style={{ paddingTop: home.headerPaddingTopPt }}>
@@ -45,7 +42,8 @@ export default function HomeScreen(): React.JSX.Element {
         </Column>
       ) : null}
       <Column paddingTop={blockGap} paddingX="xl">
-        <Title accessibilityRole="header" size="display" color={th.colors.onBg} leading="tight">
+        {/* On one line in every theme, whose faces differ in width: a second line would push the whole screen down. */}
+        <Title accessibilityRole="header" size="display" color={th.colors.onBg} leading="tight" numberOfLines={1} adjustsFontSizeToFit>
           {tr.home.title}
         </Title>
       </Column>

@@ -4,7 +4,6 @@ import { dmSans } from '@/theme/fonts';
 /** Cream paper, ink and gold: the base the mood themes spread, kept apart from the classic theme's own palette. */
 export const base: ThemeSource = {
   id: 'classic',
-  dark: false,
   colors: {
     bg: '#F6F1E7',
     onBg: '#2B2622',

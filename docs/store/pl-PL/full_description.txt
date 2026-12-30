@@ -1,0 +1,17 @@
+Scorify liczy punkty w grach planszowych i karcianych, od pierwszej rundy aż po podium.
+
+• 45 gier z wyjaśnioną punktacją, w tym 18, w których aplikacja liczy za Ciebie: Belote, Coinche, Tarot francuski, Manille, Kierki, Skyjo, Uno, Mille Bornes, Yahtzee, Mölkky, Petanka, Dart, Piłkarzyki, Tenis stołowy…
+• Szybka partia dla każdej innej gry albo gra, którą tworzysz samodzielnie.
+• Popraw wcześniejszą rundę, dodaj lub usuń gracza w trakcie partii.
+• Tabela rund, wykres partii, ranking końcowy i tytuł dla tych, którzy na niego zasłużyli.
+• Statystyki każdego gracza.
+• 12 motywów, jasnych i ciemnych, oraz 8 języków.
+
+TWOJE PARTIE ZOSTAJĄ U CIEBIE
+Bez rejestracji, a wszystko działa bez sieci. Twoi gracze, partie i wyniki zostają na Twoim telefonie. Wyeksportuj je do pliku, aby je zachować lub zmienić telefon, albo usuń wszystko w ustawieniach.
+
+DLA KAŻDEGO
+Nazwane przyciski dla czytników ekranu, rozmiar tekstu z Twojego telefonu, pola dotyku o wysokości co najmniej 48 punktów, mniej animacji, gdy telefon o to prosi, i motyw o wysokim kontraście.
+
+OTWARTY KOD
+Scorify tworzy francuskie stowarzyszenie Codex Memoria. Jego kod jest publiczny, na licencji GNU AGPL.

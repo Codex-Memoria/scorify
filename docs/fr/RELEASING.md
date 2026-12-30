@@ -58,6 +58,7 @@ EAS tient le numéro de build et l'augmente à chaque build. La version affiché
 ## Sortir la version
 
 1. Ouvrez une pull request de `preview` vers `main`, attendez la CI et fusionnez-la. GitHub crée la version et ses notes.
+   Pour une grande version, ajoutez-leur une présentation : « Edit », sur la page de la version.
 2. Le workflow CD attend une approbation : ouvrez son exécution, « Review deployments », `production`. Il met la build Android en file
    d'attente. Sans approbation, rien ne part.
 3. Envoyez la build Android : `npx eas-cli@28.5.0 submit --platform android --profile production --latest`. Google Play reçoit un
@@ -116,22 +117,41 @@ Avant la première sortie, répétez un retour en arrière sur le canal `preview
 
 ## Les fiches des magasins
 
-Les textes sont dans `docs/store/`, en français et en anglais. Un test compare leurs chiffres et leurs noms de jeux à ceux de l'app, et
+Les textes sont dans `docs/store/`, dans les huit langues de l'app. Un test compare leurs chiffres et leurs noms de jeux à ceux de l'app, et
 leur longueur aux limites des magasins. Les fichiers `ios_` ne servent que sur l'App Store.
 
-| Question                     | Réponse                                                                                                          |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Politique de confidentialité | https://codex-memoria.fr/projets/scorify/confidentialite-scorify/                                                |
-| Données collectées           | Un identifiant d'installation, envoyé à Expo pour chercher une mise à jour : ni suivi, ni lien avec une personne |
-| Données envoyées chiffrées   | Oui, en HTTPS                                                                                                    |
-| Suppression des données      | Dans l'app, « Effacer toutes mes données », ou en la désinstallant                                               |
-| Publicité, achats intégrés   | Aucun                                                                                                            |
-| Public                       | Tout public                                                                                                      |
+| Question                        | Réponse                                                                                                                                          |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Politique de confidentialité    | https://codex-memoria.fr/projets/scorify/confidentialite-scorify/                                                                                |
+| Données collectées              | Celles du tableau suivant : ni suivi, ni lien avec une personne                                                                                  |
+| Données envoyées chiffrées      | Oui, en HTTPS                                                                                                                                    |
+| Suppression des données         | « Non » sur Google Play : seul un message reçu s'efface sur demande, par mail. Le reste s'efface sur le téléphone                                |
+| Publicité, achats intégrés      | Aucun                                                                                                                                            |
+| Public visé                     | 13 ans et plus : viser aussi les plus jeunes impose les règles de Google pour les familles                                                       |
+| Classification                  | PEGI 3 sur Google Play ; 9+ sur l'App Store, pour les armes dessinées dans les thèmes                                                            |
+| Pays                            | Les 11 mêmes sur les deux magasins : France, Allemagne, Espagne, Italie, Portugal, Pays-Bas, Pologne, Royaume-Uni, États-Unis, Canada, Australie |
+| Statut de commerçant, en Europe | Non-commerçant : Codex Memoria est une association et l'app ne vend rien                                                                         |
 
-Ces réponses valent tant que `TELEMETRY_URL` est `null` (décision [0048](decisions/0048-telemetry-with-consent.md)). Le texte de la
-politique est celui de l'app, `privacy` dans `src/i18n/`. Quand il change, changez aussi la page du site.
+| Donnée                                | Google Play                                          | Finalité, Google Play   | Facultative, Google Play                              | App Store                           | Finalité, App Store |
+| ------------------------------------- | ---------------------------------------------------- | ----------------------- | ----------------------------------------------------- | ----------------------------------- | ------------------- |
+| Identifiant d'installation, pour Expo | Identifiants de l'appareil ou autres                 | Fonctionnement          | Non                                                   | Identifiers : Device ID             | App Functionality   |
+| Plantages                             | Performances : journaux de plantage                  | Analyse, fonctionnement | Non : Expo reçoit l'erreur d'un plantage au démarrage | Diagnostics : Crash Data            | App Functionality   |
+| Autres erreurs                        | Performances : diagnostics                           | Analyse                 | Oui                                                   | Diagnostics : Other Diagnostic Data | App Functionality   |
+| Statistiques                          | Activité dans l'appli : interactions, autres actions | Analyse                 | Oui                                                   | Usage Data : Product Interaction    | Analytics           |
+| Messages à l'équipe                   | Messages : autres messages dans l'appli              | Fonctionnement          | Oui                                                   | User Content : Customer Support     | App Functionality   |
 
-Une fois l'app en ligne, renseignez l'adresse de sa fiche dans `src/domain/feedback/reviewPages.ts` : « Noter Scorify » apparaît alors
-dans les paramètres.
+Expo et Cloudflare traitent ces données pour nous : ce n'est pas un partage au sens de Google. Ces réponses suivent la décision
+[0048](decisions/0048-telemetry-with-consent.md) et la politique de l'app, `privacy` dans `src/i18n/`. Quand ce texte change, changez aussi
+la page du site.
+
+La fiche en anglais du Royaume-Uni reprend les textes de `en-US` : l'app n'a qu'un anglais.
+
+Une nouvelle donnée envoyée, un nouveau thème ou un nouveau lien oblige à revoir ces réponses dans les deux consoles.
+
+Une fois l'app en ligne sur un magasin, donnez l'adresse de sa fiche :
+
+- dans `src/domain/feedback/reviewPages.ts` : « Noter Scorify » apparaît alors dans les paramètres ;
+- en haut des deux README, le [français](../../README.md) et l'[anglais](../en/README.md), avec le badge officiel du magasin, à la place de
+  la phrase sur la pré-version.
 
 Un secret ne s'écrit jamais dans une issue, une pull request ou un commit. Un secret exposé se révoque.

@@ -4,7 +4,6 @@ import { atkinson } from '@/theme/fonts';
 /** Classic mood, in the colours of the Codex Memoria site: mist, navy ink, teal and amber. */
 export const classic: ThemeSource = {
   id: 'classic',
-  dark: false,
   colors: {
     bg: '#F3F6F7',
     onBg: '#13283A',

@@ -7,7 +7,6 @@ export const contrast: ThemeSource = {
   id: 'contrast',
   // Black, white and the yellow that does the work.
   preview: { swatches: ['#000000', '#FFFFFF', '#FFE500'] },
-  dark: true,
   colors: {
     bg: '#000000',
     onBg: '#FFFFFF',

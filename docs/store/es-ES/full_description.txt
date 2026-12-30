@@ -1,0 +1,17 @@
+Scorify lleva la cuenta de tus juegos de mesa y de cartas, desde la primera ronda hasta el podio.
+
+• 45 juegos con su puntuación explicada, 18 de ellos con el cálculo hecho por la app: Belote, Coinche, Tarot francés, Manille, Corazones, Skyjo, Uno, Mille Bornes, Yahtzee, Mölkky, Petanca, Dardos, Futbolín, Ping-pong…
+• Una partida rápida para cualquier otro juego, o un juego que creas tú.
+• Corrige una ronda pasada, añade o quita un jugador en plena partida.
+• La tabla de rondas, el gráfico de la partida, la clasificación final y un título para quien se lo ha ganado.
+• Las estadísticas de cada jugador.
+• 12 temas, claros y oscuros, y 8 idiomas.
+
+TUS PARTIDAS SE QUEDAN CONTIGO
+Sin registro, y todo funciona sin conexión. Tus jugadores, tus partidas y tus puntos se quedan en tu móvil. Expórtalos a un archivo para guardarlos o cambiar de móvil, o bórralo todo desde los ajustes.
+
+PARA TODO EL MUNDO
+Controles con nombre para los lectores de pantalla, el tamaño de texto de tu móvil respetado, zonas táctiles de al menos 48 puntos de alto, menos animaciones cuando tu móvil lo pide y un tema de alto contraste.
+
+CÓDIGO ABIERTO
+Scorify lo desarrolla la asociación francesa Codex Memoria. Su código es público, con licencia GNU AGPL.

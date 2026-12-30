@@ -1,6 +1,5 @@
 import React from 'react';
 import { View } from 'react-native';
-import { StatusBar } from 'expo-status-bar';
 import { ChevronLeft } from 'lucide-react-native';
 import { useT } from '@/i18n';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -33,7 +32,6 @@ export default function ThemesScreen(): React.JSX.Element {
   const { currentId, moods, accessible, choose, goBack } = useThemesScreen();
   return (
     <Screen scroll paddingBottom="xxxl">
-      <StatusBar style={th.dark ? 'light' : 'dark'} />
       <BackRow onBack={goBack} />
       <Column paddingX="xl">
         <Title accessibilityRole="header" size="largeTitle" color={th.colors.onBg}>

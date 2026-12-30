@@ -1,0 +1,17 @@
+O Scorify conta os pontos dos teus jogos de tabuleiro e de cartas, da primeira ronda ao pódio.
+
+• 45 jogos com a pontuação explicada, 18 dos quais com as contas feitas pela app: Belote, Coinche, Tarot francês, Manille, Copas, Skyjo, Uno, Mille Bornes, Yahtzee, Mölkky, Petanca, Dardos, Matraquilhos, Ténis de mesa…
+• Uma partida rápida para qualquer outro jogo, ou um jogo criado por ti.
+• Corrige uma ronda passada, junta ou retira um jogador a meio do jogo.
+• A tabela das rondas, o gráfico do jogo, a classificação final e um título para quem o mereceu.
+• As estatísticas de cada jogador.
+• 12 temas, claros e escuros, e 8 línguas.
+
+OS TEUS JOGOS FICAM CONTIGO
+Sem registo, e tudo funciona sem rede. Os teus jogadores, os teus jogos e os teus pontos ficam no teu telemóvel. Exporta-os para um ficheiro para os guardares ou mudares de telemóvel, ou apaga tudo nas definições.
+
+PARA TODA A GENTE
+Controlos com nome para os leitores de ecrã, o tamanho de texto do telemóvel respeitado, zonas de toque com pelo menos 48 pontos de altura, menos animações quando o telemóvel o pede e um tema de alto contraste.
+
+CÓDIGO ABERTO
+O Scorify é desenvolvido pela associação francesa Codex Memoria. O seu código é público, sob a licença GNU AGPL.

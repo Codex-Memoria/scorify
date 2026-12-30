@@ -11,7 +11,6 @@ export const vault: ThemeSource = {
   id: 'vault',
   // The terminal's black, its phosphor green and amber, and the screen's dark green.
   preview: { swatches: ['#0B140F', '#8BD9A3', '#E3B866', '#101B15'] },
-  dark: true,
   fonts: {
     display: 'ScorifyTerminal_400Regular',
     displayBold: 'ScorifyTerminal_400Regular',

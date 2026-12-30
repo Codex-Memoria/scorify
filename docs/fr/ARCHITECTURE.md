@@ -2,7 +2,7 @@
 
 La carte de Scorify pour qui reprend le code : ce que fait chaque dossier, ce qu'il ne fait jamais, et les règles qui
 traversent tout le reste. Le pourquoi d'un choix se lit dans les [décisions](decisions/README.md), la façon d'écrire dans
-le [guide de style](STYLE.md), l'installation dans [CONTRIBUTING.md](../CONTRIBUTING.md).
+le [guide de style](STYLE.md), l'installation dans [DEVELOPMENT.md](DEVELOPMENT.md).
 
 > Le code arrive par lots ([issues](https://github.com/Codex-Memoria/scorify/issues)). Cette page décrit l'ensemble : un
 > dossier de la carte peut ne pas encore exister. Chaque lot complète la page avec ce qu'il apporte.
@@ -128,7 +128,7 @@ flowchart TD
   platform --> catalog --> domain --> lib
 ```
 
-ESLint refuse tout import qui n'est pas dans la table ([eslint.layers.js](../eslint.layers.js)), et Oxlint refuse les
+ESLint refuse tout import qui n'est pas dans la table ([eslint.layers.js](../../eslint.layers.js)), et Oxlint refuse les
 cycles. Un dossier absent de la table n'importe aucune couche : l'ajouter est un choix, qui se fait dans la table.
 
 ## Le domaine
@@ -170,7 +170,7 @@ du téléphone.
   ([décision 0005](decisions/0005-theme-tokens.md)).
 - **`scale.ts`** : les espacements, les tailles et les épaisseurs, les mêmes dans tous les thèmes.
 - **`fonts.ts`** : les polices embarquées. Leur origine et leur licence sont dans
-  [assets/fonts](../assets/fonts/README.md).
+  [assets/fonts](../../assets/fonts/README.md).
 
 Un thème ne change que l'apparence ([décision 0016](decisions/0016-themes-are-looks-only.md)).
 
@@ -207,7 +207,7 @@ d'abord, le store ensuite. Un écran ne montre donc jamais une donnée qui n'est
 - **`services/tour/`** : la visite guidée. Elle note ce qu'elle va créer avant de le créer : si l'app est fermée en route, la partie
   d'essai et ses joueurs sont effacés au démarrage suivant.
 - **`services/telemetry/`** : l'envoi des erreurs et des statistiques, seulement avec l'accord de la personne
-  ([décision 0048](decisions/0048-telemetry-with-consent.md)). Le serveur n'a pas encore d'adresse : rien ne part.
+  ([décision 0048](decisions/0048-telemetry-with-consent.md)), et celui des messages à l'équipe.
 
 Les tests de services partent de `test/testApp.ts` : le vrai store et les vrais services, sur une base et un téléphone en mémoire.
 
@@ -226,7 +226,7 @@ flowchart LR
     app --> journal
   end
   app -->|"à l'ouverture"| expo[Expo : mises à jour]
-  app -.->|"avec accord ou à la demande, inactif aujourd'hui"| recepteur[Serveur de l'association]
+  app -.->|"avec accord ou à la demande"| recepteur[Serveur de l'association]
   journal -.->|"si la personne le partage"| choix[L'app qu'elle choisit]
   base -.->|"si la personne exporte"| choix
 ```
@@ -244,12 +244,12 @@ la personne en écrirait un.
 Ces trois derniers envois disent aussi de quel environnement ils viennent, production, test ou développement, pour que les essais ne se
 mélangent pas à l'usage réel (`domain/telemetry/rybbitSite.ts`).
 
-**L'adresse du serveur de l'association est vide aujourd'hui** (`TELEMETRY_URL`) : la question n'est pas posée et rien ne part vers lui.
-La [décision 0048](decisions/0048-telemetry-with-consent.md) dit ce que l'app promet.
+L'adresse du serveur de l'association est dans `domain/telemetry/telemetryUrl.ts`. La
+[décision 0048](decisions/0048-telemetry-with-consent.md) dit ce que l'app promet.
 
 **Le code étant public, l'app ne contient aucun secret**, et le serveur ne se fie à rien de ce qu'il reçoit : il n'accepte que ces trois
 envois et en limite le débit et la taille. Son installation n'est pas décrite ici. Une faille se signale comme le dit
-[SECURITY.md](../SECURITY.md).
+[SECURITY.md](../../SECURITY.md).
 
 ## Les composants d'interface
 
