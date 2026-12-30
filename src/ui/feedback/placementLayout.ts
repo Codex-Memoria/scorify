@@ -8,7 +8,7 @@ export type ModalPlacement = 'center' | 'bottom';
 const MAX_CARD_WIDTH_PT = 400;
 
 /** Keeps a bottom sheet at a readable width on tablets. */
-export const MAX_SHEET_WIDTH_PT = 480;
+const MAX_SHEET_WIDTH_PT = 480;
 
 /**
  * How the dimmed backdrop lays out its panel, and how the panel looks, for a placement.

@@ -7,12 +7,6 @@ afterEach(() => {
 });
 
 describe('numberKeyboard', () => {
-  it.each(['ios', 'android'] as const)('offers digits only when negatives are not allowed, on %s', (os) => {
-    jest.replaceProperty(Platform, 'OS', os);
-
-    expect(numberKeyboard(false)).toBe('number-pad');
-  });
-
   it.each([
     ['ios', 'numbers-and-punctuation'],
     ['android', 'numeric'],

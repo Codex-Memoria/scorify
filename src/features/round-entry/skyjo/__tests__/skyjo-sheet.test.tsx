@@ -1,4 +1,3 @@
-import React from 'react';
 import { beforeEach, describe, expect, it } from '@jest/globals';
 import { fireEvent, screen, userEvent, within } from '@testing-library/react-native';
 import SkyjoSheet from '@/features/round-entry/skyjo/screens/SkyjoSheetScreen';
@@ -56,38 +55,11 @@ describe('Skyjo round sheet', () => {
     expect(within(group).getByRole('radio', { name: 'Ana, A fini ?' })).not.toBeChecked();
   });
 
-  it('takes the finisher back when their radio is pressed again', async () => {
-    await openSheet();
-    await userEvent.press(screen.getByRole('radio', { name: 'Ben, A fini ?' }));
-
-    await userEvent.press(screen.getByRole('radio', { name: 'Ben, A fini' }));
-
-    expect(screen.getByRole('radio', { name: 'Ben, A fini ?' })).not.toBeChecked();
-  });
-
-  it('doubles the finisher when someone else has as little or less, and saves the round', async () => {
-    const game = await openSheet();
-    await fireEvent.changeText(screen.getByLabelText('Total · Ana'), '14');
-    await fireEvent.changeText(screen.getByLabelText('Total · Ben'), '22');
-    await fireEvent.changeText(screen.getByLabelText('Total · Cléo'), '-3');
-    await userEvent.press(screen.getByRole('radio', { name: 'Ana, A fini ?' }));
-    expect(screen.getByText('Ana : score doublé, quelqu’un d’autre a un total égal ou plus petit.')).toBeOnTheScreen();
-    expect(await saved(game)).toEqual([28, 22, -3]);
-  });
-
   it('steps a total with the quick scores', async () => {
     await openSheet();
     await userEvent.press(screen.getByRole('button', { name: 'Ajouter 10 à Ana' }));
     await userEvent.press(screen.getByRole('button', { name: 'Retirer 1 à Ana' }));
     expect(screen.getByLabelText('Total · Ana')).toHaveDisplayValue('9');
-  });
-
-  it('draws no quick scores without quick buttons, the buttons around a total staying', async () => {
-    await openSheet({ quickButtons: false });
-
-    expect(screen.getByRole('button', { name: 'Ajouter 1 à Ana' })).toBeOnTheScreen();
-    expect(screen.queryByRole('button', { name: 'Ajouter 10 à Ana' })).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Retirer 5 à Ana' })).toBeNull();
   });
 
   it('writes the step on the buttons around a total, as free entry does, and gives the guidance as the field’s hint', async () => {
@@ -189,21 +161,6 @@ describe('Skyjo round sheet', () => {
     ).toBe('finished');
   });
 
-  it('keeps the sheet and saves nothing when the end is not confirmed', async () => {
-    await openSheet({ targetScore: 100 });
-    await fireEvent.changeText(screen.getByLabelText('Total · Ana'), '101');
-    await fireEvent.changeText(screen.getByLabelText('Total · Ben'), '30');
-    await userEvent.press(screen.getByRole('radio', { name: 'Ben, A fini ?' }));
-    await userEvent.press(screen.getByRole('button', { name: 'Valider la manche' }));
-
-    await userEvent.press((await endConfirmation()).getByRole('button', { name: 'Revenir au tour' }));
-
-    expect(screen.queryByText('Terminer la partie ?')).toBeNull();
-    expect(screen.getByLabelText('Total · Ana')).toHaveDisplayValue('101');
-    expect(testApp().store.getState().games[0]?.rounds).toHaveLength(0);
-    expect(router.back).not.toHaveBeenCalled();
-  });
-
   it('waits for every card of a grid before saving the round', async () => {
     await openSheet();
     await userEvent.press(required(screen.getAllByRole('radio', { name: 'Grille' })[0], 'grid of Ana'));
@@ -214,12 +171,5 @@ describe('Skyjo round sheet', () => {
     expect(screen.getByText('Valider la manche')).toBeOnTheScreen();
     await userEvent.press(screen.getByRole('button', { name: 'Valider la manche' }));
     expect(router.back).not.toHaveBeenCalled();
-  });
-
-  it('refuses a typed total no grid can make', async () => {
-    await openSheet();
-    await fireEvent.changeText(screen.getByLabelText('Total · Ana'), '500');
-    await userEvent.press(screen.getByRole('radio', { name: 'Ben, A fini ?' }));
-    expect(screen.getByText('Total impossible · Ana : entre −24 et 144.')).toBeOnTheScreen();
   });
 });

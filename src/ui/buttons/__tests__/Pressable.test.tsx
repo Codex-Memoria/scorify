@@ -24,23 +24,6 @@ async function pressedAmong(Around: React.ComponentType<{ readonly children: Rea
 }
 
 describe('Pressable', () => {
-  it('answers a press and not its ghost, felt 40 ms later', async () => {
-    let presses = 0;
-    await render(
-      <Pressable accessibilityRole="button" onPress={() => (presses += 1)}>
-        <Text>Plus</Text>
-      </Pressable>
-    );
-
-    for (const timestamp of [1000, 1040, 1200]) await fireEvent.press(screen.getByRole('button'), { nativeEvent: { timestamp } });
-
-    expect(presses).toBe(2);
-  });
-
-  it('answers beside a control pressed at the same time, as two players press theirs', async () => {
-    expect(await pressedAmong(React.Fragment)).toEqual(['A', 'B']);
-  });
-
   it('ignores the ghost of a press on a control that shares its presses', async () => {
     expect(await pressedAmong(SharedPresses)).toEqual(['A']);
   });

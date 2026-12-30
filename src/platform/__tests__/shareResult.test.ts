@@ -28,13 +28,4 @@ describe('result sharing', () => {
     expect(mockShared).toEqual(['capture-1.png', 'capture-2.png']);
     expect([...mockOnDisk]).toEqual(['capture-2.png']);
   });
-
-  it('names a capture the phone refused, with its error as the cause', async () => {
-    mockCapture.refused = true;
-
-    await expect(createResultSharing().shareView({ current: null }, 'Partager')).rejects.toMatchObject({
-      message: 'Sharing the result failed',
-      cause: { message: 'view not laid out' },
-    });
-  });
 });

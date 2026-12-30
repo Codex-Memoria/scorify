@@ -30,7 +30,7 @@ export const modalLayers = (shown: typeof screen): HostElement[] =>
   shown.container.queryAll((node) => node.props.accessibilityViewIsModal === true && node.props.collapsable === false);
 
 /** The native modal holding `element`: what the system's Back button and the entry animation belong to. */
-export function modalHostOf(element: HostElement): HostElement {
+function modalHostOf(element: HostElement): HostElement {
   for (let node: HostElement | null = element; node; node = node.parent) {
     if (typeof node.props.onRequestClose === 'function') return node;
   }

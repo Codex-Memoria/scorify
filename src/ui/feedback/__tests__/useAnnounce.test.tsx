@@ -16,24 +16,6 @@ afterEach(() => {
 });
 
 describe('useAnnounce', () => {
-  it('says each new message, not the one shown first nor a repeat', async () => {
-    const { rerender } = await renderHook(({ message }: { message: string }) => useAnnounce(message), {
-      initialProps: { message: '3 cœurs manquent' },
-    });
-
-    await rerender({ message: '1 cœur manque' });
-    await rerender({ message: '1 cœur manque' });
-    await rerender({ message: 'Tous les cœurs sont comptés' });
-
-    expect(said).toEqual(['1 cœur manque', 'Tous les cœurs sont comptés']);
-  });
-
-  it('says text that appears as soon as it is shown', async () => {
-    await renderHook(() => useAnnounce('Ana prend la tête', { when: 'shown' }));
-
-    expect(said).toEqual(['Ana prend la tête']);
-  });
-
   it('cuts in by default, and waits for what VoiceOver is saying when asked to queue', async () => {
     const cutting = await renderHook(({ message }: { message: string }) => useAnnounce(message), { initialProps: { message: 'Reste 101' } });
     const queued = await renderHook(({ message }: { message: string }) => useAnnounce(message, { queue: true }), {

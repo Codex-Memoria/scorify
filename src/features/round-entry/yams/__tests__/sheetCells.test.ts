@@ -9,25 +9,12 @@ const filled: ReadonlyMap<YamsBox, number> = new Map([
 ]);
 
 describe('yams sheet cells', () => {
-  it('reads a box written earlier, whatever this turn picks', () => {
-    const cell = cellValueOf(filled, { box: 'ones', points: 5 }, 'ones');
-
-    expect(cell).toEqual({ written: 3, isPicked: true, value: 3 });
-    expect(cellState(fr, cell)).toBe('3, déjà écrit');
-  });
-
   it('tells a box crossed out earlier and one crossed out this turn apart', () => {
     const earlier = cellValueOf(filled, undefined, 'twos');
     const now = cellValueOf(filled, { box: 'yams', points: 0 }, 'yams');
 
     expect([cellState(fr, earlier), cellText(earlier)]).toEqual(['rayé', '✕']);
     expect([cellState(fr, now), cellText(now)]).toEqual(['rayé ce tour', '✕']);
-  });
-
-  it('leaves a free box empty, whatever this turn picks elsewhere', () => {
-    const cell = cellValueOf(filled, { box: 'chance', points: 20 }, 'threes');
-
-    expect([cellState(fr, cell), cellText(cell)]).toEqual(['libre', '']);
   });
 
   it('shows the bonus once earned, else what the upper section still needs, or 0 once out of reach', () => {

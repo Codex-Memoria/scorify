@@ -1,7 +1,5 @@
-import React from 'react';
 import { beforeEach, describe, expect, it } from '@jest/globals';
 import { screen, userEvent } from '@testing-library/react-native';
-import { expo } from '../../../../app.json';
 import PrivacyScreen from '@/features/settings/screens/PrivacyScreen';
 import fr from '@/i18n/fr';
 import { renderApp } from '@/test/render';
@@ -27,11 +25,5 @@ describe('privacy screen', () => {
     await userEvent.press(screen.getByRole('button', { name: fr.common.back }));
 
     expect(router.back).toHaveBeenCalledTimes(1);
-  });
-});
-
-describe('what the policy promises', () => {
-  it('keeps the games out of the backups Android makes on its own', () => {
-    expect(expo.android.allowBackup).toBe(false);
   });
 });

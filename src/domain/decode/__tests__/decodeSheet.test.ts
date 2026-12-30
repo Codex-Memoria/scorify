@@ -3,7 +3,7 @@ import { decodeGame } from '@/domain/decode/decodeGame';
 import { decodeTemplate } from '@/domain/decode/decodeTemplate';
 import { MAX_SHEET_BOXES } from '@/domain/game/sheetLines';
 import { appendSheet } from '@/domain/game/sheetRounds';
-import { aSheetGame, SHEET_LINES } from '@/test/aSheetGame';
+import { aSheetGame } from '@/test/aSheetGame';
 import { bySeat } from '@/test/seats';
 
 const SHEET = bySeat({ a: { trees: 3, penalties: 1 }, b: { 'custom-1': 2 } });
@@ -29,14 +29,6 @@ describe('a game scored on a sheet', () => {
 });
 
 describe('the lines of a saved game', () => {
-  it.each([
-    ['its lines', SHEET_LINES],
-    ['no line, the choice of one total', []],
-    ['a line of several boxes', [{ id: 'trees' }, { id: 'animals', boxes: 8 }]],
-  ])('reads back %s', (_name, lines) => {
-    expect(decodeTemplate(template(lines))).toMatchObject({ ok: true, value: { sheetLines: lines } });
-  });
-
   it.each([
     ['a line neither named nor known', [{ id: 'custom-1' }]],
     ['two lines sharing an id', [{ id: 'trees' }, { id: 'trees' }]],

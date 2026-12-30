@@ -10,7 +10,7 @@ export const ZERO_WIDTH_SPACE = String.fromCharCode(0x200b);
 const HYPHEN_BETWEEN_LETTERS = /(\p{L})-(?=\p{L})/gu;
 
 /** Adds a break opportunity after each hyphen between two letters, for display only. */
-export function breakAfterHyphens(text: string): string {
+function breakAfterHyphens(text: string): string {
   return text.replace(HYPHEN_BETWEEN_LETTERS, `$1-${ZERO_WIDTH_SPACE}`);
 }
 

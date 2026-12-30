@@ -108,4 +108,5 @@ La stratégie est dans la [décision 0037](decisions/0037-test-strategy-and-thre
   `jest.mock` est réservé aux modules natifs.
 - Un écran se teste comme un utilisateur le voit, par rôle et par libellé (`getByRole('button', { name: … })`).
 - **Déterministe** : horloge injectée, aucun `sleep`, aucun ordre entre les tests.
-- Une correction arrive avec le test qui échouait avant elle.
+- Une correction arrive avec un test qui échouait avant elle : celui du comportement touché, complété, ou un nouveau si rien ne le
+  couvrait.

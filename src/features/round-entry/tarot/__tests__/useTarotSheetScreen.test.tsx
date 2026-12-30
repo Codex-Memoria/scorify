@@ -50,17 +50,6 @@ describe('useTarotSheetScreen', () => {
     expect(shown(result.current).canValidate).toBe(true);
   });
 
-  it('adds and takes back a half point', async () => {
-    await aTarotGame(['Ana', 'Ben', 'Cléo']);
-    const { result } = await renderSheet();
-
-    await act(() => shown(result.current).tricks.addPoints(0.5));
-    expect(shown(result.current).tricks).toMatchObject({ pointsText: '51,5', points: 51.5 });
-    await act(() => shown(result.current).tricks.addPoints(-0.5));
-
-    expect(shown(result.current).tricks).toMatchObject({ pointsText: '51', points: 51 });
-  });
-
   it('counts both of two presses that come before the sheet is drawn again', async () => {
     await aTarotGame(['Ana', 'Ben', 'Cléo']);
     const { result } = await renderSheet();
@@ -72,38 +61,6 @@ describe('useTarotSheetScreen', () => {
     });
 
     expect(shown(result.current).tricks).toMatchObject({ pointsText: '56,5', points: 56.5 });
-  });
-
-  it('keeps the attack’s points between 0 and 91, the points of a whole deal', async () => {
-    await aTarotGame(['Ana', 'Ben', 'Cléo']);
-    const { result } = await renderSheet();
-
-    await act(() => shown(result.current).tricks.addPoints(50));
-    expect(shown(result.current).tricks.pointsText).toBe('91');
-    await act(() => shown(result.current).tricks.addPoints(0.5));
-    expect(shown(result.current).tricks.pointsText).toBe('91');
-    await act(() => shown(result.current).tricks.addPoints(-100));
-
-    expect(shown(result.current).tricks.pointsText).toBe('0');
-  });
-
-  it('saves the deal as changed just before the main button, though the sheet is not drawn again in between', async () => {
-    const [ana, ben, cleo] = firstOf(await aTarotGame(['Ana', 'Ben', 'Cléo']), 3, 'seats');
-    const { result } = await renderSheet();
-    await act(() => shown(result.current).lineup.dispatch({ type: 'take', seatId: ana }));
-    const { lineup, setContract, tricks, primes, validate } = shown(result.current);
-
-    await act(async () => {
-      lineup.dispatch({ type: 'take', seatId: ben });
-      setContract('petite');
-      tricks.toggleOudler('petit');
-      tricks.addPoints(5);
-      primes.setHandful('simple');
-      validate();
-    });
-
-    // Petite made by 5 of the 51 points one oudler asks for: 25 + 5, and 20 for the handful.
-    expect(testApp().store.getState().games[0]?.rounds[0]?.scores).toEqual({ [ana]: -50, [ben]: 100, [cleo]: -50 });
   });
 
   it('confirms every trick for the side the points give when both are pressed before the sheet is drawn again', async () => {

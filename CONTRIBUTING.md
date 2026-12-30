@@ -56,7 +56,8 @@ les [décisions](docs/decisions/README.md) pour comprendre un choix.
 - Le code, les commentaires et les messages de commit sont en anglais. Les issues, les pull requests et la
   documentation sont en français.
 - Un commentaire dit pourquoi, pas quoi.
-- Une correction arrive avec le test qui échouait avant elle.
+- Une correction arrive avec un test qui échouait avant elle : celui du comportement touché, complété, ou un nouveau si rien ne le
+  couvrait.
 - Une dépendance s'ajoute avec `npx expo install`, qui choisit la version du SDK, et se discute d'abord dans l'issue. Lancez ensuite
   `npm run licences` : la page Licences de l'app doit citer chaque composant.
 

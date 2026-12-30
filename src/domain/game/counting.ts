@@ -13,7 +13,7 @@ import type { Rules } from './types';
 export type Counting = 'points' | 'wins' | 'finishOrder' | 'perPoint';
 
 /** The wins a game counted in wins asks for once a target is switched on: a short match, as in Love Letter. */
-export const DEFAULT_WIN_TARGET = 3;
+const DEFAULT_WIN_TARGET = 3;
 
 /** How `rules` count a round. */
 export function countingOf(rules: Pick<Rules, 'calculator'>): Counting {

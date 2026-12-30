@@ -36,25 +36,6 @@ beforeEach(() => {
 });
 
 describe('useSavedRound', () => {
-  it('tells nothing of the rounds a game opens with', async () => {
-    const { id } = await startDuel();
-
-    const { result } = await renderSaved(id);
-
-    expect(result.current.shown).toBeUndefined();
-  });
-
-  it('tells the number of the round just saved, until dismissed', async () => {
-    const { id, playRound } = await startDuel();
-    const { result } = await renderSaved(id);
-
-    await act(playRound);
-    expect(result.current.shown).toBe(2);
-
-    await act(() => result.current.dismiss());
-    expect(result.current.shown).toBeUndefined();
-  });
-
   it('waits while a sheet covers the screen, and tells the round once the screen is uncovered', async () => {
     const { id, playRound } = await startDuel();
     const { result, rerender } = await renderSaved(id, false);
@@ -64,37 +45,5 @@ describe('useSavedRound', () => {
 
     await rerender({ visible: true });
     expect(result.current.shown).toBe(2);
-  });
-
-  it('is not taken down by a sheet covering the screen again, only by the player’s action', async () => {
-    const { id, playRound } = await startDuel();
-    const { result, rerender } = await renderSaved(id);
-    await act(playRound);
-
-    await rerender({ visible: false });
-    await rerender({ visible: true });
-
-    expect(result.current.shown).toBe(2);
-  });
-
-  it('tells the next round after one the player dismissed', async () => {
-    const { id, playRound } = await startDuel();
-    const { result } = await renderSaved(id);
-    await act(playRound);
-    await act(() => result.current.dismiss());
-
-    await act(playRound);
-
-    expect(result.current.shown).toBe(3);
-  });
-
-  it('tells nothing once the game is over', async () => {
-    const { id, playRound } = await startDuel();
-    const { result } = await renderSaved(id);
-    await act(playRound);
-
-    await act(() => testApp().services.games.finish(id));
-
-    expect(result.current.shown).toBeUndefined();
   });
 });

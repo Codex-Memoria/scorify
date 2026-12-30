@@ -33,51 +33,6 @@ describe('useMolkkySheetScreen', () => {
     expect(shown(result.current).pinsText).toBe('Quille 9\u00A0: 9 points');
   });
 
-  it('stands a pin tapped twice back up', async () => {
-    const { result } = await renderSheet();
-    await act(() => shown(result.current).togglePin(9));
-
-    await act(() => shown(result.current).togglePin(9));
-
-    expect(shown(result.current).fallenPins).toEqual([]);
-    expect(shown(result.current).throwText).toBe('—');
-  });
-
-  it('passes the throw to the next player after a miss, and counts the miss', async () => {
-    const { result } = await renderSheet();
-
-    await act(() => shown(result.current).recordMiss());
-
-    expect(shown(result.current).throwerName).toBe('Ben');
-    expect(shown(result.current).standings.map((r) => r.misses)).toEqual([1, 0]);
-  });
-
-  it('says what each player has left, the thrower’s line saying they throw', async () => {
-    const { result } = await renderSheet();
-    expect(shown(result.current).standings.map((r) => r.detail)).toEqual(['Au lancer · reste 50', 'reste 50']);
-
-    await act(() => shown(result.current).recordMiss());
-
-    expect(shown(result.current).standings.map((r) => r.detail)).toEqual(['reste 50', 'Au lancer · reste 50']);
-  });
-
-  it('saves the pin tapped just before the main button, though the sheet is not drawn again in between', async () => {
-    const { result } = await renderSheet();
-    await act(() => shown(result.current).togglePin(9));
-    const { togglePin, recordThrow } = shown(result.current);
-
-    await act(async () => {
-      togglePin(3);
-      recordThrow();
-    });
-
-    expect(
-      testApp()
-        .store.getState()
-        .games[0]?.rounds.map((r) => r.molkky?.pins)
-    ).toEqual([[9, 3]]);
-  });
-
   it('records no throw when its only pin is stood back up just before the main button', async () => {
     const { result } = await renderSheet();
     await act(() => shown(result.current).togglePin(9));

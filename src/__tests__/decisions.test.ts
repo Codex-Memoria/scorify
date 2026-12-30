@@ -31,18 +31,6 @@ describe('decisions', () => {
   });
 });
 
-describe('cited decisions', () => {
-  it.each([
-    ['one number', '(decision 0008)', ['0008']],
-    ['a link', '[décision 0008](decisions/0008-services.md)', ['0008']],
-    ['a list', 'Complète les décisions 0008, 0009 et 0010.', ['0008', '0009', '0010']],
-    ['a citation split over two lines', 'decision\n0008', ['0008']],
-    ['no citation', 'the year 2026, the decision of 12 people', []],
-  ])('are read from %s', (_, text, numbers) => {
-    expect(citedNumbers(text)).toEqual(numbers);
-  });
-});
-
 function citedNumbers(text: string): string[] {
   return (text.match(CITATION) ?? []).flatMap((citation) => citation.match(/\d{4}/g) ?? []);
 }

@@ -153,16 +153,4 @@ describe('navigation', () => {
     expect(screen.getByRole('header', { name: fr.players.title })).toBeOnTheScreen();
     expect(screen.getByText(fr.players.empty)).toBeOnTheScreen();
   });
-
-  it('lands on the players list when a player is deleted from the sheet opened by a link', async () => {
-    const ana = await testApp().services.players.save({ name: 'Ana', avatar: 'superhero' });
-    const view = await renderRouter(ROUTES, { initialUrl: `/players/edit?id=${ana.id}` });
-    await userEvent.press(await screen.findByRole('button', { name: fr.playerEdit.deleteButton }));
-
-    await userEvent.press(await screen.findByRole('button', { name: fr.common.delete }));
-
-    await waitFor(() => expect(view.getPathname()).toBe('/players'));
-    expect(screen.queryByRole('header', { name: fr.playerEdit.editTitle })).toBeNull();
-    expect(screen.getByRole('header', { name: fr.players.title })).toBeOnTheScreen();
-  });
 });

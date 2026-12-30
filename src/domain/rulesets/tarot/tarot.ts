@@ -142,7 +142,7 @@ export function slamToConfirm(contract: TarotContract, points: number): TarotSla
 }
 
 /** The side that took every trick: settled by 91 or 0, or confirmed with `allTricks` where the points leave it open. */
-export function slamSide({ contract, points, allTricks }: SlamPoints): TarotSlamSide | undefined {
+function slamSide({ contract, points, allTricks }: SlamPoints): TarotSlamSide | undefined {
   if (points === TOTAL_POINTS) return 'attack';
   if (points === 0) return 'defense';
   return allTricks ? slamToConfirm(contract, points) : undefined;

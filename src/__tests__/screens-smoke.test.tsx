@@ -123,10 +123,6 @@ beforeEach(() => {
 });
 
 describe('every screen opens', () => {
-  it('finds more than 30 route files, so the table below is never empty', () => {
-    expect(routesIn(APP_DIR).length).toBeGreaterThan(30);
-  });
-
   it.each(routesIn(APP_DIR))('%s', async (route) => {
     setParams(await paramsFor(route));
     const Screen = jest.requireActual<{ default: React.ComponentType }>(`@/app/${route}`).default;

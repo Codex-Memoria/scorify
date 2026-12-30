@@ -13,7 +13,7 @@ export interface TourVeilProps {
 }
 
 /** The test id of the tap detector over the cut-out, which a test finds in the gesture handlers. */
-export const CUTOUT_TAP_ID = 'tour-cutout-tap';
+const CUTOUT_TAP_ID = 'tour-cutout-tap';
 
 /**
  * Dims the layer around the cut-out with four plain views, no drawing library for a rectangle, outlines the cut-out, and holds the touches

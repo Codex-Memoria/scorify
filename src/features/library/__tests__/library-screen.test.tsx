@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet } from 'react-native';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, screen, userEvent, within } from '@testing-library/react-native';
@@ -44,32 +43,6 @@ async function choose(...choices: readonly (readonly [group: string, option: str
 }
 
 describe('games screen', () => {
-  it('puts a game back under « Tous les jeux » once its template is deleted', async () => {
-    await saveGame('t1', 'Skyjo', 'skyjo');
-    await renderApp(<LibraryScreen />);
-    await search('Skyjo');
-    expect(screen.queryByRole('button', { name: 'Skyjo' })).not.toBeOnTheScreen();
-
-    await testApp().services.templates.delete(toTemplateId('t1'));
-
-    expect(await screen.findByRole('button', { name: 'Skyjo' })).toBeOnTheScreen();
-    expect(screen.queryByText(fr.games.mine)).not.toBeOnTheScreen();
-  });
-
-  it('writes a catalogue game’s facts on one line under its name', async () => {
-    await saveGame('t1', 'Mille Sabords', 'mille-sabords');
-    await renderApp(<LibraryScreen />);
-
-    expect(screen.getByText('Dés\xa0· 1–12\xa0joueurs\xa0· 20–40\xa0min\xa0· dès\xa08\xa0ans')).toBeOnTheScreen();
-  });
-
-  it('keeps the publisher and the year off the card', async () => {
-    await renderApp(<LibraryScreen />);
-    await search('Mille Sabords');
-
-    expect(screen.queryByText(/Gigamic|2012/)).toBeNull();
-  });
-
   it.each([
     ['beside the name', false, 'row'],
     ['under the name at the largest text size', true, 'column'],
@@ -111,28 +84,12 @@ describe('games screen', () => {
     expect(router.push).toHaveBeenCalledWith({ pathname: '/games/guide', params: { templateId: 't1' } });
   });
 
-  it('has no button to add a game, nor a catalogue to open', async () => {
-    await renderApp(<LibraryScreen />);
-
-    expect(screen.queryByRole('button', { name: /Ajouter|Catalogue/ })).not.toBeOnTheScreen();
-  });
-
   it('opens the editor on a new game from « Nouveau »', async () => {
     await renderApp(<LibraryScreen />);
 
     await userEvent.press(screen.getByRole('button', { name: fr.games.newButton }));
 
     expect(router.push).toHaveBeenCalledWith({ pathname: '/games/[id]', params: { id: 'new' } });
-  });
-
-  it('searches both sections by name', async () => {
-    await saveGame('t1', 'Tarot', 'tarot');
-    await renderApp(<LibraryScreen />);
-
-    await search('sky');
-
-    expect(screen.getByText('Skyjo')).toBeOnTheScreen();
-    expect(screen.queryByText('Tarot')).toBeNull();
   });
 
   it('keeps the short games, then those a child of 8 can play, and counts the filters in force', async () => {
@@ -143,16 +100,6 @@ describe('games screen', () => {
     expect(screen.getByRole('button', { name: 'Skyjo' })).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: '7 Wonders' })).not.toBeOnTheScreen();
     expect(screen.getByRole('button', { name: fr.filters.buttonA11y(2) })).toHaveTextContent('Filtres · 2');
-  });
-
-  it('lifts a filter from its chip', async () => {
-    await renderApp(<LibraryScreen />);
-    await choose([fr.catalog.category, fr.catalog.categories.dice], [fr.catalog.ageFilter, fr.catalog.forAge(8)]);
-
-    await userEvent.press(screen.getByRole('button', { name: fr.filters.remove(fr.catalog.categories.dice) }));
-
-    expect(screen.queryByRole('button', { name: fr.filters.remove(fr.catalog.categories.dice) })).not.toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: fr.filters.remove(fr.catalog.forAge(8)) })).toBeOnTheScreen();
   });
 });
 

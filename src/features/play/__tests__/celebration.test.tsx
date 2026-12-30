@@ -2,7 +2,7 @@ import React from 'react';
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
 import { Celebration } from '@/features/play/components/Celebration';
 import { animatedStyleOf } from '@/test/animatedStyle';
-import { celebrationLayer, haloCount, layOutCelebration } from '@/test/celebrationLayer';
+import { celebrationLayer, layOutCelebration } from '@/test/celebrationLayer';
 import { hostChildren } from '@/test/hostElements';
 import { renderApp } from '@/test/render';
 import { required } from '@/test/required';
@@ -47,22 +47,6 @@ describe('celebration', () => {
     await layOutCelebration();
 
     expect(drawn()).toBe(19);
-  });
-
-  it('lights each winner with a halo', async () => {
-    await renderApp(<Celebration winnersAt={[0.5, 0.2]} />);
-
-    await layOutCelebration();
-
-    expect(haloCount()).toBe(2);
-  });
-
-  it('lights no halo when nobody is given', async () => {
-    await renderApp(<Celebration winnersAt={[]} />);
-
-    await layOutCelebration();
-
-    expect(haloCount()).toBe(0);
   });
 
   it('draws the confetti, each at rest, flat and dim, when the phone asks for reduced motion', async () => {

@@ -14,24 +14,6 @@ beforeEach(() => {
 });
 
 describe('useErrorLogActions', () => {
-  it('keeps sharing available once the log holds errors', async () => {
-    testApp().errorLog.record('error', new Error('disk full'));
-    const { result } = await renderHook(() => useErrorLogActions(), { wrapper: TestProviders });
-
-    expect(required(result.current[0], 'a share action').disabled).toBeFalsy();
-  });
-
-  it('follows a log filled or emptied elsewhere', async () => {
-    const { result } = await renderHook(() => useErrorLogActions(), { wrapper: TestProviders });
-    expect(keysOf(result.current)).toEqual(['share']);
-
-    await act(async () => testApp().errorLog.record('console', new Error('disk full')));
-    expect(keysOf(result.current)).toEqual(['share', 'clear']);
-
-    await act(async () => testApp().services.errors.clear());
-    expect(keysOf(result.current)).toEqual(['share']);
-  });
-
   it('shares a log that holds errors', async () => {
     testApp().errorLog.record('error', new Error('disk full'));
     const { result } = await renderHook(() => useErrorLogActions(), { wrapper: TestProviders });

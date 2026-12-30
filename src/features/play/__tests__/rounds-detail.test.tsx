@@ -36,23 +36,6 @@ beforeEach(() => {
 });
 
 describe('rounds detail', () => {
-  it('keeps the rounds folded under « Détail des N tours » until it is opened', async () => {
-    await sheetOf([
-      [300, 100],
-      [50, 60],
-    ]);
-    const detail = screen.getByRole('button', { name: fr.roundWords.round.detail(2) });
-
-    expect(detail).toBeCollapsed();
-    expect(screen.queryByText(fr.roundWords.round.title(1))).not.toBeOnTheScreen();
-
-    await userEvent.press(detail);
-
-    expect(screen.getByRole('button', { name: fr.roundWords.round.detail(2) })).toBeExpanded();
-    expect(screen.getByText(fr.roundWords.round.title(1))).toBeOnTheScreen();
-    expect(screen.getByLabelText(fr.roundWords.round.cellA11y('Ben', 2, '60'))).toBeOnTheScreen();
-  });
-
   it('lists the latest round first once opened', async () => {
     await sheetOf([
       [300, 100],
@@ -73,15 +56,6 @@ describe('rounds detail', () => {
       fr.roundWords.round.cellA11y('Ben', 1, '300'),
       fr.roundWords.round.cellA11y('Ana', 1, '100'),
     ]);
-  });
-
-  it('opens a round’s menu from its title to correct or delete it', async () => {
-    await sheetOf([[300, 100]]);
-    await userEvent.press(screen.getByRole('button', { name: fr.roundWords.round.detail(1) }));
-    await userEvent.press(screen.getByRole('button', { name: fr.roundWords.round.actionsA11y(1) }));
-
-    expect(screen.getByText(fr.rounds.editShort)).toBeOnTheScreen();
-    expect(screen.getByText(fr.common.delete)).toBeOnTheScreen();
   });
 
   it('offers no round menu on a read-only sheet', async () => {

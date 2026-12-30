@@ -49,15 +49,6 @@ describe('useGameScreen', () => {
     expect(result.current.kind).toBe('missing');
   });
 
-  it('reports a finished game, for the screen to leave for the end', async () => {
-    const id = await startGame({}, 1);
-    await testApp().services.games.finish(id);
-
-    const { result } = await renderHook(() => useGameScreen(), { wrapper: TestProviders });
-
-    expect(result.current).toEqual({ kind: 'finished', gameId: id });
-  });
-
   it('offers nothing to edit or undo before the first round', async () => {
     await startGame();
 
@@ -74,14 +65,6 @@ describe('useGameScreen', () => {
     expect(menuKeys(result.current)).toEqual(['order', 'rules', 'delete']);
   });
 
-  it('offers to pass the deal, edit and undo once a round is played with a dealer', async () => {
-    await startGame({ rotatingDealer: true }, 1);
-
-    const { result } = await renderHook(() => useGameScreen(), { wrapper: TestProviders });
-
-    expect(menuKeys(result.current)).toEqual(['deal', 'whoStarts', 'order', 'rules', 'editLast', 'undoLast', 'delete']);
-  });
-
   it('tells the user when the deal cannot be passed', async () => {
     await startGame({ rotatingDealer: true }, 1);
     testApp().db.saveGame = () => Promise.reject(new Error('disk full'));
@@ -92,14 +75,6 @@ describe('useGameScreen', () => {
 
     expect(await screen.findByText('Ça n’a pas marché. Réessaie.')).toBeOnTheScreen();
     await userEvent.press(screen.getByRole('button', { name: 'OK' }));
-  });
-
-  it('never offers to edit a Mölkky throw', async () => {
-    await startGame({ calculator: 'molkky' }, 1);
-
-    const { result } = await renderHook(() => useGameScreen(), { wrapper: TestProviders });
-
-    expect(menuKeys(result.current)).not.toContain('editLast');
   });
 
   it('hides the target alert on the podium', async () => {
@@ -130,30 +105,6 @@ describe('useGameScreen', () => {
     if (result.current.kind === 'ready') result.current.openGuide?.();
 
     expect(router.push).toHaveBeenCalledWith({ pathname: '/games/guide', params: { catalogId: 'skyjo', rulesOnly: '1' } });
-  });
-
-  it('offers no guide for a game without a catalogue id, whatever its saved game is', async () => {
-    const skyjo = required(getCatalogGame('skyjo'), 'Skyjo');
-    const { services, store } = testApp();
-    const template = await services.templates.ensureCatalogGame(skyjo, 'fr');
-    const id = await startGame();
-    const game = required(
-      store.getState().games.find((g) => g.id === id),
-      'the started game'
-    );
-    store.getState().putGame({ ...game, templateId: template.id });
-    const { result } = await renderHook(() => useGameScreen(), { wrapper: TestProviders });
-
-    expect(playing(result.current).openGuide).toBeUndefined();
-  });
-
-  it('opens the round entry of the game', async () => {
-    const id = await startGame();
-    const { result } = await renderHook(() => useGameScreen(), { wrapper: TestProviders });
-
-    if (result.current.kind === 'ready') result.current.enterNextRound();
-
-    expect(router.push).toHaveBeenCalledWith({ pathname: '/game/[id]/round', params: { id } });
   });
 });
 

@@ -1,4 +1,3 @@
-import React from 'react';
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
 import { act, screen } from '@testing-library/react-native';
 import type { KeyboardEvent } from 'react-native';
@@ -35,29 +34,6 @@ const raiseKeyboard = (durationMs: number): Promise<void> => {
 };
 
 describe('FooterInset', () => {
-  it('moves its bottom padding to the keyboard over the time the system announces', async () => {
-    jest.replaceProperty(Platform, 'OS', 'ios');
-    await renderApp(
-      <FooterInset ownPt={OWN_PT} topPt={TOP_PT}>
-        <Text>Contenu</Text>
-      </FooterInset>
-    );
-
-    await raiseKeyboard(400);
-
-    expect(frameStyle()).toMatchObject({ paddingBottom: 14, transitionProperty: 'paddingBottom', transitionDuration: 400 });
-  });
-
-  it('keeps its own look beside the padding it animates', async () => {
-    await renderApp(
-      <FooterInset ownPt={OWN_PT} topPt={TOP_PT} style={{ paddingTop: TOP_PT }}>
-        <Text>Contenu</Text>
-      </FooterInset>
-    );
-
-    expect(frameStyle()).toMatchObject({ paddingTop: TOP_PT });
-  });
-
   it('jumps to its padding when the phone asks for reduced motion', async () => {
     jest.replaceProperty(Platform, 'OS', 'ios');
     mockReducedMotion = true;

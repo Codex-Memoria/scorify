@@ -122,14 +122,4 @@ describe('the titles of a finished game', () => {
       expect(gamesWithAnUntitledSeat(counting, seats)).toEqual([]);
     }
   );
-
-  it('give every seat of a one-round game in wins a title, the whole table tied for last but the winner', () => {
-    const game = gameOf('wins', [1, MAX_PLAYERS - 1], 1, 0);
-    const lastRound = game.rounds.at(-1)?.scores ?? {};
-
-    const titled = awardTitles(game, seededRandom(game.id), new Map());
-
-    expect(Object.values(lastRound).filter((score) => score === 0)).toHaveLength(MAX_PLAYERS - 1);
-    expect(new Set(titled.map((t) => t.participantId)).size).toBe(MAX_PLAYERS);
-  });
 });

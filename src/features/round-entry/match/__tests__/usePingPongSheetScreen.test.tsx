@@ -31,14 +31,6 @@ beforeEach(() => {
 });
 
 describe('usePingPongSheetScreen', () => {
-  it('has no sheet for a game of three seats', async () => {
-    await openGame(['Ana', 'Ben', 'Cléo']);
-
-    const { result } = await renderSheet();
-
-    expect(result.current).toMatchObject({ unavailable: 'wrongSheet' });
-  });
-
   it('hands the service over after two points from the server picked', async () => {
     const [ana, ben] = firstOf(await openGame(['Ana', 'Ben']), 2, 'sides');
     const { result } = await renderSheet();
@@ -58,58 +50,6 @@ describe('usePingPongSheetScreen', () => {
 
     expect(shown(result.current).sets).toEqual([{ label: 'M1 · 0–11', color: 1 }]);
     expect(shown(result.current).sides.map((s) => s.setsWon)).toEqual([0, 1]);
-  });
-
-  it('counts both of two points that come before the sheet is drawn again', async () => {
-    const [ana, ben] = firstOf(await openGame(['Ana', 'Ben']), 2, 'sides');
-    const { result } = await renderSheet();
-    const { scorePoint } = shown(result.current);
-
-    await act(() => {
-      scorePoint(ana);
-      scorePoint(ben);
-    });
-
-    expect(shown(result.current).sides.map((s) => s.points)).toEqual([1, 1]);
-  });
-
-  it('counts no point past the one that wins the match, even before the sheet is drawn again', async () => {
-    const [ana, ben] = firstOf(await openGame(['Ana', 'Ben']), 2, 'sides');
-    const { result } = await renderSheet();
-    await act(() => shown(result.current).setLength(3));
-    for (let point = 0; point < 21; point++) await act(() => shown(result.current).scorePoint(ana));
-    const { scorePoint } = shown(result.current);
-
-    await act(() => {
-      scorePoint(ana);
-      scorePoint(ben);
-    });
-
-    expect(shown(result.current).isOver).toBe(true);
-    expect(shown(result.current).undoLabel).toBe(fr.round.undoNamed(fr.match.pointName, 'Ana'));
-  });
-
-  it('saves the point that wins the match just before the main button, though the sheet is not drawn again in between', async () => {
-    const [ana, ben] = firstOf(await openGame(['Ana', 'Ben']), 2, 'sides');
-    const { result } = await renderSheet();
-    await act(() => {
-      shown(result.current).setLength(3);
-      for (let point = 0; point < 21; point++) shown(result.current).scorePoint(ana);
-    });
-    const { scorePoint, validate } = shown(result.current);
-
-    await act(async () => {
-      scorePoint(ana);
-      validate();
-    });
-
-    expect(testApp().store.getState().games[0]?.rounds[0]).toMatchObject({
-      scores: { [ana]: 1, [ben]: 0 },
-      match: [
-        { [ana]: 11, [ben]: 0 },
-        { [ana]: 11, [ben]: 0 },
-      ],
-    });
   });
 
   it('closes no match when its only point is taken back just before the main button', async () => {

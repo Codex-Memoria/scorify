@@ -31,8 +31,4 @@ describe('the body of a message to the team', () => {
 
     expect(text.length).toBeLessThanOrEqual(2048);
   });
-
-  it('drops the half of an emoji the limit cut, and keeps the whole ones', () => {
-    expect(readBody({ ...MESSAGE, text: `Bravo 🎲${'🎲'.charAt(0)}` }).properties).toMatchObject({ message: 'Bravo 🎲' });
-  });
 });

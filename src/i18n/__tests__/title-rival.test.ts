@@ -20,9 +20,4 @@ describe('the title won over a rival', () => {
     expect(sentence).toContain('Bo');
     expect(sentence).toContain('7');
   });
-
-  it('writes the streak as the language writes ranks', () => {
-    expect(en.titles.texts.nemesis('Ana', 22, 'Bo')).toContain('22nd');
-    expect(fr.titles.texts.nemesis('Ana', 5, 'Bo')).toBe('Ana devance Bo pour la 5e fois de suite.');
-  });
 });

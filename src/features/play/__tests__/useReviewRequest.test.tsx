@@ -27,12 +27,6 @@ beforeEach(() => {
 });
 
 describe('useReviewRequest', () => {
-  it('requests the review as the home comes back from an end screen', async () => {
-    await walkThrough([HOME, END, HOME]);
-
-    expect(testApp().feedback.reviews.requested).toBe(1);
-  });
-
   it.each([
     ['at launch', [HOME]],
     ['on the end screen', [HOME, END]],

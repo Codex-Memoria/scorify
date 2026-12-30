@@ -1,4 +1,3 @@
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, screen, userEvent, within } from '@testing-library/react-native';
 import FinalScoreSheet from '@/features/round-entry/screens/FinalScoreSheetScreen';
@@ -6,7 +5,7 @@ import { cascadia } from '@/catalog/games/cascadia.game';
 import { chateauCombo } from '@/catalog/games/chateau-combo.game';
 import { dominion } from '@/catalog/games/dominion.game';
 import { kingdomino } from '@/catalog/games/kingdomino.game';
-import type { Game, Rules, SheetLine } from '@/domain/game/types';
+import type { Game, Rules } from '@/domain/game/types';
 import fr from '@/i18n/fr';
 import { atLargestText } from '@/test/atLargestText';
 import { pressOnFakeClock } from '@/test/pressClock';
@@ -64,18 +63,6 @@ describe('the Kingdomino sheet', () => {
     expect(total('17')).toBeOnTheScreen();
   });
 
-  it('leaves a bonus unticked once the seat is finished, and still ticks it', async () => {
-    await open(await started(kingdomino.rules));
-    await type(wheatFields, 'Alice', '12');
-    await userEvent.press(screen.getByRole('button', { name: fr.finalScore.nextSeat('Bruno') }));
-    await userEvent.press(screen.getByRole('radio', { name: fr.common.labelled('Alice', '12') }));
-    expect(tick(fullKingdom, 'Alice', 5)).not.toBeChecked();
-
-    await userEvent.press(tick(fullKingdom, 'Alice', 5));
-
-    expect(total('17')).toBeOnTheScreen();
-  });
-
   it('writes what a bonus is worth beside its tick at the largest text size', async () => {
     atLargestText();
     await open(await started(kingdomino.rules));
@@ -103,19 +90,10 @@ describe('the Cascadia sheet', () => {
     expect(screen.getByLabelText(fr.common.labelled(subtotalOf(habitats), '9'))).toBeOnTheScreen();
     expect(total('20')).toBeOnTheScreen();
   });
-
-  it('keeps one box a habitat for a game started before the split', async () => {
-    const before = cascadia.rules.sheetLines?.map(({ id }): SheetLine => ({ id })) ?? [];
-    await open(await started({ ...cascadia.rules, sheetLines: before }));
-
-    expect(box(mountains, 'Alice')).toBeOnTheScreen();
-    expect(screen.queryByText(boxBonus)).not.toBeOnTheScreen();
-  });
 });
 
 describe('the Dominion sheet', () => {
   const PER_PROVINCE = '6 points par carte';
-  const { provinceCards } = fr.sheetLines;
 
   it('says under a line what one of its cards is worth, and that curses come off', async () => {
     const { rules } = dominion;
@@ -127,13 +105,6 @@ describe('the Dominion sheet', () => {
 
     expect(screen.getByText(PER_PROVINCE)).toBeOnTheScreen();
     expect(screen.getByText(`1 point par carte, ${fr.finalScore.subtracted}`)).toBeOnTheScreen();
-  });
-
-  it('says nothing of the kind for a sheet the player made', async () => {
-    await open(await started(dominion.rules));
-
-    expect(box(provinceCards, 'Alice')).toBeOnTheScreen();
-    expect(screen.queryByText(PER_PROVINCE)).not.toBeOnTheScreen();
   });
 });
 

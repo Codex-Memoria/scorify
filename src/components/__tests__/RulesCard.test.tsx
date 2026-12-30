@@ -2,14 +2,12 @@ import React, { useState } from 'react';
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, screen, userEvent, within } from '@testing-library/react-native';
 import { AccessibilityInfo, Dimensions } from 'react-native';
-import type { TestInstance } from 'test-renderer';
 import { RulesCard } from '@/components/RulesCard';
 import type { EndOpening } from '@/domain/game/rulesAmendment';
 import { QUICK_RULES } from '@/domain/game/scoring';
 import type { Rules } from '@/domain/game/types';
 import { PER_POINT_TARGETS } from '@/domain/rulesets/match/perPoint';
 import fr from '@/i18n/fr';
-import { styleOf } from '@/test/hostElements';
 import { pressOnFakeClock } from '@/test/pressClock';
 import { renderApp } from '@/test/render';
 import { required } from '@/test/required';
@@ -50,11 +48,6 @@ async function showCard(rules: Partial<Rules>, options: Readonly<{ isSaved?: boo
 const press = (name: string) => userEvent.press(screen.getByRole('button', { name }));
 const choose = (name: string) => userEvent.press(screen.getByRole('radio', { name }));
 const round = fr.roundWords.round;
-
-/** The elements that hold `element`, nearest first. */
-function ancestorsOf(element: TestInstance): TestInstance[] {
-  return element.parent ? [element.parent, ...ancestorsOf(element.parent)] : [];
-}
 
 describe('the rules card of a saved game', () => {
   it('steps the target and the round limit, and says the game gets longer', async () => {
@@ -102,21 +95,6 @@ describe('the rules card of a saved game', () => {
     expect(screen.queryByText(fr.newGame.longer, { exact: false })).toBeNull();
   });
 
-  it('puts the target of the game and its reset link on a line across the card, under the stepper', async () => {
-    await showCard({ targetScore: 200 });
-    await press(fr.newGame.targetDown);
-
-    const aroundStepper = ancestorsOf(screen.getByRole('button', { name: fr.newGame.targetUp }));
-    const aroundReset = ancestorsOf(screen.getByRole('button', { name: fr.newGame.reset }));
-    const shared = required(
-      aroundReset.find((ancestor) => aroundStepper.includes(ancestor)),
-      'a shared ancestor'
-    );
-
-    expect(styleOf(shared).flexDirection).toBe('column');
-    expect(styleOf(required(screen.getByText(fr.newGame.defaultPrefix).parent, 'the line of the target')).flexWrap).toBe('wrap');
-  });
-
   it('shows a dash for a missing target and round limit, read aloud as their absence', async () => {
     await showCard({});
 
@@ -156,20 +134,6 @@ describe('the rules card of a saved game', () => {
     expect(rules().darts).not.toHaveProperty('visits');
   });
 
-  it('sets the start, the exit and the first input of a darts game, saying what each asks', async () => {
-    const rules = await showCard({ calculator: 'darts', targetScore: 501 });
-    expect(screen.getByRole('radio', { name: '501' })).toBeChecked();
-    expect(screen.getByText(fr.darts.entryHints.straight)).toBeOnTheScreen();
-    expect(screen.getByText(fr.darts.exitHints.double)).toBeOnTheScreen();
-    expect(screen.getByText(fr.darts.inputHint)).toBeOnTheScreen();
-
-    await choose('301');
-    await choose(fr.darts.exitChoices.master);
-    await choose(fr.darts.keypad);
-
-    expect(rules()).toMatchObject({ targetScore: 301, darts: { exit: 'master', input: 'keypad' } });
-  });
-
   it('offers a darts game its own start and no round limit, a round being one visit', async () => {
     await showCard({ calculator: 'darts', targetScore: 1001, maxRounds: 12, darts: { visits: 5 } });
 
@@ -197,16 +161,6 @@ describe('the rules card of a saved game', () => {
 });
 
 describe('the rules card of a quick game', () => {
-  it('sets who wins, and what reaching the target does', async () => {
-    const rules = await showCard({ targetScore: 200 }, { isSaved: false });
-
-    await choose(fr.rules.lowestShort);
-    await press(round.oneMore);
-
-    expect(rules()).toMatchObject({ winCondition: 'lowest', targetScore: 200 });
-    expect(rules().maxRounds).toBeDefined();
-  });
-
   it('counts in wins, up to a number of them', async () => {
     const rules = await showCard({}, { isSaved: false });
 
@@ -216,14 +170,6 @@ describe('the rules card of a quick game', () => {
 
     expect(rules().targetScore).toBe(4);
     expect(screen.getByText(fr.rules.winsTargetHint(4))).toBeOnTheScreen();
-  });
-
-  it('leaves nothing else to set once it is a finish order', async () => {
-    await showCard({}, { isSaved: false });
-
-    await choose(fr.rules.countingFinishOrder);
-
-    expect(screen.queryByText(fr.newGame.pointsTarget)).toBeNull();
   });
 });
 

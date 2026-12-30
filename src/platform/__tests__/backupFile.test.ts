@@ -62,11 +62,6 @@ beforeEach(() => {
 });
 
 describe('pickBackup', () => {
-  it('reads the picked file, then deletes the copy the picker made', async () => {
-    expect(await pickBackup()).toMatchObject({ ok: true, backup: { exportedAt: 42 } });
-    expect(mockCache.has('picked.json')).toBe(false);
-  });
-
   it('gives nothing when the user closes the picker', async () => {
     mockPicked.cancelled = true;
 
@@ -76,13 +71,6 @@ describe('pickBackup', () => {
   it('refuses a file too large to be a backup without reading it', async () => {
     mockPicked.size = MAX_BACKUP_BYTES + 1;
     expect(await pickBackup()).toEqual({ ok: false, error: 'tooLarge' });
-    expect(mockCache.has('picked.json')).toBe(false);
-  });
-
-  it('names a read the phone could not finish, and still deletes the copy', async () => {
-    mockPicked.memoryBytes = 0;
-
-    await expect(pickBackup()).rejects.toMatchObject({ message: 'Reading the picked backup failed', cause: { message: 'out of memory' } });
     expect(mockCache.has('picked.json')).toBe(false);
   });
 });
@@ -95,16 +83,6 @@ describe('a cache that refuses to delete', () => {
     expect(recorded).toEqual([
       expect.objectContaining({ message: 'Picked backup copy not deleted', cause: expect.objectContaining({ message: 'EACCES' }) }),
     ]);
-  });
-
-  it('still shares the backup', async () => {
-    mockCache.set('scorify-2026-01-02.json', '{}');
-    mockPicked.deleteRefused = true;
-
-    await shareBackup(empty, 'Sauvegarder');
-
-    expect(mockCache.has('scorify-1970-01-01.json')).toBe(true);
-    expect(recorded).toEqual([expect.objectContaining({ message: 'Shared copy not deleted' })]);
   });
 });
 

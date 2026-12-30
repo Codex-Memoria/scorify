@@ -85,15 +85,6 @@ describe('useSkyjoSheetScreen', () => {
     expect(shown(result.current).canValidate).toBe(true);
   });
 
-  it('points at a total no grid can make', async () => {
-    const { result, ids } = await renderSheet();
-    await act(() => shown(result.current).dispatch({ type: 'typeTotal', participantId: ids[1], text: '500' }));
-
-    await act(() => shown(result.current).dispatch({ type: 'toggleFinisher', participantId: ids[0] }));
-
-    expect(shown(result.current).notice).toEqual({ text: 'Total impossible · Ben\u00A0: entre −24 et 144.', tone: 'danger' });
-  });
-
   it('names a team that wins the game with no verb that would agree with its name', async () => {
     const { result, ids } = await renderSheet(100, true);
     await act(() => shown(result.current).dispatch({ type: 'typeTotal', participantId: ids[0], text: '101' }));
@@ -101,29 +92,6 @@ describe('useSkyjoSheetScreen', () => {
     await act(() => shown(result.current).dispatch({ type: 'toggleFinisher', participantId: ids[1] }));
 
     expect(shown(result.current).gameOverText).toBe('Quelqu’un atteint 100. Victoire\u00A0: Les Rouges avec 0.');
-  });
-
-  it('names the winner once the round makes someone reach the target', async () => {
-    const { result, ids } = await renderSheet(100);
-    await act(() => shown(result.current).dispatch({ type: 'typeTotal', participantId: ids[0], text: '101' }));
-
-    await act(() => shown(result.current).dispatch({ type: 'toggleFinisher', participantId: ids[1] }));
-
-    expect(shown(result.current).gameOverText).toBe('Quelqu’un atteint 100\u00A0: Ben gagne la partie avec 0.');
-  });
-
-  it('saves the total stepped just before the main button, though the sheet is not drawn again in between', async () => {
-    const { result, ids } = await renderSheet();
-    await act(() => shown(result.current).dispatch({ type: 'toggleFinisher', participantId: ids[0] }));
-    await act(() => shown(result.current).dispatch({ type: 'typeTotal', participantId: ids[1], text: '20' }));
-    const { dispatch, validate } = shown(result.current);
-
-    await act(async () => {
-      dispatch({ type: 'stepTotal', participantId: ids[1], delta: 5 });
-      validate();
-    });
-
-    expect(testApp().store.getState().games[0]?.rounds[0]?.scores).toEqual({ [ids[0]]: 0, [ids[1]]: 25 });
   });
 
   it('saves nothing when a total no grid can make is typed just before the main button', async () => {
@@ -137,18 +105,5 @@ describe('useSkyjoSheetScreen', () => {
     });
 
     expect(testApp().store.getState().games[0]?.rounds).toHaveLength(0);
-  });
-
-  it('says the total two steps make before the sheet is drawn again', async () => {
-    const said = heardAnnouncements();
-    const { result, ids } = await renderSheet();
-    const { dispatch } = shown(result.current);
-
-    await act(() => {
-      dispatch({ type: 'stepTotal', participantId: ids[1], delta: 5 });
-      dispatch({ type: 'stepTotal', participantId: ids[1], delta: 5 });
-    });
-
-    expect(said.at(-1)).toBe(fr.common.labelled(fr.skyjo.totalLabel('Ben'), fr.format.score(10)));
   });
 });

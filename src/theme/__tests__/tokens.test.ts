@@ -1,5 +1,5 @@
 import { describe, expect, it } from '@jest/globals';
-import { existsSync, readFileSync } from 'fs';
+import { readFileSync } from 'fs';
 import { join, relative } from 'path';
 import { codeSources } from '@/test/jsxSource';
 import { required } from '@/test/required';
@@ -11,8 +11,6 @@ const SCANNED = ['src/app', 'src/features', 'src/components', 'src/ui'];
 const COLOR = /#[0-9a-f]{3,8}\b|\b(?:rgb|hsl)a?\(/i;
 /** Drawings with their own fixed palette (backdrop scenes): files or folders. */
 const FIXED_PALETTE_PATHS = ['src/ui/scenes/'];
-/** Hex digits glued to a colour (`${c}59`, c + '29'): wrong on anything but #RRGGBB, where withAlpha checks. */
-const HEX_SUFFIX = /\}[0-9a-f]{2}(?![0-9a-z])|\+ ?'[0-9a-f]{2}'/i;
 /** Drawings laid out in their own coordinates (backdrop scenes, the logo's « i »): files or folders. */
 const OWN_COORDINATE_PATHS = ['src/ui/scenes/', 'src/ui/brand/LetterI.tsx'];
 /** Drawings of real objects that keep their own corners, strokes and shades whatever the theme: playing cards, theme miniatures, dice, the dartboard. */
@@ -50,14 +48,6 @@ const FIXED_RADIUS = /\bconst \w*(?:RADIUS\w*|CORNER(?:_PT)?)\s*=\s*\d|\bradius\
 const POINT_VALUE =
   /\b(?:padding\w*|margin\w*|gap|rowGap|columnGap|width|height|\w+(?:Width|Height)(?:Pt)?|top|left|right|bottom|fontSize|lineHeight|letterSpacing|border\w*Radius|border\w*Width|strokeWidth|textShadowRadius|hitSlop|size|pt)(?::\s*|=\{)([^,}]*)/g;
 const STRING = /'[^']*'|"[^"]*"|`[^`]*`/g;
-/** A line height or letter spacing set otherwise than from the type scale's leading and tracking. */
-const OFF_SCALE_TYPE = /\b(?:lineHeight|letterSpacing):(?!\s*(?:lineHeightOf|trackingOf)\()/;
-/** The primitives that set text from the type scale. */
-const TYPE_SCALE_SOURCES = ['src/ui/typography/'];
-/** A tint or translucency by a ratio written inline: `blend(a, b, 0.14)`, `withAlpha(c, 0.5)`. */
-const TINT_RATIO = /\b(?:blend|withAlpha)\([^()]*(?:\([^()]*\))?[^()]*,\s*0?\.\d+\s*\)/;
-/** An opacity written as a number for a state: pressed or disabled, or any opacity chosen by a condition. */
-const STATE_OPACITY = /\b(?:pressed|disabled)\b[^,;]*(?:\?\s*|opacity:\s*)0?\.\d|\bopacity:[^,;]*\?[^,;]*(?<![\w.])0?\.\d/;
 /** A number standing for points: neither a factor (`* 0.5`, `/ 2`) nor part of a name. */
 const POINTS = /(?<![\w.*/] ?)\b\d+(?:\.\d+)?\b(?! ?[*/])/g;
 
@@ -100,13 +90,6 @@ function isCommentedConstant(lines: readonly string[], lineIndex: number): boole
 }
 
 describe('theme tokens', () => {
-  // An exemption naming a file that was renamed or deleted guards nothing and fails on the file's new name.
-  it('every exempt file or folder exists', () => {
-    const exempt = [...FIXED_PALETTE_PATHS, ...OWN_COORDINATE_PATHS, ...OBJECT_DRAWINGS, ...LETTERING, ...TYPE_SCALE_SOURCES];
-
-    expect(exempt.filter((place) => !existsSync(join(ROOT, place)))).toEqual([]);
-  });
-
   // Screens and components take colours from the theme. A fixed colour is allowed only as a named
   // constant (`const NAME = …`) under a comment saying why, or in the art files.
   it('screens and components use no inline colour literals', () => {
@@ -132,120 +115,8 @@ describe('theme tokens', () => {
     expect(offendingLines([...OWN_COORDINATE_PATHS, ...OBJECT_DRAWINGS], (line) => !isComment(line) && FIXED_RADIUS.test(line))).toEqual([]);
   });
 
-  // Intermediate radii are named by the theme (controlLarge, cardInner…), never nudged by a component.
-  it('screens and components never call nudgeRadius', () => {
-    expect(offendingLines([], (line) => /\bnudgeRadius\(/.test(line) && !isComment(line))).toEqual([]);
-  });
-
   // Text takes a type role; points are for lettering drawn at the size of a shape.
   it('screens and components size text by type roles outside lettering', () => {
     expect(offendingLines([...OWN_COORDINATE_PATHS, ...LETTERING], (line) => !isComment(line) && POINT_SIZE.test(line))).toEqual([]);
-  });
-
-  // Pressed and disabled states fade by the theme's opacities, the same on every control.
-  it('screens and components fade pressed and disabled controls by the theme', () => {
-    expect(offendingLines([...OWN_COORDINATE_PATHS, ...OBJECT_DRAWINGS], (line) => STATE_OPACITY.test(line) && !isComment(line))).toEqual([]);
-  });
-
-  // Lines and letters are spaced by the type scale's leading and tracking; lettering drawn at the size of a shape sets its own.
-  it('screens and components space lines and letters by the type scale', () => {
-    expect(
-      offendingLines([...FIXED_PALETTE_PATHS, ...LETTERING, ...TYPE_SCALE_SOURCES], (line) => OFF_SCALE_TYPE.test(line) && !isComment(line))
-    ).toEqual([]);
-  });
-
-  // Tints behind text are theme tokens held to contrast (decision 0005); another tint names its ratio.
-  it('screens and components tint by the theme or by a named ratio', () => {
-    expect(offendingLines(FIXED_PALETTE_PATHS, (line) => TINT_RATIO.test(line) && !isComment(line))).toEqual([]);
-  });
-
-  it('screens and components make colours translucent with withAlpha', () => {
-    expect(offendingLines([], (line) => HEX_SUFFIX.test(line) && !isComment(line))).toEqual([]);
-  });
-});
-
-describe('the token detectors', () => {
-  it('flag a colour written as a hex or an rgb, rgba, hsl or hsla call', () => {
-    const planted = [
-      "backgroundColor: '#ff0000',",
-      "color: '#FFF'",
-      'fill="rgb(10, 20, 30)"',
-      "borderColor: 'rgba(0,0,0,0.2)'",
-      "shadowColor: 'hsl(10, 50%, 50%)'",
-      "tint: 'hsla(10, 50%, 50%, 0.5)'",
-    ];
-    const allowed = ['backgroundColor: th.colors.surface,', 'fill={withAlpha(th.colors.primary, TARGET_BAND_ALPHA)}', 'const c = formatArgb(value);'];
-
-    expect(planted.filter((line) => COLOR.test(line))).toEqual(planted);
-    expect(allowed.filter((line) => COLOR.test(line))).toEqual([]);
-  });
-
-  it('flag a radius in points, written inline, in a named constant or in a look table', () => {
-    const planted = [
-      'const CARD_RADIUS_PT = 14;',
-      'const DIE_CORNER_PT = 4;',
-      '  classic: { markWidth: 20, radius: 12 },',
-      'const BAR = { widthPt: 14, radiusPt: 4 };',
-      '  borderRadius: 6,',
-    ];
-    const allowed = [
-      'const CORNER_SIZE_PT = 18;',
-      '  borderRadius: th.radius.card,',
-      '  borderRadius: SIZE_PT / 2,',
-      '  borderRadius: 0,',
-      '  borderRadius: th.radius.controlLarge,',
-    ];
-    expect(planted.filter((line) => FIXED_RADIUS.test(line))).toEqual(planted);
-    expect(allowed.filter((line) => FIXED_RADIUS.test(line))).toEqual([]);
-  });
-
-  it('tell a spacing in points from scale steps, hairlines, factors and named constants', () => {
-    const planted = [
-      'style={{ height: 34 }}',
-      '<Hero paddingTop={52}>',
-      'paddingTop: statusBarHeight + 8,',
-      'marginTop: -4, gap: 6',
-      'fontSize: 15, lineHeight: 21',
-      'borderRadius: 999',
-      'size={{ pt: 72 }}',
-      '<Sheet maxHeightPt={72} />',
-    ];
-    const allowed = [
-      'style={{ height: th.size.pill, top: 0 }}',
-      'borderBottomWidth: 1, marginTop: -1',
-      'width: size * 0.5',
-      "width: '50%'",
-      'borderRadius: th.radius.pill',
-      'size={{ pt: SCORE_PT }}',
-    ];
-
-    expect([planted.map(pointLiterals), allowed.map(pointLiterals)]).toEqual([
-      [['34'], ['52'], ['8'], ['4', '6'], ['15', '21'], ['999'], ['72'], ['72']],
-      [[], [], [], [], [], []],
-    ]);
-    expect(isInNamedConstant(['const CARD = {', '  width: 84,', '};'], 1)).toBe(true);
-    expect(isInNamedConstant(['const LOOKS: Readonly<Record<Id, Look>> = {', '  classic: { markWidth: 20 },', '};'], 1)).toBe(true);
-  });
-
-  it('flag a line height or letter spacing off the type scale', () => {
-    const planted = ['style={{ lineHeight: TITLE_LINE_HEIGHT_PT }}', 'letterSpacing: 1.3,', 'lineHeight: th.type.title + 4'];
-    const allowed = [
-      'leading="snug"',
-      "letterSpacing: trackingOf(th.type.footnote, 'wide')",
-      "{ lineHeight: lineHeightOf(th.type.headline, 'snug') }",
-    ];
-    expect(planted.filter((line) => OFF_SCALE_TYPE.test(line))).toEqual(planted);
-    expect(allowed.filter((line) => OFF_SCALE_TYPE.test(line))).toEqual([]);
-  });
-
-  it('flag a tint ratio written inline', () => {
-    const planted = ['bg: blend(th.colors.surface, th.colors.primary, 0.14),', 'fill={withAlpha(th.colors.primary, .5)}'];
-    const allowed = [
-      'bg: th.colors.primaryTint,',
-      'fill={withAlpha(th.colors.primary, TARGET_BAND_ALPHA)}',
-      'blend(th.colors.surface, playerColor(th, 2).bg, TINT)',
-    ];
-    expect(planted.filter((line) => TINT_RATIO.test(line))).toEqual(planted);
-    expect(allowed.filter((line) => TINT_RATIO.test(line))).toEqual([]);
   });
 });

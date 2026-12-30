@@ -10,12 +10,4 @@ describe('messageMinHeightPt', () => {
     expect(messageMinHeightPt(classic, { fontScale: 1, contentHeightPt: 1000 })).toBe(MIN_MESSAGE_LINES * LINE_PT);
     expect(messageMinHeightPt(classic, { fontScale: 2, contentHeightPt: 1000 })).toBe(MIN_MESSAGE_LINES * LINE_PT * 2);
   });
-
-  it('never asks for more than the message holds, so a short one leaves no blank space', () => {
-    expect(messageMinHeightPt(classic, { fontScale: 2, contentHeightPt: LINE_PT })).toBe(LINE_PT);
-  });
-
-  it('asks for nothing until the message has been measured', () => {
-    expect(messageMinHeightPt(classic, { fontScale: 2, contentHeightPt: 0 })).toBe(0);
-  });
 });

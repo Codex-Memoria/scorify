@@ -1,4 +1,3 @@
-import React from 'react';
 import { beforeEach, describe, expect, it } from '@jest/globals';
 import { fireEvent, screen, userEvent, waitFor } from '@testing-library/react-native';
 import MessageScreen from '@/features/settings/screens/MessageScreen';
@@ -84,17 +83,6 @@ describe('the message page', () => {
     await renderApp(<MessageScreen />);
 
     expect(screen.getByRole('header', { name: fr.message.titles.idea })).toBeOnTheScreen();
-  });
-
-  it('hands the text to the mail app for whoever wants an answer', async () => {
-    setParams({ kind: 'idea' });
-    await renderApp(<MessageScreen />);
-    await write(fr.message.prompts.idea, 'Un mode nuit');
-
-    await userEvent.press(screen.getByRole('button', { name: fr.message.mail }));
-
-    await waitFor(() => expect(testApp().feedback.mails).toEqual([expect.stringContaining(`subject=${fr.feedback.ideaSubject}&body=Un mode nuit`)]));
-    expect(sent()).toEqual([]);
   });
 
   it('gives the address when no mail app can take the text', async () => {

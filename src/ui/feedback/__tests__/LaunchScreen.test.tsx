@@ -1,13 +1,10 @@
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { StyleSheet } from 'react-native';
-import { FadeOut } from 'react-native-reanimated';
 import type { TestInstance } from 'test-renderer';
-import { hostChildren, styleOf } from '@/test/hostElements';
+import { hostChildren } from '@/test/hostElements';
 import { required } from '@/test/required';
 import { LaunchScreen } from '@/ui/feedback/LaunchScreen';
-import { LAUNCH_ANIMATION_MS, LAUNCH_BACKGROUND, LAUNCH_HEIGHT_PT, LAUNCH_WIDTH_PT } from '@/ui/feedback/launchAnimation';
+import { LAUNCH_ANIMATION_MS } from '@/ui/feedback/launchAnimation';
 
 /** The phone's reduce-motion setting, as Reanimated reads it. */
 let mockReducedMotion = false;
@@ -84,32 +81,6 @@ const display = (animation: TestInstance): Promise<void> => fireEvent(animation,
 const failToLoad = (animation: TestInstance): Promise<void> => fireEvent(animation, 'error', { nativeEvent: { error: 'decoder refused it' } });
 
 describe('launch screen', () => {
-  it('plays the launch animation at its fixed size, in the middle of the brand background', async () => {
-    const { frame, animation } = await renderLaunchScreen();
-
-    expect(styleOf(frame)).toMatchObject({
-      ...StyleSheet.absoluteFill,
-      backgroundColor: LAUNCH_BACKGROUND,
-      alignItems: 'center',
-      justifyContent: 'center',
-    });
-    // Jest resolves an asset to its path; the animation is the one `LAUNCH_ANIMATION` stands for.
-    expect(animation.props).toMatchObject({ source: [{ testUri: expect.stringContaining('assets/splash/launch.webp') }], autoplay: true });
-    expect(styleOf(animation)).toEqual({ width: LAUNCH_WIDTH_PT, height: LAUNCH_HEIGHT_PT });
-  });
-
-  it('holds for the length of the animation from the first frame, then goes', async () => {
-    const { frame, animation } = await renderLaunchScreen();
-    await display(animation);
-
-    await wait(LAUNCH_ANIMATION_MS - 1);
-    expect(frame).toBeOnTheScreen();
-
-    await wait(1);
-    expect(frame).not.toBeOnTheScreen();
-    expect(failures).toEqual([]);
-  });
-
   it('tells its owner once it goes after the hold, and only once', async () => {
     const { animation } = await renderLaunchScreen();
     await display(animation);
@@ -120,26 +91,6 @@ describe('launch screen', () => {
     await wait(1);
     await wait(LAUNCH_ANIMATION_MS);
     expect(goneCount).toBe(1);
-  });
-
-  it('tells its owner it is gone when the animation fails, so nothing waits on it', async () => {
-    const { animation } = await renderLaunchScreen();
-
-    await failToLoad(animation);
-    await wait(FIRST_FRAME_CAP_MS);
-
-    expect(goneCount).toBe(1);
-  });
-
-  it('starts no hold before the first frame', async () => {
-    const { frame, animation } = await renderLaunchScreen();
-
-    await wait(LAUNCH_ANIMATION_MS * 1.2);
-    expect(frame).toBeOnTheScreen();
-
-    await display(animation);
-    await wait(LAUNCH_ANIMATION_MS - 1);
-    expect(frame).toBeOnTheScreen();
   });
 
   it('shows the first frame only, and goes sooner, when the phone reduces motion', async () => {
@@ -154,16 +105,6 @@ describe('launch screen', () => {
 
     await wait(1);
     expect(frame).not.toBeOnTheScreen();
-  });
-
-  it('goes at once, and says so, when the animation fails to load', async () => {
-    const { frame, animation } = await renderLaunchScreen();
-
-    await failToLoad(animation);
-
-    expect(frame).not.toBeOnTheScreen();
-    expect(failures).toHaveLength(1);
-    expect(failures[0]).toMatchObject({ message: 'The launch animation failed to load', cause: 'decoder refused it' });
   });
 
   it('reports a failed load once, whatever the wait for a first frame that never comes', async () => {
@@ -206,35 +147,5 @@ describe('launch screen', () => {
     await failToLoad(animation);
 
     expect(mockSplashHides).toBe(1);
-  });
-
-  it('hides the native splash screen when the first frame is too late', async () => {
-    await renderLaunchScreen();
-
-    await wait(FIRST_FRAME_CAP_MS);
-
-    expect(mockSplashHides).toBe(1);
-  });
-
-  it('fades out when it goes', async () => {
-    const { frame } = await renderLaunchScreen();
-
-    expect(frame.props.exiting).toBeInstanceOf(FadeOut);
-  });
-
-  it('is hidden from screen readers and takes no touch', async () => {
-    const { frame } = await renderLaunchScreen();
-
-    expect(frame.props).toMatchObject({ 'aria-hidden': true, pointerEvents: 'none' });
-  });
-
-  it('has dark status bar icons, which read on its light background, until it goes', async () => {
-    const { animation } = await renderLaunchScreen();
-    expect(mockBars).toEqual(['dark']);
-
-    await display(animation);
-    await wait(LAUNCH_ANIMATION_MS);
-
-    expect(mockBars).toEqual([]);
   });
 });

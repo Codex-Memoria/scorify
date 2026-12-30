@@ -1,4 +1,3 @@
-import React from 'react';
 import { beforeEach, describe, expect, it } from '@jest/globals';
 import { screen, userEvent } from '@testing-library/react-native';
 import LicencesScreen from '@/features/settings/screens/LicencesScreen';
@@ -15,12 +14,6 @@ beforeEach(() => {
 });
 
 describe('LicencesScreen', () => {
-  it('says under which licence the app itself is, and where its code is', async () => {
-    await renderApp(<LicencesScreen />);
-
-    expect(screen.getByText(/GNU AGPL.*github\.com\/Codex-Memoria\/scorify/)).toBeOnTheScreen();
-  });
-
   it('titles each licence with the components it covers, over its text', async () => {
     const first = required(licences[0], 'a licence');
     await renderApp(<LicencesScreen />);

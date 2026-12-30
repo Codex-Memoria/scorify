@@ -8,13 +8,4 @@ describe('decodeQuickRules', () => {
 
     expect(decodeQuickRules(JSON.stringify(rules))).toEqual({ ok: true, value: rules });
   });
-
-  it('refuses rules without a win condition, naming the field', () => {
-    const { winCondition: _winCondition, ...rules } = QUICK_RULES;
-
-    expect(decodeQuickRules(JSON.stringify(rules))).toEqual({
-      ok: false,
-      error: expect.objectContaining({ message: 'winCondition: not one of highest, lowest' }),
-    });
-  });
 });

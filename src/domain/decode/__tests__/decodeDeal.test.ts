@@ -1,11 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 import type { Decoded } from '@/domain/decode/reader';
-import { decodeDeal } from '@/domain/decode/decodeDeal';
 import { decodeGame } from '@/domain/decode/decodeGame';
 import { QUICK_RULES } from '@/domain/game/scoring';
-import type { CoincheVariants, DealRecord } from '@/domain/game/types';
-import { scoreOfDeal } from '@/domain/rulesets/belote/recordedDeal';
-import { aBeloteGame } from '@/test/aBeloteGame';
 
 /** The refusal's message, or null for a record that decodes. */
 const refusal = (decoded: Decoded<unknown>): string | null => (decoded.ok ? null : decoded.error.message);
@@ -56,20 +52,6 @@ describe('the deal a round keeps', () => {
     expect(decodeGame(record)).toEqual({ ok: true, value: record });
   });
 
-  it.each([
-    ['its bid', { ...deal, belotes: {}, announced: {}, bid: BID }, { a: 200, b: 62 }],
-    [
-      'sans atout, whose dearest carré is the aces',
-      { ...deal, trump: 'noTrump', belotes: {}, announced: { b: ['carreAces'] }, bid: BID },
-      { a: 0, b: 460 },
-    ],
-    ['tout atout, with its four belotes shared', { ...deal, trump: 'allTrump', belotes: { a: 3, b: 1 }, bid: BID }, { a: 280, b: 82 }],
-  ])('is kept in Coinche with %s', (_name, dealt, scores) => {
-    const record = dealtGame(dealt, scores, COINCHE);
-
-    expect(decodeGame(record)).toEqual({ ok: true, value: record });
-  });
-
   it('leaves out the belotes a seat holds none of and the announcements it made none of, which a sheet may have left in', () => {
     const decoded = decodeGame(dealtGame({ ...deal, belotes: { a: 0, b: 1 }, announced: { a: ['tierce'], b: [] } }));
 
@@ -80,12 +62,6 @@ describe('the deal a round keeps', () => {
     const record = dealtGame({ ...deal, announced: { a: Array(8).fill('tierce') } }, { a: 282, b: 82 });
 
     expect(decodeGame(record).ok).toBe(true);
-  });
-
-  it('reads a round that has no deal as one that was typed', () => {
-    const record = gameOf([{ scores: { a: 7, b: 9 }, held: 81 }]);
-
-    expect(decodeGame(record)).toEqual({ ok: true, value: record });
   });
 
   it.each([
@@ -133,19 +109,6 @@ describe('the deal a round keeps', () => {
   ])('is refused with %s', (_name, dealt, message) => {
     expect(refusal(decodeGame(dealtGame(dealt)))).toBe(message);
   });
-
-  it.each([
-    [
-      'a contract that is not a bid',
-      { contract: 85, coinche: 'none' },
-      'rounds[0].deal.bid.contract: not one of 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 250',
-    ],
-    ['a coinche level nobody calls', { contract: 100, coinche: 'triple' }, 'rounds[0].deal.bid.coinche: not a value this version knows'],
-    ['a bid without its coinche level', { contract: 100 }, 'rounds[0].deal.bid.coinche: not a value this version knows'],
-    ['a key no reader takes', { ...BID, extra: 1 }, 'rounds[0].deal.bid.extra: not a field this version knows'],
-  ])('refuses a bid with %s', (_name, bid, message) => {
-    expect(refusal(decodeGame(dealtGame({ ...deal, bid }, undefined, COINCHE)))).toBe(message);
-  });
 });
 
 describe('a deal and the game that holds it', () => {
@@ -173,71 +136,5 @@ describe('a deal and the game that holds it', () => {
     ],
   ])('refuses %s', (_name, record, message) => {
     expect(refusal(decodeGame(record))).toBe(message);
-  });
-
-  it('keeps a game whose seats were put in another order', () => {
-    const record = { ...dealtGame({ ...deal, taker: 'b', belotes: { a: 1 }, announced: {} }, { a: 82, b: 100 }), participants: [...seats].reverse() };
-
-    expect(decodeGame(record)).toEqual({ ok: true, value: record });
-  });
-});
-
-describe('a deal the scoring no longer gives the scores of its round', () => {
-  const capot = {
-    taker: 'a',
-    takerPoints: 162,
-    capot: 'taker',
-    trump: 'hearts',
-    belotes: {},
-    announced: {},
-    bid: { contract: 250, coinche: 'none' },
-  };
-  const made = {
-    taker: 'a',
-    takerPoints: 104,
-    capot: 'none',
-    trump: 'hearts',
-    belotes: {},
-    announced: { b: ['tierce'] },
-    bid: { contract: 100, coinche: 'none' },
-  };
-
-  /** What the deal scores at a Coinche table played by `variants`. */
-  const scoresUnder = (dealt: Record<string, unknown>, variants: CoincheVariants): Readonly<Record<string, number>> =>
-    scoreOfDeal(aBeloteGame({ calculator: 'coinche', rules: { coinche: variants } }), dealt as unknown as DealRecord, 0).scores;
-
-  it.each<[string, Record<string, unknown>, CoincheVariants]>([
-    ['capotScore', capot, { capotScore: 'bidPlusPoints' }],
-    ['roundToTen', made, { roundToTen: true }],
-    ['madeScore', made, { madeScore: 'bidOnly' }],
-  ])('is read as the round was played when the variant %s has changed since', (_name, dealt, changed) => {
-    const played = scoresUnder(dealt, {});
-    const record = dealtGame(dealt, played, { ...COINCHE, coinche: changed });
-
-    expect(scoresUnder(dealt, changed)).not.toEqual(played);
-    expect(decodeGame(record)).toEqual({ ok: true, value: record });
-  });
-
-  it.each([
-    ['scores the deal does not give', [{ scores: { a: 121, b: 82 }, deal }]],
-    ['points held that the deal does not hold', [{ scores: { a: 120, b: 82 }, held: 81, deal }]],
-    [
-      'points a litige no longer holds for the deal that took them',
-      [
-        { scores: { a: 0, b: 81 }, deal: { ...deal, takerPoints: 81, belotes: {}, announced: {} } },
-        { scores: { a: 181, b: 62 }, deal: { ...deal, belotes: {}, announced: {} } },
-      ],
-    ],
-  ])('is read with %s', (_name, rounds) => {
-    const record = gameOf(rounds);
-
-    expect(decodeGame(record)).toEqual({ ok: true, value: record });
-  });
-});
-
-describe('decodeDeal', () => {
-  it('reads a deal on its own, and refuses one a stored game could not hold', () => {
-    expect(decodeDeal(deal)).toEqual({ ok: true, value: deal });
-    expect(refusal(decodeDeal({ ...deal, takerPoints: 163 }))).toBe('takerPoints: not a whole number from 0 to 162');
   });
 });

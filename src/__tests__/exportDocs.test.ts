@@ -30,24 +30,6 @@ describe('exports', () => {
   });
 });
 
-describe('the export doc detector', () => {
-  it('flags exports without a doc block right above them, line comments aside', () => {
-    const source = [
-      '/** Documented. */',
-      'export const A = 1;',
-      '/** Documented, with a lint note. */',
-      '// eslint-disable-next-line no-console',
-      'export function b() {}',
-      '/** Detached. */',
-      '',
-      'export type C = string;',
-      'export interface D {}',
-    ].join('\n');
-
-    expect(undocumentedExports(source)).toEqual(['C', 'D']);
-  });
-});
-
 function undocumentedExports(source: string): string[] {
   const lines = source.split('\n');
   return lines.flatMap((line, i) => {

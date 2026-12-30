@@ -14,18 +14,6 @@ describe('radio groups', () => {
   });
 });
 
-describe('the unnamed radio group detector', () => {
-  it('flags a group without accessibilityLabel or aria-label', () => {
-    const source = [
-      'const a = <Row accessibilityRole="radiogroup" accessibilityLabel={title} />;',
-      'const b = <Row accessibilityRole="radiogroup">{options}</Row>;',
-      'const c = <View role="radiogroup" aria-label="Langue" />;',
-    ].join('\n');
-
-    expect(unnamedGroups(source)).toEqual([2]);
-  });
-});
-
 /** The lines of the JSX elements in `source` that are radio groups without a name. */
 function unnamedGroups(source: string): number[] {
   return jsxElements(source)

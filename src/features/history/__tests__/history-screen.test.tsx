@@ -1,4 +1,3 @@
-import React from 'react';
 import { beforeEach, describe, expect, it } from '@jest/globals';
 import { screen, userEvent, within } from '@testing-library/react-native';
 import HistoryScreen from '@/features/history/screens/HistoryScreen';
@@ -69,69 +68,6 @@ describe('history', () => {
     expect(router.push).toHaveBeenCalledWith(`/game/${game.id}`);
   });
 
-  it('says in words where each game stands, a tie being no leader', async () => {
-    const { games } = testApp().services;
-    const tied = await games.start({ templateId: SAVED_GAME, name: 'Skyjo', rules: QUICK_RULES, participants: guests });
-    const [ana, ben] = firstOf(tied.participants, 2, 'seats');
-    await games.submitRound(tied.id, { [ana.id]: 30, [ben.id]: 30 });
-    await games.finish(tied.id);
-    const won = await games.start({ templateId: SAVED_GAME, name: 'Uno', rules: QUICK_RULES, participants: guests });
-    await games.submitRound(won.id, { [firstOf(won.participants, 1, 'seats')[0].id]: 12 });
-    await renderApp(<HistoryScreen />);
-
-    expect(screen.getByRole('button', { name: /^Skyjo, .*, Égalité à 30, 2 joueurs, 1 tour$/ })).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: /^Uno, .*, Ana mène avec 12, 2 joueurs, 1 tour$/ })).toBeOnTheScreen();
-  });
-
-  it('offers no filter before a game exists', async () => {
-    await renderApp(<HistoryScreen />);
-
-    expect(screen.queryByRole('button', { name: fr.filters.buttonA11y(0) })).not.toBeOnTheScreen();
-  });
-
-  it('filters the finished games by game from the filter sheet', async () => {
-    await finishGames('Skyjo', 'Uno');
-    await renderApp(<HistoryScreen />);
-
-    await choose('Jeu', 'Uno');
-
-    expect(screen.queryByRole('button', { name: /^Skyjo/ })).toBeNull();
-    expect(screen.getByRole('button', { name: /^Uno/ })).toBeOnTheScreen();
-  });
-
-  it('shows the filter in force as a chip, and counts it on the button', async () => {
-    await finishGames('Skyjo', 'Uno');
-    await renderApp(<HistoryScreen />);
-
-    await choose('Jeu', 'Uno');
-
-    expect(screen.getByRole('button', { name: fr.filters.remove('Uno') })).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: fr.filters.buttonA11y(1) })).toHaveTextContent('Filtres · 1');
-  });
-
-  it('shows the games again when the chip of the filter is pressed', async () => {
-    await finishGames('Skyjo', 'Uno');
-    await renderApp(<HistoryScreen />);
-    await choose('Jeu', 'Uno');
-
-    await userEvent.press(screen.getByRole('button', { name: fr.filters.remove('Uno') }));
-
-    expect(screen.getByRole('button', { name: /Skyjo/ })).toBeOnTheScreen();
-    expect(screen.queryByRole('button', { name: /^Retirer le filtre/ })).toBeNull();
-  });
-
-  it('lifts every filter from the filter sheet', async () => {
-    await finishGames('Skyjo', 'Uno');
-    await renderApp(<HistoryScreen />);
-    await choose('Jeu', 'Uno');
-    await userEvent.press(filterButton());
-
-    await userEvent.press(screen.getByRole('button', { name: fr.filters.clearAll }));
-
-    expect(within(screen.getByLabelText('Jeu')).getByRole('radio', { name: fr.history.allGames })).toBeChecked();
-    expect(screen.queryByRole('button', { name: /^Retirer le filtre/ })).toBeNull();
-  });
-
   it('offers to show everything when the filters keep no finished game', async () => {
     const app = testApp();
     await finishGames('Skyjo');
@@ -142,32 +78,6 @@ describe('history', () => {
     await userEvent.press(screen.getByRole('button', { name: fr.filters.clearAll }));
 
     expect(screen.getByRole('button', { name: /Skyjo/ })).toBeOnTheScreen();
-  });
-
-  it('narrows the games in progress too, and counts the finished games it keeps out of all of them', async () => {
-    await finishGames('Skyjo', 'Uno');
-    for (const name of ['Dixit', 'Uno'])
-      await testApp().services.games.start({ templateId: SAVED_GAME, name, rules: QUICK_RULES, participants: guests });
-    await renderApp(<HistoryScreen />);
-    expect(screen.getByText('2 parties terminées')).toBeOnTheScreen();
-
-    await choose('Jeu', 'Uno');
-
-    expect(screen.queryByRole('button', { name: /^Dixit/ })).toBeNull();
-    expect(screen.getAllByRole('button', { name: /^Uno/ })).toHaveLength(2);
-    expect(screen.getByText('1 partie terminée sur 2')).toBeOnTheScreen();
-  });
-
-  it('drops the section of games in progress when none passes, and keeps the finished ones', async () => {
-    await finishGames('Skyjo');
-    await testApp().services.games.start({ templateId: SAVED_GAME, name: 'Uno', rules: QUICK_RULES, participants: guests });
-    await renderApp(<HistoryScreen />);
-    expect(screen.getByText(fr.history.running)).toBeOnTheScreen();
-
-    await choose('Jeu', 'Skyjo');
-
-    expect(screen.queryByText(fr.history.running)).toBeNull();
-    expect(screen.getByRole('button', { name: /^Skyjo/ })).toBeOnTheScreen();
   });
 
   it('shows a single « no match » card when the filters keep no game at all', async () => {

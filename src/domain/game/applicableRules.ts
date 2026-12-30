@@ -1,4 +1,3 @@
-import { keysOf } from '@/lib/records';
 import type { Traits } from './calculators';
 import { traitsOf } from './calculators';
 import { canChooseTargetEnd } from './targetEnd';
@@ -38,9 +37,6 @@ const KEEPS: Readonly<Record<keyof Rules, Keeps>> = {
   minPlayers: always,
   maxPlayers: always,
 };
-
-/** The fields some calculators do not read, which `applicableRules` can drop. */
-export const RESTRICTED_FIELDS: readonly (keyof Rules)[] = keysOf(KEEPS).filter((field) => KEEPS[field] !== always);
 
 /**
  * `rules` without the fields their calculator never reads: a target end without a target or of a game

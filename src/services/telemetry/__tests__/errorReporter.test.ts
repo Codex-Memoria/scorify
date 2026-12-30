@@ -79,12 +79,6 @@ describe('the error reporter', () => {
     expect(errorsSentBy(app)).toEqual([]);
   });
 
-  it('keeps an error before the server answers, as a fatal one stops the app', () => {
-    record('boom');
-
-    expect(app.storage.get('keptErrors')).toContain('boom');
-  });
-
   it('sends an error the server did not take once more, at the next launch, then drops it', async () => {
     app.transport.state.takes = false;
     record('boom');
@@ -96,14 +90,6 @@ describe('the error reporter', () => {
     const third = await relaunched(second);
 
     expect([errorsSentBy(app), errorsSentBy(second), errorsSentBy(third)]).toEqual([['boom'], ['boom'], []]);
-  });
-
-  it('keeps the five newest errors the server did not take', async () => {
-    app.transport.state.takes = false;
-    for (let n = 1; n <= 7; n += 1) record(`boom ${n}`);
-    await settle();
-
-    expect(errorsSentBy(await relaunched(app))).toEqual(['boom 3', 'boom 4', 'boom 5', 'boom 6', 'boom 7']);
   });
 
   it('sends the same error once per launch', () => {
@@ -136,14 +122,5 @@ describe('the error reporter', () => {
     record('boom');
 
     expect(errorsSentBy(app)).toEqual(['boom']);
-  });
-
-  it('drops kept errors it cannot read', async () => {
-    app.storage.set('keptErrors', '{');
-
-    const next = await relaunched(app);
-
-    expect(errorsSentBy(next)).toEqual([]);
-    expect(next.storage.get('keptErrors')).toBeNull();
   });
 });

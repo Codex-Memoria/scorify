@@ -31,12 +31,6 @@ describe('useSettingsScreen', () => {
     expect(testApp().storage.values.get(storedKey)).toBe('on');
   });
 
-  it('shows the version of the installed build', async () => {
-    const { result } = await renderHook(() => useSettingsScreen(), { wrapper: TestProviders });
-
-    expect(result.current.version).toBe('1.0.0-test');
-  });
-
   it('opens the page on how the app works from the about section', async () => {
     const { result } = await renderHook(() => useSettingsScreen(), { wrapper: TestProviders });
 

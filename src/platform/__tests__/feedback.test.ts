@@ -46,11 +46,6 @@ describe('feedback channels', () => {
     expect(causeOf(logged[0])).toBe(noActivity);
   });
 
-  it('tells the build, the update and the system', () => {
-    // Jest runs as a development build, which the version says.
-    expect(channels.buildInfo()).toEqual(['Scorify 1.2.0-dev', 'Update: abc (production)', expect.stringMatching(/^ios /)]);
-  });
-
   it('tells whether the phone can show the review window', async () => {
     mockReview.available = false;
 

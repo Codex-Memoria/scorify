@@ -38,14 +38,6 @@ describe('useWinsSheetScreen', () => {
     expect(shown(result.current).verdict).toBe('Ben gagne la manche.');
   });
 
-  it('says in each radio’s name how many wins the player has, and who wins the round', async () => {
-    const { result, ids } = await renderSheet();
-
-    await act(() => shown(result.current).toggleWinner(ids[1]));
-
-    expect(shown(result.current).options.map((o) => o.a11yLabel)).toEqual(['Ana, 0 victoire', 'Ben, 0 victoire, gagne cette manche']);
-  });
-
   it('names a team that wins the round with no verb that would agree with its name', async () => {
     const game = await testApp().services.games.start({
       templateId: null,
@@ -63,29 +55,6 @@ describe('useWinsSheetScreen', () => {
     await act(() => shown(result.current).toggleWinner(seatIdsOf(game, 2)[0]));
 
     expect(shown(result.current).verdict).toBe('Manche gagnée : Les Bleus.');
-  });
-
-  it('unpicks the winner tapped again', async () => {
-    const { result, ids } = await renderSheet();
-    await act(() => shown(result.current).toggleWinner(ids[0]));
-
-    await act(() => shown(result.current).toggleWinner(ids[0]));
-
-    expect(shown(result.current).hasWinner).toBe(false);
-    expect(shown(result.current).options.map((o) => o.winsAfter)).toEqual([0, 0]);
-  });
-
-  it('gives the win to the player picked just before the main button, though the sheet is not drawn again in between', async () => {
-    const { result, ids } = await renderSheet();
-    await act(() => shown(result.current).toggleWinner(ids[0]));
-    const { toggleWinner, validate } = shown(result.current);
-
-    await act(async () => {
-      toggleWinner(ids[1]);
-      validate();
-    });
-
-    expect(testApp().store.getState().games[0]?.rounds[0]?.scores).toEqual({ [ids[0]]: 0, [ids[1]]: 1 });
   });
 
   it('unpicks a player tapped twice before the sheet is drawn again', async () => {

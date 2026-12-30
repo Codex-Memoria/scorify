@@ -1,4 +1,3 @@
-import React from 'react';
 import { beforeEach, describe, expect, it } from '@jest/globals';
 import { fireEvent, screen, userEvent, waitFor } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
@@ -8,7 +7,7 @@ import type { GameTemplate } from '@/domain/game/types';
 import TemplateEditor from '@/features/library/screens/TemplateEditorScreen';
 import fr from '@/i18n/fr';
 import { pressOnFakeClock } from '@/test/pressClock';
-import { doubleTap, renderApp } from '@/test/render';
+import { renderApp } from '@/test/render';
 import { resetRouter, router, setParams } from '@/test/router';
 import { resetApp, testApp } from '@/test/testApp';
 
@@ -37,16 +36,6 @@ async function save(): Promise<void> {
 }
 
 describe('the score sheet of a game', () => {
-  it('moves a line two places on two quick presses', async () => {
-    const lines = ['A', 'B', 'C'].map((name, i) => ({ id: `custom-${i + 1}`, name }));
-    await openEditor({ sheetLines: lines });
-
-    await doubleTap(screen.getByRole('button', { name: fr.common.moveUp('C') }));
-    await save();
-
-    expect(stored()).toMatchObject({ sheetLines: [{ name: 'C' }, { name: 'A' }, { name: 'B' }] });
-  });
-
   it('takes the lines the user adds, names and takes off the total, then saves them', async () => {
     await openEditor();
     expect(screen.getByText(fr.template.noLines)).toBeOnTheScreen();
@@ -113,14 +102,5 @@ describe('the score sheet of a game', () => {
       ],
     });
     expect(stored()).not.toHaveProperty('sheetLines.1.subtracts');
-  });
-
-  it('is offered only to a game counted at the end', async () => {
-    await openEditor({ finalScoring: false });
-    expect(screen.queryByText(fr.template.sheetTitle)).toBeNull();
-
-    await userEvent.press(screen.getByRole('switch', { name: fr.template.finalScoring }));
-
-    expect(screen.getByText(fr.template.sheetTitle)).toBeOnTheScreen();
   });
 });

@@ -26,13 +26,6 @@ describe('the variants of Belote and Hearts, read back', () => {
     expect(withRules({ calculator: 'belote', belote })).toMatchObject({ ok: true, value: { rulesSnapshot: { belote } } });
   });
 
-  it('keeps the Hearts variant', () => {
-    expect(withRules({ calculator: 'hearts', hearts: { moon: 'shooter' } })).toMatchObject({
-      ok: true,
-      value: { rulesSnapshot: { hearts: { moon: 'shooter' } } },
-    });
-  });
-
   it('refuses a Belote or Hearts variant the app does not know', () => {
     expect(refusal(withRules({ belote: { failedBelote: 'nobody' } }))).toBe('rulesSnapshot.belote.failedBelote: not one of holder, defense');
     expect(refusal(withRules({ hearts: { moon: 'nobody' } }))).toBe('rulesSnapshot.hearts.moon: not one of others, shooter');

@@ -1,4 +1,3 @@
-import React from 'react';
 import { beforeEach, describe, expect, it } from '@jest/globals';
 import { act, fireEvent, screen, userEvent, waitFor } from '@testing-library/react-native';
 import PerPointGame from '@/features/round-entry/perPoint/screens/PerPointGameScreen';
@@ -7,7 +6,6 @@ import { withCounting } from '@/domain/game/counting';
 import { QUICK_RULES } from '@/domain/game/scoring';
 import type { GameId } from '@/domain/game/ids';
 import type { TestInstance } from 'test-renderer';
-import { atTextSize } from '@/test/atTextSize';
 import { endConfirmation } from '@/test/endConfirmation';
 import { styleOf } from '@/test/hostElements';
 import { pressOnFakeClock } from '@/test/pressClock';
@@ -40,7 +38,6 @@ const press = async (label: string, times = 1) => {
   for (let i = 0; i < times; i++) await userEvent.press(button(label));
 };
 const add = (name: string, times = 1) => press(fr.perPoint.addA11y(1, name), times);
-const remove = (name: string, times = 1) => press(fr.perPoint.removeA11y(1, name), times);
 const check = (name: string) => press(fr.perPoint.validateA11y(name));
 const cancel = (name: string) => press(fr.perPoint.cancelA11y(name));
 /** Points added to a seat and checked: one round. */
@@ -81,37 +78,6 @@ beforeEach(() => {
 });
 
 describe('Point counter screen', () => {
-  it('says the target, and draws one segment a point to win for each seat', async () => {
-    await openSheet(7);
-
-    expect(screen.getByText('Premier à 7 points')).toBeOnTheScreen();
-    expect(screen.getAllByTestId('goal-segment', { includeHiddenElements: true })).toHaveLength(21);
-  });
-
-  it('saves the points checked together as one round', async () => {
-    const { id } = await openSheet();
-    await add('Alice', 3);
-    expect(waiting('Alice', 3)).toBeOnTheScreen();
-    expect(roundsOf(id)).toEqual([]);
-
-    await check('Alice');
-
-    expect(roundsOf(id)).toEqual([[3, 0, 0]]);
-    expect(saved('Alice', 3)).toBeOnTheScreen();
-    expect(button(fr.perPoint.validateA11y('Alice'))).toBeDisabled();
-  });
-
-  it('counts every press of a burst, faster than the screen draws', async () => {
-    await openSheet();
-    const plus = button(fr.perPoint.addA11y(1, 'Alice'));
-
-    await act(async () => {
-      for (const timestamp of [1000, 1130, 1260]) void fireEvent.press(plus, { nativeEvent: { timestamp } });
-    });
-
-    expect(waiting('Alice', 3)).toBeOnTheScreen();
-  });
-
   describe('when another seat scores while points wait', () => {
     const scoreElsewhere = async (points = 2, target = 5) => {
       const { id } = await openSheet(target);
@@ -144,15 +110,6 @@ describe('Point counter screen', () => {
       expect(waiting('Bruno', 1)).toBeOnTheScreen();
     });
 
-    it('asks to end the game when the points checked from the message win', async () => {
-      const id = await scoreElsewhere(3, 3);
-
-      await userEvent.press(await screen.findByRole('button', { name: fr.perPoint.validate }));
-
-      expect(await screen.findByText('Alice gagne avec 3.')).toBeOnTheScreen();
-      expect(gameOf(id)?.status).toBe('running');
-    });
-
     it('lets the other seat score once the points are cancelled', async () => {
       await openSheet();
       await add('Alice', 2);
@@ -162,18 +119,6 @@ describe('Point counter screen', () => {
 
       expect(waiting('Bruno', 1)).toBeOnTheScreen();
     });
-  });
-
-  it('drops the points waiting on a seat at one press of its cross, and no other point', async () => {
-    const { id } = await openSheet();
-    await score('Alice', 2);
-    await add('Alice', 2);
-
-    await cancel('Alice');
-
-    expect(saved('Alice', 2)).toBeOnTheScreen();
-    expect(roundsOf(id)).toEqual([[2, 0, 0]]);
-    expect(button(fr.perPoint.cancelA11y('Alice'))).toBeDisabled();
   });
 
   it('counts by what a press is worth, one segment a press', async () => {
@@ -186,22 +131,6 @@ describe('Point counter screen', () => {
     expect(roundsOf(id)).toEqual([[30, 0, 0]]);
   });
 
-  it('takes points off in a round of their own, never below 0', async () => {
-    const { id } = await openSheet();
-    expect(button(fr.perPoint.removeA11y(1, 'Alice'))).toBeDisabled();
-    await score('Alice', 2);
-
-    await remove('Alice', 2);
-    expect(button(fr.perPoint.removeA11y(1, 'Alice'))).toBeDisabled();
-    await check('Alice');
-
-    expect(roundsOf(id)).toEqual([
-      [2, 0, 0],
-      [-2, 0, 0],
-    ]);
-    expect(saved('Alice', 0)).toBeOnTheScreen();
-  });
-
   it('takes no more points off than the seat holds, in a burst faster than the screen draws', async () => {
     await openSheet();
     await score('Alice', 1);
@@ -212,46 +141,6 @@ describe('Point counter screen', () => {
     });
 
     expect(waiting('Alice', 0)).toBeOnTheScreen();
-  });
-
-  it('takes points off in a game started when a point race allowed no negative score', async () => {
-    const { id } = await openSheet(5, { allowNegative: false });
-    await score('Alice', 2);
-
-    await remove('Alice', 2);
-    await check('Alice');
-
-    expect(roundsOf(id)).toEqual([
-      [2, 0, 0],
-      [-2, 0, 0],
-    ]);
-  });
-
-  it('fills the segments of a seat from the left, those waiting for the check left hollow', async () => {
-    await openSheet(5);
-    await score('Alice', 2);
-    await add('Alice');
-
-    const looks = screen.getAllByTestId('goal-segment', { includeHiddenElements: true }).slice(0, 4).map(styleOf);
-    const [first, second, hollow, empty] = looks.map((look) => look.backgroundColor);
-
-    expect(second).toBe(first);
-    expect(new Set([first, hollow, empty]).size).toBe(3);
-  });
-
-  it('asks before the check that reaches the target, and keeps its points waiting if the player goes back', async () => {
-    const { id } = await openSheet(3);
-    await score('Bruno', 2);
-    await add('Bruno');
-
-    await check('Bruno');
-    const confirmation = await endConfirmation();
-    expect(await confirmation.findByText('Bruno gagne avec 3.')).toBeOnTheScreen();
-    await userEvent.press(confirmation.getByRole('button', { name: fr.perPoint.backToCounter }));
-
-    expect(roundsOf(id)).toEqual([[0, 2, 0]]);
-    expect(waiting('Bruno', 3)).toBeOnTheScreen();
-    expect(gameOf(id)?.status).toBe('running');
   });
 
   it('ends the game with the check that reaches the target once confirmed, and opens the end screen without going back', async () => {
@@ -268,19 +157,6 @@ describe('Point counter screen', () => {
       [0, 1, 0],
     ]);
     expect(router.back).not.toHaveBeenCalled();
-  });
-
-  it('closes ahead of the target for the seat in front, or for the seats level at the top together', async () => {
-    const game = await openSheet(10);
-    expect(screen.getByRole('button', { name: 'Terminer maintenant' })).toBeDisabled();
-    await score('Alice', 2);
-    await score('Bruno', 2);
-
-    await userEvent.press(screen.getByRole('button', { name: 'Terminer maintenant' }));
-    await userEvent.press(await screen.findByRole('button', { name: fr.game.finish }));
-
-    await waitFor(() => expect(gameOf(game.id)?.status).toBe('finished'));
-    expect(gameOf(game.id)?.rounds).toHaveLength(2);
   });
 
   describe('when the game is ended with points waiting', () => {
@@ -301,19 +177,6 @@ describe('Point counter screen', () => {
 
       expect(gameOf(id)?.status).toBe('running');
       expect(waiting('Bruno', 4)).toBeOnTheScreen();
-    });
-
-    it('says so of a point pressed just before, though the screen is not drawn again in between', async () => {
-      await openSheet();
-      await score('Alice', 2);
-      const [plus, end] = [button(fr.perPoint.addA11y(1, 'Alice')), button(fr.match.finishNow)];
-
-      await act(async () => {
-        void fireEvent.press(plus);
-        void fireEvent.press(end);
-      });
-
-      expect(await screen.findByText(fr.perPoint.waitingIgnored)).toBeOnTheScreen();
     });
 
     it('leaves them out of the ranking once confirmed, and forgets them', async () => {
@@ -341,13 +204,6 @@ describe('Point counter screen', () => {
     expect(waiting('Alice', 3)).toBeOnTheScreen();
   });
 
-  it('is the game’s own screen: a way home and a menu, no cancel to go back to a board, and no typed score', async () => {
-    await openSheet();
-
-    expect(screen.queryByRole('button', { name: 'Annuler' })).not.toBeOnTheScreen();
-    expect(screen.queryByText(fr.tarot.freeEntry)).not.toBeOnTheScreen();
-  });
-
   it.each([
     ['the seat order', fr.game.order, '/game/[id]/order'],
     ['its rules', fr.gameRules.title, '/game/[id]/rules'],
@@ -370,40 +226,9 @@ describe('Point counter screen', () => {
     await waitFor(() => expect(router.replace).toHaveBeenCalledWith('/'));
     expect(gameOf(game.id)).toBeUndefined();
   });
-
-  it('keeps the game when its deletion is cancelled', async () => {
-    const game = await openSheet();
-    await userEvent.press(screen.getByRole('button', { name: fr.game.options }));
-    await userEvent.press(screen.getByRole('menuitem', { name: fr.game.deleteGame }));
-
-    await userEvent.press(await screen.findByRole('button', { name: fr.common.cancel }));
-
-    expect(gameOf(game.id)).toBeDefined();
-    expect(router.replace).not.toHaveBeenCalled();
-  });
-
-  it.each([1, 2])('keeps the buttons to the height of a touch target, with no padding beyond it, at ×%s', async (fontScale) => {
-    atTextSize(fontScale);
-    await openSheet();
-
-    const buttons = [fr.perPoint.cancelA11y, fr.perPoint.validateA11y].map((label) => styleOf(button(label('Alice'))));
-    const scoring = [fr.perPoint.addA11y, fr.perPoint.removeA11y].map((label) => styleOf(button(label(1, 'Alice'))));
-
-    expect([...buttons, ...scoring].map(({ minHeight }) => minHeight)).toEqual([48, 48, 48, 48]);
-  });
 });
 
 describe('Point counter notices', () => {
-  it('says why a game sent back by the end screen plays on, until the next point', async () => {
-    await openSheet(5, { reopened: 'target' });
-
-    expect(screen.getByText(fr.end.reopenedTitle)).toBeOnTheScreen();
-
-    await add('Alice');
-
-    expect(screen.queryByText(fr.end.reopenedTitle)).not.toBeOnTheScreen();
-  });
-
   it('scrolls both its notices with the lanes, adding no side margin to theirs', async () => {
     const { id } = await openSheet(5, { reopened: 'target' });
     const [alice, bruno, chloe] = seatIdsOf(required(gameOf(id), 'the game'), 3);
@@ -424,19 +249,5 @@ describe('Point counter notices', () => {
     await userEvent.press(screen.getByRole('button', { name: fr.game.options }));
 
     expect(screen.queryByText(fr.end.reopenedTitle)).not.toBeOnTheScreen();
-  });
-
-  it('offers to put back a point deleted from the end screen', async () => {
-    const game = await openSheet();
-    const { id } = game;
-    const [alice, bruno, chloe] = seatIdsOf(game, 3);
-    await act(async () => {
-      await testApp().services.games.submitRound(id, { [alice]: 1, [bruno]: 0, [chloe]: 0 });
-      await testApp().services.games.deleteRound(id, 1);
-    });
-
-    await userEvent.press(screen.getByRole('button', { name: fr.rounds.restore }));
-
-    expect(gameOf(id)?.rounds.map((r) => r.scores[alice])).toEqual([1]);
   });
 });

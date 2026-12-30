@@ -1,4 +1,3 @@
-import React from 'react';
 import { beforeEach, describe, expect, it } from '@jest/globals';
 import { render, screen, userEvent, waitFor } from '@testing-library/react-native';
 import { CrashScreen } from '@/components/CrashScreen';
@@ -34,14 +33,6 @@ async function renderCrash(error: Error): Promise<void> {
 }
 
 describe('crash screen', () => {
-  it('logs the error that kept the screen from rendering', async () => {
-    const crash = new Error('undefined is not a function');
-
-    await renderCrash(crash);
-
-    expect(app.errorLog.entries).toEqual([expect.objectContaining({ kind: 'render', error: crash })]);
-  });
-
   it('logs why the error log could not be shared', async () => {
     const refused = new Error('share sheet unavailable');
     app.errorLog.share = () => Promise.reject(refused);

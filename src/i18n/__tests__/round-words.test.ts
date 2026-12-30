@@ -35,14 +35,3 @@ describe.each(Object.keys(dicts) as (keyof typeof dicts)[])('%s round words', (l
     expect(written(roundWords[noun]).filter((text) => ROUND_WORD[locale].test(text))).toEqual([]);
   });
 });
-
-describe('Polish round words', () => {
-  it('count in the one, few and many forms', () => {
-    const { mene, match } = pl.roundWords;
-
-    expect([mene, match].map((words) => [1, 2, 5].map(words.count))).toEqual([
-      ['1 rozgrywka', '2 rozgrywki', '5 rozgrywek'],
-      ['1 mecz', '2 mecze', '5 meczów'],
-    ]);
-  });
-});

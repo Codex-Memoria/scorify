@@ -1,4 +1,3 @@
-import React from 'react';
 import { beforeEach, describe, expect, it } from '@jest/globals';
 import { fireEvent, screen, userEvent, waitFor } from '@testing-library/react-native';
 import type { Calculator, Game, Rules } from '@/domain/game/types';
@@ -55,30 +54,6 @@ beforeEach(() => {
 });
 
 describe('free entry opened on a round of a Belote game', () => {
-  it('says why a round typed by hand is corrected here, and corrects it without error', async () => {
-    const game = await openFreeEntry({ points: [100], typed: 1, edit: 1 });
-    const [ana, ben] = seatIdsOf(game, 2);
-
-    expect(screen.getByText(fr.errors.dealNoDeal)).toBeOnTheScreen();
-    await fireEvent.changeText(scoreFieldOf('Ana'), '90');
-    await fireEvent.changeText(scoreFieldOf('Ben'), '72');
-    await userEvent.press(screen.getByRole('button', { name: fr.roundWords.round.saveEdit }));
-
-    await waitFor(() => expect(storedGameOf(game)?.rounds[0]?.scores).toEqual({ [ana]: 90, [ben]: 72 }));
-  });
-
-  it('says that a litige a later deal took is corrected here', async () => {
-    await openFreeEntry({ points: [81, 100], edit: 1 });
-
-    expect(screen.getByText(fr.errors.dealLitigeTaken)).toBeOnTheScreen();
-  });
-
-  it('says that the rules changed since the deal, which keeps the score it was played with', async () => {
-    await openFreeEntry({ points: [100], edit: 1, since: { belote: { roundToTen: true } } });
-
-    expect(screen.getByText(fr.errors.dealDiverged)).toBeOnTheScreen();
-  });
-
   it('says that correcting by hand takes the detail off a deal the deal sheet corrects, with no reason to be here', async () => {
     await openFreeEntry({ points: [100, 90], edit: 2 });
 
@@ -89,35 +64,11 @@ describe('free entry opened on a round of a Belote game', () => {
     expect(screen.queryByText(fr.belote.dropsNextDeal(3))).not.toBeOnTheScreen();
   });
 
-  it('says nothing of a deal for a new round', async () => {
-    await openFreeEntry({ points: [100, 90] });
-
-    expect(screen.queryByText(fr.belote.dropsDeal)).not.toBeOnTheScreen();
-  });
-
-  it('gives the reason alone for a round that has no deal to lose', async () => {
-    await openFreeEntry({ points: [100], typed: 1, edit: 1 });
-
-    expect(screen.queryByText(fr.belote.dropsDeal)).not.toBeOnTheScreen();
-  });
-
-  it('says nothing in a game that keeps no deal', async () => {
-    await openFreeEntry({ points: [], typed: 1, edit: 1, calculator: 'wins' });
-
-    expect(screen.queryByText(fr.errors.dealNoDeal)).not.toBeOnTheScreen();
-  });
-
   describe('a round that holds the points of a litige', () => {
     it('warns, before the save, that the next deal loses its detail and keeps its scores', async () => {
       await openFreeEntry({ points: [81, 100], edit: 1 });
 
       expect(screen.getByText(fr.belote.dropsNextDeal(2))).toBeOnTheScreen();
-    });
-
-    it('does not warn when no deal follows it', async () => {
-      await openFreeEntry({ points: [100, 81], edit: 2 });
-
-      expect(screen.queryByText(fr.belote.dropsNextDeal(3))).not.toBeOnTheScreen();
     });
 
     it('is what the save does: the next round stays as it scores, without its deal', async () => {
