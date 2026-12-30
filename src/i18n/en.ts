@@ -1220,7 +1220,7 @@ const en: Dict = {
     sections: [
       {
         title: 'What stays on your phone',
-        body: 'Players, games, scores and settings are stored on your device. The app never sends us a player or a score on its own. The error log stays there too, unless you agree to send errors. Only your iPhone’s own backups, if you turned them on (iCloud, computer), and a transfer to a new Android phone you start may include them. Uninstalling the app deletes everything. Erase all my data, in the settings, deletes everything but the settings themselves.',
+        body: 'Players, games, scores and settings are stored on your device. The app never sends us a player or a score on its own. The error log stays there too, unless you agree to send errors. Only your iPhone’s own backups, if you turned them on (iCloud, computer), and a transfer to a new Android phone you start may include them. Uninstalling the app deletes everything. “Erase all my data”, in the settings, deletes everything but the settings themselves.',
       },
       { title: 'What Scorify does not do', body: 'No ads, no tracking, no selling of data, no account. No in-app purchases.' },
       {
@@ -1229,7 +1229,7 @@ const en: Dict = {
       },
       {
         title: 'What you can agree to send',
-        body: 'None of this leaves without your agreement, and you can change your mind in the settings.\n\nErrors: the technical message and where it happened in the code, the time, the screen that was open, the app version, its update and the system.\n\nStatistics: opening the app and its version, the games played and the guides read, the rules changed, sharing a result, backups. The number of players, rounds and minutes, and how long you have had the app, are sent as ranges, such as “3 to 4 players”.\n\nNever a name, a score, or the name of a game you made. A random id links the statistics of a single opening of the app, then disappears.',
+        body: 'None of this leaves without your agreement, and you can change your mind in the settings.\n\nErrors: the technical message and where it happened in the code, the time, the screen that was open, the app version, its update and the system.\n\nStatistics: your agreement, opening the app and its version, the games played and the guides read, the rules changed, sharing a result, backups. The number of players, rounds, minutes and earlier plays of that game, and how long you have had the app, are sent as ranges, such as “3 to 4 players”.\n\nNever a name, a score, or the name of a game you made. A random id links the statistics of a single opening of the app, and changes each time you open it.',
       },
       {
         title: 'When you write to us from the app',

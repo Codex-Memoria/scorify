@@ -1232,7 +1232,7 @@ const nl: Dict = {
     sections: [
       {
         title: 'Wat op je telefoon blijft',
-        body: 'Spelers, spellen, potjes, scores en instellingen worden op je apparaat opgeslagen. De app stuurt ons nooit uit zichzelf een speler of een score. Ook de foutenlog blijft daar, tenzij je ermee akkoord gaat om fouten te versturen. Alleen de back-ups van je iPhone, als je die hebt ingeschakeld (iCloud, computer), en een overzetting naar een nieuwe Android-telefoon die je zelf start, kunnen ze bevatten. Als je de app verwijdert, is alles weg. ‘Al mijn gegevens wissen’ in de instellingen wist alles behalve de instellingen zelf.',
+        body: 'Spelers, spellen, potjes, scores en instellingen worden op je apparaat opgeslagen. De app stuurt ons nooit uit zichzelf een speler of een score. Ook de foutenlog blijft daar, tenzij je ermee akkoord gaat om fouten te versturen. Alleen de back-ups van je iPhone, als je die hebt ingeschakeld (iCloud, computer), en een overdracht naar een nieuwe Android-telefoon die je zelf start, kunnen ze bevatten. Als je de app verwijdert, is alles weg. ‘Al mijn gegevens wissen’ in de instellingen wist alles behalve de instellingen zelf.',
       },
       { title: 'Wat Scorify niet doet', body: 'Geen reclame, geen tracking, geen verkoop van gegevens, geen account. Geen in-app-aankopen.' },
       {
@@ -1241,7 +1241,7 @@ const nl: Dict = {
       },
       {
         title: 'Wat je kunt versturen als je akkoord gaat',
-        body: 'Niets hiervan gaat weg zonder jouw akkoord, en je kunt je keuze wijzigen in de instellingen.\n\nFouten: de technische melding en de plek in de code waar het gebeurde, het tijdstip, het geopende scherm, de versie van de app, de update ervan en het systeem.\n\nStatistieken: het openen van de app en de versie ervan, de gespeelde spellen en de bekeken uitleg ervan, de gewijzigde regels, het delen van een uitslag, de back-ups. Het aantal spelers, rondes en minuten, en hoe lang je de app al hebt, worden in groepen verstuurd, zoals ‘3 tot 4 spelers’.\n\nNooit een naam, een score of de naam van een spel dat je zelf hebt gemaakt. Een willekeurige id verbindt de statistieken van één keer openen van de app en verdwijnt daarna.',
+        body: 'Niets hiervan gaat weg zonder jouw akkoord, en je kunt je keuze wijzigen in de instellingen.\n\nFouten: de technische melding en de plek in de code waar het gebeurde, het tijdstip, het geopende scherm, de versie van de app, de update ervan en het systeem.\n\nStatistieken: je akkoord, het openen van de app en de versie ervan, de gespeelde spellen en de bekeken uitleg ervan, de gewijzigde regels, het delen van een uitslag, de back-ups. Het aantal spelers, rondes, minuten en eerdere potjes van dat spel, en hoe lang je de app al hebt, worden in groepen verstuurd, zoals ‘3 tot 4 spelers’.\n\nNooit een naam, een score of de naam van een spel dat je zelf hebt gemaakt. Een willekeurige id verbindt de statistieken van één keer openen van de app en verandert bij elke keer openen.',
       },
       {
         title: 'Als je ons vanuit de app schrijft',

@@ -1239,7 +1239,7 @@ const de: Dict = {
       },
       {
         title: 'Was du senden kannst, wenn du zustimmst',
-        body: 'Nichts davon wird ohne deine Zustimmung gesendet, und du kannst deine Meinung in den Einstellungen ändern.\n\nFehler: die technische Meldung und die betroffene Stelle im Code, die Uhrzeit, der geöffnete Bildschirm, die App-Version, ihr Update und das System.\n\nStatistiken: das Öffnen der App und ihre Version, die gespielten Spiele und ihre gelesenen Anleitungen, die geänderten Regeln, das Teilen eines Ergebnisses, die Sicherungen. Die Zahl der Spieler, Runden und Minuten und wie lange du die App schon hast, werden nur als Spanne gesendet, zum Beispiel „3 bis 4 Spieler“.\n\nNie ein Name, nie Punkte, nie der Name eines Spiels, das du angelegt hast. Eine zufällige ID verbindet die Statistiken eines einzigen Öffnens der App und verschwindet dann.',
+        body: 'Nichts davon wird ohne deine Zustimmung gesendet, und du kannst deine Meinung in den Einstellungen ändern.\n\nFehler: die technische Meldung und die betroffene Stelle im Code, die Uhrzeit, der geöffnete Bildschirm, die App-Version, ihr Update und das System.\n\nStatistiken: deine Zustimmung, das Öffnen der App und ihre Version, die gespielten Spiele und ihre gelesenen Anleitungen, die geänderten Regeln, das Teilen eines Ergebnisses, die Sicherungen. Die Zahl der Spieler, Runden, Minuten und bisherigen Partien dieses Spiels und wie lange du die App schon hast, werden nur als Spanne gesendet, zum Beispiel „3 bis 4 Spieler“.\n\nNie ein Name, nie Punkte, nie der Name eines Spiels, das du angelegt hast. Eine zufällige ID verbindet die Statistiken eines einzigen Öffnens der App und wechselt bei jedem Öffnen.',
       },
       {
         title: 'Wenn du uns aus der App schreibst',

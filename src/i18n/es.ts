@@ -1234,7 +1234,7 @@ const es: Dict = {
       },
       {
         title: 'Lo que puedes aceptar enviar',
-        body: 'Nada de esto sale sin tu acuerdo, y puedes cambiar de opinión en los ajustes.\n\nLos errores: el mensaje técnico y el lugar del código donde ocurrió, la hora, la pantalla abierta, la versión de la app, su actualización y el sistema.\n\nLas estadísticas: la apertura de la app y su versión, los juegos jugados y sus fichas consultadas, las reglas cambiadas, compartir un resultado, las copias de seguridad. El número de jugadores, de rondas y de minutos, y el tiempo que llevas con la app, se envían por tramos, como «de 3 a 4 jugadores».\n\nNunca un nombre, unos puntos ni el nombre de un juego que hayas creado. Un identificador aleatorio une las estadísticas de una misma apertura de la app y luego desaparece.',
+        body: 'Nada de esto sale sin tu acuerdo, y puedes cambiar de opinión en los ajustes.\n\nLos errores: el mensaje técnico y el lugar del código donde ocurrió, la hora, la pantalla abierta, la versión de la app, su actualización y el sistema.\n\nLas estadísticas: tu acuerdo, la apertura de la app y su versión, los juegos jugados y sus fichas consultadas, las reglas cambiadas, compartir un resultado, las copias de seguridad. El número de jugadores, de rondas, de minutos y de partidas ya jugadas a ese juego, y el tiempo que llevas con la app, se envían por tramos, como «de 3 a 4 jugadores».\n\nNunca un nombre, unos puntos ni el nombre de un juego que hayas creado. Un identificador aleatorio une las estadísticas de una misma apertura de la app y cambia en cada apertura.',
       },
       {
         title: 'Cuando nos escribes desde la app',

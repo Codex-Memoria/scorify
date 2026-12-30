@@ -1234,7 +1234,7 @@ const it: Dict = {
       },
       {
         title: 'Cosa puoi accettare di inviare',
-        body: 'Niente di tutto questo parte senza il tuo consenso, e puoi cambiare idea nelle impostazioni.\n\nGli errori: il messaggio tecnico e il punto del codice in cui è avvenuto, l’ora, la schermata aperta, la versione dell’app, il suo aggiornamento e il sistema.\n\nLe statistiche: l’apertura dell’app e la sua versione, i giochi giocati e le loro schede consultate, le regole cambiate, la condivisione di un risultato, i backup. Il numero di giocatori, di turni e di minuti, e da quanto tempo hai l’app, partono per fasce, come «da 3 a 4 giocatori».\n\nMai un nome, un punteggio o il nome di un gioco creato da te. Un id casuale collega le statistiche di una stessa apertura dell’app, poi scompare.',
+        body: 'Niente di tutto questo parte senza il tuo consenso, e puoi cambiare idea nelle impostazioni.\n\nGli errori: il messaggio tecnico e il punto del codice in cui è avvenuto, l’ora, la schermata aperta, la versione dell’app, il suo aggiornamento e il sistema.\n\nLe statistiche: il tuo consenso, l’apertura dell’app e la sua versione, i giochi giocati e le loro schede consultate, le regole cambiate, la condivisione di un risultato, i backup. Il numero di giocatori, di turni, di minuti e di partite già giocate a quel gioco, e da quanto tempo hai l’app, partono per fasce, come «da 3 a 4 giocatori».\n\nMai un nome, un punteggio o il nome di un gioco creato da te. Un id casuale collega le statistiche di una stessa apertura dell’app e cambia a ogni apertura.',
       },
       {
         title: 'Quando ci scrivi dall’app',

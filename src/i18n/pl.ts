@@ -1240,7 +1240,7 @@ const pl: Dict = {
       },
       {
         title: 'Na wysłanie czego możesz się zgodzić',
-        body: 'Nic z tego nie wychodzi bez Twojej zgody, a zdanie możesz zmienić w ustawieniach.\n\nBłędy: komunikat techniczny i miejsce w kodzie, którego dotyczy, godzina, otwarty ekran, wersja aplikacji, jej aktualizacja i system.\n\nStatystyki: otwarcie aplikacji i jej wersja, rozegrane gry i przeglądane opisy gier, zmienione zasady, udostępnienie wyniku, kopie zapasowe. Liczba graczy, rund i minut oraz to, od jak dawna masz aplikację, są wysyłane w przedziałach, na przykład „od 3 do 4 graczy”.\n\nNigdy imię, wynik ani nazwa gry utworzonej przez Ciebie. Losowy identyfikator łączy statystyki z jednego otwarcia aplikacji, a potem znika.',
+        body: 'Nic z tego nie wychodzi bez Twojej zgody, a zdanie możesz zmienić w ustawieniach.\n\nBłędy: komunikat techniczny i miejsce w kodzie, którego dotyczy, godzina, otwarty ekran, wersja aplikacji, jej aktualizacja i system.\n\nStatystyki: Twoja zgoda, otwarcie aplikacji i jej wersja, rozegrane gry i przeglądane opisy gier, zmienione zasady, udostępnienie wyniku, kopie zapasowe. Liczba graczy, rund, minut i wcześniejszych partii tej gry oraz to, od jak dawna masz aplikację, są wysyłane w przedziałach, na przykład „od 3 do 4 graczy”.\n\nNigdy imię, wynik ani nazwa gry utworzonej przez Ciebie. Losowy identyfikator łączy statystyki z jednego otwarcia aplikacji i zmienia się przy każdym otwarciu.',
       },
       {
         title: 'Gdy piszesz do nas z aplikacji',
@@ -1260,7 +1260,7 @@ const pl: Dict = {
       },
       {
         title: 'Twoje prawa',
-        body: 'Scorify wydaje stowarzyszenie Codex Memoria: contact@codex-memoria.fr.\n\nBłędy i statystyki nie zawierają niczego, co mówiłoby nam, że pochodzą od Ciebie: nie możemy ich odnaleźć i usuwają się same. Jeśli do nas napiszesz, podaj później datę i treść wiadomości, a ją usuniemy. Jeśli wyszła z aplikacji, jej kopie zapasowe znikają w ciągu 45 dni.\n\nMożesz też złożyć skargę do CNIL, francuskiego organu ochrony danych.',
+        body: 'Scorify wydaje stowarzyszenie Codex Memoria: contact@codex-memoria.fr.\n\nBłędy i statystyki nie zawierają niczego, co mówiłoby nam, że pochodzą od Ciebie: nie możemy ich odnaleźć i usuwają się same. Jeśli chcesz, żebyśmy usunęli Twoją wiadomość, podaj nam jej datę i treść, a usuniemy ją. Jeśli wyszła z aplikacji, jej kopie zapasowe znikają w ciągu 45 dni.\n\nMożesz też złożyć skargę do CNIL, francuskiego organu ochrony danych.',
       },
       { title: 'Zmiany', body: 'Jeśli ta polityka się zmieni, nowa wersja zostanie opublikowana w aplikacji i na tej stronie, wraz z datą.' },
     ],

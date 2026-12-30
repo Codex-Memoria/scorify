@@ -1236,7 +1236,7 @@ const pt: Dict = {
       },
       {
         title: 'O que podes aceitar enviar',
-        body: 'Nada disto sai sem o teu acordo, e podes mudar de ideias nas definições.\n\nOs erros: a mensagem técnica e o sítio do código onde aconteceu, a hora, o ecrã aberto, a versão da app, a sua atualização e o sistema.\n\nAs estatísticas: a abertura da app e a sua versão, os jogos jogados e as suas fichas consultadas, as regras alteradas, a partilha de um resultado, as cópias de segurança. O número de jogadores, de rondas e de minutos, e há quanto tempo tens a app, são enviados por intervalos, como «3 a 4 jogadores».\n\nNunca um nome, uma pontuação ou o nome de um jogo que criaste. Um id aleatório liga as estatísticas de uma mesma abertura da app e depois desaparece.',
+        body: 'Nada disto sai sem o teu acordo, e podes mudar de ideias nas definições.\n\nOs erros: a mensagem técnica e o sítio do código onde aconteceu, a hora, o ecrã aberto, a versão da app, a sua atualização e o sistema.\n\nAs estatísticas: o teu acordo, a abertura da app e a sua versão, os jogos jogados e as suas fichas consultadas, as regras alteradas, a partilha de um resultado, as cópias de segurança. O número de jogadores, de rondas, de minutos e de partidas já jogadas desse jogo, e há quanto tempo tens a app, são enviados por intervalos, como «3 a 4 jogadores».\n\nNunca um nome, uma pontuação ou o nome de um jogo que criaste. Um id aleatório liga as estatísticas de uma mesma abertura da app e muda a cada abertura.',
       },
       {
         title: 'Quando nos escreves na app',

@@ -1217,7 +1217,7 @@ const fr = {
       },
       {
         title: 'Quand quelque chose ne va pas',
-        body: 'Scorify note l’erreur dans un journal, sur ton téléphone. Il ne contient ni nom ni score. Rien n’en part si tu ne le partages pas, ou si tu n’as pas accepté d’envoyer les erreurs.',
+        body: 'Scorify note l’erreur dans un journal, sur ton téléphone. Il ne contient ni nom ni score. Rien n’en part, sauf si tu le partages ou si tu as accepté d’envoyer les erreurs.',
       },
       {
         title: 'Le code',
@@ -1241,7 +1241,7 @@ const fr = {
     sections: [
       {
         title: 'Ce qui reste sur ton téléphone',
-        body: 'Joueurs, jeux, parties, scores et réglages sont enregistrés sur ton appareil. L’app ne nous envoie jamais d’elle-même un joueur ni un score. Le journal d’erreurs y reste aussi, sauf si tu acceptes d’envoyer les erreurs. Seules les sauvegardes de ton iPhone que tu as activées (iCloud, ordinateur) et le transfert vers un nouveau téléphone Android que tu lances peuvent les inclure. Désinstaller l’app efface tout. « Effacer toutes mes données », dans les réglages, efface tout sauf les réglages eux-mêmes.',
+        body: 'Joueurs, jeux, parties, scores et réglages sont enregistrés sur ton appareil. L’app ne nous envoie jamais d’elle-même un joueur ni un score. Le journal d’erreurs y reste aussi, sauf si tu acceptes d’envoyer les erreurs. Seules les sauvegardes de ton iPhone que tu as activées (iCloud, ordinateur) et le transfert vers un nouveau téléphone Android que tu lances peuvent les inclure. Désinstaller l’app efface tout. « Effacer toutes mes données », dans les paramètres, efface tout sauf tes réglages.',
       },
       {
         title: 'Ce que Scorify ne fait pas',
@@ -1253,7 +1253,7 @@ const fr = {
       },
       {
         title: 'Ce que tu peux accepter d’envoyer',
-        body: 'Rien de ceci ne part sans ton accord, et tu peux changer d’avis dans les paramètres.\n\nLes erreurs : le message technique et l’endroit du code concerné, l’heure, l’écran ouvert, la version de l’app, sa mise à jour et le système.\n\nLes statistiques : l’ouverture de l’app et sa version, les jeux joués et leurs fiches consultées, les règles changées, le partage d’un résultat, les sauvegardes. Le nombre de joueurs, de tours et de minutes, et ton ancienneté, partent par tranches, comme « 3 à 4 joueurs ».\n\nJamais un nom, un score, ni le nom d’un jeu que tu as créé. Un identifiant tiré au hasard relie les statistiques d’une même ouverture de l’app, puis disparaît.',
+        body: 'Rien de ceci ne part sans ton accord, et tu peux changer d’avis dans les paramètres.\n\nLes erreurs : le message technique et l’endroit du code concerné, l’heure, l’écran ouvert, la version de l’app, sa mise à jour et le système.\n\nLes statistiques : ton accord, l’ouverture de l’app et sa version, les jeux joués et leurs fiches consultées, les règles changées, le partage d’un résultat, les sauvegardes. Le nombre de joueurs, de tours, de minutes et de parties déjà jouées à ce jeu, et ton ancienneté, partent par tranches, comme « 3 à 4 joueurs ».\n\nJamais un nom, un score, ni le nom d’un jeu que tu as créé. Un identifiant tiré au hasard relie les statistiques d’une même ouverture de l’app, et change à chaque ouverture.',
       },
       {
         title: 'Quand tu nous écris depuis l’app',
