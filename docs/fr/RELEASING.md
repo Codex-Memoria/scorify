@@ -127,7 +127,8 @@ leur longueur aux limites des magasins. Les fichiers `ios_` ne servent que sur l
 | Données envoyées chiffrées   | Oui, en HTTPS                                                                                    |
 | Suppression des données      | Sur le téléphone, « Effacer toutes mes données ». Un message reçu s'efface sur demande, par mail |
 | Publicité, achats intégrés   | Aucun                                                                                            |
-| Public                       | Tout public                                                                                      |
+| Public visé                  | 13 ans et plus : viser aussi les plus jeunes impose les règles de Google pour les familles       |
+| Classification               | Tout public                                                                                      |
 
 | Donnée                                | Google Play                                                          | App Store                                       | Facultative |
 | ------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------- | ----------- |
