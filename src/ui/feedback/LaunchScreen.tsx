@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { Image } from 'expo-image';
 import * as SplashScreen from 'expo-splash-screen';
-import { StatusBar } from 'expo-status-bar';
 import Animated, { FadeOut, useReducedMotion } from 'react-native-reanimated';
 import { decorative } from '@/ui/decorative';
 import { LAUNCH_ANIMATION, LAUNCH_ANIMATION_MS, LAUNCH_BACKGROUND, LAUNCH_HEIGHT_PT, LAUNCH_WIDTH_PT } from './launchAnimation';
@@ -40,8 +39,6 @@ export function LaunchScreen({ onGone, onFailure }: Readonly<LaunchScreenProps>)
       pointerEvents="none"
       style={[StyleSheet.absoluteFill, { backgroundColor: LAUNCH_BACKGROUND, alignItems: 'center', justifyContent: 'center' }]}
     >
-      {/* Mounted after the root's light bar, so these dark icons show while the brand background does. */}
-      <StatusBar style="dark" />
       <Image
         source={LAUNCH_ANIMATION}
         autoplay={!shouldReduceMotion}
