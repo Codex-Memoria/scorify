@@ -1081,7 +1081,7 @@ const fr = {
     bugSubject: 'Scorify : un bug',
     bugBody: 'Ce qui s’est passé :\n\nCe que j’attendais :\n\nComment le reproduire :',
     noMailTitle: 'Aucune app mail',
-    noMailBody: (email: string) => `Écrivez-nous à ${email}.`,
+    noMailBody: (email: string) => `Écris-nous à ${email}.`,
     tour: 'Visite guidée',
     tourSub: 'Revoir le tour de l’app',
   },
@@ -1196,7 +1196,7 @@ const fr = {
     retry: 'Réessayer',
     unreadableTitle: 'Données écartées',
     unreadable: (count: number) =>
-      `${n(count, 'élément illisible a été écarté', 'éléments illisibles ont été écartés')}. Partagez le journal d’erreurs depuis les réglages pour le signaler.`,
+      `${n(count, 'élément illisible a été écarté', 'éléments illisibles ont été écartés')}. Partage le journal d’erreurs depuis les réglages pour le signaler.`,
   },
   howItWorks: {
     title: 'Comment ça marche',
