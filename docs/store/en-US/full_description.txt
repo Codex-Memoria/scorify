@@ -7,11 +7,11 @@ Scorify keeps score for your board and card games, from the first round to the p
 • Statistics for each player.
 • 12 themes, light and dark, and 8 languages.
 
-FREE, NO ADS, NO ACCOUNT, OFFLINE
-No in-app purchases, no sign-up. Your players, games and scores stay on your phone. Export them to a file to back them up or move to a new phone, or erase everything from the settings.
+YOUR GAMES STAY WITH YOU
+No sign-up, and everything works offline. Your players, games and scores stay on your phone. Export them to a file to back them up or move to a new phone, or erase everything from the settings.
 
 FOR EVERYONE
 Named controls for screen readers, your phone’s text size respected, touch targets at least 48 points tall, fewer animations when your phone asks for it, and a high-contrast theme.
 
-FREE SOFTWARE
+OPEN SOURCE
 Scorify is made by Codex Memoria, a French non-profit. Its code is public, under the GNU AGPL licence.
