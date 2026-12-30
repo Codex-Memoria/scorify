@@ -1,7 +1,8 @@
 # Polices
 
 L'app embarque les fichiers de `subset/`, que `scripts/subset-fonts.py` produit : les caractères utiles seulement, avec les signes
-★ ♠ ♣ ♥ ♦ ↑ ↓ → pris dans Noto quand la police ne les a pas. Ne les modifiez pas à la main.
+★ ♠ ♣ ♥ ♦ ↑ ↓ → pris dans Noto quand la police ne les a pas, et l'espace fine insécable, que le français met avant « ! » et « ? ».
+Ne les modifiez pas à la main.
 
 Toutes sont sous licence SIL Open Font License 1.1. Le texte de chacune est dans `licences/`, sous le nom de la famille.
 
