@@ -6,6 +6,8 @@ in `__tests__` folders, which ship nothing.
 Fonts that lack one of the card suits or arrows the app writes get it from Noto Sans Symbols, so
 these signs follow the colour and size of their text instead of falling back to the system emoji font;
 the font's copyright notice then credits Noto, under the same SIL Open Font License.
+Fonts that lack the narrow no-break space get an empty glyph for it: Android otherwise draws it in the system
+font, along with the « ! », « ? », « ; » or « : » that follows it in French.
 A subset is a modified version of its font. Where the licence reserves the font's name, the subset takes a
 name of the app's own (OWN_NAMES, decision 0047). Each family's licence goes to assets/fonts/licences/.
 Run from the repo root after adding or changing a font: python3 scripts/subset-fonts.py
@@ -43,6 +45,8 @@ ARROWS_FILE = 'NotoSansSymbols-Regular'
 BOLD_ARROWS_FILE = 'NotoSansSymbols-Bold'
 BOLD_FROM_WEIGHT = 600  # OS/2 weight class from which a font takes the bold arrows: semi-bold and above
 MONO_INK_SHARE = 0.9  # a sign in a fixed-pitch font fills at most this share of the cell, as the font's own signs do
+NARROW_NO_BREAK_SPACE = 0x202F
+NARROW_SPACE_SHARE = 2 / 3  # of the font's word space, close to the thin spaces that the bundled fonts draw
 NOTO_NOTICE = 'Includes signs from Noto Sans Symbols and Noto Sans Symbols 2, Copyright 2022 The Noto Project Authors (https://github.com/notofonts/symbols).'
 
 # The app's own name for each family whose name its licence reserves: the font it comes from, then the new name.
@@ -174,6 +178,16 @@ def add_missing_signs(font, sign_fonts):
     return added
 
 
+def add_narrow_space(font):
+    """Adds the narrow no-break space the font lacks, as wide as the cell in a fixed-pitch font."""
+    present = font.getBestCmap()
+    if NARROW_NO_BREAK_SPACE in present:
+        return
+    word_space = font['hmtx'][present[0x20]][0]
+    advance = fixed_pitch_cell(font) or round(word_space * NARROW_SPACE_SHARE)
+    add_sign(font, NARROW_NO_BREAK_SPACE, TTGlyphPen(None).glyph(), advance)
+
+
 def take_own_name(font, name):
     """Replaces a reserved font name by the app's own; the copyright, licence and trademark notices stay as they are."""
     family = name.split('_')[0]
@@ -209,6 +223,7 @@ def main():
         subsetter.populate(unicodes=unicodes)
         subsetter.subset(font)
         added = add_missing_signs(font, sign_fonts)
+        add_narrow_space(font)
         take_own_name(font, name)
         copy_licence(name, source)
         subset.save_font(font, str(target), options)
