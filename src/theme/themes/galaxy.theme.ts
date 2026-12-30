@@ -9,7 +9,6 @@ export const galaxy: ThemeSource = {
   ...base,
   fonts: { ...base.fonts, display: 'ScorifySpace_900Black', displayBold: 'ScorifySpace_700Bold' },
   id: 'galaxy',
-  dark: true,
   colors: {
     ...base.colors,
     medalOnSurface: { gold: '#956614', silver: '#66707C', bronze: '#9D603F' },

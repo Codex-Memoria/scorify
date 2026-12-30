@@ -98,7 +98,6 @@ export interface SegmentLook {
 /** A theme as screens read it: its file's tokens and the derived ones that `resolveTheme` works out. */
 export interface Theme {
   readonly id: ThemeId;
-  readonly dark: boolean;
   readonly colors: {
     readonly bg: string;
     /** Text drawn directly on bg (section labels, captions outside cards). */

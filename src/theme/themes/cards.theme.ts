@@ -6,7 +6,6 @@ export const cards: ThemeSource = {
   id: 'cards',
   // The felt, the card red, the ink and the ivory: the header, accent and page are one green.
   preview: { swatches: ['#1D5A3C', '#980400', '#1A1A1A', '#F8F1E0'] },
-  dark: true,
   colors: {
     bg: '#1D5A3C',
     onBg: '#F8F1E0',
