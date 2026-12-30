@@ -29,7 +29,7 @@ module.exports = defineConfig([
     },
   },
   ...layerRules,
-  // Views stay short (docs/STYLE.md, « Fonctions »): past 50 lines a function hides a part to extract.
+  // Views stay short (docs/fr/STYLE.md, « Fonctions »): past 50 lines a function hides a part to extract.
   {
     files: ['src/{app,features,components,ui}/**/*.{ts,tsx}'],
     ignores: ['src/**/__tests__/**'],

@@ -90,7 +90,8 @@ réexporter ([décision 0006](decisions/0006-feature-layout.md)).
 
 ## Commentaires
 
-- Le code, les commentaires et les commits sont en anglais ; la documentation est en français.
+- Le code, les commentaires et les commits sont en anglais ; la documentation est en français. Les pages destinées au public existent
+  aussi en anglais, dans `docs/en/` : une page change dans les deux langues à la fois.
 - **Tout export a un commentaire TSDoc** d'une phrase, au présent, qui dit ce que l'élément fait ou représente.
 - `@param nom - rôle` seulement quand le nom ne suffit pas, `@returns` quand le résultat n'est pas évident, `@throws` pour
   une erreur métier. Jamais de type répété : TypeScript le porte.

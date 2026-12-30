@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = join(__dirname, '../..');
-const DECISIONS = join(ROOT, 'docs/decisions');
+const DECISIONS = join(ROOT, 'docs/fr/decisions');
 const TEXT_FILE = /\.(?:[cm]?[jt]sx?|jsonc?|ya?ml|md)$/;
 
 /** « décision 0008 », « decisions 0008, 0009 and 0010 »: the word, then every number listed after it. */

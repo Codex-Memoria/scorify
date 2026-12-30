@@ -18,7 +18,7 @@ interface EntryProps<E extends GameEntry> {
 }
 
 /** A row of the games list: a game of the user's own with its rules and plays, or a catalogue game. */
-// memo (docs/STYLE.md): the SectionList calls renderItem again as it scrolls; a row with the same props is skipped.
+// memo (docs/fr/STYLE.md): the SectionList calls renderItem again as it scrolls; a row with the same props is skipped.
 export const GameEntryCard = memo(function GameEntryCard({ entry, onOpen }: Readonly<GameEntryCardProps>): React.JSX.Element {
   const onPress = (): void => onOpen(entry);
   return entry.kind === 'mine' ? <MyGameCard entry={entry} onPress={onPress} /> : <CatalogueGameCard entry={entry} onPress={onPress} />;

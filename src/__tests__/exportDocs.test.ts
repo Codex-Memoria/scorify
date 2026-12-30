@@ -10,7 +10,7 @@ const EXEMPT_FROM_DOCS = /^(app\/|catalog\/games\/)/;
 const EXPORT_DECLARATION = /^export (?:default )?(?:async )?(?:abstract )?(?:function|const|class|interface|type|enum) (\w+)/;
 
 describe('exports', () => {
-  // Every export says what it is or does (docs/STYLE.md, « Commentaires »).
+  // Every export says what it is or does (docs/fr/STYLE.md, « Commentaires »).
   it('carry a doc comment', () => {
     const undocumented = codeSources(SRC)
       .map((path) => relative(SRC, path))
