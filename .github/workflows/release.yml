@@ -36,15 +36,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag=$(node scripts/release.mjs candidate)
-          gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --prerelease --generate-notes
+          node scripts/release.mjs notes "$tag" > "$RUNNER_TEMP/notes.md"
+          gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --prerelease --notes-file "$RUNNER_TEMP/notes.md"
 
       - name: Release
         if: github.ref_name == 'main'
         env:
           GH_TOKEN: ${{ github.token }}
-        # The notes start at the last release: from the last candidate, GitHub's own choice, they would be nearly empty.
         run: |
           tag=$(node scripts/release.mjs final)
-          previous=$(gh release list --exclude-pre-releases --exclude-drafts --limit 1 --json tagName --jq '.[].tagName')
-          if [ -n "$previous" ]; then notes=(--generate-notes --notes-start-tag "$previous"); else notes=(--notes 'Première version.'); fi
-          gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --latest "${notes[@]}"
+          node scripts/release.mjs notes "$tag" > "$RUNNER_TEMP/notes.md"
+          gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --latest --notes-file "$RUNNER_TEMP/notes.md"
