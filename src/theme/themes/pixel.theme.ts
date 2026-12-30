@@ -8,7 +8,6 @@ import { base } from './base.theme';
 export const pixel: ThemeSource = {
   ...base,
   id: 'pixel',
-  dark: true,
   fonts: { ...base.fonts, display: 'PixelifySans_700Bold', displayBold: 'PixelifySans_600SemiBold' },
   colors: {
     ...base.colors,

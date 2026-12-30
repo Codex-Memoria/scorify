@@ -8,7 +8,6 @@ import { base } from './base.theme';
 export const knight: ThemeSource = {
   ...base,
   id: 'knight',
-  dark: false,
   fonts: { ...base.fonts, display: 'ScorifyCalligraphic_700Bold', displayBold: 'ScorifyCalligraphic_400Regular' },
   colors: {
     ...base.colors,
