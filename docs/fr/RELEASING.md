@@ -132,12 +132,13 @@ leur longueur aux limites des magasins. Les fichiers `ios_` ne servent que sur l
 | Pays                            | Les 11 mêmes sur les deux magasins : France, Allemagne, Espagne, Italie, Portugal, Pays-Bas, Pologne, Royaume-Uni, États-Unis, Canada, Australie |
 | Statut de commerçant, en Europe | Non-commerçant : Codex Memoria est une association et l'app ne vend rien                                                                         |
 
-| Donnée                                | Google Play                                                          | App Store                                       | Facultative |
-| ------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------- | ----------- |
-| Identifiant d'installation, pour Expo | Identifiants de l'appareil ou autres                                 | Identifiants : Device ID                        | Non         |
-| Erreurs                               | Infos et performances de l'appli : journaux de plantage, diagnostics | Diagnostics : Crash Data, Other Diagnostic Data | Oui         |
-| Statistiques                          | Activité dans l'appli : interactions, autres actions                 | Usage Data : Product Interaction                | Oui         |
-| Messages à l'équipe                   | Messages : autres messages dans l'appli                              | User Content : Customer Support                 | Oui         |
+| Donnée                                | Google Play                                          | Finalité, Google Play   | Facultative, Google Play                              | App Store                           | Finalité, App Store |
+| ------------------------------------- | ---------------------------------------------------- | ----------------------- | ----------------------------------------------------- | ----------------------------------- | ------------------- |
+| Identifiant d'installation, pour Expo | Identifiants de l'appareil ou autres                 | Fonctionnement          | Non                                                   | Identifiers : Device ID             | App Functionality   |
+| Plantages                             | Performances : journaux de plantage                  | Analyse, fonctionnement | Non : Expo reçoit l'erreur d'un plantage au démarrage | Diagnostics : Crash Data            | App Functionality   |
+| Autres erreurs                        | Performances : diagnostics                           | Analyse                 | Oui                                                   | Diagnostics : Other Diagnostic Data | App Functionality   |
+| Statistiques                          | Activité dans l'appli : interactions, autres actions | Analyse                 | Oui                                                   | Usage Data : Product Interaction    | Analytics           |
+| Messages à l'équipe                   | Messages : autres messages dans l'appli              | Fonctionnement          | Oui                                                   | User Content : Customer Support     | App Functionality   |
 
 Expo et Cloudflare traitent ces données pour nous : ce n'est pas un partage au sens de Google. Ces réponses suivent la décision
 [0048](decisions/0048-telemetry-with-consent.md) et la politique de l'app, `privacy` dans `src/i18n/`. Quand ce texte change, changez aussi
