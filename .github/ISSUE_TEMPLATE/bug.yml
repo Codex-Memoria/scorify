@@ -1,21 +1,24 @@
-name: Signaler un bug
-description: Quelque chose ne marche pas comme prévu
+name: Signaler un bug · Report a bug
+description: Quelque chose ne marche pas comme prévu · Something does not work as expected
 labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: Pour une faille de sécurité, suivez plutôt la politique de sécurité, sans ouvrir d'issue publique.
+      value: |
+        Pour une faille de sécurité, suivez plutôt la politique de sécurité, sans ouvrir d'issue publique.
+
+        For a vulnerability, follow the security policy instead, without opening a public issue. You can write in English.
   - type: textarea
     id: problem
     attributes:
-      label: Ce qui se passe
-      description: Ce que vous voyez, et ce que vous attendiez.
+      label: Ce qui se passe · What happens
+      description: Ce que vous voyez, et ce que vous attendiez. · What you see, and what you expected.
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Comment le reproduire
+      label: Comment le reproduire · How to reproduce it
       placeholder: |
         1. Ouvrir…
         2. Appuyer sur…
@@ -24,16 +27,16 @@ body:
   - type: input
     id: version
     attributes:
-      label: Version de l'app ou commit
+      label: Version de l'app ou commit · App version or commit
     validations:
       required: true
   - type: input
     id: device
     attributes:
-      label: Téléphone et système
+      label: Téléphone et système · Phone and system
       placeholder: Pixel 8, Android 16
   - type: textarea
     id: evidence
     attributes:
-      label: Captures ou journal
-      description: Retirez d'abord les noms des joueurs et toute autre donnée personnelle.
+      label: Captures ou journal · Screenshots or log
+      description: Retirez d'abord les noms des joueurs et toute autre donnée personnelle. · First remove the players' names and any other personal data.
