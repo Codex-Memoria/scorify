@@ -6,7 +6,7 @@ import { decodeTemplate } from '@/domain/decode/decodeTemplate';
 import { sampleRecords } from '../sample-games';
 
 it('gives records the app reads', () => {
-  const { players, templates, games, typedRounds } = sampleRecords(Date.UTC(2026, 0, 31));
+  const { players, templates, games, typedRounds } = sampleRecords('fr', Date.UTC(2026, 0, 31));
   const readGames = games.map(decodeGame);
   const typed = readGames.flatMap((game) => {
     const round = game.ok && typedRounds[game.value.id];

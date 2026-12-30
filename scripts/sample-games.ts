@@ -62,7 +62,13 @@ const RULES = {
   papayoo: { ...SCORING, winCondition: 'lowest', maxRounds: 5, roundTotal: 250, minPlayers: 3, maxPlayers: 8 },
   yams: { ...SCORING, winCondition: 'highest', rotatingDealer: false, maxRounds: 13, minPlayers: 1, maxPlayers: 8, calculator: 'yams' },
 };
-const NAMES: Readonly<Record<GameKind, string>> = { skyjo: 'Skyjo', belote: 'Belote', papayoo: 'Papayoo', yams: 'Yams' };
+/** The languages of the captures. */
+type SampleLocale = 'fr' | 'en';
+
+const NAMES: Readonly<Record<SampleLocale, Readonly<Record<GameKind, string>>>> = {
+  fr: { skyjo: 'Skyjo', belote: 'Belote', papayoo: 'Papayoo', yams: 'Yams' },
+  en: { skyjo: 'Skyjo', belote: 'Belote', papayoo: 'Papayoo', yams: 'Yahtzee' },
+};
 
 /** From the latest: every player wins some of them. */
 const GAMES: readonly SampleGame[] = [
@@ -196,14 +202,14 @@ function seatsOf(gameId: string, inTeams: boolean): readonly { readonly id: stri
 }
 
 /** The record of a game that started some time before `nowMs`. */
-function storedGame({ id, kind, startedAgoMs, end, scores, boxes }: SampleGame, nowMs: number): SampleRecords['games'][number] {
+function storedGame({ id, kind, startedAgoMs, end, scores, boxes }: SampleGame, name: string, nowMs: number): SampleRecords['games'][number] {
   const seats = seatsOf(id, kind === 'belote');
   const startedAt = nowMs - startedAgoMs;
   const game = {
     id,
     templateId: `t-${kind}`,
     catalogId: kind,
-    name: NAMES[kind],
+    name,
     rulesSnapshot: RULES[kind],
     participants: seats,
     rounds: (scores[0] ?? []).map((_, round) => ({
@@ -220,19 +226,20 @@ function storedGame({ id, kind, startedAgoMs, end, scores, boxes }: SampleGame, 
 
 /**
  * The records to fill the app with.
+ * @param locale - the language of the app, in which it named the games when they were added
  * @param nowMs - the time of the capture, which dates the games
  */
-export function sampleRecords(nowMs: number): SampleRecords {
+export function sampleRecords(locale: SampleLocale, nowMs: number): SampleRecords {
   return {
     players: PLAYERS.map(({ id, name, avatar }, i) => ({ id, name, avatar, createdAt: nowMs - 60 * DAY_MS + i })),
     templates: KINDS.map((kind) => ({
       ...RULES[kind],
       id: `t-${kind}`,
-      name: NAMES[kind],
+      name: NAMES[locale][kind],
       createdAt: nowMs - 50 * DAY_MS,
       catalogId: kind,
     })),
-    games: GAMES.map((game) => storedGame(game, nowMs)),
+    games: GAMES.map((game) => storedGame(game, NAMES[locale][game.kind], nowMs)),
     typedRounds: { running: TYPED_ROUND },
   };
 }

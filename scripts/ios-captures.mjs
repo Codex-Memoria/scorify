@@ -56,11 +56,11 @@ function deviceId() {
 
 /**
  * @param {string} databases - the folder of the app's databases, which its first launch created
- * @param {string} locale - the language of the app
+ * @param {'fr' | 'en'} locale - the language of the app
  * @param {string} theme - the theme of the app
  */
 function fill(databases, locale, theme) {
-  const { players, templates, games, typedRounds } = sampleRecords(Date.now());
+  const { players, templates, games, typedRounds } = sampleRecords(locale, Date.now());
   const records = new DatabaseSync(path.join(databases, 'scorify.db'));
   records.exec('DELETE FROM players; DELETE FROM templates; DELETE FROM games;');
   const player = records.prepare('INSERT INTO players (id, name, avatar, createdAt) VALUES (?, ?, ?, ?)');
