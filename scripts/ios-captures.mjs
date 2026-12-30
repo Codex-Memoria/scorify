@@ -19,7 +19,7 @@ const DEFAULT_THEME = 'classic';
 const SCREENS = {
   home: '',
   game: 'game/running',
-  calculator: 'game/running/skyjo',
+  calculator: 'game/dice/yams',
   round: 'game/running/round',
   podium: 'game/finished',
   history: 'history',
@@ -60,7 +60,7 @@ function deviceId() {
  * @param {string} theme - the theme of the app
  */
 function fill(databases, locale, theme) {
-  const { players, templates, games } = sampleRecords(Date.now());
+  const { players, templates, games, typedRounds } = sampleRecords(Date.now());
   const records = new DatabaseSync(path.join(databases, 'scorify.db'));
   records.exec('DELETE FROM players; DELETE FROM templates; DELETE FROM games;');
   const player = records.prepare('INSERT INTO players (id, name, avatar, createdAt) VALUES (?, ?, ?, ?)');
@@ -75,6 +75,7 @@ function fill(databases, locale, theme) {
   const setting = settings.prepare('INSERT OR REPLACE INTO storage (key, value) VALUES (?, ?)');
   const answered = { tourOffered: 'done', consentQuestion: 'done', sendErrors: 'off', sendUsage: 'off' };
   for (const [key, value] of Object.entries({ ...answered, locale, theme })) setting.run(`scorify.${key}`, value);
+  for (const [gameId, typed] of Object.entries(typedRounds)) setting.run(`scorify.round:${gameId}`, JSON.stringify(typed));
   settings.close();
 }
 
