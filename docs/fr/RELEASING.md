@@ -140,7 +140,10 @@ Expo et Cloudflare traitent ces données pour nous : ce n'est pas un partage au 
 [0048](decisions/0048-telemetry-with-consent.md) et la politique de l'app, `privacy` dans `src/i18n/`. Quand ce texte change, changez aussi
 la page du site.
 
-Une fois l'app en ligne, renseignez l'adresse de sa fiche dans `src/domain/feedback/reviewPages.ts` : « Noter Scorify » apparaît alors
-dans les paramètres.
+Une fois l'app en ligne sur un magasin, donnez l'adresse de sa fiche :
+
+- dans `src/domain/feedback/reviewPages.ts` : « Noter Scorify » apparaît alors dans les paramètres ;
+- en haut des deux README, le [français](../../README.md) et l'[anglais](../en/README.md), avec le badge officiel du magasin, à la place de
+  la phrase sur la pré-version.
 
 Un secret ne s'écrit jamais dans une issue, une pull request ou un commit. Un secret exposé se révoque.
