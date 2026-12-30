@@ -120,17 +120,25 @@ Avant la première sortie, répétez un retour en arrière sur le canal `preview
 Les textes sont dans `docs/store/`, en français et en anglais. Un test compare leurs chiffres et leurs noms de jeux à ceux de l'app, et
 leur longueur aux limites des magasins. Les fichiers `ios_` ne servent que sur l'App Store.
 
-| Question                     | Réponse                                                                                                          |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Politique de confidentialité | https://codex-memoria.fr/projets/scorify/confidentialite-scorify/                                                |
-| Données collectées           | Un identifiant d'installation, envoyé à Expo pour chercher une mise à jour : ni suivi, ni lien avec une personne |
-| Données envoyées chiffrées   | Oui, en HTTPS                                                                                                    |
-| Suppression des données      | Dans l'app, « Effacer toutes mes données », ou en la désinstallant                                               |
-| Publicité, achats intégrés   | Aucun                                                                                                            |
-| Public                       | Tout public                                                                                                      |
+| Question                     | Réponse                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| Politique de confidentialité | https://codex-memoria.fr/projets/scorify/confidentialite-scorify/                                |
+| Données collectées           | Celles du tableau suivant : ni suivi, ni lien avec une personne                                  |
+| Données envoyées chiffrées   | Oui, en HTTPS                                                                                    |
+| Suppression des données      | Sur le téléphone, « Effacer toutes mes données ». Un message reçu s'efface sur demande, par mail |
+| Publicité, achats intégrés   | Aucun                                                                                            |
+| Public                       | Tout public                                                                                      |
 
-Ces réponses valent tant que `TELEMETRY_URL` est `null` (décision [0048](decisions/0048-telemetry-with-consent.md)). Le texte de la
-politique est celui de l'app, `privacy` dans `src/i18n/`. Quand il change, changez aussi la page du site.
+| Donnée                                | Google Play                                                          | App Store                                       | Facultative |
+| ------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------- | ----------- |
+| Identifiant d'installation, pour Expo | Identifiants de l'appareil ou autres                                 | Identifiants : Device ID                        | Non         |
+| Erreurs                               | Infos et performances de l'appli : journaux de plantage, diagnostics | Diagnostics : Crash Data, Other Diagnostic Data | Oui         |
+| Statistiques                          | Activité dans l'appli : interactions                                 | Usage Data : Product Interaction                | Oui         |
+| Messages à l'équipe                   | Messages : autres messages dans l'appli                              | User Content : Customer Support                 | Oui         |
+
+Expo et Cloudflare traitent ces données pour nous : ce n'est pas un partage au sens de Google. Ces réponses suivent la décision
+[0048](decisions/0048-telemetry-with-consent.md) et la politique de l'app, `privacy` dans `src/i18n/`. Quand ce texte change, changez aussi
+la page du site.
 
 Une fois l'app en ligne, renseignez l'adresse de sa fiche dans `src/domain/feedback/reviewPages.ts` : « Noter Scorify » apparaît alors
 dans les paramètres.

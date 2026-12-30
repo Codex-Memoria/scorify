@@ -40,8 +40,8 @@ taille de l'écran.
 
 **Conséquences.**
 
-- Renseigner l'adresse demande, dans la même pull request, de mettre à jour la politique de confidentialité, les textes de l'app
-  dans les huit langues et les déclarations faites aux magasins d'applications.
+- Changer ce qui part demande, dans la même pull request, de mettre à jour la politique de confidentialité, les textes de l'app dans
+  les huit langues et les [déclarations faites aux magasins](../RELEASING.md#les-fiches-des-magasins).
 - L'en-tête `X-Telemetry-Client: scorify` dit quelle app envoie. Il écarte les robots, sans rien prouver : n'importe qui peut écrire
   au serveur, qui limite le débit et la taille.
 - Les parties laissées ouvertes ne se disent pas : ce sont celles commencées, ni finies, ni supprimées. Une partie rouverte puis

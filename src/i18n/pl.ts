@@ -1203,11 +1203,11 @@ const pl: Dict = {
       },
       {
         title: 'Internet',
-        body: 'Cała gra działa bez sieci. Przy otwarciu Scorify pyta tylko Expo, usługę, która dostarcza aktualizacje, czy jest jakaś poprawka. Pobiera się ona podczas gry i działa od następnego otwarcia aplikacji. Polityka prywatności mówi dokładnie, co wysyła to zapytanie.',
+        body: 'Cała gra działa bez sieci. Przy otwarciu Scorify pyta Expo, usługę, która dostarcza aktualizacje, czy jest jakaś poprawka. Pobiera się ona podczas gry i działa od następnego otwarcia aplikacji. Jeśli się zgodzisz, aplikacja wysyła nam też swoje błędy i kilka statystyk. Polityka prywatności mówi dokładnie, co jest wysyłane.',
       },
       {
         title: 'Gdy coś pójdzie nie tak',
-        body: 'Scorify zapisuje błąd w dzienniku na Twoim telefonie. Nie ma w nim imion ani wyników i nic nie wychodzi, dopóki go nie udostępnisz.',
+        body: 'Scorify zapisuje błąd w dzienniku na Twoim telefonie. Nie ma w nim imion ani wyników. Nic nie wychodzi, chyba że go udostępnisz albo zgodzisz się na wysyłanie błędów.',
       },
       {
         title: 'Kod',
@@ -1225,26 +1225,43 @@ const pl: Dict = {
     title: 'Prywatność',
     row: 'Polityka prywatności',
     rowSub: 'Co Scorify robi (i czego nie robi) z Twoimi danymi',
-    updated: 'Aktualizacja: 28 grudnia 2026',
-    intro: 'Scorify jest darmowe, bez reklam i nie wymaga konta. Od graczy, dla graczy: aplikacja liczy punkty, nie zbiera danych.',
+    updated: 'Aktualizacja: 30 grudnia 2026',
+    intro:
+      'Scorify jest darmowe, bez reklam i nie wymaga konta. Twoi gracze, partie i wyniki zostają na Twoim telefonie. Ta strona mówi, co z niego wychodzi, kiedy i dlaczego.',
     sections: [
       {
         title: 'Co zostaje na Twoim telefonie',
-        body: 'Gracze, partie, wyniki, ustawienia i dziennik błędów są zapisane tylko na Twoim urządzeniu. Scorify nie ma serwera, który by je odbierał, i nigdzie nie wysyła ich kopii. Mogą je zawierać tylko kopie zapasowe Twojego iPhone’a, jeśli są włączone (iCloud, komputer), oraz przeniesienie danych na nowy telefon z Androidem, które sam uruchomisz. Odinstalowanie aplikacji usuwa wszystko. Opcja „Usuń wszystkie moje dane” w ustawieniach usuwa wszystko oprócz samych ustawień.',
+        body: 'Gracze, gry, partie, wyniki i ustawienia są zapisane na Twoim urządzeniu. Żaden gracz ani żaden wynik nigdy nie jest do nas wysyłany. Dziennik błędów też tam zostaje, chyba że zgodzisz się na wysyłanie błędów. Mogą je zawierać tylko kopie zapasowe Twojego iPhone’a, jeśli są włączone (iCloud, komputer), oraz przeniesienie danych na nowy telefon z Androidem, które sam uruchomisz. Odinstalowanie aplikacji usuwa wszystko. Opcja „Usuń wszystkie moje dane” w ustawieniach usuwa wszystko oprócz samych ustawień.',
       },
-      {
-        title: 'Czego Scorify nie robi',
-        body: 'Bez reklam, bez analityki, bez śledzenia, bez sprzedaży danych, bez konta i rejestracji. Bez zakupów w aplikacji.',
-      },
+      { title: 'Czego Scorify nie robi', body: 'Bez reklam, bez śledzenia, bez sprzedaży danych, bez konta. Bez zakupów w aplikacji.' },
       {
         title: 'Aktualizacje',
-        body: 'Aby otrzymywać poprawki bez przechodzenia przez sklep, aplikacja przy starcie sprawdza usługę aktualizacji Expo (expo.dev). To zapytanie wysyła informacje techniczne (wersję aplikacji, system operacyjny, identyfikator zainstalowanej aktualizacji oraz losowy identyfikator tej instalacji, który nic o Tobie nie mówi) oraz, jak każde połączenie, Twój adres IP. Nie zawiera żadnych Twoich partii ani graczy.',
+        body: 'Przy starcie aplikacja pyta Expo, amerykańską firmę, czy jest jakaś poprawka. Expo otrzymuje wersję aplikacji, system operacyjny, identyfikator zainstalowanej aktualizacji, losowy identyfikator tej instalacji oraz, jak przy każdym połączeniu, Twój adres IP. Żaden gracz ani żadna partia nie są przekazywane.',
+      },
+      {
+        title: 'Na wysłanie czego możesz się zgodzić',
+        body: 'Nic z tego nie wychodzi bez Twojej zgody, a zdanie możesz zmienić w ustawieniach.\n\nBłędy: komunikat techniczny, godzina, otwarty ekran, wersja aplikacji i systemu.\n\nStatystyki: otwarcie aplikacji, rozegrane gry i przeglądane opisy gier, zmienione zasady, udostępnienie wyniku, kopie zapasowe. Liczba graczy, rund i minut oraz to, od jak dawna masz aplikację, są wysyłane w przedziałach, na przykład „od 3 do 4 graczy”.\n\nNigdy imię, wynik ani nazwa gry utworzonej przez Ciebie. Losowy identyfikator łączy statystyki z jednego otwarcia aplikacji, a potem znika.',
+      },
+      {
+        title: 'Gdy piszesz do nas z aplikacji',
+        body: 'Wiadomość wychodzi, gdy naciśniesz „Wyślij”, razem z informacją o grze, której dotyczy. W przypadku błędu lub gry wysyłane są też wersja aplikacji i systemu, motyw i język. Nie wpisuj imienia, adresu ani numeru telefonu.',
+      },
+      {
+        title: 'Dokąd to trafia i na jak długo',
+        body: 'Dane przechodzą przez Cloudflare, amerykańską firmę, która widzi Twój adres IP, a potem trafiają na nasz serwer, który go nie zapisuje.\n\nRaporty o błędach są usuwane automatycznie po 90 dniach, a statystyki i wiadomości po 12 miesiącach. Zaszyfrowane kopie zapasowe, używane tylko w razie awarii, mogą istnieć do 45 dni dłużej.',
       },
       {
         title: 'Co sam udostępniasz',
-        body: 'Eksport kopii zapasowej, udostępnienie wyniku jako obrazu lub udostępnienie dziennika błędów otwiera menu udostępniania telefonu: to Ty wybierasz aplikację i odbiorcę. Dziennik błędów zawiera tylko komunikaty techniczne z ich godziną i otwartym ekranem, wersję aplikacji i systemu oraz model telefonu, bez wyników i imion graczy. Napisanie do nas otwiera Twoją aplikację pocztową i nic nie wychodzi, zanim nie wyślesz wiadomości. Jeśli dotyczy błędu lub gry, zawiera już wersję aplikacji i systemu, model telefonu, jeśli działa na Androidzie, motyw, język i grę, o którą chodzi: możesz je usunąć. Jak każdy e-mail, podaje nam Twój adres.',
+        body: 'Eksport kopii zapasowej, udostępnienie wyniku jako obrazu lub udostępnienie dziennika błędów otwiera menu udostępniania telefonu: to Ty wybierasz aplikację i odbiorcę. Dziennik błędów zawiera tylko komunikaty techniczne z ich godziną i otwartym ekranem, wersję aplikacji i systemu oraz model telefonu, bez wyników i imion graczy. Napisanie do nas e-maila otwiera Twoją aplikację pocztową i nic nie wychodzi, zanim nie wyślesz wiadomości. Jeśli dotyczy błędu lub gry, zawiera już wersję aplikacji i systemu, model telefonu, jeśli działa na Androidzie, motyw, język i grę, o którą chodzi: możesz je usunąć. Jak każdy e-mail, podaje nam Twój adres.',
       },
-      { title: 'Dzieci', body: 'Scorify nie zbiera żadnych danych osobowych, również danych dzieci.' },
+      {
+        title: 'Dzieci',
+        body: 'Aplikacja nie pyta o imię, wiek ani adres. Jeśli nie masz jeszcze 15 lat, zapytaj rodzica, zanim zgodzisz się na wysyłanie albo do nas napiszesz.',
+      },
+      {
+        title: 'Twoje prawa',
+        body: 'Scorify wydaje stowarzyszenie Codex Memoria: contact@codex-memoria.fr.\n\nBłędy i statystyki nie zawierają niczego, co mówiłoby nam, że pochodzą od Ciebie: nie możemy ich odnaleźć i usuwają się same. Jeśli do nas napiszesz, podaj później datę i treść wiadomości, a ją usuniemy. Jeśli wyszła z aplikacji, jej kopie zapasowe znikają w ciągu 45 dni.\n\nMożesz też złożyć skargę do CNIL, francuskiego organu ochrony danych.',
+      },
       { title: 'Zmiany', body: 'Jeśli ta polityka się zmieni, nowa wersja zostanie opublikowana w aplikacji i na tej stronie, wraz z datą.' },
     ],
   },

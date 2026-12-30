@@ -1204,11 +1204,11 @@ const nl: Dict = {
       },
       {
         title: 'Internet',
-        body: 'Het hele spel werkt zonder netwerk. Bij het openen vraagt Scorify alleen aan Expo, de dienst die de updates verspreidt, of er een verbetering is. Die wordt gedownload terwijl je speelt en geldt vanaf de volgende keer dat je de app opent. Het privacybeleid zegt precies wat dit verzoek meestuurt.',
+        body: 'Het hele spel werkt zonder netwerk. Bij het openen vraagt Scorify aan Expo, de dienst die de updates verspreidt, of er een verbetering is. Die wordt gedownload terwijl je speelt en geldt vanaf de volgende keer dat je de app opent. Als je het goed vindt, stuurt de app ons ook zijn fouten en enkele statistieken. Het privacybeleid zegt precies wat er wordt verstuurd.',
       },
       {
         title: 'Als er iets misgaat',
-        body: 'Scorify noteert de fout in een log op je telefoon. Daar staan geen namen of scores in, en er gaat niets weg als je het niet deelt.',
+        body: 'Scorify noteert de fout in een log op je telefoon. Daar staan geen namen of scores in. Er gaat niets weg, tenzij je het deelt of ermee akkoord bent gegaan om fouten te versturen.',
       },
       {
         title: 'De code',
@@ -1226,26 +1226,43 @@ const nl: Dict = {
     title: 'Privacy',
     row: 'Privacybeleid',
     rowSub: 'Wat Scorify wel (en niet) doet met je gegevens',
-    updated: 'Bijgewerkt op 28 december 2026',
-    intro: 'Scorify is gratis, zonder reclame en zonder account. Door spelers, voor spelers: de app houdt de score bij, hij verzamelt geen gegevens.',
+    updated: 'Bijgewerkt op 30 december 2026',
+    intro:
+      'Scorify is gratis, zonder reclame en zonder account. Je spelers, je potjes en je scores blijven op je telefoon. Hier staat wat je telefoon verlaat, wanneer en waarom.',
     sections: [
       {
         title: 'Wat op je telefoon blijft',
-        body: 'Spelers, spellen, scores, instellingen en de foutenlog worden alleen op je apparaat opgeslagen. Scorify heeft geen server die ze ontvangt en stuurt nergens een kopie heen. Alleen de back-ups van je iPhone, als je die hebt ingeschakeld (iCloud, computer), en een overzetting naar een nieuwe Android-telefoon die je zelf start, kunnen ze bevatten. Als je de app verwijdert, is alles weg. ‘Al mijn gegevens wissen’ in de instellingen wist alles behalve de instellingen zelf.',
+        body: 'Spelers, spellen, potjes, scores en instellingen worden op je apparaat opgeslagen. Er wordt nooit een speler of een score naar ons gestuurd. Ook de foutenlog blijft daar, tenzij je ermee akkoord gaat om fouten te versturen. Alleen de back-ups van je iPhone, als je die hebt ingeschakeld (iCloud, computer), en een overzetting naar een nieuwe Android-telefoon die je zelf start, kunnen ze bevatten. Als je de app verwijdert, is alles weg. ‘Al mijn gegevens wissen’ in de instellingen wist alles behalve de instellingen zelf.',
       },
-      {
-        title: 'Wat Scorify niet doet',
-        body: 'Geen reclame, geen analytics, geen tracking, geen verkoop van gegevens, geen account of registratie. Geen in-app-aankopen.',
-      },
+      { title: 'Wat Scorify niet doet', body: 'Geen reclame, geen tracking, geen verkoop van gegevens, geen account. Geen in-app-aankopen.' },
       {
         title: 'Updates',
-        body: 'Om verbeteringen te krijgen zonder via de store te gaan, controleert de app bij het opstarten de updatedienst van Expo (expo.dev). Dit verzoek stuurt technische informatie mee (app-versie, besturingssysteem, id van de geïnstalleerde update en een willekeurige id van deze installatie, die niets over jou zegt) en, zoals elke verbinding, je IP-adres. Het bevat geen van je potjes of spelers.',
+        body: 'Bij het opstarten vraagt de app aan Expo, een Amerikaans bedrijf, of er een verbetering is. Expo ontvangt de app-versie, het besturingssysteem, de id van de geïnstalleerde update, een willekeurige id van deze installatie en, zoals bij elke verbinding, je IP-adres. Er worden geen spelers of potjes doorgegeven.',
+      },
+      {
+        title: 'Wat je kunt versturen als je akkoord gaat',
+        body: 'Niets hiervan gaat weg zonder jouw akkoord, en je kunt je keuze wijzigen in de instellingen.\n\nFouten: de technische melding, het tijdstip, het geopende scherm, de versie van de app en het systeem.\n\nStatistieken: het openen van de app, de gespeelde spellen en de bekeken uitleg ervan, de gewijzigde regels, het delen van een uitslag, de back-ups. Het aantal spelers, rondes en minuten, en hoe lang je de app al hebt, worden in groepen verstuurd, zoals ‘3 tot 4 spelers’.\n\nNooit een naam, een score of de naam van een spel dat je zelf hebt gemaakt. Een willekeurige id verbindt de statistieken van één keer openen van de app en verdwijnt daarna.',
+      },
+      {
+        title: 'Als je ons vanuit de app schrijft',
+        body: 'Je bericht gaat weg als je op ‘Versturen’ tikt, samen met het spel in kwestie. Gaat het over een fout of een spel, dan gaan ook de versie van de app en het systeem, het thema en de taal mee. Zet er geen naam, adres of telefoonnummer in.',
+      },
+      {
+        title: 'Waar het heen gaat, en hoe lang het blijft',
+        body: 'Het gaat via Cloudflare, een Amerikaans bedrijf dat je IP-adres ziet, en komt dan aan op onze server, die het niet opslaat.\n\nFoutmeldingen worden na 90 dagen automatisch gewist, statistieken en berichten na 12 maanden. Versleutelde back-ups, die alleen bij een storing worden gebruikt, kunnen tot 45 dagen langer blijven bestaan.',
       },
       {
         title: 'Wat je zelf deelt',
-        body: 'Een back-up exporteren, een uitslag als afbeelding delen of de foutenlog delen opent het deelmenu van je telefoon: jij kiest de app en de ontvanger. De foutenlog bevat alleen technische meldingen met hun tijdstip en het geopende scherm, de versie van de app en het systeem, en het model van je telefoon, geen scores of spelersnamen. Ons schrijven opent je mail-app, en er gaat niets weg voordat je het bericht verstuurt. Gaat het over een fout of een spel, dan bevat het al de versie van de app en het systeem, het model van je telefoon als die op Android draait, het thema, de taal en het spel in kwestie: je kunt ze wissen. Zoals elke e-mail geeft het ons je adres.',
+        body: 'Een back-up exporteren, een uitslag als afbeelding delen of de foutenlog delen opent het deelmenu van je telefoon: jij kiest de app en de ontvanger. De foutenlog bevat alleen technische meldingen met hun tijdstip en het geopende scherm, de versie van de app en het systeem, en het model van je telefoon, geen scores of spelersnamen. Ons mailen opent je mail-app, en er gaat niets weg voordat je het bericht verstuurt. Gaat het over een fout of een spel, dan bevat het al de versie van de app en het systeem, het model van je telefoon als die op Android draait, het thema, de taal en het spel in kwestie: je kunt ze wissen. Zoals elke e-mail geeft het ons je adres.',
       },
-      { title: 'Kinderen', body: 'Scorify verzamelt geen persoonsgegevens, ook niet van kinderen.' },
+      {
+        title: 'Kinderen',
+        body: 'De app vraagt niet naar een naam, leeftijd of adres. Ben je jonger dan 15, vraag het dan aan een ouder voordat je akkoord gaat met versturen of ons schrijft.',
+      },
+      {
+        title: 'Je rechten',
+        body: 'Scorify wordt uitgegeven door de vereniging Codex Memoria: contact@codex-memoria.fr.\n\nFouten en statistieken bevatten niets waaruit blijkt dat ze van jou komen: we kunnen ze niet terugvinden, en ze worden vanzelf gewist. Heb je ons geschreven, vertel ons dan wanneer en wat, en we wissen je bericht. Kwam het uit de app, dan verdwijnen de back-ups ervan binnen 45 dagen.\n\nJe kunt ook een klacht indienen bij de CNIL, de Franse privacytoezichthouder.',
+      },
       { title: 'Wijzigingen', body: 'Als dit beleid verandert, wordt de nieuwe versie met datum in de app en op deze pagina gepubliceerd.' },
     ],
   },
