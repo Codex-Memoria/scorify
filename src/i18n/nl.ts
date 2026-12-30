@@ -39,6 +39,7 @@ const nl: Dict = {
     deletedPlayer: 'Verwijderde speler',
     tie: 'Gelijkspel',
     players: (count) => n(count, 'speler', 'spelers'),
+    teams: (count) => n(count, 'team', 'teams'),
     points: (count) => pts(count),
     games: (count) => n(count, 'spel', 'spellen'),
     duration: (minutes) => writtenDuration(minutes, { minute: 'min', hour: 'h', day: 'd' }),

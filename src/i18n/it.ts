@@ -37,6 +37,7 @@ const it: Dict = {
     deletedPlayer: 'Giocatore eliminato',
     tie: 'Pareggio',
     players: (count) => n(count, 'giocatore', 'giocatori'),
+    teams: (count) => n(count, 'squadra', 'squadre'),
     points: (count) => `${fmt.score(count)} pt`,
     games: (count) => n(count, 'partita', 'partite'),
     duration: (minutes) => writtenDuration(minutes, { minute: 'min', hour: 'h', day: 'g' }),

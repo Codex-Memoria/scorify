@@ -5,6 +5,7 @@ import type { FinishedGame, Rules } from '@/domain/game/types';
 import type { SpokenLine } from '@/features/play/utils/spokenLine';
 import type { Dict } from '@/i18n';
 import { roundWordingOf } from '@/utils/roundWording';
+import { seatWordingOf } from '@/utils/seatWording';
 
 /** Why the game ended: its target, the last player still in, its round limit, its final round, its finish order, or « Terminer ». */
 export function endReasonLabel(tr: Dict, game: Readonly<FinishedGame>): string {
@@ -30,10 +31,12 @@ function roundLimitLabel(tr: Dict, game: Readonly<FinishedGame>): string {
   return visits === undefined ? roundWordingOf(tr, game.rulesSnapshot).reason(game.rounds.length) : tr.darts.reasonVisits(visits);
 }
 
-/** The line under the game's name on the shared picture: the rounds and the players, or the players alone for a finish order's one round. */
+/** The line under the game's name on the shared picture: the rounds and the players or teams, or these alone for a finish order's one round. */
 export function shareSubtitle(tr: Dict, game: Readonly<FinishedGame>): string {
-  if (isFinishOrder(game.rulesSnapshot)) return tr.common.players(game.participants.length);
-  return `${roundWordingOf(tr, game.rulesSnapshot).count(game.rounds.length)} · ${tr.common.players(game.participants.length)}`;
+  const seats = seatWordingOf(tr, game)(game.participants.length);
+  if (isFinishOrder(game.rulesSnapshot)) return seats;
+
+  return `${roundWordingOf(tr, game.rulesSnapshot).count(game.rounds.length)} · ${seats}`;
 }
 
 /**
