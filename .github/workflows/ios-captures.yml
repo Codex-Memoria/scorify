@@ -1,0 +1,86 @@
+name: iPhone captures
+
+on:
+  # Only when the captures themselves change: the build takes too long for every push.
+  push:
+    paths: ['.github/workflows/ios-captures.yml', 'scripts/ios-captures.mjs', 'scripts/sample-games.ts']
+  workflow_dispatch:
+
+concurrency:
+  group: ios-captures-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  captures:
+    name: Store captures on an iPhone simulator
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      EXPO_NO_TELEMETRY: '1'
+      NODE_ENV: production
+      APP: build/Build/Products/Release-iphonesimulator/Scorify.app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # NODE_ENV would leave out the development tools, which the native configuration needs.
+      - run: npm ci --include=dev
+
+      # The native build takes half an hour and holds none of our code: only a native change makes it anew.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: native
+        with:
+          path: ${{ env.APP }}
+          key: ios-native-${{ hashFiles('package-lock.json', 'app.json', 'assets/images/**', 'assets/splash/**') }}
+
+      # Without the update check, the captures show this very code, and Expo does not count the simulator as a phone.
+      - name: Prepare the iOS project
+        if: steps.native.outputs.cache-hit != 'true'
+        run: |
+          npx expo prebuild --platform ios
+          /usr/libexec/PlistBuddy -c 'Set :EXUpdatesEnabled false' ios/Scorify/Supporting/Expo.plist
+
+      # A simulator needs neither an Apple account nor a signature.
+      - name: Build the native app
+        if: steps.native.outputs.cache-hit != 'true'
+        run: |
+          set -o pipefail
+          xcodebuild -workspace ios/Scorify.xcworkspace -scheme Scorify -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=arm64 CODE_SIGN_IDENTITY=- SKIP_BUNDLING=1 \
+            > "$RUNNER_TEMP/xcodebuild.log" 2>&1 || { grep -E 'error:|FAILED' -A5 "$RUNNER_TEMP/xcodebuild.log" | tail -80; exit 1; }
+
+      # Saved before the captures, so that their failure does not lose it.
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: steps.native.outputs.cache-hit != 'true'
+        with:
+          path: ${{ env.APP }}
+          key: ${{ steps.native.outputs.cache-primary-key }}
+
+      # The new files break the signature of the app, which the simulator checks.
+      - name: Put our code and images in the app
+        run: |
+          npx expo export:embed --platform ios --dev false --minify false --bytecode true \
+            --entry-file node_modules/expo-router/entry.js --bundle-output "$APP/main.jsbundle" --assets-dest "$APP"
+          codesign --force --sign - --preserve-metadata=identifier,entitlements "$APP"
+
+      - name: Take the captures
+        run: node scripts/ios-captures.mjs "$APP" 'iPhone 17 Pro Max' captures
+
+      - name: Keep the captures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ios-captures
+          path: |
+            captures
+            ${{ runner.temp }}/xcodebuild.log
+          retention-days: 14
