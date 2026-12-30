@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import type { ErrorBoundaryProps, NativeStackNavigationOptions } from 'expo-router';
 import { Stack, useSegments } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
+import { getFocusedRouteNameFromRoute } from 'expo-router/react-navigation';
 import * as SplashScreen from 'expo-splash-screen';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -22,6 +22,7 @@ import { useAppFonts } from '@/hooks/useAppFonts';
 import { useAppStartup } from '@/hooks/useAppStartup';
 import { localeStore, services, store, themePreference } from '@/composition';
 import { ServicesProvider } from '@/components/ServicesProvider';
+import { statusBarStyleOf } from '@/components/statusBarStyle';
 import { useServices } from '@/hooks/useServices';
 import { StoreProvider } from '@/store/StoreProvider';
 import { useIsReady } from '@/store/selectors';
@@ -136,10 +137,15 @@ function RootStack(): React.JSX.Element {
   const handleLaunched = useCallback(() => setIsLaunched(true), []);
   return (
     <>
-      {/* Screens start under a dark header band and want light icons; the home and Thèmes sit on the page and set their own. */}
-      <StatusBar style="light" />
       <ScreensUnderTour>
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: th.colors.bg } }} screenLayout={layOutWithDialogs}>
+        <Stack
+          screenOptions={({ route }) => ({
+            headerShown: false,
+            contentStyle: { backgroundColor: th.colors.bg },
+            statusBarStyle: statusBarStyleOf(shownScreenOf(route), { isLaunched, isDarkTheme: th.dark }),
+          })}
+          screenLayout={layOutWithDialogs}
+        >
           <Stack.Screen name="(tabs)" />
           {SHEETS.map(([name, detents]) => (
             <Stack.Screen key={name} name={name} options={sheetOptions(th, detents)} />
@@ -159,6 +165,11 @@ function RootStack(): React.JSX.Element {
       <LaunchScreen onGone={handleLaunched} onFailure={errors.record} />
     </>
   );
+}
+
+/** The name of the screen a route of the stack shows: the chosen tab's, for the tabs. */
+function shownScreenOf(route: Readonly<{ name: string }>): string {
+  return getFocusedRouteNameFromRoute(route) ?? route.name;
 }
 
 /** The stack calls it as a function, not as a component: `ScreenWithDialogs` holds the hook. */

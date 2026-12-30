@@ -1,4 +1,4 @@
-import { useIsFocused, useRouter } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { isFinished, playedNewestFirst } from '@/domain/game/lifecycle';
 import { isEveryPlayerRegistered } from '@/domain/game/participants';
 import { leaderOf } from '@/domain/game/scoring';
@@ -13,8 +13,6 @@ import { useConsentNote } from '@/features/home/hooks/useConsentNote';
 import type { UnreadableRecordsNotice } from '@/features/home/hooks/useUnreadableRecordsNotice';
 import { useUnreadableRecordsNotice } from '@/features/home/hooks/useUnreadableRecordsNotice';
 import { homeBlockGap } from '@/features/home/utils/homeBlockGap';
-import type { HomeStatusBarStyle } from '@/features/home/utils/homeStatusBarStyle';
-import { homeStatusBarStyle } from '@/features/home/utils/homeStatusBarStyle';
 
 /** A finished game of the home's list, with its winner, the first of those tied at the top. */
 export interface RecentGame {
@@ -26,8 +24,6 @@ export interface RecentGame {
 export interface HomeScreenModel {
   /** The gap above each notice, the title and the start tiles. */
   readonly blockGap: SpaceToken;
-  /** The status bar icons' colour while the home is shown; none while another screen is on top. */
-  readonly statusBarStyle: HomeStatusBarStyle | undefined;
   /** The padding above the header, which clears the status bar. */
   readonly headerPaddingTopPt: number;
   /** Damaged records left out at start, told until the user closes it. */
@@ -65,13 +61,11 @@ export function useHomeScreen(): HomeScreenModel {
   const th = useTheme();
   const textScale = useTextScale();
   const statusBarHeightPt = useStatusBarHeight();
-  const isFocused = useIsFocused();
   const unreadableNotice = useUnreadableRecordsNotice();
   const closeConsentNote = useConsentNote();
   const running = games.find((g) => g.status === 'running');
   return {
     blockGap: homeBlockGap(textScale),
-    statusBarStyle: homeStatusBarStyle({ isFocused, isDark: th.dark }),
     headerPaddingTopPt: statusBarHeightPt + th.space.lg,
     unreadableNotice,
     closeConsentNote,
