@@ -120,26 +120,32 @@ Avant la première sortie, répétez un retour en arrière sur le canal `preview
 Les textes sont dans `docs/store/`, en français et en anglais. Un test compare leurs chiffres et leurs noms de jeux à ceux de l'app, et
 leur longueur aux limites des magasins. Les fichiers `ios_` ne servent que sur l'App Store.
 
-| Question                     | Réponse                                                                                          |
-| ---------------------------- | ------------------------------------------------------------------------------------------------ |
-| Politique de confidentialité | https://codex-memoria.fr/projets/scorify/confidentialite-scorify/                                |
-| Données collectées           | Celles du tableau suivant : ni suivi, ni lien avec une personne                                  |
-| Données envoyées chiffrées   | Oui, en HTTPS                                                                                    |
-| Suppression des données      | Sur le téléphone, « Effacer toutes mes données ». Un message reçu s'efface sur demande, par mail |
-| Publicité, achats intégrés   | Aucun                                                                                            |
-| Public visé                  | 13 ans et plus : viser aussi les plus jeunes impose les règles de Google pour les familles       |
-| Classification               | Tout public                                                                                      |
+| Question                        | Réponse                                                                                                                                          |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Politique de confidentialité    | https://codex-memoria.fr/projets/scorify/confidentialite-scorify/                                                                                |
+| Données collectées              | Celles du tableau suivant : ni suivi, ni lien avec une personne                                                                                  |
+| Données envoyées chiffrées      | Oui, en HTTPS                                                                                                                                    |
+| Suppression des données         | « Non » sur Google Play : seul un message reçu s'efface sur demande, par mail. Le reste s'efface sur le téléphone                                |
+| Publicité, achats intégrés      | Aucun                                                                                                                                            |
+| Public visé                     | 13 ans et plus : viser aussi les plus jeunes impose les règles de Google pour les familles                                                       |
+| Classification                  | PEGI 3 sur Google Play ; 9+ sur l'App Store, pour les armes dessinées dans les thèmes                                                            |
+| Pays                            | Les 11 mêmes sur les deux magasins : France, Allemagne, Espagne, Italie, Portugal, Pays-Bas, Pologne, Royaume-Uni, États-Unis, Canada, Australie |
+| Statut de commerçant, en Europe | Non-commerçant : Codex Memoria est une association et l'app ne vend rien                                                                         |
 
 | Donnée                                | Google Play                                                          | App Store                                       | Facultative |
 | ------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------- | ----------- |
 | Identifiant d'installation, pour Expo | Identifiants de l'appareil ou autres                                 | Identifiants : Device ID                        | Non         |
 | Erreurs                               | Infos et performances de l'appli : journaux de plantage, diagnostics | Diagnostics : Crash Data, Other Diagnostic Data | Oui         |
-| Statistiques                          | Activité dans l'appli : interactions                                 | Usage Data : Product Interaction                | Oui         |
+| Statistiques                          | Activité dans l'appli : interactions, autres actions                 | Usage Data : Product Interaction                | Oui         |
 | Messages à l'équipe                   | Messages : autres messages dans l'appli                              | User Content : Customer Support                 | Oui         |
 
 Expo et Cloudflare traitent ces données pour nous : ce n'est pas un partage au sens de Google. Ces réponses suivent la décision
 [0048](decisions/0048-telemetry-with-consent.md) et la politique de l'app, `privacy` dans `src/i18n/`. Quand ce texte change, changez aussi
 la page du site.
+
+La fiche en anglais du Royaume-Uni reprend les textes de `en-US` : l'app n'a qu'un anglais.
+
+Une nouvelle donnée envoyée, un nouveau thème ou un nouveau lien oblige à revoir ces réponses dans les deux consoles.
 
 Une fois l'app en ligne sur un magasin, donnez l'adresse de sa fiche :
 
