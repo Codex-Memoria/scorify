@@ -1,0 +1,1 @@
+marcador,jogo de tabuleiro,cartas,pontuação,yahtzee,tarot,skyjo,dardos,petanca,matraquilhos,família

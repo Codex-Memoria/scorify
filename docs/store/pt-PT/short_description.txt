@@ -1,0 +1,1 @@
+Conta os pontos dos teus jogos de tabuleiro e de cartas, mesmo sem rede.

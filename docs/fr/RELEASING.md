@@ -117,7 +117,7 @@ Avant la première sortie, répétez un retour en arrière sur le canal `preview
 
 ## Les fiches des magasins
 
-Les textes sont dans `docs/store/`, en français et en anglais. Un test compare leurs chiffres et leurs noms de jeux à ceux de l'app, et
+Les textes sont dans `docs/store/`, dans les huit langues de l'app. Un test compare leurs chiffres et leurs noms de jeux à ceux de l'app, et
 leur longueur aux limites des magasins. Les fichiers `ios_` ne servent que sur l'App Store.
 
 | Question                        | Réponse                                                                                                                                          |
