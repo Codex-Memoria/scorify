@@ -42,7 +42,8 @@ export default function HomeScreen(): React.JSX.Element {
         </Column>
       ) : null}
       <Column paddingTop={blockGap} paddingX="xl">
-        <Title accessibilityRole="header" size="display" color={th.colors.onBg} leading="tight">
+        {/* On one line in every theme, whose faces differ in width: a second line would push the whole screen down. */}
+        <Title accessibilityRole="header" size="display" color={th.colors.onBg} leading="tight" numberOfLines={1} adjustsFontSizeToFit>
           {tr.home.title}
         </Title>
       </Column>

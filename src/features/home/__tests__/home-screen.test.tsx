@@ -109,13 +109,13 @@ describe('home', () => {
     expect(screen.getByText(fr.roundWords.round.none)).toBeOnTheScreen();
   });
 
-  it('heads the page with its title, over two square start tiles side by side that name only their action', async () => {
+  it('heads the page with its title on one line, over two square start tiles side by side that name only their action', async () => {
     await renderInTheme('classic', <HomeScreen />);
 
     const fromGame = screen.getByRole('button', { name: fr.home.fromGame });
     const quick = screen.getByRole('button', { name: fr.home.quick });
 
-    expect(screen.getByRole('header', { name: fr.home.title })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: fr.home.title }).props).toMatchObject({ numberOfLines: 1, adjustsFontSizeToFit: true });
     // Both tiles are children of one row that never wraps; they stack only at the largest text size.
     expect(fromGame.parent).toBe(quick.parent);
     expect(StyleSheet.flatten(fromGame.parent?.props.style)).toMatchObject({ flexDirection: 'row' });
