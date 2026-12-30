@@ -48,7 +48,9 @@ Vos joueurs, vos parties et vos scores restent sur votre téléphone. Vous pouve
 
 Avec votre accord, l'app envoie ses erreurs et des statistiques d'usage à l'association : elles disent quoi corriger et quels jeux
 plaisent. Jamais un nom, ni un score. Dire non ne change rien à l'app, et vous pouvez changer d'avis dans les paramètres. La
-[décision 0048](docs/decisions/0048-telemetry-with-consent.md) dit tout ce qui part, et le code permet de le vérifier.
+[décision 0048](docs/decisions/0048-telemetry-with-consent.md) détaille ces envois, et le code permet de les vérifier.
+
+À l'ouverture, l'app demande aussi à Expo, qui distribue ses mises à jour, s'il existe une correction.
 
 ## L'essayer
 
