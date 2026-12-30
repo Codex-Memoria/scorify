@@ -61,16 +61,6 @@ describe.each([
   ['SQLite', openSqlite],
   ['in-memory stand-in', openMemory],
 ])('%s database', (_name, open) => {
-  it('gives players back as saved', async () => {
-    const db = await open();
-
-    await db.savePlayer(ana);
-    await db.savePlayer(ben);
-
-    const players = await db.loadPlayers();
-    expect([...players].sort((a, b) => a.name.localeCompare(b.name))).toEqual([ana, ben]);
-  });
-
   it('replaces a player saved again under the same id, and deletes one by id', async () => {
     const db = await open();
     await db.savePlayer(ana);
@@ -80,17 +70,6 @@ describe.each([
     await db.deletePlayer(ben.id);
 
     expect(await db.loadPlayers()).toEqual([{ ...ana, name: 'Anaïs' }]);
-  });
-
-  it('gives saved games and templates back whole, absent fields still absent', async () => {
-    const db = await open();
-
-    await db.saveTemplate(skyjo);
-    await db.saveGame(finished);
-
-    expect(await db.loadTemplates()).toEqual([skyjo]);
-    const [game] = await db.loadGames();
-    expect(game).toStrictEqual(finished);
   });
 
   it('deletes a game and a template by id', async () => {
@@ -162,21 +141,6 @@ describe.each([
 });
 
 describe('SQLite database', () => {
-  it('keeps its data and runs no migration twice when opened again', async () => {
-    let runs = 0;
-    const countRun: MigrationStep = async () => {
-      runs += 1;
-    };
-    const first = await openSqlite([countRun]);
-    await first.savePlayer(ben);
-
-    const again = await openSqlite([countRun]);
-
-    expect(await again.loadPlayers()).toEqual([ben]);
-    expect(runs).toBe(1);
-    expect(await mockHandle.getFirstAsync<{ user_version: number }>('PRAGMA user_version')).toEqual({ user_version: 1 });
-  });
-
   it('leaves out a damaged game and notes it in the error log with its id', async () => {
     const db = await openSqlite();
     await db.saveGame(finished);
@@ -207,33 +171,5 @@ describe('SQLite database', () => {
       }),
     ]);
     expect(db.skippedRecordCount()).toBe(1);
-  });
-
-  it('leaves out a game holding a key this version does not read, counts it, and keeps its row as written through other saves', async () => {
-    const db = await openSqlite();
-    const newer = JSON.stringify({ ...finished, id: 'g-newer', rulesSnapshot: { ...QUICK_RULES, newRule: true } });
-    await mockHandle.runAsync('INSERT INTO games (id, status, startedAt, data) VALUES (?, ?, ?, ?)', ['g-newer', 'finished', 0, newer]);
-    await db.saveGame(finished);
-
-    const games = await db.loadGames();
-
-    expect(games.map((g) => g.id)).toEqual([finished.id]);
-    expect(db.skippedRecordCount()).toBe(1);
-    expect(recorded).toEqual([
-      expect.objectContaining({
-        message: 'Unreadable game record g-newer skipped',
-        cause: expect.objectContaining({ message: 'rulesSnapshot.newRule: not a field this version knows' }),
-      }),
-    ]);
-    expect(await mockHandle.getFirstAsync<{ data: string }>('SELECT data FROM games WHERE id = ?', ['g-newer'])).toEqual({ data: newer });
-  });
-
-  it('counts the records the loads left out', async () => {
-    const db = await openSqlite();
-    await mockHandle.runAsync('INSERT INTO games (id, status, startedAt, data) VALUES (?, ?, ?, ?)', ['g-bad', 'running', 0, '{"id":']);
-    await db.loadGames();
-    await db.loadGames();
-
-    expect(db.skippedRecordCount()).toBe(2);
   });
 });

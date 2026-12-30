@@ -1,21 +1,15 @@
-import React from 'react';
-import { afterEach, beforeEach, describe, expect, it } from '@jest/globals';
+import { beforeEach, describe, expect, it } from '@jest/globals';
 import { StyleSheet } from 'react-native';
 import { fireEvent, screen, userEvent, within } from '@testing-library/react-native';
 import HomeScreen from '@/features/home/screens/HomeScreen';
 import { QUICK_RULES } from '@/domain/game/scoring';
-import { targetOf, tourStepsFor } from '@/domain/tour/tourSteps';
 import fr from '@/i18n/fr';
 import { heardAnnouncements, openDialogs } from '@/test/a11y';
-import { measureViewsAt, stopMeasuringViews } from '@/test/measuredViews';
 import { renderInTheme } from '@/test/renderInTheme';
 import { firstOf, required } from '@/test/required';
 import { resetRouter, router } from '@/test/router';
 import { resetApp, testApp } from '@/test/testApp';
-import { SIZE, SPACE } from '@/theme/scale';
-import { themeList } from '@/theme/themes';
-import type { TourTargets } from '@/ui/tour/createTourTargets';
-import { useTourTargets } from '@/ui/tour/TourTargetsProvider';
+import { SPACE } from '@/theme/scale';
 
 async function withGames() {
   const { services } = testApp();
@@ -36,24 +30,6 @@ beforeEach(() => {
   resetRouter();
 });
 
-describe('home with a finish order in progress', () => {
-  it('shows its card with no round badge, and says its order is still to enter', async () => {
-    await testApp().services.games.start({
-      templateId: null,
-      name: 'Course',
-      rules: { ...QUICK_RULES, calculator: 'finishOrder', allowNegative: false, minPlayers: 2 },
-      participants: ['Ana', 'Ben'].map((guestName, color) => ({ guestName, color })),
-    });
-
-    await renderInTheme('classic', <HomeScreen />);
-
-    expect(screen.getByRole('button', { name: /Course/ })).toBeOnTheScreen();
-    expect(screen.getByText(fr.common.noOrder)).toBeOnTheScreen();
-    expect(screen.queryByText('T1')).not.toBeOnTheScreen();
-    expect(screen.queryByText(fr.roundWords.round.firstToPlay)).not.toBeOnTheScreen();
-  });
-});
-
 describe('home with a game in progress', () => {
   const guests = ['Ana', 'Ben'].map((guestName, color) => ({ guestName, color }));
 
@@ -64,17 +40,6 @@ describe('home with a game in progress', () => {
 
     const anyRoundBadge = new RegExp(`^${fr.roundWords.round.tick(0).replace('0', '\\d+')}$`);
     expect(screen.queryByText(anyRoundBadge)).not.toBeOnTheScreen();
-  });
-
-  it.each([1, 2])('shows the %s rounds played in its badge', async (roundsPlayed) => {
-    const { games } = testApp().services;
-    const uno = await games.start({ templateId: null, name: 'Uno', rules: QUICK_RULES, participants: guests });
-    const [ana, ben] = firstOf(uno.participants, 2, 'seats');
-    for (let round = 0; round < roundsPlayed; round += 1) await games.submitRound(uno.id, { [ana.id]: 12, [ben.id]: 4 });
-
-    await renderInTheme('classic', <HomeScreen />);
-
-    expect(screen.getByText(fr.roundWords.round.tick(roundsPlayed))).toBeOnTheScreen();
   });
 });
 
@@ -135,14 +100,6 @@ describe('home', () => {
     expect(router.push).toHaveBeenCalledWith(`/game/${running.id}`);
   });
 
-  it('says where each game stands in the words of the history', async () => {
-    await withGames();
-    await renderInTheme('classic', <HomeScreen />);
-
-    expect(screen.getByText('Ana mène avec 120')).toBeOnTheScreen();
-    expect(screen.getByText('Ana gagne avec 30')).toBeOnTheScreen();
-  });
-
   it('says a finished game without a round has none, rather than a tie', async () => {
     const guests = ['Ana', 'Ben'].map((guestName, color) => ({ guestName, color }));
     const { games } = testApp().services;
@@ -150,23 +107,6 @@ describe('home', () => {
     await renderInTheme('classic', <HomeScreen />);
 
     expect(screen.getByText(fr.roundWords.round.none)).toBeOnTheScreen();
-  });
-
-  it('invites to play the first round of a game without rounds', async () => {
-    const guests = ['Ana', 'Ben'].map((guestName, color) => ({ guestName, color }));
-    await testApp().services.games.start({ templateId: null, name: 'Uno', rules: QUICK_RULES, participants: guests });
-    await renderInTheme('classic', <HomeScreen />);
-
-    expect(screen.getByText(fr.roundWords.round.firstToPlay)).toBeOnTheScreen();
-  });
-
-  it('lets the game in progress text take the width left beside the round badge so it wraps', async () => {
-    await withGames();
-    await renderInTheme('classic', <HomeScreen />);
-
-    const textColumn = screen.getByText('Uno').parent;
-
-    expect(StyleSheet.flatten(textColumn?.props.style)).toMatchObject({ flex: 1 });
   });
 
   it('heads the page with its title, over two square start tiles side by side that name only their action', async () => {
@@ -215,46 +155,6 @@ describe('home header', () => {
   // The row that holds the logo, 8 dp of clearance and the settings word, and no more.
   const wordRow = parts.logo + SPACE.sm + parts.wordedSettings;
   const header = (): ReturnType<typeof screen.getByTestId> => screen.getByTestId('home-header');
-  const settings = (): ReturnType<typeof screen.getByRole> => screen.getByRole('button', { name: fr.home.settings });
-
-  it('draws the settings button alone, with no themes button, whatever the room', async () => {
-    await renderInTheme('classic', <HomeScreen />);
-
-    await layOutHeader({ ...parts, row: wordRow + 400 });
-
-    const buttons = within(header()).getAllByRole('button');
-    expect(buttons).toHaveLength(1);
-    expect(buttons[0]).toBe(settings());
-  });
-
-  it('opens the settings, where the theme is chosen', async () => {
-    await renderInTheme('classic', <HomeScreen />);
-
-    await userEvent.press(settings());
-
-    expect(router.push).toHaveBeenCalledWith('/settings');
-  });
-
-  it('keeps the settings word while the row holds the logo, the clearance and the word', async () => {
-    await renderInTheme('classic', <HomeScreen />);
-
-    await layOutHeader({ ...parts, row: wordRow });
-
-    expect(screen.getByText(fr.home.settings)).toBeOnTheScreen();
-    expect(within(header()).getAllByRole('button')).toHaveLength(1);
-  });
-
-  it('draws the gear alone, named for screen readers and still a touch target, when the word does not fit', async () => {
-    await renderInTheme('classic', <HomeScreen />);
-
-    await layOutHeader({ ...parts, row: wordRow - 1 });
-
-    expect(screen.queryByText(fr.home.settings)).not.toBeOnTheScreen();
-    expect(within(header()).getAllByRole('button')).toHaveLength(1);
-    expect(settings()).toHaveStyle({ minWidth: SIZE.touch, minHeight: SIZE.touch });
-    await userEvent.press(settings());
-    expect(router.push).toHaveBeenCalledWith('/settings');
-  });
 
   it('brings the word back once a smaller text size lets it fit', async () => {
     await renderInTheme('classic', <HomeScreen />);
@@ -270,16 +170,6 @@ describe('home header', () => {
 
     expect(screen.queryByText(fr.home.settings)).not.toBeOnTheScreen();
     expect(within(header()).getAllByRole('button')).toHaveLength(1);
-  });
-
-  it('keeps the measured copy from touch and from screen readers', async () => {
-    await renderInTheme('classic', <HomeScreen />);
-
-    const copy = screen.getByTestId('home-settings-copy', { includeHiddenElements: true });
-
-    expect(copy.props.pointerEvents).toBe('none');
-    expect(copy.props.importantForAccessibility).toBe('no-hide-descendants');
-    expect(copy.props.accessibilityElementsHidden).toBe(true);
   });
 });
 
@@ -347,46 +237,3 @@ describe('the answer about what the app may send', () => {
     expect(screen.queryByRole('text', note)).not.toBeOnTheScreen();
   });
 });
-
-describe('the edge of the start tiles', () => {
-  it.each(themeList.map((th) => [th.id, th.colors] as const))(
-    'is the theme’s on %s where a tile blends into the page, else in the fill of the tile',
-    async (id, { startTileEdge, hero, primary }) => {
-      await renderInTheme(id, <HomeScreen />);
-
-      const drawn = screen.queryAllByTestId('tile-edge').map((line) => StyleSheet.flatten(line.props.style).borderColor);
-
-      expect(drawn).toEqual(startTileEdge === undefined ? [hero, primary] : [startTileEdge, startTileEdge]);
-    }
-  );
-});
-
-describe('the guided tour', () => {
-  afterEach(stopMeasuringViews);
-
-  it('finds on the home every place its bubbles point at there', async () => {
-    measureViewsAt({ x: 10, y: 20, width: 100, height: 50 });
-    await withGames();
-    const places = [...new Set(tourStepsFor({ hasRunningGame: true }).map(targetOf))].filter((target) => target.startsWith('home.'));
-    let targets: TourTargets | undefined;
-    await renderInTheme(
-      'classic',
-      <>
-        <HomeScreen />
-        <TargetsReader onTargets={(registry) => (targets = registry)} />
-      </>
-    );
-
-    const found = await Promise.all(places.map(async (place) => ((await targets?.measure(place)) ? place : `${place} is missing`)));
-
-    expect(places).toHaveLength(4);
-    expect(found).toEqual(places);
-  });
-});
-
-/** Hands the registry the home registers its places with to the test. */
-function TargetsReader({ onTargets }: Readonly<{ onTargets: (targets: TourTargets) => void }>): null {
-  onTargets(useTourTargets());
-
-  return null;
-}

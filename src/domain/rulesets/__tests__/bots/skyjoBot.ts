@@ -33,7 +33,7 @@ const CARELESS_SPREAD = 8;
 const STAY_IN_GAIN = -3;
 
 /** The 150 cards. */
-export function skyjoDeck(): number[] {
+function skyjoDeck(): number[] {
   const deck = CARD_VALUES.flatMap((value) => Array.from({ length: COPIES[value] ?? 10 }, () => value));
   if (deck.length !== 150) throw new Error('A Skyjo deck holds 150 cards');
   return deck;
@@ -177,7 +177,7 @@ export interface SkyjoRoundResult {
 }
 
 /** Plays one round: turns until a grid is fully turned, one more turn for each other seat, then the count. */
-export function playSkyjoRound(random: Random, seats: readonly BotSeat[]): SkyjoRoundResult {
+function playSkyjoRound(random: Random, seats: readonly BotSeat[]): SkyjoRoundResult {
   const round = new Round(random, seats.length);
   const opened = round.grids.map((grid) => openOf(grid).reduce((sum, i) => sum + (grid[i]?.value ?? 0), 0));
   let turn = opened.indexOf(Math.max(...opened));

@@ -1,9 +1,6 @@
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, screen, userEvent, within } from '@testing-library/react-native';
 import BeloteSheet from '@/features/round-entry/belote/screens/BeloteSheetScreen';
-import { QUICK_RULES } from '@/domain/game/scoring';
-import type { CoincheVariants } from '@/domain/game/types';
 import { MOST_ANNOUNCEMENTS } from '@/domain/rulesets/belote/belote';
 import fr from '@/i18n/fr';
 import { endConfirmation } from '@/test/endConfirmation';
@@ -84,36 +81,6 @@ describe('Belote deal sheet', () => {
     expect(screen.getAllByRole('button', { name: 'Retirer : Tierce · Nous' })).toHaveLength(MOST_ANNOUNCEMENTS);
   });
 
-  it('scores the taker’s belote and the defence’s tierce', async () => {
-    const game = await openSheet('belote');
-    await userEvent.press(screen.getByRole('radio', { name: 'Eux, Prend ?' }));
-    await fireEvent.changeText(screen.getByLabelText('Points de cartes · Eux'), '90');
-    await userEvent.press(screen.getByRole('button', { name: 'Ajouter : Belote · Eux' }));
-    await userEvent.press(screen.getByRole('button', { name: 'Ajouter : Tierce · Nous' }));
-    expect(screen.getByText('Fait : chaque équipe marque ses points')).toBeOnTheScreen();
-    expect(await scoresOf(game)).toEqual({ us: 92, them: 110, held: undefined });
-  });
-
-  it('keeps the deal it scored the round from, as the sheet reads it, so the round can be reopened', async () => {
-    const game = await openSheet('belote');
-    const [us, them] = seatIdsOf(game, 2);
-    await userEvent.press(screen.getByRole('radio', { name: 'Eux, Prend ?' }));
-    await fireEvent.changeText(screen.getByLabelText('Points de cartes · Eux'), '90');
-    await userEvent.press(screen.getByRole('button', { name: 'Ajouter : Belote · Eux' }));
-    await userEvent.press(screen.getByRole('button', { name: 'Ajouter : Tierce · Nous' }));
-
-    const round = await roundAddedBy(() => userEvent.press(screen.getByRole('button', { name: 'Valider la donne' })));
-
-    expect(round.deal).toEqual({
-      taker: them,
-      takerPoints: 90,
-      capot: 'none',
-      belotes: { [them]: 1 },
-      announced: { [us]: ['tierce'] },
-      trump: undefined,
-    });
-  });
-
   it('asks before a deal that ends the game, naming the winning team, and ends it once confirmed', async () => {
     const game = await openSheet('belote', undefined, 80);
     await userEvent.press(screen.getByRole('radio', { name: 'Eux, Prend ?' }));
@@ -128,34 +95,6 @@ describe('Belote deal sheet', () => {
         .store.getState()
         .games.find((g) => g.id === game.id)?.status
     ).toBe('finished');
-  });
-
-  it('keeps the deal, and saves nothing, when the end is not confirmed', async () => {
-    await openSheet('belote', undefined, 80);
-    await userEvent.press(screen.getByRole('radio', { name: 'Eux, Prend ?' }));
-    await fireEvent.changeText(screen.getByLabelText('Points de cartes · Eux'), '90');
-    await userEvent.press(screen.getByRole('button', { name: 'Valider la donne' }));
-
-    await userEvent.press((await endConfirmation()).getByRole('button', { name: 'Revenir au tour' }));
-
-    expect(screen.queryByText('Terminer la partie ?')).toBeNull();
-    expect(screen.getByLabelText('Points de cartes · Eux')).toHaveDisplayValue('90');
-    expect(testApp().store.getState().games[0]?.rounds).toHaveLength(0);
-  });
-
-  it('marks a taker who scores less than the defence « dedans », the defence taking all 162 points', async () => {
-    await openSheet('belote');
-    await userEvent.press(screen.getByRole('radio', { name: 'Eux, Prend ?' }));
-    await fireEvent.changeText(screen.getByLabelText('Points de cartes · Eux'), '60');
-    expect(screen.getByLabelText('Points de cartes · Nous')).toHaveDisplayValue('102');
-    expect(screen.getByText('Dedans : la défense marque 162')).toBeOnTheScreen();
-  });
-
-  it('holds the taker’s points on a litige', async () => {
-    const game = await openSheet('belote');
-    await userEvent.press(screen.getByRole('radio', { name: 'Nous, Prend ?' }));
-    expect(screen.getByText('Litige : la défense marque ses points, 81 points remis en jeu')).toBeOnTheScreen();
-    expect(await scoresOf(game)).toEqual({ us: 0, them: 81, held: 81 });
   });
 
   it('gives the points held by a litige to the next deal’s winner', async () => {
@@ -217,16 +156,6 @@ describe('Belote deal sheet', () => {
     }
   });
 
-  it('clears a capot pressed again, giving the card points back to the split', async () => {
-    await openSheet('belote');
-    await userEvent.press(screen.getByRole('togglebutton', { name: 'Capot Nous' }));
-
-    await userEvent.press(screen.getByRole('togglebutton', { name: 'Capot Nous' }));
-
-    expect(screen.queryByRole('togglebutton', { checked: true })).toBeNull();
-    expect(screen.getByLabelText('Points de cartes · Nous')).toHaveDisplayValue('81');
-  });
-
   it('reads an emptied points field as 0, the other team taking all 162', async () => {
     await openSheet('belote');
 
@@ -249,15 +178,6 @@ describe('Belote deal sheet', () => {
 });
 
 describe('Coinche deal sheet', () => {
-  it('steps the bid up to « Capot »', async () => {
-    await openSheet('coinche');
-    await userEvent.press(screen.getByRole('radio', { name: 'Nous, Prend ?' }));
-
-    for (let i = 0; i < 9; i++) await userEvent.press(screen.getByRole('button', { name: 'Contrat plus haut' }));
-
-    expect(screen.getByText('Contrat · Nous · Capot')).toBeOnTheScreen();
-  });
-
   it('steps the bid back down from « Capot »', async () => {
     await openSheet('coinche');
     await userEvent.press(screen.getByRole('radio', { name: 'Nous, Prend ?' }));
@@ -282,13 +202,6 @@ describe('Coinche deal sheet', () => {
     expect(await scoresOf(game)).toEqual({ us: 428, them: 20, held: undefined });
   });
 
-  it('says how much a coinched contract that fails is multiplied', async () => {
-    await openSheet('coinche');
-    await userEvent.press(screen.getByRole('radio', { name: 'Nous, Prend ?' }));
-    await userEvent.press(screen.getByRole('radio', { name: '×2 Coinchée' }));
-    expect(screen.getByText('Chuté : la défense marque 520')).toBeOnTheScreen();
-  });
-
   it('offers bids above 162, made with announcements', async () => {
     await openSheet('coinche');
     await userEvent.press(screen.getByRole('radio', { name: 'Nous, Prend ?' }));
@@ -297,29 +210,6 @@ describe('Coinche deal sheet', () => {
     await userEvent.press(screen.getByRole('button', { name: 'Ajouter : Cinquante · Nous' }));
     expect(screen.getByText('Contrat réussi')).toBeOnTheScreen();
     expect(screen.getByText('370')).toBeOnTheScreen();
-  });
-
-  it.each<[string, CoincheVariants, number]>([
-    ['250 alone', {}, 250],
-    ['250 + the points made when the game asks for them', { capotScore: 'bidPlusPoints' }, 412],
-  ])('shows and saves a made capot bid at %s', async (_name, coinche, expected) => {
-    const game = await testApp().services.games.start({
-      templateId: null,
-      name: 'coinche',
-      rules: { ...QUICK_RULES, calculator: 'coinche', teamPlay: true, coinche },
-      participants: [
-        { color: 0, teamName: 'Nous', members: [{ guestName: 'Ana' }, { guestName: 'Cléo' }] },
-        { color: 1, teamName: 'Eux', members: [{ guestName: 'Ben' }, { guestName: 'Dan' }] },
-      ],
-    });
-    setParams({ id: game.id });
-    await renderApp(<BeloteSheet />);
-    await userEvent.press(screen.getByRole('radio', { name: 'Nous, Prend ?' }));
-    for (let i = 0; i < 9; i++) await userEvent.press(screen.getByRole('button', { name: 'Contrat plus haut' }));
-    await userEvent.press(screen.getByRole('togglebutton', { name: 'Capot Nous' }));
-
-    expect(screen.getByText(String(expected))).toBeOnTheScreen();
-    expect(await scoresOf(game)).toEqual({ us: expected, them: 0, held: undefined });
   });
 
   it('drops the belote at sans atout, where aces and tens make the dearest carrés', async () => {

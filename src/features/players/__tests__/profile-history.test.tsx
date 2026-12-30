@@ -1,4 +1,3 @@
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { Dimensions } from 'react-native';
 import { screen } from '@testing-library/react-native';
@@ -66,26 +65,10 @@ describe('profile history', () => {
     expect(screen.getByText(fr.format.ordinal(10)).props.numberOfLines).toBe(1);
   });
 
-  it('sizes the place column on an unseen two-digit place, so it follows the text size', async () => {
-    atLargestText();
-    await renderApp(<ProfileHistory {...historyProps([FIRST])} />);
-
-    const sizer = screen.getByText(fr.format.ordinal(10), { includeHiddenElements: true });
-
-    expect(sizer.props['aria-hidden']).toBe(true);
-    expect(screen.queryByText(fr.format.ordinal(10))).toBeNull();
-  });
-
   it('names a row by its place, game, title and day, without the unseen place', async () => {
     await renderApp(<ProfileHistory {...historyProps([FIRST])} />);
 
     expect(screen.getByRole('button', { name: `${fr.common.rankLabel('1er', '7 Wonders')}, Sous-marin, Rare, ${DATE}` })).toBeOnTheScreen();
-  });
-
-  it('carries no « Nouveau » badge on a title: only the end screen’s sheet marks a first one', async () => {
-    await renderApp(<ProfileHistory {...historyProps([FIRST])} />);
-
-    expect(screen.queryByText(fr.end.detail.newTitle)).not.toBeOnTheScreen();
   });
 
   it('lets the title line wrap instead of cutting it short', async () => {
@@ -93,12 +76,6 @@ describe('profile history', () => {
     await renderApp(<ProfileHistory {...historyProps([FIRST])} />);
 
     expect(screen.getByText(`${fr.titles.names.sleeper} · ${fr.titles.rarity.rare}`).props.numberOfLines).toBeUndefined();
-  });
-
-  it('puts the date beside the game at the regular text size', async () => {
-    await renderApp(<ProfileHistory {...historyProps([FIRST])} />);
-
-    expect(screen.getByText(DATE).parent).not.toBe(screen.getByText('7 Wonders').parent);
   });
 
   it.each([

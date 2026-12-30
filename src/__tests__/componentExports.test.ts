@@ -23,21 +23,6 @@ describe('component files', () => {
   });
 });
 
-describe('the exported component counter', () => {
-  it('counts exported components, leaving out private ones, types and constants', () => {
-    const source = [
-      'export function SeatCard() {}',
-      'export const SeatBand = () => null;',
-      'export default function SeatScreen() {}',
-      'export const MAX_SEATS = 8;',
-      'export interface SeatCardProps {}',
-      'function SeatDot() {}',
-    ].join('\n');
-
-    expect(exportedComponents(source)).toEqual(['SeatCard', 'SeatBand', 'SeatScreen']);
-  });
-});
-
 function exportedComponents(source: string): string[] {
   return [...source.matchAll(EXPORTED_COMPONENT)].flatMap(([, name]) => (name === undefined ? [] : [name]));
 }

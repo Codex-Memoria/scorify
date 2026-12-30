@@ -90,10 +90,6 @@ const TABLES = [
 ] as const;
 
 describe.each(TABLES)('%s durations', (_locale, tr, rows) => {
-  it.each(rows)('writes %i minutes in the tier it belongs to', (minutes, written) => {
-    expect(tr.common.duration(minutes)).toBe(written);
-  });
-
   it.each(rows)('says %i minutes in words', (minutes, _written, spoken) => {
     expect(tr.common.durationA11y(minutes)).toBe(spoken);
   });

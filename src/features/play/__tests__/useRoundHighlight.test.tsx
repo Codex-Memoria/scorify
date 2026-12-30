@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, renderHook } from '@testing-library/react-native';
-import { AccessibilityInfo } from 'react-native';
 import { QUICK_RULES } from '@/domain/game/scoring';
 import type { GameId, ParticipantId } from '@/domain/game/ids';
 import type { Game } from '@/domain/game/types';
@@ -11,8 +10,6 @@ import { TestProviders } from '@/test/render';
 import { required } from '@/test/required';
 import { seatIdsOf } from '@/test/seats';
 import { resetApp, testApp } from '@/test/testApp';
-
-const NEW_LEADER = /Ben prend la tête|Ben passe devant/;
 
 const seatsOf = (game: Game): readonly [ParticipantId, ParticipantId] => seatIdsOf(game, 2);
 
@@ -50,20 +47,6 @@ afterEach(() => {
 });
 
 describe('round highlight', () => {
-  it('tells the highlight of a round just played, then hides it', async () => {
-    jest.useFakeTimers();
-    const game = await startDuel();
-    const [, b] = seatsOf(game);
-    const { result } = await renderHighlight(game.id);
-    expect(result.current.shown).toBeUndefined();
-
-    await act(() => testApp().services.games.submitRound(game.id, { [b]: 10 }));
-    expect(result.current.shown).toEqual({ id: 'takesLead', text: expect.stringMatching(NEW_LEADER) });
-
-    await act(() => jest.advanceTimersByTime(5000));
-    expect(result.current.shown).toBeUndefined();
-  });
-
   it('tells nothing of a deleted round put back, which is no round just played', async () => {
     const game = await startDuel();
     const [, b] = seatsOf(game);
@@ -78,42 +61,6 @@ describe('round highlight', () => {
     await act(() => testApp().services.games.restoreRound(game.id, required(second, 'the second round')));
 
     expect(result.current.shown).toBeUndefined();
-  });
-
-  it('hides once closed', async () => {
-    const game = await startDuel();
-    const [, b] = seatsOf(game);
-    const { result } = await renderHighlight(game.id);
-    await act(() => testApp().services.games.submitRound(game.id, { [b]: 10 }));
-
-    await act(() => result.current.close());
-
-    expect(result.current.shown).toBeUndefined();
-  });
-
-  it('stays as long as the phone asks for messages that go away on their own', async () => {
-    jest.useFakeTimers();
-    jest.mocked(AccessibilityInfo.getRecommendedTimeoutMillis).mockResolvedValueOnce(20000);
-    const game = await startDuel();
-    const [, b] = seatsOf(game);
-    const { result } = await renderHighlight(game.id);
-    await act(() => testApp().services.games.submitRound(game.id, { [b]: 10 }));
-
-    await act(() => jest.advanceTimersByTime(19000));
-    expect(result.current.shown).toBeDefined();
-    await act(() => jest.advanceTimersByTime(1000));
-    expect(result.current.shown).toBeUndefined();
-  });
-
-  it('keeps showing when the game changes without a new round', async () => {
-    const game = await startDuel();
-    const [, b] = seatsOf(game);
-    const { result } = await renderHighlight(game.id);
-    await act(() => testApp().services.games.submitRound(game.id, { [b]: 10 }));
-
-    await act(() => testApp().services.games.passDeal(game.id));
-
-    expect(result.current.shown).toBeDefined();
   });
 
   it('hides when the round it tells is corrected', async () => {

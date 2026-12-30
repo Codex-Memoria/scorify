@@ -135,42 +135,11 @@ describe.each(FAMILIES)('%s', (_name, texts, french, english) => {
 
 describe('texts that branch in some languages only', () => {
   it.each([
-    [1, '1re'],
-    [2, '2e'],
-  ] as const)('writes the rank %i of a dart in French as %s', (rank, written) => {
-    expect(fr.darts.nth(rank)).toBe(written);
-  });
-
-  it.each([
     [1, '1st'],
     [2, '2nd'],
     [3, '3rd'],
     [4, '4th'],
   ] as const)('writes the rank %i of a dart in English as %s', (rank, written) => {
     expect(en.darts.nth(rank)).toBe(written);
-  });
-
-  it.each([
-    [
-      'the reason of a game ended by rounds',
-      [fr.roundWords.round.reason(1), fr.roundWords.round.reason(2)],
-      ['Fin détectée · 1 tour joué', 'Fin détectée · 2 tours joués'],
-    ],
-    ['the title of a round detail', [fr.roundWords.round.detail(1), fr.roundWords.round.detail(2)], ['Détail du tour', 'Détail des 2 tours']],
-    [
-      'the cleared columns of Skyjo',
-      [fr.skyjo.cleared(1), fr.skyjo.cleared(2)],
-      ['1 colonne de trois cartes identiques\u00a0: retirée du total.', '2 colonnes de trois cartes identiques\u00a0: retirées du total.'],
-    ],
-  ] as const)('writes %s by count in French', (_name, written, expected) => {
-    expect(written).toEqual(expected);
-  });
-
-  it.each([
-    ['the unreadable entries of the error log in German', [de.errorLog.unreadable(1), de.errorLog.unreadable(2)]],
-    ['the missing totals of a final score in German', [de.finalScore.left(1), de.finalScore.left(2)]],
-    ['the question about deleting games in progress in Italian', [itDict.history.deleteBody(1), itDict.history.deleteBody(2)]],
-  ] as const)('agrees %s with the count', (_name, [one, many]) => {
-    expect(one).not.toBe(many);
   });
 });

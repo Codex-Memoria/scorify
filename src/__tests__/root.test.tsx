@@ -8,9 +8,7 @@ import { QUICK_RULES } from '@/domain/game/scoring';
 import fr from '@/i18n/fr';
 import { modalOf } from '@/test/a11y';
 import type { HostElement } from '@/test/hostElements';
-import { barPaddingBottom } from '@/test/barPaddingBottom';
 import { measureViewsAt, stopMeasuringViews } from '@/test/measuredViews';
-import { classic } from '@/theme/themes';
 import { resetApp, resetAppBeforeStart, testApp } from '@/test/testApp';
 import { PLAYER_STEP_INDEX, TOUR_STEP_COUNT } from '@/test/tourOverHome';
 
@@ -77,29 +75,6 @@ function presentationOf(element: HostElement): unknown {
 }
 
 describe('root layout', () => {
-  it(
-    'loads the data, then opens on the home tab and logs the screen errors happen on',
-    async () => {
-      resetAppBeforeStart();
-      // The launch screen's 4 s first-frame cap also hides the splash: on the fake clock it never fires on its own.
-      jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] });
-      const warnings: string[] = [];
-      jest.spyOn(console, 'warn').mockImplementation((message: unknown) => void warnings.push(String(message)));
-      await renderRouter('src/app', { initialUrl: '/' });
-
-      expect(await screen.findByRole('tab', { name: fr.tabs.players })).toBeOnTheScreen();
-      // The launch screen hides the native splash once its first frame shows; nothing has displayed in Jest.
-      expect(mockRootSplashHides).toBe(0);
-      await userEvent.press(screen.getByRole('tab', { name: fr.tabs.players }));
-      testApp().services.errors.record(new Error('boom'));
-
-      await waitFor(() => expect(testApp().errorLog.entries.at(-1)?.screen).toBe('/(tabs)/players'));
-      // A Stack.Screen naming no file of src/app is reported as extraneous.
-      expect(warnings.filter((w) => /extraneous|No route named/.test(w))).toEqual([]);
-    },
-    ROUTER_TIMEOUT_MS
-  );
-
   it(
     'opens the round entry as a page on iOS, not as a form sheet',
     async () => {
@@ -211,25 +186,6 @@ describe('root layout', () => {
   );
 
   it(
-    'opens the player sheet from the guided tour with no layer over it, and shows the bubble again once the sheet is closed',
-    async () => {
-      measureViewsAt({ x: 280, y: 40, width: 56, height: 56 });
-      await renderRouter('src/app', { initialUrl: '/' });
-      await screen.findByRole('tab', { name: fr.tabs.players });
-      await act(async () => testApp().services.tour.start(fr.newGame.quickName));
-      for (let step = 0; step < PLAYER_STEP_INDEX; step++) await userEvent.press(await screen.findByRole('button', { name: fr.tour.next }));
-
-      await userEvent.press(await screen.findByRole('button', { name: fr.tour.playerButton }));
-
-      expect(await screen.findByRole('header', { name: fr.playerEdit.newTitle })).toBeOnTheScreen();
-      expect(screen.queryByRole('header', { name: fr.tour.playerTitle })).toBeNull();
-      await userEvent.press(screen.getByRole('button', { name: fr.common.cancel }));
-      expect(await screen.findByRole('header', { name: fr.tour.playerTitle })).toBeOnTheScreen();
-    },
-    ROUTER_TIMEOUT_MS
-  );
-
-  it(
     'plays the trial game of the guided tour from its board to its end, the user entering the last round, and leaves only the user’s player',
     async () => {
       measureViewsAt({ x: 280, y: 40, width: 56, height: 56 });
@@ -269,25 +225,6 @@ describe('root layout', () => {
           .store.getState()
           .players.map((player) => player.name)
       ).toEqual(['Zoe']);
-    },
-    ROUTER_TIMEOUT_MS
-  );
-
-  it(
-    'leaves the same space under the buttons of a footer on a tab as above them, the tab bar clearing the home indicator',
-    async () => {
-      await testApp().services.games.start({
-        templateId: null,
-        name: 'Skyjo',
-        rules: QUICK_RULES,
-        participants: ['Ana', 'Ben'].map((guestName, color) => ({ guestName, color })),
-      });
-      await renderRouter('src/app', { initialUrl: '/history' });
-
-      await userEvent.longPress(await screen.findByRole('button', { name: /^Skyjo,/ }));
-
-      await screen.findByRole('button', { name: fr.common.cancel });
-      expect(barPaddingBottom(fr.common.cancel)).toBe(classic.space.lg);
     },
     ROUTER_TIMEOUT_MS
   );

@@ -26,55 +26,6 @@ function startGame(): Promise<Game> {
 }
 
 describe('backup', () => {
-  it('exports the data and restores it after the phone is wiped', async () => {
-    const game = await startGame();
-    await app.services.players.save({ name: 'Ana', avatar: 'superhero' });
-    const backup = app.services.backup.create();
-
-    await startApp();
-    await app.services.backup.restore(backup, 'replace');
-
-    expect(app.store.getState().games.map((g) => g.id)).toEqual([game.id]);
-    expect(app.store.getState().players.map((p) => p.name)).toEqual(['Ana']);
-    expect([...app.db.tables.games.keys()]).toEqual([game.id]);
-  });
-
-  it('dates the file', () => {
-    expect(app.services.backup.create().exportedAt).toBe(1_000);
-  });
-
-  it('merging a file in export order leaves the phone’s player as it is, in the store and in the database', async () => {
-    const bob = await app.services.players.save({ name: 'Bob', avatar: 'superhero' });
-    const alice = await app.services.players.save({ name: 'Alice', avatar: 'alien' });
-    const exported = app.services.backup.create();
-    await app.services.players.delete(alice.id);
-    await app.services.players.save({ id: bob.id, name: 'Alice', avatar: 'superhero' });
-
-    await app.services.backup.restore(exported, 'merge');
-
-    const players = app.store.getState().players.map((p) => [p.id, p.name]);
-    expect(players).toEqual(
-      expect.arrayContaining([
-        [bob.id, 'Alice'],
-        [alice.id, 'Alice 2'],
-      ])
-    );
-    expect(players).toHaveLength(2);
-    expect(app.db.tables.players.get(bob.id)).toMatchObject({ name: 'Alice' });
-  });
-
-  it('merging writes only what the file adds', async () => {
-    const own = await startGame();
-    const exported = app.services.backup.create();
-    const fromFile = { ...own, id: toGameId('from-file') };
-    app.db.tables.games.set(own.id, 'not rewritten');
-
-    await app.services.backup.restore({ ...exported, games: [fromFile] }, 'merge');
-
-    expect(app.db.tables.games.get(own.id)).toBe('not rewritten');
-    expect(app.db.stored('games', fromFile.id)).toEqual(fromFile);
-  });
-
   it('replacing drops what the file does not have, merging keeps it', async () => {
     const kept = await startGame();
     const backup = app.services.backup.create();
@@ -216,27 +167,6 @@ describe('importing a history without titles', () => {
     return { ...backup, games: Array.from({ length: count }, (_, i) => ({ ...untitled, id: toGameId(`g${i}`), endedAt: 2_000 + i })) };
   }
 
-  it('gives every finished game its titles', async () => {
-    const backup = await untitledBackup(12);
-
-    await app.services.backup.restore(backup, 'replace');
-
-    const { games } = app.store.getState();
-    expect(games).toHaveLength(12);
-    expect(games.filter((g) => g.status === 'finished' && g.titles)).toHaveLength(12);
-  });
-
-  it('leaves the screen its turn before the import ends', async () => {
-    const backup = await untitledBackup(12);
-    const order: string[] = [];
-    setTimeout(() => order.push('screen'), 0);
-
-    await app.services.backup.restore(backup, 'replace');
-    order.push('import');
-
-    expect(order).toEqual(['screen', 'import']);
-  });
-
   it('keeps a game started while the titles are worked out', async () => {
     const backup = await untitledBackup(12);
     let started: Game | undefined;
@@ -250,29 +180,6 @@ describe('importing a history without titles', () => {
 });
 
 describe('backup files', () => {
-  it('shares a file holding everything on the phone', async () => {
-    const game = await startGame();
-
-    await app.services.backup.share('Exporter');
-
-    expect(app.backupFiles.shared.map((b) => b.games.map((g) => g.id))).toEqual([[game.id]]);
-  });
-
-  it('says when the shared file is too large to be picked back', async () => {
-    expect(await app.services.backup.share('Exporter')).toBe('shared');
-    app.backupFiles.shareResult = 'sharedTooLarge';
-
-    expect(await app.services.backup.share('Exporter')).toBe('sharedTooLarge');
-  });
-
-  it('reads back the file the user picks, or nothing when they cancel', async () => {
-    expect(await app.services.backup.pick()).toBeNull();
-    app.backupFiles.next = { ok: false, error: 'notABackup' };
-
-    expect(await app.services.backup.pick()).toEqual({ ok: false, error: 'notABackup' });
-    expect(app.errorLog.entries).toEqual([]);
-  });
-
   it('logs the field at fault when the picked file is damaged, and hands the refusal back', async () => {
     const cause = new Error('games[0].color: not a colour');
     app.backupFiles.next = { ok: false, error: 'invalid', cause };

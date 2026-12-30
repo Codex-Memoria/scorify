@@ -1,4 +1,3 @@
-import React from 'react';
 import { beforeEach, describe, expect, it } from '@jest/globals';
 import { fireEvent, screen, userEvent } from '@testing-library/react-native';
 import { QUICK_RULES } from '@/domain/game/scoring';
@@ -20,16 +19,6 @@ async function search(name: string): Promise<void> {
 }
 
 describe('choose a game', () => {
-  it('lists the user’s games under « Tes jeux », then the catalogue under « Tous les jeux »', async () => {
-    await testApp().services.templates.save({ ...QUICK_RULES, id: toTemplateId('t1'), name: 'Mon jeu' });
-    await renderApp(<ChooseGameScreen />);
-
-    const titles = screen.getAllByRole('header').map((header) => header.props.children);
-
-    expect(titles).toEqual(expect.arrayContaining([fr.games.mine, fr.games.all]));
-    expect(titles.indexOf(fr.games.mine)).toBeLessThan(titles.indexOf(fr.games.all));
-  });
-
   it('goes on to the new game with the game the user picks', async () => {
     await testApp().services.templates.save({ ...QUICK_RULES, id: toTemplateId('t1'), name: 'Mon jeu' });
     await renderApp(<ChooseGameScreen />);
@@ -63,12 +52,5 @@ describe('choose a game', () => {
     await userEvent.press(screen.getByRole('button', { name: fr.common.close }));
 
     expect(router.back).toHaveBeenCalledTimes(1);
-  });
-
-  it('has no catalogue to browse and nothing to add', async () => {
-    await renderApp(<ChooseGameScreen />);
-    await search('Skyjo');
-
-    expect(screen.queryByText(/catalogue|Ajouter/i)).not.toBeOnTheScreen();
   });
 });

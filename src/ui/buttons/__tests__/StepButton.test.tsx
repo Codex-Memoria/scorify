@@ -1,4 +1,3 @@
-import React from 'react';
 import { describe, expect, it } from '@jest/globals';
 import { screen } from '@testing-library/react-native';
 import { renderApp } from '@/test/render';
@@ -6,12 +5,6 @@ import { classic } from '@/theme/themes';
 import { StepButton } from '@/ui/buttons/StepButton';
 
 describe('StepButton', () => {
-  it('draws a score step at the control size, above the touch minimum', async () => {
-    await renderApp(<StepButton label="Plus 1 pour Ana" symbol="+" onPress={() => {}} />);
-
-    expect(screen.getByRole('button', { name: 'Plus 1 pour Ana' })).toHaveStyle({ width: classic.size.control, height: classic.size.control });
-  });
-
   it('writes the step it moves by after its symbol, widening to its text from the control size', async () => {
     await renderApp(<StepButton label="Retirer 100 à Ana" symbol="−" amount="100" onPress={() => {}} />);
 

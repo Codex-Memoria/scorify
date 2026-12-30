@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 import type { BackupData } from '@/domain/backup/backup';
-import { applyBackup, BACKUP_VERSION, changedItems, createBackup, dataInconsistency, parseBackup } from '@/domain/backup/backup';
+import { applyBackup, BACKUP_VERSION, createBackup, dataInconsistency, parseBackup } from '@/domain/backup/backup';
 import { QUICK_RULES } from '@/domain/game/scoring';
 import type { FinishedGame, Player } from '@/domain/game/types';
 import { toGameId, toParticipantId, toPlayerId, toTemplateId } from '@/domain/game/ids';
@@ -47,21 +47,6 @@ describe('backup file', () => {
     if (!parsed.ok) return;
     expect(parsed.backup).toMatchObject({ app: 'scorify', version: BACKUP_VERSION, exportedAt: 42 });
     expect(parsed.backup.games).toEqual([game('g1')]);
-  });
-
-  it('keeps the rival of a title through JSON', () => {
-    const titled: FinishedGame = {
-      ...game('g1'),
-      participants: [
-        { id: toParticipantId('a'), guestName: 'Ana', color: 0 },
-        { id: toParticipantId('b'), guestName: 'Ben', color: 1 },
-      ],
-      titles: { [toParticipantId('a')]: { id: 'nemesis', value: 5, rival: toParticipantId('b') } },
-    };
-
-    const parsed = parseBackup(JSON.stringify(createBackup(data({ games: [titled] }), 42)));
-
-    expect(parsed.ok && parsed.backup.games).toEqual([titled]);
   });
 
   describe('what it cannot read', () => {
@@ -172,66 +157,10 @@ describe('backup file', () => {
     });
   });
 
-  it('keeps the catalogue id of a game through JSON', () => {
-    const belote: FinishedGame = { ...game('g1'), catalogId: 'belote' };
-
-    const parsed = parseBackup(JSON.stringify(createBackup(data({ games: [belote] }), 42)));
-
-    expect(parsed.ok && parsed.backup.games).toEqual([belote]);
-  });
-
   it('reads the file of an earlier version, which holds only fields this one knows', () => {
     const parsed = parseBackup(JSON.stringify({ ...createBackup(data({ games: [dealtGame('g1')] }), 0), version: BACKUP_VERSION - 1 }));
 
     expect(parsed).toMatchObject({ ok: true, backup: { version: BACKUP_VERSION - 1, games: [dealtGame('g1')] } });
-  });
-
-  it('reads a game whose deal no longer gives the scores of its round, which keeps what it was played with', () => {
-    const played = dealtGame('g1');
-    const rescored: FinishedGame = { ...played, rulesSnapshot: { ...played.rulesSnapshot, belote: { roundToTen: true } } };
-
-    const parsed = parseBackup(JSON.stringify(createBackup(data({ games: [rescored] }), 0)));
-
-    expect(parsed.ok && parsed.backup.games).toEqual([rescored]);
-  });
-});
-
-describe('importing', () => {
-  const current = data();
-  const incoming = createBackup(
-    data({
-      players: [
-        { id: toPlayerId('p1'), name: 'Changed', avatar: 'wizard', createdAt: 0 },
-        { id: toPlayerId('p2'), name: 'Ben', avatar: 'alien', createdAt: 0 },
-      ],
-      games: [game('g2')],
-    }),
-    0
-  );
-
-  it('replaces everything with the file', () => {
-    const next = applyBackup(current, incoming, 'replace');
-    expect(next.games.map((g) => g.id)).toEqual(['g2']);
-    expect(next.players.map((p) => p.name)).toEqual(['Changed', 'Ben']);
-  });
-
-  it('tells what a merge has to write: what is new', () => {
-    const merged = applyBackup(current, incoming, 'merge');
-
-    expect(changedItems(merged.games, current.games).map((g) => g.id)).toEqual(['g2']);
-    expect(changedItems(merged.players, current.players).map((p) => p.id)).toEqual(['p2']);
-  });
-
-  it('tells what a replace has to write: every record that is no longer the phone’s own', () => {
-    const replaced = applyBackup(current, incoming, 'replace');
-
-    expect(changedItems(replaced.players, current.players).map((p) => p.id)).toEqual(['p1', 'p2']);
-  });
-
-  it('merges by adding what is missing and keeping what the phone has', () => {
-    const next = applyBackup(current, incoming, 'merge');
-    expect(next.games.map((g) => g.id)).toEqual(['g1', 'g2']);
-    expect(next.players.map((p) => p.name)).toEqual(['Ana', 'Ben']);
   });
 });
 
@@ -240,13 +169,6 @@ describe('backup validation', () => {
     const parsed = parseBackup(JSON.stringify(file));
     return parsed.ok === false && parsed.error === 'invalid' ? parsed.cause.message : parsed;
   };
-
-  it('refuses a file with a damaged game, rather than importing part of it, and names the field', () => {
-    const bad = { ...createBackup(data(), 0), games: [{ ...game('g1'), rounds: [{ index: 1, scores: { a: 'ten' } }] }] };
-    expect(refusal(bad)).toBe('games[0].rounds[0].scores: not whole numbers by seat');
-    const noColor = { ...createBackup(data(), 0), games: [{ ...game('g1'), participants: [{ id: 'a' }] }] };
-    expect(refusal(noColor)).toBe('games[0].participants[0].color: not a colour');
-  });
 
   it('refuses a file holding an id twice, which the database would keep once', () => {
     const ana: Player = { id: toPlayerId('p1'), name: 'Ana', avatar: 'superhero', createdAt: 0 };

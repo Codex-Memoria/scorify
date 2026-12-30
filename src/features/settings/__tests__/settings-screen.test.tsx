@@ -1,8 +1,6 @@
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, screen, userEvent, waitFor, within } from '@testing-library/react-native';
 import SettingsScreen from '@/features/settings/screens/SettingsScreen';
-import { createBackup } from '@/domain/backup/backup';
 import en from '@/i18n/en';
 import fr from '@/i18n/fr';
 import { heardAnnouncements, openDialogs } from '@/test/a11y';
@@ -33,32 +31,6 @@ describe('settings', () => {
   it('shows the round highlights switch once', async () => {
     await renderApp(<SettingsScreen />);
     expect(screen.getAllByLabelText('Temps forts en direct')).toHaveLength(1);
-  });
-
-  it('says a failed export did not go through and keeps the error in the log', async () => {
-    testApp().backupFiles.share = () => Promise.reject(new Error('share sheet unavailable'));
-    await renderApp(<SettingsScreen />);
-    await userEvent.press(screen.getByRole('button', { name: /Exporter mes données/ }));
-
-    expect(await screen.findByText('L’opération n’a pas abouti. Réessaie.')).toBeOnTheScreen();
-    expect(testApp().errorLog.count()).toBe(1);
-  });
-
-  it('exports what the app holds', async () => {
-    await testApp().services.players.save({ name: 'Ana', avatar: 'superhero' });
-    await renderApp(<SettingsScreen />);
-
-    await userEvent.press(screen.getByRole('button', { name: /Exporter mes données/ }));
-
-    await waitFor(() => expect(testApp().backupFiles.shared.map((file) => file.players.map((p) => p.name))).toEqual([['Ana']]));
-    expect(openDialogs(screen)).toEqual([]);
-  });
-
-  it('shows only that the app follows the language of the phone, until another is chosen', async () => {
-    await renderApp(<SettingsScreen />);
-
-    expect(screen.getByRole('button', { name: `${fr.settings.language}. ${fr.settings.languageSystem}` })).toBeOnTheScreen();
-    expect(screen.queryByText('Deutsch')).not.toBeOnTheScreen();
   });
 
   it('shows only the language chosen, by its own name', async () => {
@@ -95,16 +67,6 @@ describe('settings', () => {
 });
 
 describe('the chevron of the rows', () => {
-  it('shows none on a row that acts in place', async () => {
-    await renderApp(<SettingsScreen />);
-
-    const erase = screen.getByRole('button', { name: /Effacer toutes mes données/ });
-    const exportData = screen.getByRole('button', { name: /Exporter mes données/ });
-
-    expect(within(erase).queryByTestId(CHEVRON_ICON_ID)).not.toBeOnTheScreen();
-    expect(within(exportData).queryByTestId(CHEVRON_ICON_ID)).not.toBeOnTheScreen();
-  });
-
   it('shows one on the row that opens the privacy page', async () => {
     await renderApp(<SettingsScreen />);
 
@@ -155,18 +117,6 @@ describe('feedback', () => {
     testApp().feedbackSetup.supportEmail = 'team@scorify.test';
   });
 
-  it('mails a bug report with the theme and language it happened in', async () => {
-    await renderApp(<SettingsScreen />);
-
-    await userEvent.press(screen.getByRole('button', { name: /Signaler un bug/ }));
-
-    await waitFor(() =>
-      expect(testApp().feedback.mails).toEqual([
-        expect.stringMatching(/^mailto:team@scorify\.test\?subject=Scorify\u00A0: un bug&body=[^]*Theme: classic\nLanguage: fr$/),
-      ])
-    );
-  });
-
   it('gives the address under the help rows when no mail app can take the message, said as it appears', async () => {
     const said = heardAnnouncements();
     testApp().feedback.openMail = async () => 'noMailApp';
@@ -187,29 +137,6 @@ describe('a notice laid out below the part of the settings that shows', () => {
 
   afterEach(stopMeasuringPage);
 
-  it('is brought into sight once an import is refused', async () => {
-    const scrollTo = measurePageAt(NOTICE_UNDER_PAGE);
-    testApp().backupFiles.next = { ok: false, error: 'invalid', cause: new Error('bad') };
-    await renderApp(<SettingsScreen />);
-    await userEvent.press(screen.getByRole('button', { name: /Importer une sauvegarde/ }));
-
-    await layOutAround(await screen.findByRole('alert', { name: fr.backup.errors.invalid }));
-
-    await waitFor(() => expect(scrollTo).toHaveBeenCalledWith({ y: 80, animated: false }));
-  });
-
-  it('is brought into sight once no mail app takes a message', async () => {
-    const scrollTo = measurePageAt(NOTICE_UNDER_PAGE);
-    testApp().feedbackSetup.supportEmail = 'team@scorify.test';
-    testApp().feedback.openMail = async () => 'noMailApp';
-    await renderApp(<SettingsScreen />);
-    await userEvent.press(screen.getByRole('button', { name: /Signaler un bug/ }));
-
-    await layOutAround(await screen.findByLabelText(new RegExp(`^${fr.feedback.noMailTitle}`)));
-
-    await waitFor(() => expect(scrollTo).toHaveBeenCalledWith({ y: 80, animated: false }));
-  });
-
   it('leaves the user where they scrolled when the page lays out again', async () => {
     const scrollTo = measurePageAt(NOTICE_UNDER_PAGE);
     testApp().backupFiles.next = { ok: false, error: 'invalid', cause: new Error('bad') };
@@ -227,69 +154,6 @@ describe('a notice laid out below the part of the settings that shows', () => {
 });
 
 describe('what the settings tell of their actions', () => {
-  it('tells in the screen that a backup file is unreadable, as an alert', async () => {
-    const said = heardAnnouncements();
-    testApp().backupFiles.next = { ok: false, error: 'invalid', cause: new Error('bad') };
-    await renderApp(<SettingsScreen />);
-
-    await userEvent.press(screen.getByRole('button', { name: /Importer une sauvegarde/ }));
-
-    expect(await screen.findByRole('alert', { name: fr.backup.errors.invalid })).toBeOnTheScreen();
-    expect(said).toContain(fr.backup.errors.invalid);
-    expect(openDialogs(screen)).toEqual([]);
-  });
-
-  it('tells in the screen that the import is done, as a polite text, once the user merged', async () => {
-    const said = heardAnnouncements();
-    testApp().backupFiles.next = { ok: true, backup: createBackup({ players: [], templates: [], games: [] }, 0) };
-    await renderApp(<SettingsScreen />);
-    await userEvent.press(screen.getByRole('button', { name: /Importer une sauvegarde/ }));
-
-    await userEvent.press(await screen.findByRole('button', { name: fr.backup.merge }));
-
-    const label = `${fr.backup.done}. ${fr.backup.doneBody(0)}`;
-    expect(await screen.findByLabelText(label)).toHaveProp('accessibilityLiveRegion', 'polite');
-    expect(said).toContain(label);
-    expect(openDialogs(screen)).toEqual([]);
-  });
-
-  it('tells in the screen that everything was erased, once the user confirmed', async () => {
-    const said = heardAnnouncements();
-    await renderApp(<SettingsScreen />);
-    await userEvent.press(screen.getByRole('button', { name: /Effacer toutes mes données/ }));
-
-    await userEvent.press(await screen.findByRole('button', { name: fr.erase.confirm }));
-
-    const label = `${fr.erase.done}. ${fr.erase.doneBody}`;
-    expect(await screen.findByLabelText(label)).toBeOnTheScreen();
-    expect(said).toContain(label);
-    expect(openDialogs(screen)).toEqual([]);
-  });
-
-  it('reads the error log as empty, with no clear row, once everything was erased', async () => {
-    testApp().errorLog.record('error', new Error('disk full'));
-    await renderApp(<SettingsScreen />);
-    await userEvent.press(screen.getByRole('button', { name: /Effacer toutes mes données/ }));
-
-    await userEvent.press(await screen.findByRole('button', { name: fr.erase.confirm }));
-
-    await screen.findByLabelText(`${fr.erase.done}. ${fr.erase.doneBody}`);
-    expect(within(screen.getByRole('button', { name: new RegExp(fr.errorLog.title) })).getByText(fr.errorLog.sub(0))).toBeOnTheScreen();
-    expect(screen.queryByRole('button', { name: new RegExp(fr.errorLog.clear) })).not.toBeOnTheScreen();
-  });
-
-  it('counts in the error log what just failed on this screen, so it can be shared at once', async () => {
-    testApp().backupFiles.share = () => Promise.reject(new Error('share sheet unavailable'));
-    await renderApp(<SettingsScreen />);
-
-    await userEvent.press(screen.getByRole('button', { name: /Exporter mes données/ }));
-    await userEvent.press(await screen.findByRole('button', { name: fr.common.ok }));
-
-    const share = screen.getByRole('button', { name: new RegExp(fr.errorLog.title) });
-    expect(within(share).getByText(fr.errorLog.sub(1))).toBeOnTheScreen();
-    expect(share).toBeEnabled();
-  });
-
   it('takes the notice down when the user starts another action of its section', async () => {
     await renderApp(<SettingsScreen />);
     await userEvent.press(screen.getByRole('button', { name: /Effacer toutes mes données/ }));

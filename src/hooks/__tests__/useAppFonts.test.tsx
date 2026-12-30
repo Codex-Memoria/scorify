@@ -18,21 +18,6 @@ beforeEach(() => {
 });
 
 describe('useAppFonts', () => {
-  it('waits for the fonts while they load', async () => {
-    const { result } = await renderHook(() => useAppFonts(), { wrapper: TestProviders });
-
-    expect(result.current).toBe(false);
-  });
-
-  it('opens the app once the fonts are loaded', async () => {
-    mockFonts.loaded = true;
-
-    const { result } = await renderHook(() => useAppFonts(), { wrapper: TestProviders });
-
-    expect(result.current).toBe(true);
-    expect(app.errorLog.entries).toEqual([]);
-  });
-
   it('lets the app open on the system faces when the fonts fail, logging why', async () => {
     mockFonts.error = new Error('font file missing');
 

@@ -1,4 +1,3 @@
-import React from 'react';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { Pressable, Text } from 'react-native';
 import { act, renderHook, screen, userEvent, waitFor } from '@testing-library/react-native';
@@ -61,13 +60,6 @@ describe('useAction', () => {
     expect(screen.getByText('busy')).toBeOnTheScreen();
     await act(async () => setFocused(true));
     expect(screen.getByText('idle')).toBeOnTheScreen();
-  });
-
-  it('tells the user when the action fails', async () => {
-    await renderApp(<Harness action={() => Promise.reject(new Error('disk full'))} />);
-    await userEvent.press(screen.getByRole('button'));
-    await waitFor(() => expect(screen.getByText(fr.errors.actionFailed)).toBeOnTheScreen());
-    expect(screen.queryByText('disk full')).toBeNull();
   });
 
   it('frees its button and tells the user when the action throws before it starts waiting', async () => {

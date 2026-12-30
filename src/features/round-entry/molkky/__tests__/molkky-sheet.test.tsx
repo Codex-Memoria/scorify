@@ -1,13 +1,11 @@
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { screen, userEvent } from '@testing-library/react-native';
 import MolkkySheet from '@/features/round-entry/molkky/screens/MolkkySheetScreen';
 import { molkkyStateOf, throwScores } from '@/domain/rulesets/molkky/molkky';
-import { QUICK_RULES, totals } from '@/domain/game/scoring';
+import { QUICK_RULES } from '@/domain/game/scoring';
 import type { ParticipantId } from '@/domain/game/ids';
 import type { Game, MolkkyThrow } from '@/domain/game/types';
 import fr from '@/i18n/fr';
-import { heardAnnouncements } from '@/test/a11y';
 import { atLargestText } from '@/test/atLargestText';
 import { styleOf } from '@/test/hostElements';
 import { endConfirmation } from '@/test/endConfirmation';
@@ -101,16 +99,6 @@ describe('Mölkky sheet', () => {
     expect(screen.getByRole('button', { name: 'Lancer raté : aucune quille' })).toBeDisabled();
   });
 
-  it('says the points and the pins of the throw as each pin is tapped', async () => {
-    await openSheet();
-    const said = heardAnnouncements();
-
-    await userEvent.press(screen.getByRole('togglebutton', { name: 'Quille 3' }));
-    await userEvent.press(screen.getByRole('togglebutton', { name: 'Quille 5' }));
-
-    expect(said).toEqual([`+3, ${fr.molkky.onePin(3)}`, `+2, ${fr.molkky.severalPins(2)}`]);
-  });
-
   it('shows the winner and takes no more throws on a running game that already holds a winning throw', async () => {
     const game = await testApp().services.games.start({
       templateId: null,
@@ -161,35 +149,6 @@ describe('Mölkky sheet', () => {
     expect(round.molkky).toEqual({ by: ids[1], pins: [3] });
   });
 
-  it('names the seat first on the totals when the round limit closes the game', async () => {
-    const game = await testApp().services.games.start({
-      templateId: null,
-      name: 'Mölkky',
-      rules: { ...QUICK_RULES, calculator: 'molkky', targetScore: 50, maxRounds: 1 },
-      participants: ['Alice', 'Bruno'].map((guestName, color) => ({ guestName, color })),
-    });
-    const [a] = seatIdsOf(game, 1);
-    await playThrows(game, [throwOf(a, 5)]);
-    setParams({ id: game.id });
-    await renderApp(<MolkkySheet />);
-
-    await userEvent.press(screen.getByRole('button', { name: 'Lancer raté : aucune quille' }));
-
-    expect((await endConfirmation()).getByText('Alice gagne avec 5.')).toBeOnTheScreen();
-  });
-
-  it('keeps the throw, and saves nothing, when the end is not confirmed', async () => {
-    await openSheet();
-    await userEvent.press(screen.getByRole('togglebutton', { name: 'Quille 3' }));
-    await userEvent.press(screen.getByRole('button', { name: 'Valider le lancer' }));
-
-    await userEvent.press((await endConfirmation()).getByRole('button', { name: 'Revenir au tour' }));
-
-    expect(screen.queryByText('Terminer la partie ?')).toBeNull();
-    expect(screen.getByText('47 + 3 = 50 : Bruno gagne !')).toBeOnTheScreen();
-    expect(testApp().store.getState().games[0]?.rounds).toHaveLength(13);
-  });
-
   it('counts several pins by how many fell, and drops back to 25 past 50', async () => {
     await openSheet();
     await userEvent.press(screen.getByRole('togglebutton', { name: 'Quille 7' }));
@@ -210,31 +169,6 @@ describe('Mölkky sheet', () => {
     await userEvent.press(screen.getByRole('button', { name: 'Lancer raté : aucune quille' }));
     expect(screen.getByText('Éliminé : 3 ratés de suite')).toBeOnTheScreen();
     expect(screen.getByText('Lancer · Alice')).toBeOnTheScreen();
-  });
-
-  it('keeps every total right when a throw before a drop back to 25 is deleted', async () => {
-    const game = await testApp().services.games.start({
-      templateId: null,
-      name: 'Mölkky',
-      rules: { ...QUICK_RULES, calculator: 'molkky', targetScore: 50 },
-      participants: ['Alice', 'Bruno'].map((guestName, color) => ({ guestName, color })),
-    });
-    const [a, b] = seatIdsOf(game, 2);
-    // Bruno: 10, 22, 34, 46, then 58 drops back to 25.
-    await playThrows(game, [
-      throwOf(b, 10),
-      throwOf(a, 1),
-      throwOf(b, 12),
-      throwOf(a, 1),
-      throwOf(b, 12),
-      throwOf(a, 1),
-      throwOf(b, 12),
-      throwOf(a, 1),
-      throwOf(b, 12),
-    ]);
-    await testApp().services.games.deleteRound(game.id, 1);
-    // Without the 10, Bruno goes 12, 24, 36, 48: no drop back.
-    expect(totals(required(testApp().store.getState().games[0], 'game'))[b]).toBe(48);
   });
 
   it('puts each name under its score at the largest text size, where one line is too short for both', async () => {

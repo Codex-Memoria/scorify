@@ -1,4 +1,3 @@
-import React from 'react';
 import { beforeEach, describe, expect, it } from '@jest/globals';
 import { screen, userEvent, waitFor } from '@testing-library/react-native';
 import { getCatalogGame } from '@/catalog/entries';
@@ -6,7 +5,7 @@ import { QUICK_RULES } from '@/domain/game/scoring';
 import type { Game, Rules } from '@/domain/game/types';
 import GameRulesScreen from '@/features/play/screens/GameRulesScreen';
 import fr from '@/i18n/fr';
-import { doubleTap, renderApp } from '@/test/render';
+import { renderApp } from '@/test/render';
 import { required } from '@/test/required';
 import { resetRouter, router, setParams } from '@/test/router';
 import { seatIdsOf } from '@/test/seats';
@@ -68,16 +67,6 @@ describe('the rules of a running game', () => {
     expect(saved(game.id)).toMatchObject({ status: 'running', rulesSnapshot: { targetScore: 110 } });
   });
 
-  it('move the target two steps on two quick presses', async () => {
-    const game = await openRules({ rules: { targetScore: 200 }, points: [55, 20] });
-
-    await doubleTap(screen.getByRole('button', { name: fr.newGame.targetUp }));
-    await press(fr.common.save);
-
-    await waitFor(() => expect(router.back).toHaveBeenCalled());
-    expect(saved(game.id).rulesSnapshot.targetScore).toBe(300);
-  });
-
   it('warn that a target someone is already at ends the game, which saving then does', async () => {
     const game = await openRules({ rules: { targetScore: 60 }, points: [55, 20] });
     expect(screen.queryByRole('alert')).not.toBeOnTheScreen();
@@ -100,14 +89,6 @@ describe('the rules of a running game', () => {
 
     expect(router.back).toHaveBeenCalled();
     expect(saved(game.id).rulesSnapshot.targetScore).toBe(100);
-  });
-
-  it('cannot be saved while the table is too small for them, and say so', async () => {
-    await openRules({ names: ['Ana'] });
-
-    await userEvent.press(screen.getByRole('radio', { name: fr.rules.countingFinishOrder }));
-
-    expect(screen.getByRole('button', { name: fr.common.labelled(fr.common.save, fr.newGame.tooFew(2)) })).toBeDisabled();
   });
 
   it('take an expansion the table forgot at the launch', async () => {

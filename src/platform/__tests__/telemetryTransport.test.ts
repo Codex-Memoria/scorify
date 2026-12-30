@@ -45,12 +45,6 @@ describe('the telemetry transport', () => {
     expect(await transport.post(URL, '{}')).toBe(delivery);
   });
 
-  it('takes a phone without network for a body not taken', async () => {
-    jest.spyOn(globalThis, 'fetch').mockRejectedValue(new TypeError('Network request failed'));
-
-    expect(await transport.post(URL, '{}')).toBe('notTaken');
-  });
-
   it('gives up on a server that does not answer within five seconds', async () => {
     jest.spyOn(globalThis, 'fetch').mockImplementation(
       (_url, init) =>

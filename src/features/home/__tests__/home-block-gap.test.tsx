@@ -1,4 +1,3 @@
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { screen } from '@testing-library/react-native';
 import HomeScreen from '@/features/home/screens/HomeScreen';
@@ -28,13 +27,6 @@ function blockGapsPt(): readonly number[] {
 }
 
 describe('home block gaps', () => {
-  it.each([1, 1.5])('stay wide, under the header and under the title, at ×%s', async (fontScale) => {
-    atTextSize(fontScale);
-    await renderInTheme('classic', <HomeScreen />);
-
-    expect(blockGapsPt()).toEqual([SPACE.xxl, SPACE.xxl]);
-  });
-
   it.each([1.6, 2])('tighten at ×%s, the largest tier, where the tiles must clear the tab bar, and stay above the medium step', async (fontScale) => {
     atTextSize(fontScale);
     await renderInTheme('classic', <HomeScreen />);

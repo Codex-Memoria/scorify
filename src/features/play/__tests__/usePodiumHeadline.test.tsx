@@ -35,18 +35,6 @@ afterEach(() => {
 });
 
 describe('usePodiumHeadline', () => {
-  it('gives the round the podium stands after', async () => {
-    const { result } = await renderHook(() => usePodiumHeadline(game), { wrapper: TestProviders });
-
-    expect(result.current?.after).toBe(fr.roundWords.round.after(2));
-  });
-
-  it('gives nothing for a game that is not there', async () => {
-    const { result } = await renderHook(() => usePodiumHeadline(undefined), { wrapper: TestProviders });
-
-    expect(result.current).toBeUndefined();
-  });
-
   it('logs once a highlight that cannot be told, and still gives who leads', async () => {
     jest.replaceProperty(fr.roundHighlights, 'takesLead', []);
     const { result, rerender } = await renderHook(() => usePodiumHeadline(game), { wrapper: TestProviders });

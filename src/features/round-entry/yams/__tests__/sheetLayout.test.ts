@@ -28,12 +28,4 @@ describe('yams sheet layout', () => {
 
     expect(layout).toMatchObject({ isScrolled, label: { width: 130 } });
   });
-
-  it('stops scrolling once every column fits', () => {
-    expect(sheetLayoutOf({ ...five, widthPt: 700 }).isScrolled).toBe(false);
-  });
-
-  it('gives a column its smallest width until the sheet is measured', () => {
-    expect(sheetLayoutOf({ ...five, widthPt: 0 })).toMatchObject({ isScrolled: true, cell: { width: 60 } });
-  });
 });

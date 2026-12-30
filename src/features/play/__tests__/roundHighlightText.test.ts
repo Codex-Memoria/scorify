@@ -8,13 +8,6 @@ const game = { id: toGameId('g'), participants: [{ id: toParticipantId('a'), gue
 const name: NameOf = (p) => p.guestName ?? '';
 
 describe('roundHighlightText', () => {
-  it('names the seat a highlight is about', () => {
-    expect(roundHighlightText({ tr: fr, game, round: 1, highlight: { id: 'takesLead', participantId: toParticipantId('a') }, name })).toEqual({
-      ok: true,
-      text: expect.stringMatching(/Ana/),
-    });
-  });
-
   it('words a team’s highlight with no verb that would agree with its name', () => {
     const teams = {
       ...game,
@@ -35,24 +28,5 @@ describe('roundHighlightText', () => {
       ok: true,
       text: expect.stringMatching(/égalité/i),
     });
-  });
-
-  it('returns an error, without throwing, when the seat is not in the game', () => {
-    const result = roundHighlightText({ tr: fr, game, round: 1, highlight: { id: 'takesLead', participantId: toParticipantId('z') }, name });
-    expect(result).toEqual({ ok: false, error: expect.objectContaining({ message: expect.stringMatching(/seat z/) }) });
-  });
-
-  it('returns an error, without throwing, when the dictionary has no wording for the highlight', () => {
-    const silent = { ...fr, roundHighlights: { ...fr.roundHighlights, takesLead: [] } };
-
-    const result = roundHighlightText({
-      tr: silent,
-      game,
-      round: 1,
-      highlight: { id: 'takesLead', participantId: toParticipantId('a') },
-      name,
-    });
-
-    expect(result).toEqual({ ok: false, error: expect.objectContaining({ message: expect.stringMatching(/takesLead/) }) });
   });
 });

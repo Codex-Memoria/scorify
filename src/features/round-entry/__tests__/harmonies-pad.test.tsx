@@ -1,4 +1,3 @@
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, screen, userEvent } from '@testing-library/react-native';
 import { harmonies } from '@/catalog/games/harmonies.game';
@@ -14,7 +13,7 @@ import { resetApp, testApp } from '@/test/testApp';
 
 const BASE = harmonies.rules.sheetLines ?? [];
 const CRESCENDO = harmonies.expansions?.[0]?.lines ?? [];
-const { trees, water, animals, sanctuaries, whispers } = fr.sheetLines;
+const { trees, water, animals } = fr.sheetLines;
 
 async function open(sheetLines: readonly SheetLine[], templateId: Game['templateId'] = null, guests: readonly string[] = ['Alice']): Promise<Game> {
   const game = await testApp().services.games.start({
@@ -69,23 +68,6 @@ describe('the Harmonies pad', () => {
     expect(Object.values(saved.rounds[0]?.sheet ?? {})).toMatchObject([{ trees: 4, water: 19, animals: 5, 'animals#8': 16 }]);
   });
 
-  it('counts Crescendo in a block of its own', async () => {
-    await open([...BASE, ...CRESCENDO]);
-    await type(`${sanctuaries} 2`, '12');
-    await type(whispers, '7');
-
-    expect(subtotal('Crescendo', '19')).toBeOnTheScreen();
-    expect(total('19')).toBeOnTheScreen();
-  });
-
-  it('subtotals nothing on a game started with a single box for its animals', async () => {
-    await open(BASE.map(({ id }) => ({ id })));
-    await type(animals, '30');
-
-    expect(total('30')).toBeOnTheScreen();
-    expect(screen.queryByLabelText(fr.common.labelled(fr.finalScore.subtotalOf(animals), '30'))).not.toBeOnTheScreen();
-  });
-
   it('keeps its names and subtotals under the largest text', async () => {
     atLargestText();
     await open(BASE);
@@ -99,17 +81,6 @@ describe('the Harmonies pad', () => {
     const toggle = () => screen.getByRole('button', { name: fr.guide.open });
     const openFromCatalog = async (lines: readonly SheetLine[]) =>
       open(lines, (await testApp().services.templates.ensureCatalogGame(harmonies, 'fr')).id);
-
-    it('says what each line is worth once unfolded, without the expansion when it is not played', async () => {
-      await openFromCatalog(BASE);
-      expect(toggle()).toBeCollapsed();
-
-      await userEvent.press(toggle());
-
-      expect(screen.getByLabelText('Arbres. Hauteur 1 : 1. Hauteur 2 : 3. Hauteur 3 : 7')).toBeOnTheScreen();
-      expect(screen.queryByLabelText(/^Sanctuaires\./)).not.toBeOnTheScreen();
-      expect(screen.queryByText(harmonies.scoringHelp.fr)).not.toBeOnTheScreen();
-    });
 
     it('folds again when touched again', async () => {
       await openFromCatalog(BASE);

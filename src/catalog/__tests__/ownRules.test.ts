@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 import { getCatalogGame } from '@/catalog/entries';
-import { ownRulesOf, replayRulesOf } from '@/catalog/ownRules';
+import { replayRulesOf } from '@/catalog/ownRules';
 import { toTemplateId } from '@/domain/game/ids';
 import type { GameTemplate, Rules } from '@/domain/game/types';
 import { required } from '@/test/required';
@@ -17,20 +17,6 @@ const savedWith = (rules: Partial<Rules>): GameTemplate => ({
   name: 'Harmonies',
   createdAt: 0,
   catalogId: HARMONIES.id,
-});
-
-describe('ownRulesOf', () => {
-  it('gives the rules of the saved game, on the catalogue sheet', () => {
-    const rules = ownRulesOf(savedWith({ maxPlayers: 2 }), HARMONIES);
-
-    expect(rules).toMatchObject({ maxPlayers: 2, sheetLines: HARMONIES.rules.sheetLines });
-    expect(rules).not.toHaveProperty('catalogId');
-  });
-
-  it('gives the rules of the catalogue to a game not saved yet, and none to a quick game', () => {
-    expect(ownRulesOf(undefined, HARMONIES)).toBe(HARMONIES.rules);
-    expect(ownRulesOf(undefined, undefined)).toBeUndefined();
-  });
 });
 
 describe('replayRulesOf', () => {

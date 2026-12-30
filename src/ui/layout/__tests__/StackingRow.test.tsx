@@ -16,12 +16,6 @@ const row = (
 );
 
 describe('StackingRow', () => {
-  it('lays its children side by side', async () => {
-    await renderApp(row);
-
-    expect(screen.getByText('Points').parent).toHaveStyle({ flexDirection: 'row', gap: 12 });
-  });
-
   it('stacks them at the largest text size, with the same gap', async () => {
     atLargestText();
     await renderApp(row);

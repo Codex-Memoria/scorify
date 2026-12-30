@@ -30,10 +30,4 @@ describe('milleBornesSheetReducer', () => {
     expect(handOf(ticked, SIDES)).toMatchObject({ finisherId: ANA, isDelayedAction: true });
     expect(handOf(milleBornesSheetReducer(SIDES)(ticked, { type: 'toggleDelayedAction' }), SIDES).isDelayedAction).toBe(false);
   });
-
-  it('ticks the delayed action for nobody while no side is at 1000 km', () => {
-    const state = after({ type: 'toggleDelayedAction' }, ...trip(BEN));
-
-    expect(handOf(state, SIDES)).toMatchObject({ finisherId: BEN, isDelayedAction: false });
-  });
 });

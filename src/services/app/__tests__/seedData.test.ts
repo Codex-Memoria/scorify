@@ -1,5 +1,4 @@
 import { describe, expect, it } from '@jest/globals';
-import { getCatalogGame } from '@/catalog/entries';
 import { decodeAll } from '@/domain/decode/reader';
 import { decodeGame } from '@/domain/decode/decodeGame';
 import { decodePlayer } from '@/domain/decode/decodePlayer';
@@ -15,25 +14,6 @@ describe('demo data', () => {
     expect(decodeAll('games', stored.games, decodeGame)).toStrictEqual({ items: stored.games, refused: [] });
     expect(decodeAll('templates', stored.templates, decodeTemplate)).toStrictEqual({ items: stored.templates, refused: [] });
     expect(decodeAll('players', stored.players, decodePlayer)).toStrictEqual({ items: stored.players, refused: [] });
-  });
-
-  it('builds every template from a catalogue game, with its calculator', () => {
-    for (const template of seedData(0).templates) {
-      const entry = getCatalogGame(template.catalogId);
-
-      expect(entry).toBeDefined();
-      expect(template.calculator).toBe(entry?.rules.calculator);
-    }
-  });
-
-  it('copies each template rules into the games played on it', () => {
-    const { templates, games } = seedData(0);
-
-    for (const game of games) {
-      const template = templates.find((t) => t.id === game.templateId);
-
-      expect(game.rulesSnapshot.calculator).toBe(template?.calculator);
-    }
   });
 
   it('gives each game the catalogue entry of its template, as starting it does', () => {

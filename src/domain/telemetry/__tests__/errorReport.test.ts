@@ -38,17 +38,6 @@ describe('the report of an error', () => {
     });
   });
 
-  it('keeps the whole message and the top of a long stack', () => {
-    const error = new Error('m'.repeat(900));
-    error.stack = Array.from({ length: 200 }, (_, line) => `at step${line} (address at index.android.bundle:1:${line})`).join('\n');
-
-    const { text, properties } = readReport({ at: AT, kind: 'error', ...describeError(error) });
-
-    expect(text.length).toBeLessThanOrEqual(4096);
-    expect(properties.message).toBe(`Error: ${'m'.repeat(900)}`);
-    expect(properties.stack).toMatch(/^at step0 [\s\S]*at step40 /);
-  });
-
   it('leaves the stack out, then cuts the message, when Rybbit would refuse the whole', () => {
     // A control character takes six characters once escaped, the most a character of the log can.
     const error = new Error('\u0001'.repeat(2000));

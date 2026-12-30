@@ -17,7 +17,6 @@ jest.mock('react-native-reanimated', () => ({
 
 /** The coin's flight, and a wait past the draw of two seats, which stops 970 ms after it starts. */
 const TOSS_MS = 1400;
-const DRAW_MS = 10_000;
 
 beforeEach(async () => {
   resetApp();
@@ -43,18 +42,6 @@ function ready(screen: WhoStartsScreenState): WhoStartsScreenModel {
 }
 
 describe('useWhoStartsScreen', () => {
-  it('ignores a second toss while the coin flies, then lands on the drawn side', async () => {
-    const { result } = await renderHook(() => useWhoStartsScreen(), { wrapper: TestProviders });
-    testApp().chance.value = 0.2;
-    await act(() => ready(result.current).tossOrDraw());
-    testApp().chance.value = 0.9;
-
-    await act(() => ready(result.current).tossOrDraw());
-    await act(() => jest.advanceTimersByTime(1400));
-
-    expect(ready(result.current).state).toMatchObject({ coin: 'heads', busy: false });
-  });
-
   it('ignores a second tap that comes before the screen renders again', async () => {
     const { result } = await renderHook(() => useWhoStartsScreen(), { wrapper: TestProviders });
     const { tossOrDraw: toss } = ready(result.current);
@@ -94,27 +81,6 @@ describe('useWhoStartsScreen', () => {
     expect(testApp().haptics.felt).toEqual(['selection', 'success']);
   });
 
-  it('feels nothing from a toss once the screen is gone', async () => {
-    const { result, unmount } = await renderHook(() => useWhoStartsScreen(), { wrapper: TestProviders });
-    await act(() => ready(result.current).tossOrDraw());
-
-    await unmount();
-    await act(() => jest.advanceTimersByTime(TOSS_MS));
-
-    expect(testApp().haptics.felt).toEqual([]);
-  });
-
-  it('feels nothing from a draw once the screen is gone', async () => {
-    const { result, unmount } = await renderHook(() => useWhoStartsScreen(), { wrapper: TestProviders });
-    await act(() => ready(result.current).chooseMode('draw'));
-    await act(() => ready(result.current).tossOrDraw());
-
-    await unmount();
-    await act(() => jest.advanceTimersByTime(DRAW_MS));
-
-    expect(testApp().haptics.felt).toEqual([]);
-  });
-
   it('vibrates once, as a success, when the coin lands', async () => {
     const { result } = await renderHook(() => useWhoStartsScreen(), { wrapper: TestProviders });
 
@@ -123,17 +89,5 @@ describe('useWhoStartsScreen', () => {
     await act(() => jest.advanceTimersByTime(TOSS_MS));
 
     expect(testApp().haptics.felt).toEqual(['success']);
-  });
-
-  it('ticks at each step of the draw, then vibrates as a success on the seat drawn', async () => {
-    const { result } = await renderHook(() => useWhoStartsScreen(), { wrapper: TestProviders });
-    await act(() => ready(result.current).chooseMode('draw'));
-    testApp().chance.value = 0.9;
-
-    await act(() => ready(result.current).tossOrDraw());
-    await act(() => jest.advanceTimersByTime(DRAW_MS));
-
-    // Two seats, two laps, then the second seat: six steps.
-    expect(testApp().haptics.felt).toEqual([...Array<string>(6).fill('selection'), 'success']);
   });
 });

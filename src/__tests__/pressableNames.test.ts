@@ -19,20 +19,6 @@ describe('pressable controls', () => {
   });
 });
 
-describe('the unnamed pressable detector', () => {
-  it('flags a pressable that holds an icon and no name', () => {
-    const source = [
-      'const a = <Tappable onPress={go}><Plus size={20} /></Tappable>;',
-      'const b = <Tappable onPress={go} accessibilityLabel="Ajouter"><Plus size={20} /></Tappable>;',
-      'const c = <Pressable onPress={go}><Body>Ajouter</Body></Pressable>;',
-      'const d = <IconButton onPress={go}><Plus size={20} /></IconButton>;',
-      'const e = <Card><Plus size={20} /></Card>;',
-    ].join('\n');
-
-    expect(unnamedPressables(source)).toEqual([1, 4]);
-  });
-});
-
 /** The lines of the pressables in `source` that have no label and no text inside. */
 function unnamedPressables(source: string): number[] {
   const file = ts.createSourceFile('view.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);

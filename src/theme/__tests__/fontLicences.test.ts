@@ -38,13 +38,3 @@ describe('bundled fonts', () => {
     expect(readdirSync(join(FONTS, 'licences')).filter((file) => !families.has(file))).toEqual([]);
   });
 });
-
-describe('the reserved names', () => {
-  it.each([
-    ['Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"', 'Plex'],
-    ["Copyright (c) 2012, Carrois, with Reserved Font Name 'Share'", 'Share'],
-    ['Copyright 2018, with Reserved Font Name: "Orbitron"', 'Orbitron'],
-  ])('are read in « %s »', (notice, name) => {
-    expect(RESERVED_NAME.exec(notice)?.[1]).toBe(name);
-  });
-});

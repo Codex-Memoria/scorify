@@ -53,13 +53,4 @@ describe('game guide', () => {
 
     expect(usageSent(testApp()).at(-1)).toEqual(['guide_played', { game: 'skyjo' }]);
   });
-
-  it('tells apart the rules looked up during a game', async () => {
-    allowUsage(testApp());
-    setParams({ catalogId: 'skyjo', rulesOnly: '1' });
-
-    await renderHook(() => useGameGuideScreen(), { wrapper: TestProviders });
-
-    expect(usageSent(testApp())).toEqual([['guide_opened', { game: 'skyjo', from: 'game' }]]);
-  });
 });

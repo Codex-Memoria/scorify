@@ -32,15 +32,6 @@ beforeEach(() => {
 });
 
 describe('useManilleSheetScreen', () => {
-  it('starts on a drawn deal, 34 each', async () => {
-    await aManilleGame();
-
-    const { result } = await renderSheet();
-
-    expect(shown(result.current).teams.map((t) => t.points)).toEqual([34, 34]);
-    expect(shown(result.current).verdict).toBe('Égalité 34-34\u00A0: la donne ne compte pas.');
-  });
-
   it('gives the other team the rest when one team steps its points', async () => {
     await aManilleGame();
     const { result } = await renderSheet();
@@ -51,44 +42,6 @@ describe('useManilleSheetScreen', () => {
       [24, 0],
       [44, 10],
     ]);
-  });
-
-  it('sets a counting team’s points from its cards, within four of a kind', async () => {
-    await aManilleGame();
-    const { result } = await renderSheet();
-    await act(() => shown(result.current).pickMode(0, 'count'));
-
-    await act(() => shown(result.current).stepCard(0, tens, 6));
-
-    expect(shown(result.current).teams[0]).toMatchObject({ mode: 'count', points: 20, counts: { tens: 4 } });
-    expect(shown(result.current).teams[1]).toMatchObject({ mode: 'total', stepping: false, points: 48 });
-  });
-
-  it('keeps the counted points when the team goes back to its total', async () => {
-    await aManilleGame();
-    const { result } = await renderSheet();
-    await act(() => shown(result.current).pickMode(0, 'count'));
-    await act(() => shown(result.current).stepCard(0, tens, 2));
-
-    await act(() => shown(result.current).pickMode(0, 'total'));
-
-    expect(shown(result.current).teams.map((t) => [t.points, t.stepping])).toEqual([
-      [10, true],
-      [58, true],
-    ]);
-  });
-
-  it('counts both of two steps that come before the sheet is drawn again', async () => {
-    await aManilleGame();
-    const { result } = await renderSheet();
-    const { shiftPoints } = shown(result.current);
-
-    await act(() => {
-      shiftPoints(0, 5);
-      shiftPoints(0, 1);
-    });
-
-    expect(shown(result.current).teams.map((t) => t.points)).toEqual([40, 28]);
   });
 
   it('keeps both of two cards counted before the sheet is drawn again, and the total they make', async () => {

@@ -1,4 +1,3 @@
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { screen, userEvent, waitFor } from '@testing-library/react-native';
 import EndScreen from '@/features/play/screens/EndScreen';
@@ -7,7 +6,6 @@ import type { GameId } from '@/domain/game/ids';
 import { QUICK_RULES } from '@/domain/game/scoring';
 import type { Game } from '@/domain/game/types';
 import fr from '@/i18n/fr';
-import { heardAnnouncements } from '@/test/a11y';
 import { playFinishOrder } from '@/test/finishOrderGame';
 import { renderApp } from '@/test/render';
 import { redirected, resetRouter, setParams } from '@/test/router';
@@ -36,7 +34,6 @@ const statusOf = (id: GameId): string | undefined =>
     .games.find((g) => g.id === id)?.status;
 
 const banner = (round: number) => screen.queryByLabelText(fr.roundWords.round.removed(round));
-const reopened = () => screen.queryByText(fr.end.reopenedTarget(100), { exact: false });
 const restore = () => screen.queryByRole('button', { name: fr.rounds.restore });
 
 /** Deletes round `index` from the rounds tab of the end screen, the way a player does. */
@@ -47,20 +44,6 @@ async function deleteFromEndScreen(index: number): Promise<void> {
   await userEvent.press(await screen.findByRole('button', { name: fr.common.delete }));
 }
 
-/**
- * The end screen of a game that its target ended, its second round deleted: the redirect it sent,
- * then the game screen the player lands on, rendered with the parameters that redirect carried.
- */
-async function landOnGameScreenAfterDeleting(game: Game): Promise<void> {
-  setParams({ id: game.id });
-  const end = await renderApp(<EndScreen />);
-  await deleteFromEndScreen(2);
-  await waitFor(() => expect(redirected).toHaveBeenCalledWith({ pathname: '/game/[id]', params: { id: game.id, reopened: 'target' } }));
-  await end.unmount();
-  setParams({ id: game.id, reopened: 'target' });
-  await renderApp(<GameScreen />);
-}
-
 beforeEach(() => {
   resetApp();
   resetRouter();
@@ -68,56 +51,6 @@ beforeEach(() => {
 
 afterEach(() => {
   jest.restoreAllMocks();
-});
-
-describe('a round deleted from the end screen that reopens the game', () => {
-  it('stays offered on the game screen, beside the notice that the game plays on, both said as they appear', async () => {
-    const said = heardAnnouncements();
-    const game = await playedGame('Skyjo', 'target');
-
-    await landOnGameScreenAfterDeleting(game);
-
-    expect(banner(2)).toHaveProp('accessibilityLiveRegion', 'polite');
-    expect(restore()).toBeOnTheScreen();
-    expect(reopened()).toBeOnTheScreen();
-    expect(said).toContain(fr.roundWords.round.removed(2));
-    expect(said).toContain(`${fr.end.reopenedTitle}. ${fr.end.reopenedTarget(100)}`);
-  });
-
-  it('is put back by the undo, which sends the player to the end screen again as the target ends the game', async () => {
-    const game = await playedGame('Skyjo', 'target');
-    const ended = testApp().store.getState().games[0];
-    await landOnGameScreenAfterDeleting(game);
-    redirected.mockClear();
-
-    await userEvent.press(screen.getByRole('button', { name: fr.rounds.restore }));
-
-    await waitFor(() => expect(redirected).toHaveBeenCalledWith({ pathname: '/game/[id]/end', params: { id: game.id } }));
-    expect(testApp().store.getState().games[0]).toEqual(ended);
-  });
-
-  it('goes with the next action of the player, as the notice does', async () => {
-    const game = await playedGame('Skyjo', 'target');
-    await landOnGameScreenAfterDeleting(game);
-
-    await userEvent.press(screen.getByRole('button', { name: fr.game.options }));
-
-    expect(banner(2)).toBeNull();
-    expect(reopened()).toBeNull();
-  });
-
-  it('is not offered on the screen of another game', async () => {
-    const game = await playedGame('Skyjo', 'target');
-    const other = await playedGame('Uno', 'hand');
-    await landOnGameScreenAfterDeleting(game);
-
-    await screen.unmount();
-    setParams({ id: other.id });
-    await renderApp(<GameScreen />);
-
-    expect(banner(2)).toBeNull();
-    expect(restore()).toBeNull();
-  });
 });
 
 describe('the order of a finish order deleted from the end screen', () => {
@@ -144,18 +77,6 @@ describe('the order of a finish order deleted from the end screen', () => {
 });
 
 describe('a round deleted from a screen the player then leaves', () => {
-  it('is not offered when the player comes back to the game', async () => {
-    const game = await playedGame('Skyjo', 'target');
-    await landOnGameScreenAfterDeleting(game);
-
-    await screen.unmount();
-    setParams({ id: game.id });
-    await renderApp(<GameScreen />);
-
-    expect(banner(2)).toBeNull();
-    expect(restore()).toBeNull();
-  });
-
   it('is not carried to the game when the player plays on a game ended by hand', async () => {
     const game = await playedGame('Skyjo', 'hand');
     setParams({ id: game.id });

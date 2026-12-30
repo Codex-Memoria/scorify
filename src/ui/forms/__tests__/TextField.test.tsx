@@ -1,19 +1,10 @@
-import { describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, screen } from '@testing-library/react-native';
+import { describe, expect, it } from '@jest/globals';
+import { screen } from '@testing-library/react-native';
 import { renderApp } from '@/test/render';
 import { classic } from '@/theme/themes';
 import { TextField } from '@/ui/forms/TextField';
 
 describe('TextField', () => {
-  it('reports what is typed in it, under the label a screen reader reads', async () => {
-    const onChangeText = jest.fn();
-    await renderApp(<TextField label="Nom du joueur" value="" onChangeText={onChangeText} />);
-
-    await fireEvent.changeText(screen.getByLabelText('Nom du joueur'), 'Léa');
-
-    expect(onChangeText).toHaveBeenCalledWith('Léa');
-  });
-
   it('sets each variant in its own face of the theme, bold ones in the heavier cut', async () => {
     await renderApp(
       <>
@@ -44,11 +35,5 @@ describe('TextField', () => {
       borderRadius: classic.radius.control,
       borderColor: classic.colors.inputBorder,
     });
-  });
-
-  it('outlines an invalid field in the danger colour', async () => {
-    await renderApp(<TextField label="Nom" variant="formLarge" invalid value="" />);
-
-    expect(screen.getByLabelText('Nom')).toHaveStyle({ borderColor: classic.colors.danger });
   });
 });

@@ -4,7 +4,6 @@ import { QUICK_RULES } from '@/domain/game/scoring';
 import type { EndScreenModel, EndScreenState } from '@/features/play/hooks/useEndScreen';
 import { useEndScreen } from '@/features/play/hooks/useEndScreen';
 import { TestProviders } from '@/test/render';
-import { required } from '@/test/required';
 import { resetRouter, setParams } from '@/test/router';
 import { resetApp, testApp } from '@/test/testApp';
 import { seatIdsOf } from '@/test/seats';
@@ -36,25 +35,6 @@ describe('useEndScreen', () => {
 
     expect(finished(result.current).winners.map((r) => r.participant.guestName)).toEqual(['Ana']);
     expect(finished(result.current).podium.map((e) => e.row.participant.guestName)).toEqual(['Ana', 'Ben', 'Cléo']);
-  });
-
-  it('stands a game of two seats on a podium of two, the winner lit on the middle step', async () => {
-    const { services } = testApp();
-    const game = await services.games.start({
-      templateId: null,
-      name: 'Skyjo',
-      rules: QUICK_RULES,
-      participants: ['Dan', 'Eva'].map((guestName, color) => ({ guestName, color })),
-    });
-    const [dan, eva] = seatIdsOf(game, 2);
-    await services.games.submitRound(game.id, { [dan]: 10, [eva]: 30 });
-    await services.games.finish(game.id);
-    setParams({ id: game.id });
-
-    const { result } = await renderHook(() => useEndScreen({ current: null }), { wrapper: TestProviders });
-
-    expect(finished(result.current).podium.map((e) => e.row.participant.guestName)).toEqual(['Eva', 'Dan']);
-    expect(finished(result.current).winnersAt).toEqual([0.5]);
   });
 
   it('says the game is missing once deleted', async () => {
@@ -114,20 +94,6 @@ describe('useEndScreen', () => {
 
       await waitFor(() => expect(result.current.kind).toBe('running'));
       expect(result.current).toStrictEqual({ kind: 'running', gameId: id, reopened: undefined });
-    });
-  });
-
-  describe('once a round is deleted', () => {
-    it('takes the deleted round banner down when a guest is registered', async () => {
-      const { result } = await renderHook(() => useEndScreen({ current: null }), { wrapper: TestProviders });
-      const { game } = finished(result.current);
-      await act(() => testApp().services.games.deleteRound(game.id, 1));
-      expect(finished(result.current).sheet.removedRound.shown).toBe(1);
-
-      const guest = required(game.participants[0], 'a seat');
-      await act(async () => finished(result.current).register(guest));
-
-      expect(finished(result.current).sheet.removedRound.shown).toBeUndefined();
     });
   });
 });

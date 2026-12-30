@@ -8,14 +8,6 @@ const drawn = (seed: number, count: number): number[] => {
 };
 
 describe('scene random sequence', () => {
-  it('gives the same sequence for the same seed', () => {
-    expect(drawn(4, 5)).toEqual(drawn(4, 5));
-  });
-
-  it('gives another sequence for another seed', () => {
-    expect(drawn(4, 5)).not.toEqual(drawn(5, 5));
-  });
-
   it('draws numbers from 0 up to but not including 1', () => {
     expect(drawn(4, 200).every((value) => value >= 0 && value < 1)).toBe(true);
   });

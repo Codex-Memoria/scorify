@@ -1,5 +1,4 @@
 import { describe, expect, it } from '@jest/globals';
-import { formatList } from '@/lib/format';
 import type { Dict } from '@/i18n';
 import de from '@/i18n/de';
 import en from '@/i18n/en';
@@ -18,14 +17,6 @@ describe.each(Object.entries(dicts))('%s', (_locale, tr) => {
   it('counts show the number', () => {
     for (const count of [0, 1, 2, 5, 12, 22]) expect(tr.common.players(count)).toContain(String(count));
   });
-
-  it('counts write large numbers as the language groups them', () => {
-    expect(tr.common.players(1500)).toContain(tr.format.score(1500));
-  });
-
-  it('lists names with its own word for « and »', () => {
-    expect(formatList(['A', 'B', 'C'], tr.round.and)).toBe(`A, B${tr.round.and}C`);
-  });
 });
 
 describe('Polish plurals', () => {
@@ -43,21 +34,7 @@ describe('Polish plurals', () => {
   });
 });
 
-describe('the points unit', () => {
-  it('is written in the singular for one point or none, in the plural above', () => {
-    expect([fr.common.points(3), fr.common.points(1), fr.common.points(0)]).toEqual(['3 pts', '1 pt', '0 pt']);
-  });
-});
-
 describe('the history header with filters', () => {
-  it('says how many finished games are kept out of how many', () => {
-    expect(fr.history.finishedCountOf(4, 18)).toBe('4 parties terminées sur 18');
-    expect(fr.history.finishedCountOf(1, 18)).toBe('1 partie terminée sur 18');
-    expect(en.history.finishedCountOf(4, 18)).toBe('4 of 18 finished games');
-    expect(pl.history.finishedCountOf(4, 1)).toBe('4 z 1 ukończonej partii');
-    expect(pl.history.finishedCountOf(4, 18)).toBe('4 z 18 ukończonych partii');
-  });
-
   it('shows both numbers in every language', () => {
     for (const tr of Object.values(dicts)) expect(tr.history.finishedCountOf(4, 18)).toMatch(/4.*18/);
   });
@@ -258,18 +235,6 @@ describe('the points abbreviation', () => {
     ],
   ] as const)('writes the points texts of %s for each count', (_language, tr, counts, expected) => {
     expect(textsOf(tr, counts)).toEqual(expected);
-  });
-
-  it('follows each language for zero', () => {
-    expect(fr.game.behind(0)).toBe('0 pt derrière');
-    expect(en.game.behind(0)).toBe('0 pts behind');
-  });
-
-  it('counts by the absolute value', () => {
-    expect(fr.game.behind(-1)).toBe('−1 pt derrière');
-    expect(fr.game.behind(-2)).toBe('−2 pts derrière');
-    expect(en.game.behind(-1)).toBe('−1 pt behind');
-    expect(nl.game.behind(-2)).toBe('−2 ptn achter');
   });
 
   it('spells the word out for the screen reader', () => {

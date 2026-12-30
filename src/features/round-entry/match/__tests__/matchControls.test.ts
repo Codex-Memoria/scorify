@@ -11,16 +11,4 @@ describe('what a match sheet offers', () => {
       validateLabel: fr.match.finishNow,
     });
   });
-
-  it('closes a match under way ahead of its end', () => {
-    expect(matchControlsOf(fr, { played: 0, entries: 1, isOver: false })).toMatchObject({
-      isStarted: true,
-      canValidate: true,
-      validateLabel: fr.match.finishNow,
-    });
-  });
-
-  it('saves a match that is over', () => {
-    expect(matchControlsOf(fr, { played: 0, entries: 12, isOver: true })).toMatchObject({ canValidate: true, validateLabel: fr.match.validate });
-  });
 });

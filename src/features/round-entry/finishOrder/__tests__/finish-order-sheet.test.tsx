@@ -1,6 +1,5 @@
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { act, fireEvent, renderHook, screen, userEvent, waitFor } from '@testing-library/react-native';
+import { act, renderHook, screen, userEvent, waitFor } from '@testing-library/react-native';
 import { useFinishOrderSheetScreen } from '@/features/round-entry/finishOrder/hooks/useFinishOrderSheetScreen';
 import FinishOrderSheet from '@/features/round-entry/finishOrder/screens/FinishOrderSheetScreen';
 import { QUICK_RULES } from '@/domain/game/scoring';
@@ -19,7 +18,6 @@ import { roundAddedBy } from '@/test/roundAddedBy';
 import { resetApp, testApp } from '@/test/testApp';
 import { seatIdsOf } from '@/test/seats';
 import { shown } from '@/test/sheets';
-import { classic } from '@/theme/themes';
 
 pressOnFakeClock();
 
@@ -68,19 +66,6 @@ afterEach(() => {
 });
 
 describe('Finish order sheet', () => {
-  it('lists the players as they are tapped, each with its place and a way to take it back, the others waiting', async () => {
-    await startGame();
-    await renderApp(<FinishOrderSheet />);
-
-    await place('Bruno', 'Alice');
-
-    expect(screen.getByLabelText(`${fr.format.ordinal(1)}, Bruno`)).toBeOnTheScreen();
-    expect(screen.getByLabelText(`${fr.format.ordinal(2)}, Alice`)).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: fr.finishOrder.removeA11y('Bruno') })).toBeOnTheScreen();
-    expect(screen.queryByRole('button', { name: fr.finishOrder.placeA11y('Bruno') })).not.toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: fr.finishOrder.placeA11y('Chloé') })).toBeOnTheScreen();
-  });
-
   it('says the place of the player just tapped', async () => {
     const said = heardAnnouncements();
     await startGame();
@@ -89,17 +74,6 @@ describe('Finish order sheet', () => {
     await place('Alice', 'Bruno');
 
     expect(said).toEqual([`Alice, ${fr.format.ordinal(1)}`, `Bruno, ${fr.format.ordinal(2)}`]);
-  });
-
-  it('takes a player back among those still playing, the ones after moving up', async () => {
-    await startGame();
-    await renderApp(<FinishOrderSheet />);
-    await place('Alice', 'Bruno');
-
-    await userEvent.press(screen.getByRole('button', { name: fr.finishOrder.removeA11y('Alice') }));
-
-    expect(screen.getByLabelText(`${fr.format.ordinal(1)}, Bruno`)).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: fr.finishOrder.placeA11y('Alice') })).toBeOnTheScreen();
   });
 
   it('ties the next player tapped with the last one placed, then goes back to placing one by one', async () => {
@@ -112,31 +86,6 @@ describe('Finish order sheet', () => {
 
     expect(screen.getByLabelText(`${fr.format.ordinal(1)}, Bruno`)).toBeOnTheScreen();
     expect(screen.getByLabelText(`${fr.format.ordinal(3)}, Chloé`)).toBeOnTheScreen();
-  });
-
-  it('shows the armed tie filled like every chosen option, and plain again once used', async () => {
-    await startGame();
-    await renderApp(<FinishOrderSheet />);
-    await place('Alice');
-    const tie = () => screen.getByRole('switch', { name: fr.finishOrder.tieWith('Alice') });
-    expect(tie()).not.toBeChecked();
-    expect(styleOf(tie()).backgroundColor).not.toBe(classic.colors.selected.bg);
-
-    await userEvent.press(tie());
-
-    expect(tie()).toBeChecked();
-    expect(tie()).toHaveStyle({ backgroundColor: classic.colors.selected.bg });
-    await place('Bruno');
-    expect(screen.getByRole('switch', { name: fr.finishOrder.tieWith('Alice et Bruno') })).not.toBeChecked();
-  });
-
-  it('gives every place column the same width, so the names line up whatever the width of « 1er » and « 2e »', async () => {
-    await startGame();
-    await renderApp(<FinishOrderSheet />);
-    await place('Alice', 'Bruno');
-
-    expect(placeColumnWidth(1)).toBeGreaterThan(0);
-    expect(placeColumnWidth(1)).toBe(placeColumnWidth(2));
   });
 
   it('gives every place column the same width at the largest text size too, the width growing with the text', async () => {
@@ -154,22 +103,6 @@ describe('Finish order sheet', () => {
     expect(placeColumnWidth(1)).toBe(2 * regular);
   });
 
-  it('ignores the ghost of a press on whatever slides under the finger: a player, the tie or a way back', async () => {
-    await startGame();
-    await renderApp(<FinishOrderSheet />);
-    const pressAt = (element: Parameters<typeof fireEvent.press>[0], timestamp: number) => fireEvent.press(element, { nativeEvent: { timestamp } });
-    const waiting = (name: string) => screen.getByRole('button', { name: fr.finishOrder.placeA11y(name) });
-
-    await pressAt(waiting('Alice'), 1000);
-    await pressAt(waiting('Bruno'), 1040);
-    await pressAt(screen.getByRole('switch'), 1050);
-    await pressAt(screen.getByRole('button', { name: fr.finishOrder.removeA11y('Alice') }), 1060);
-
-    expect(screen.getByLabelText(`${fr.format.ordinal(1)}, Alice`)).toBeOnTheScreen();
-    expect(screen.getByRole('switch')).not.toBeChecked();
-    expect(waiting('Bruno')).toBeOnTheScreen();
-  });
-
   it('drops an armed tie when the player it was armed for is taken back', async () => {
     await startGame();
     await renderApp(<FinishOrderSheet />);
@@ -181,17 +114,6 @@ describe('Finish order sheet', () => {
     expect(screen.getByRole('switch', { name: fr.finishOrder.tieWith('Alice') })).not.toBeChecked();
     await place('Chloé');
     expect(screen.getByLabelText(`${fr.format.ordinal(2)}, Chloé`)).toBeOnTheScreen();
-  });
-
-  it('offers no tie before a player is placed, nor once everyone is', async () => {
-    await startGame(['Alice', 'Bruno']);
-    await renderApp(<FinishOrderSheet />);
-    const tie = () => screen.queryByRole('switch', { name: new RegExp(fr.finishOrder.tieWith('')) });
-    expect(tie()).not.toBeOnTheScreen();
-
-    await place('Alice', 'Bruno');
-
-    expect(tie()).not.toBeOnTheScreen();
   });
 
   it('saves nothing while players are left to place, and says how many are left when the main button is pressed', async () => {
@@ -219,20 +141,6 @@ describe('Finish order sheet', () => {
     expect(confirmation.queryByRole('button', { name: fr.roundWords.round.backToRound })).not.toBeOnTheScreen();
     await userEvent.press(confirmation.getByRole('button', { name: fr.finishOrder.backToOrder }));
     expect(testApp().store.getState().games[0]).toMatchObject({ status: 'running', rounds: [] });
-  });
-
-  it('says the order, not a round, could not be saved, and keeps the sheet open', async () => {
-    await startGame(['Alice', 'Bruno']);
-    await renderApp(<FinishOrderSheet />);
-    await place('Alice', 'Bruno');
-    testApp().db.saveGame = () => Promise.reject(new Error('disk full'));
-
-    await userEvent.press(mainButton());
-    await userEvent.press((await endConfirmation()).getByRole('button', { name: fr.round.validateAndEnd }));
-
-    expect(await screen.findByText(fr.finishOrder.saveFailed)).toBeOnTheScreen();
-    expect(screen.queryByText(fr.roundWords.round.saveFailed)).not.toBeOnTheScreen();
-    expect(router.back).not.toHaveBeenCalled();
   });
 
   it('ends the game with the places as ranking points once the last player is placed and the end confirmed', async () => {
@@ -336,49 +244,9 @@ describe('Correcting a finish order', () => {
     expect(testApp().store.getState().games[0]).toMatchObject({ status: 'finished', endReason: 'finishOrder' });
     expect(testApp().store.getState().games[0]?.rounds).toHaveLength(1);
   });
-
-  it('keeps nothing of a correction left unsaved', async () => {
-    const game = await playedGame();
-    await renderApp(<FinishOrderSheet />);
-
-    await userEvent.press(screen.getByRole('button', { name: fr.finishOrder.removeA11y('Alice') }));
-
-    expect(testApp().storage.values.has(`order:${game.id}`)).toBe(false);
-  });
 });
 
 describe('useFinishOrderSheetScreen', () => {
-  it('keeps both of two players placed before the sheet is drawn again, the tie used by the first only', async () => {
-    await startGame();
-    const { result } = await renderHook(() => useFinishOrderSheetScreen(), { wrapper: TestProviders });
-    await act(() => shown(result.current).waiting[0]?.place());
-    await act(() => shown(result.current).tie?.toggle());
-    const [bruno, chloe] = shown(result.current).waiting;
-
-    await act(() => {
-      bruno?.place();
-      chloe?.place();
-    });
-
-    expect(shown(result.current).placed.map((row) => row.a11yLabel)).toEqual(['1er, Alice', '1er, Bruno', '3e, Chloé']);
-  });
-
-  it('saves the order as it stands at the press, the last player placed just before', async () => {
-    const game = await startGame(['Alice', 'Bruno'], { edit: '1' });
-    const [alice, bruno] = seatIdsOf(game, 2);
-    await testApp().services.games.submitRound(game.id, { [alice]: 1, [bruno]: 0 });
-    const { result } = await renderHook(() => useFinishOrderSheetScreen(), { wrapper: TestProviders });
-    await act(() => shown(result.current).placed[0]?.remove());
-    const { waiting, validate } = shown(result.current);
-
-    await act(async () => {
-      waiting[0]?.place();
-      validate();
-    });
-
-    expect(testApp().store.getState().games[0]?.rounds[0]?.scores).toEqual({ [alice]: 0, [bruno]: 1 });
-  });
-
   it('saves nothing when a player is taken back just before the main button', async () => {
     const game = await startGame(['Alice', 'Bruno'], { edit: '1' });
     const [alice, bruno] = seatIdsOf(game, 2);

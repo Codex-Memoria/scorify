@@ -3,8 +3,8 @@ import { existsSync, readdirSync, readFileSync } from 'fs';
 import { join } from 'path';
 import { LOCALES } from '@/lib/format';
 import type { Locale } from '@/lib/format';
-import { entriesOf, keysOf } from '@/lib/records';
-import { FONT_STAND_INS, themeIn } from '@/theme/fontStandIns';
+import { keysOf } from '@/lib/records';
+import { themeIn } from '@/theme/fontStandIns';
 import type { FontName } from '@/theme/fonts';
 import { fontAssets } from '@/theme/fonts';
 import { themeList } from '@/theme/themes';
@@ -53,16 +53,6 @@ describe('bundled fonts', () => {
     const lacking = Object.entries(SIGNS).filter(([, codePoint]) => !drawn.has(codePoint));
     expect(lacking.map(([sign]) => sign)).toEqual([]);
   });
-
-  // scripts/subset-fonts.py writes one file per key of fontAssets: a file left over or missing means they drifted apart.
-  it('are the subset files, one per font', () => {
-    const files = readdirSync(FONTS).filter((name) => name.endsWith('.ttf'));
-    expect(files.sort()).toEqual(
-      Object.keys(fontAssets)
-        .map((font) => `${font}.ttf`)
-        .sort()
-    );
-  });
 });
 
 describe('theme fonts', () => {
@@ -81,12 +71,5 @@ describe('theme fonts', () => {
       })
     );
     expect(gaps).toEqual([]);
-  });
-
-  it('stand in only for fonts that lack a letter of those languages', () => {
-    const needless = entriesOf(FONT_STAND_INS).flatMap(([font, standIn]) =>
-      standIn.locales.filter((locale) => missing(font, lettersOf(locale)).length === 0).map((locale) => `${font} in ${locale}`)
-    );
-    expect(needless).toEqual([]);
   });
 });

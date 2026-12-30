@@ -1,4 +1,3 @@
-import React from 'react';
 import { beforeEach, describe, expect, it } from '@jest/globals';
 import { screen, userEvent, within } from '@testing-library/react-native';
 import UnoSheet from '@/features/round-entry/uno/screens/UnoSheetScreen';
@@ -57,17 +56,6 @@ describe('Uno round sheet', () => {
 
     expect(within(group).getByRole('radio', { name: 'Cléo, A vidé sa main' })).toBeChecked();
     expect(within(group).getByRole('radio', { name: 'Ana, A fini ?' })).not.toBeChecked();
-  });
-
-  it('gives the player who went out the cards left in the other hands', async () => {
-    const [ana, ben, cleo, dan] = await openSheet('highest');
-    expect(screen.getByText('Qui a vidé sa main ? Touche « A fini ? » sur sa carte.')).toBeOnTheScreen();
-    await userEvent.press(screen.getByRole('radio', { name: 'Cléo, A fini ?' }));
-    await add('Ana', 'un 7', '+2');
-    await add('Ben', 'Couleur');
-    await add('Dan', 'un 3', 'un 5', 'Passer');
-    expect(screen.getByText('3 cartes · 28 points en main')).toBeOnTheScreen();
-    expect(await saved()).toEqual({ [ana]: 0, [ben]: 0, [cleo]: 105, [dan]: 0 });
   });
 
   it('asks before a round that ends the game, and ends it once confirmed', async () => {

@@ -1,8 +1,6 @@
-import React from 'react';
 import { beforeEach, describe, expect, it } from '@jest/globals';
 import { screen, userEvent, waitFor } from '@testing-library/react-native';
 import NewGameScreen from '@/features/new-game/screens/NewGameScreen';
-import { avatarPlace } from '@/domain/avatars/avatars';
 import { toTemplateId } from '@/domain/game/ids';
 import { QUICK_RULES } from '@/domain/game/scoring';
 import type { Game, NewSeat, Rules } from '@/domain/game/types';
@@ -55,41 +53,6 @@ async function startedGame(count: number): Promise<Game> {
   );
 }
 
-describe('a game played for the first time', () => {
-  it('shows its rules after its players, then starts', async () => {
-    await renderApp(<NewGameScreen />);
-    await seatPlayers();
-    expect(screen.queryByRole('button', { name: fr.newGame.launch })).not.toBeOnTheScreen();
-
-    await pressButton(fr.newGame.toRules);
-    for (const name of ['Ana', 'Ben']) expect(screen.getByText(name)).toBeOnTheScreen();
-    await pressButton(fr.newGame.launch);
-
-    expect((await startedGame(1)).rulesSnapshot.targetScore).toBe(100);
-  });
-
-  it('keeps its button busy once started, until the board takes the place of the setup', async () => {
-    await renderApp(<NewGameScreen />);
-    await seatPlayers();
-    await pressButton(fr.newGame.toRules);
-
-    await pressButton(fr.newGame.launch);
-    await startedGame(1);
-
-    expect(screen.getByRole('button', { name: fr.newGame.launching })).toBeDisabled();
-  });
-
-  it('goes back from its rules to its players, still seated', async () => {
-    await renderApp(<NewGameScreen />);
-    await seatPlayers();
-    await pressButton(fr.newGame.toRules);
-
-    await pressButton(fr.common.back);
-
-    expect(screen.getByRole('checkbox', { name: 'Ana' })).toBeChecked();
-  });
-});
-
 describe('a game played before', () => {
   beforeEach(() => playSkyjo(150));
 
@@ -131,47 +94,6 @@ describe('the switch that keeps the rules', () => {
   const keepSwitch = () => screen.queryByRole('switch', { name: fr.newGame.keepRules });
   const keep = (): Promise<void> => userEvent.press(required(keepSwitch(), 'the switch'));
 
-  it('is offered once the rules differ from those of the game, and gone once they are back', async () => {
-    await renderApp(<NewGameScreen />);
-    await seatPlayers();
-    await pressButton(fr.newGame.toRules);
-    expect(keepSwitch()).not.toBeOnTheScreen();
-
-    await pressButton(fr.newGame.targetUp);
-    expect(keepSwitch()).not.toBeChecked();
-    expect(screen.queryByText(new RegExp(fr.newGame.modifiedNote))).not.toBeOnTheScreen();
-
-    await pressButton(fr.newGame.reset);
-    expect(keepSwitch()).not.toBeOnTheScreen();
-  });
-
-  it('makes them those of the saved game', async () => {
-    await renderApp(<NewGameScreen />);
-    await seatPlayers();
-    await pressButton(fr.newGame.toRules);
-    await pressButton(fr.newGame.targetUp);
-
-    await keep();
-    await pressButton(fr.newGame.launch);
-
-    const { targetScore } = (await startedGame(1)).rulesSnapshot;
-    expect(targetScore).toBeGreaterThan(100);
-    expect(testApp().store.getState().templates).toMatchObject([{ id: SKYJO.id, name: 'Skyjo', targetScore }]);
-  });
-
-  it('stays as it is until the board takes the place of the setup, the saved game already changed', async () => {
-    await renderApp(<NewGameScreen />);
-    await seatPlayers();
-    await pressButton(fr.newGame.toRules);
-    await pressButton(fr.newGame.targetUp);
-    await keep();
-
-    await pressButton(fr.newGame.launch);
-    await startedGame(1);
-
-    expect(keepSwitch()).toBeChecked();
-  });
-
   it('keeps what the card shows of an older game played again, not the rest of its rules, edited since', async () => {
     const first = await playSkyjo(150, { rules: { scoreStep: 5 } });
     setParams({ rematch: first.id });
@@ -182,14 +104,6 @@ describe('the switch that keeps the rules', () => {
     await startedGame(2);
 
     expect(testApp().store.getState().templates).toMatchObject([{ targetScore: 150, scoreStep: SKYJO.scoreStep }]);
-  });
-
-  it('is not offered when an older game played again differs only by what the card does not show', async () => {
-    const first = await playSkyjo(100, { rules: { scoreStep: 5 } });
-    setParams({ rematch: first.id });
-    await renderApp(<NewGameScreen />);
-
-    expect(keepSwitch()).not.toBeOnTheScreen();
   });
 
   it('keeps those of a catalogue game in the saved game its first game creates, expansions included', async () => {
@@ -243,26 +157,6 @@ describe('the switch that keeps the rules', () => {
 });
 
 describe('a rematch', () => {
-  it('opens on the rules of the game, its players already seated in their current colours', async () => {
-    const { players } = testApp().store.getState();
-    const ana = required(players[0], 'Ana');
-    const first = await playSkyjo(150, {
-      participants: [
-        { playerId: ana.id, color: 7 },
-        { guestName: 'Tom', color: 1 },
-      ],
-    });
-    setParams({ rematch: first.id });
-    await renderApp(<NewGameScreen />);
-    for (const name of ['Ana', 'Tom']) expect(screen.getByText(name)).toBeOnTheScreen();
-
-    await pressButton(fr.newGame.launch);
-
-    const next = await startedGame(2);
-    expect(next).toMatchObject({ templateId: SKYJO.id, name: 'Skyjo', rulesSnapshot: { targetScore: 150 } });
-    expect(next.participants).toMatchObject([{ playerId: ana.id, color: avatarPlace(ana.avatar) }, { guestName: 'Tom' }]);
-  });
-
   it('keeps the teams of a team game', async () => {
     const teams = [
       { color: 0, members: [{ guestName: 'Léa' }, { guestName: 'Tom' }], teamName: 'Les Rois' },

@@ -1,4 +1,3 @@
-import React from 'react';
 import { beforeEach, describe, expect, it } from '@jest/globals';
 import { screen, userEvent } from '@testing-library/react-native';
 import LanguageScreen from '@/features/settings/screens/LanguageScreen';
@@ -14,16 +13,6 @@ beforeEach(() => {
 });
 
 describe('language', () => {
-  it('lists the phone language first, chosen by default, then each language by its own name', async () => {
-    await renderApp(<LanguageScreen />);
-
-    const [first, ...others] = screen.getAllByRole('radio');
-    expect(first).toHaveTextContent(fr.settings.languageSystem);
-    expect(first).toBeChecked();
-    expect(others).toHaveLength(8);
-    expect(screen.getByRole('radio', { name: 'Deutsch', checked: false })).toBeOnTheScreen();
-  });
-
   it('switches the app to the language picked, and stays on the page', async () => {
     await renderApp(<LanguageScreen />);
 

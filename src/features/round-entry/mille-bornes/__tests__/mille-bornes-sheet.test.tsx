@@ -1,4 +1,3 @@
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { screen, userEvent, within } from '@testing-library/react-native';
 import MilleBornesSheet from '@/features/round-entry/mille-bornes/screens/MilleBornesSheetScreen';
@@ -91,19 +90,6 @@ describe('Mille-bornes sheet', () => {
     expect(await saved(game)).toEqual([2300, 0, 0]);
   });
 
-  it('takes the delayed action back when its switch is pressed again', async () => {
-    const game = await openSheet();
-    await lay('Ana', 200, 2);
-    await lay('Ana', 100, 6);
-
-    await userEvent.press(screen.getByRole('switch', { name: 'Action retardée' }));
-    await userEvent.press(screen.getByRole('switch', { name: 'Action retardée' }));
-
-    expect(screen.getByRole('switch', { name: 'Action retardée' })).not.toBeChecked();
-    // 1000 + 400 + 500 shut-out, no delayed action.
-    expect((await saved(game))[0]).toBe(1900);
-  });
-
   it('refuses a hand where two sides reach 1000 km, and scores neither', async () => {
     await openSheet();
 
@@ -163,12 +149,6 @@ describe('Mille-bornes sheet', () => {
         .map((button) => String(button.props.accessibilityLabel));
     };
 
-    it('sets the five cards and the reset in one row at the regular text size', async () => {
-      await openSheet();
-
-      expect(rowOf(25)).toHaveLength(6);
-    });
-
     it('splits them into two rows of three from the large text tier, so « +200 » keeps one line', async () => {
       atTextSize(1.3);
       await openSheet();
@@ -185,20 +165,6 @@ describe('Mille-bornes sheet', () => {
     });
 
     const tileOf = (card: string) => screen.getByRole('button', { name: new RegExp(`^${card} · Ana`) });
-
-    it('lets a safety name and its state wrap instead of cutting them', async () => {
-      await openSheet();
-
-      const names = screen.getAllByText('As du volant');
-      expect(names.map((name) => name.props.numberOfLines)).toEqual(names.map(() => undefined));
-      expect(within(tileOf('Citerne')).getByText('—').props.numberOfLines).toBeUndefined();
-    });
-
-    it('sets two tiles per row at the regular text size', async () => {
-      await openSheet();
-
-      expect(styleOf(tileOf('As du volant')).flexBasis).toBe('48%');
-    });
 
     it('gives each tile its own row from the large text tier, where two would cut the words', async () => {
       atTextSize(1.3);

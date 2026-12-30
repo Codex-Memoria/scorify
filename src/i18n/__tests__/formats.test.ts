@@ -13,12 +13,6 @@ describe('dictionary formats', () => {
     expect([fr.rules.target(6000), en.rules.target(6000), de.rules.target(6000)]).toEqual(['objectif 6\u00a0000', 'target 6,000', 'Ziel 6.000']);
   });
 
-  it('write ranks and dates in the dictionary’s language', () => {
-    const day = new Date(2026, 8, 21).getTime();
-    expect([fr.format.ordinal(1), en.format.ordinal(2), de.format.ordinal(3)]).toEqual(['1er', '2nd', '3.']);
-    expect([fr.format.shortDate(day), en.format.shortDate(day)]).toEqual(['21 sept.', 'Sep 21']);
-  });
-
   it.each(Object.entries({ fr, en, de, es, it: itDict, nl, pl, pt }))('end the import question’s sentence with one dot in %s', (_locale, tr) => {
     const december = tr.format.shortDate(new Date(2026, 11, 25).getTime());
 

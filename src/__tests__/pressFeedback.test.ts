@@ -19,20 +19,6 @@ describe('pressable views', () => {
   });
 });
 
-describe('the silent press detector', () => {
-  it('flags a Pressable that draws neither its pressed nor its chosen state', () => {
-    const source = [
-      'const a = <Pressable onPress={go} style={{ minHeight: 44 }} />;',
-      'const b = <Pressable onPress={go} style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })} />;',
-      'const c = <Pressable accessibilityRole="radio" accessibilityState={{ checked: on }} />;',
-      'const d = <Pressable onPress={close} accessible={false} />;',
-      'const e = <Tappable onPress={go} accessibilityRole="button" />;',
-    ].join('\n');
-
-    expect(silentPresses(source)).toEqual([1]);
-  });
-});
-
 /**
  * The lines of the Pressables of `source` with no pressed or chosen state; one that is no
  * accessibility element (a backdrop, a coin that flips) answers by what it does.

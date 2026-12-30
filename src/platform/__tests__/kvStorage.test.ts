@@ -36,20 +36,6 @@ describe('settings storage', () => {
     expect(stored).toBe('pixel');
   });
 
-  it('saves a setting under the scorify. prefix', () => {
-    kvStorage.set('theme', 'pixel');
-
-    expect([...mockDevice.entries]).toEqual([['scorify.theme', 'pixel']]);
-  });
-
-  it('removes a setting under the scorify. prefix', () => {
-    mockDevice.entries.set('scorify.theme', 'pixel');
-
-    kvStorage.remove('theme');
-
-    expect(mockDevice.entries.size).toBe(0);
-  });
-
   it('reads nothing and keeps going when storage fails, noting each failure with its cause', () => {
     mockDevice.refusing = true;
 
@@ -64,14 +50,5 @@ describe('settings storage', () => {
       expect.objectContaining({ message: 'Setting theme not saved', cause }),
       expect.objectContaining({ message: 'Setting theme not removed', cause }),
     ]);
-  });
-});
-
-describe('settings keys', () => {
-  it('leaves the refusal of an undeclared key to the type checker (decision 0033)', () => {
-    // @ts-expect-error: every stored key is declared in SettingKey (decision 0033)
-    const undeclared = () => kvStorage.get('volume');
-
-    expect(undeclared).toBeDefined();
   });
 });

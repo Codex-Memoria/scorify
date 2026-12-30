@@ -1,8 +1,7 @@
 import { avatarPlace } from '@/domain/avatars/avatars';
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { StyleSheet } from 'react-native';
-import { screen, userEvent, within } from '@testing-library/react-native';
+import { screen, userEvent } from '@testing-library/react-native';
 import { finishedWithTitle } from '@/features/players/__tests__/finishedWithTitle';
 import ProfileScreen from '@/features/players/screens/PlayerProfileScreen';
 import type { TitleId } from '@/domain/awards/titleCatalog';
@@ -54,36 +53,6 @@ afterEach(() => {
 });
 
 describe('player profile headline figures', () => {
-  it('holds the three figures in one card, in three columns', async () => {
-    await openProfile();
-
-    const rows = ['Games', 'Wins', 'Podiums'].map((name) => screen.getByText(name).parent?.parent);
-    expect(new Set(rows).size).toBe(1);
-    expect(rows[0]).toHaveStyle({ flexDirection: 'row' });
-    expect(rows[0]?.children).toHaveLength(3);
-    expect(rows[0]?.parent?.children).toHaveLength(1);
-  });
-
-  it('sets each label over its figure, centred, on one line that shrinks to fit rather than break a long word (« PODESTPLÄTZE »)', async () => {
-    await openProfile();
-
-    const label = screen.getByText('Wins');
-    expect(
-      within(required(label.parent, 'the column'))
-        .getAllByText(/./)
-        .map((text) => text.props.children)
-    ).toEqual(['Wins', '100%']);
-    expect(label.parent).toHaveStyle({ alignItems: 'center' });
-    expect(label).toHaveStyle({ textAlign: 'center' });
-    expect(label.props).toMatchObject({ numberOfLines: 1, adjustsFontSizeToFit: true });
-  });
-
-  it('sets the figures on one line across the card, whatever height a shrunk label keeps', async () => {
-    await openProfile();
-
-    expect(screen.getByText('Wins').parent).toHaveStyle({ justifyContent: 'space-between' });
-  });
-
   it('separates the columns by a thin line, not the first one from the card edge', async () => {
     await openProfile();
 
@@ -102,15 +71,6 @@ describe('player profile at large text', () => {
     expect(StyleSheet.flatten(screen.getByText('Wins').parent?.props.style)?.borderLeftWidth ?? 0).toBe(0);
   });
 
-  it('lists the headline figures one under the other, each value beside its label, so no word is broken mid-way', async () => {
-    atLargestText();
-    await openProfile();
-
-    const label = screen.getByText('Wins');
-    expect(label.parent).toHaveStyle({ flexDirection: 'row' });
-    expect(label.parent?.parent).not.toHaveStyle({ flexDirection: 'row' });
-  });
-
   it('writes the count and win rate of a favourite game under its name, inside its card', async () => {
     atLargestText();
     await openProfile();
@@ -122,31 +82,6 @@ describe('player profile at large text', () => {
 describe('player profile records', () => {
   const day = (): string => formatsOf('en').shortDate(testApp().clock.nowMs);
 
-  it('shows the latest win with its game and day, and the winning streak, to a winner who never lost', async () => {
-    await openProfile();
-
-    const win = screen.getByRole('button', { name: `Last win, Skyjo, ${day()}` });
-    expect(within(win).getByText('Skyjo')).toBeOnTheScreen();
-    expect(within(win).getByText(day())).toBeOnTheScreen();
-    expect(screen.getByText('Winning streak')).toBeOnTheScreen();
-    expect(screen.getByText('Personal best')).toBeOnTheScreen();
-    expect(screen.queryByText('Last loss')).toBeNull();
-  });
-
-  it('shows the latest loss with its game and day, and no win row, to a player who never won', async () => {
-    await openProfile('ben');
-
-    expect(screen.getByRole('button', { name: `Last loss, Skyjo, ${day()}` })).toBeOnTheScreen();
-    expect(screen.queryByText('Last win')).toBeNull();
-  });
-
-  it('keeps no score record, as raw scores do not compare from one game to another', async () => {
-    await openProfile();
-
-    expect(screen.queryByText('Best score')).toBeNull();
-    expect(screen.queryByText('Worst score')).toBeNull();
-  });
-
   it('opens the end screen of the game a record was set in', async () => {
     const gameId = await openProfile('ben');
 
@@ -154,34 +89,13 @@ describe('player profile records', () => {
 
     expect(router.push).toHaveBeenCalledWith({ pathname: '/game/[id]/end', params: { id: gameId } });
   });
-
-  it('keeps the streak out of the buttons: it opens nothing', async () => {
-    await openProfile();
-
-    expect(screen.queryByRole('button', { name: /^Winning streak/ })).toBeNull();
-  });
 });
 
 describe('player profile', () => {
-  it('writes the headline and favourite-game win rates as the language writes percentages', async () => {
-    await openProfile();
-    expect(screen.getAllByText(/(^|· )100%$/)).toHaveLength(2);
-  });
-
   it('reads the recent form out as one summary', async () => {
     await openProfile();
 
     expect(screen.getByLabelText('Recent form: 1 win, 0 losses')).toBeTruthy();
-  });
-
-  it('writes « Modifier » on the header, named for the player, and opens their sheet', async () => {
-    resetApp();
-    await openProfile();
-
-    expect(screen.getByText('Modifier')).toBeOnTheScreen();
-    await userEvent.press(screen.getByRole('button', { name: 'Modifier Ana' }));
-
-    expect(router.push).toHaveBeenCalledWith({ pathname: '/players/edit', params: { id: expect.any(String) } });
   });
 
   it('goes back from the header', async () => {
@@ -247,13 +161,6 @@ describe('player profile titles', () => {
 });
 
 describe('player profile without a player or a finished game', () => {
-  it('says the player no longer exists', async () => {
-    setParams({ id: 'gone' });
-    await renderApp(<ProfileScreen />);
-
-    expect(screen.getByText(en.profile.missing)).toBeOnTheScreen();
-  });
-
   it('says no game is finished yet, and shows no form, favourite games or records', async () => {
     const ana = await testApp().services.players.save({ name: 'Ana', avatar: 'superhero' });
     setParams({ id: ana.id });

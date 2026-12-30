@@ -30,7 +30,7 @@ const MANY_CARDS = 6;
 const NEXT_NEARLY_OUT = 3;
 
 /** The 108 cards: per colour one 0, two of each 1 to 9, two Skip, two Reverse, two Draw Two; four Wild, four Wild Draw Four. */
-export function unoDeck(): Card[] {
+function unoDeck(): Card[] {
   const deck: Card[] = [];
   for (const color of COLORS) {
     deck.push({ card: 0, color });
@@ -138,7 +138,7 @@ export interface UnoHand {
 }
 
 /** Plays one hand to the end: the first seat to empty its hand, after the next player drew for a last +2 or +4. */
-export function playUnoHand(random: Random, seats: readonly BotSeat[], first: number): UnoHand {
+function playUnoHand(random: Random, seats: readonly BotSeat[], first: number): UnoHand {
   const hand = new Hand(random, seats.length, first);
   let turns = 0;
   let winner = -1;

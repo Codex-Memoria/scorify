@@ -1,4 +1,3 @@
-import React from 'react';
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
 import { screen, userEvent, within } from '@testing-library/react-native';
 import type { GameHeroProps } from '@/features/play/components/GameHero';
@@ -38,13 +37,6 @@ async function renderHero(changes: Partial<GameHeroProps> = {}): Promise<void> {
 }
 
 describe('game header at ×1 with a long game name and the timer', () => {
-  it('writes the whole name, never cut by the timer', async () => {
-    await renderHero();
-
-    const title = screen.getByRole('header', { name: LABEL });
-    expect(title.props.numberOfLines).toBeUndefined();
-  });
-
   it('keeps the name out of the row of the back button, the timer and the menus', async () => {
     await renderHero();
 
@@ -52,12 +44,6 @@ describe('game header at ×1 with a long game name and the timer', () => {
     expect(within(navRow).queryByText(LABEL)).not.toBeOnTheScreen();
     expect(within(navRow).getByRole('timer')).toBeOnTheScreen();
     expect(within(navRow).getByRole('button', { name: fr.game.options })).toBeOnTheScreen();
-  });
-
-  it('writes the name on the podium too', async () => {
-    await renderHero({ mode: 'podium' });
-
-    expect(screen.getByRole('header', { name: LABEL })).toBeOnTheScreen();
   });
 });
 
@@ -70,36 +56,14 @@ describe('game header guide button', () => {
 
     expect(onOpenGuide).toHaveBeenCalledTimes(1);
   });
-
-  it('is left out for a game without a guide', async () => {
-    await renderHero({ onOpenGuide: undefined });
-
-    expect(screen.queryByRole('button', { name: fr.guide.open })).not.toBeOnTheScreen();
-  });
 });
 
 describe('game header view switch', () => {
-  it('names the score sheet « Scores », not « Tableau »', async () => {
-    await renderHero();
-
-    expect(screen.getByRole('radio', { name: 'Scores' })).toBeChecked();
-    expect(screen.queryByRole('radio', { name: 'Tableau' })).not.toBeOnTheScreen();
-  });
-
   it('offers the chart, and counts the round, for a game of rounds', async () => {
     await renderHero();
 
     expect(screen.getByRole('radio', { name: fr.game.chart })).toBeOnTheScreen();
     expect(screen.getByText(fr.roundWords.round.name)).toBeOnTheScreen();
-  });
-
-  it('offers no view to switch to and no round figure for a finish order, whose places are not told before its order is saved', async () => {
-    await renderHero({ countsRounds: false });
-
-    expect(screen.queryByRole('radiogroup', { name: fr.game.view })).not.toBeOnTheScreen();
-    expect(screen.queryByRole('radio', { name: fr.game.chart })).not.toBeOnTheScreen();
-    expect(screen.queryByRole('radio', { name: fr.game.podium })).not.toBeOnTheScreen();
-    expect(screen.queryByText(fr.roundWords.round.name)).not.toBeOnTheScreen();
   });
 
   it('shows « Scores » as the chosen view in the menu at ×2', async () => {

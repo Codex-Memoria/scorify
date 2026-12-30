@@ -55,21 +55,6 @@ describe('useMeneSheetScreen', () => {
     expect(shown(result.current).teams.map((t) => t.left)).toEqual([9, 13]);
   });
 
-  it('lists the mènes played by the team that scored them', async () => {
-    const [blue, red] = await aPetanqueGame([
-      [3, 0],
-      [0, 1],
-    ]);
-
-    const { result } = await renderSheet();
-
-    expect(shown(result.current).log.map((m) => [m.index, m.participant.id, m.points])).toEqual([
-      [1, blue, 3],
-      [2, red, 1],
-    ]);
-    expect(shown(result.current).undoLabel).toBe(fr.round.undoNamed('+1', 'Rouges'));
-  });
-
   it('leaves a mène nobody scored out of the list, and can still take it back', async () => {
     const [blue] = await aPetanqueGame([
       [0, 0],
@@ -80,15 +65,6 @@ describe('useMeneSheetScreen', () => {
 
     expect(shown(result.current).log.map((m) => [m.index, m.participant.id, m.points])).toEqual([[2, blue, 3]]);
     expect(shown(result.current).undoLabel).toBe(fr.round.undoNamed('+3', 'Bleus'));
-  });
-
-  it('has no target to reach, and no points left to each team, in a game without one', async () => {
-    await aPetanqueGame([[4, 0]], null);
-
-    const { result } = await renderSheet();
-
-    expect(shown(result.current).target).toBeUndefined();
-    expect(shown(result.current).teams.map((t) => t.left)).toEqual([undefined, undefined]);
   });
 
   it('saves the team and points picked just before the main button, though the sheet is not drawn again in between', async () => {

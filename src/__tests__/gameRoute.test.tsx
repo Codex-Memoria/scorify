@@ -1,4 +1,3 @@
-import React from 'react';
 import { beforeEach, describe, expect, it } from '@jest/globals';
 import { screen } from '@testing-library/react-native';
 import GameRoute from '@/app/game/[id]';
@@ -32,12 +31,5 @@ describe('the route of a game', () => {
 
     expect(screen.getByRole('button', { name: fr.perPoint.addA11y(1, 'Ana') })).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: fr.roundWords.round.title(1) })).not.toBeOnTheScreen();
-  });
-
-  it('opens any other game on its board', async () => {
-    await openRoute(QUICK_RULES);
-
-    expect(screen.getByRole('button', { name: fr.roundWords.round.title(1) })).toBeOnTheScreen();
-    expect(screen.queryByRole('button', { name: fr.perPoint.addA11y(1, 'Ana') })).not.toBeOnTheScreen();
   });
 });

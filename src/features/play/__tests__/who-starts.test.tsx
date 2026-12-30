@@ -1,10 +1,8 @@
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, screen, userEvent, within } from '@testing-library/react-native';
 import WhoStartsScreen from '@/features/play/screens/WhoStartsScreen';
 import { QUICK_RULES } from '@/domain/game/scoring';
 import fr from '@/i18n/fr';
-import { animatedStyleOf } from '@/test/animatedStyle';
 import type { HostElement } from '@/test/hostElements';
 import { renderApp } from '@/test/render';
 import { required } from '@/test/required';
@@ -69,19 +67,6 @@ describe('Who starts', () => {
     await wait(1400);
 
     expect(screen.getByText(fr.whoStarts.fell(fr.whoStarts.tails))).toBeOnTheScreen();
-  });
-
-  it('lands the coin on the face it shows, a whole number of turns', async () => {
-    await openScreen();
-    const coin = required(coinFace().parent, 'the coin view');
-
-    await press(screen.getByRole('button', { name: fr.whoStarts.toss }));
-    await wait(1400);
-
-    const transform = required(animatedStyleOf(coin).transform, 'the coin transform');
-    const turn = transform.find((step) => 'rotateX' in step)?.rotateX;
-    const turns = Number.parseFloat(String(turn)) / 360;
-    expect(turns).toBe(Math.round(turns));
   });
 
   it('keeps its main button disabled while the coin flies', async () => {

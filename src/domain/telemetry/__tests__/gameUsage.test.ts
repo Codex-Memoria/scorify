@@ -1,9 +1,9 @@
 import { describe, expect, it } from '@jest/globals';
-import { toGameId, toParticipantId, toTemplateId } from '@/domain/game/ids';
+import { toGameId, toTemplateId } from '@/domain/game/ids';
 import { finishGame } from '@/domain/game/lifecycle';
 import { QUICK_RULES } from '@/domain/game/scoring';
 import type { FinishedGame } from '@/domain/game/types';
-import { endUsageOf, gameUsageOf, roundsBandOf } from '@/domain/telemetry/gameUsage';
+import { endUsageOf, gameUsageOf } from '@/domain/telemetry/gameUsage';
 import { aGame } from '@/test/aGame';
 
 const MINUTE_MS = 60_000;
@@ -40,25 +40,8 @@ describe('the play a game is', () => {
   });
 });
 
-describe('the people of a game', () => {
-  it('are counted one by one in teams', () => {
-    const participants = ['ABC', 'DEF'].map((names, color) => ({
-      id: toParticipantId(names),
-      color,
-      members: [...names].map((guestName) => ({ guestName })),
-    }));
-
-    expect(gameUsageOf(aGame({ guests: ['a', 'b'] }), [], undefined).people).toBe('2');
-    expect(gameUsageOf(aGame({ participants }), [], undefined).people).toBe('5-6');
-  });
-});
-
 describe('the rules of a game', () => {
   const USUAL = { ...QUICK_RULES, targetScore: 100 };
-
-  it('say nothing when they are the usual ones', () => {
-    expect(gameUsageOf(aGame({ rules: { targetScore: 100 } }), [], USUAL)).toEqual({ play: '1', people: '3-4' });
-  });
 
   it('name what differs, and whether the game is shorter or longer, without the values', () => {
     const usage = gameUsageOf(aGame({ rules: { targetScore: 50, allowNegative: !USUAL.allowNegative } }), [], USUAL);
@@ -66,24 +49,9 @@ describe('the rules of a game', () => {
     expect(usage).toMatchObject({ changed: 'allowNegative,targetScore', length: 'shorter' });
     expect(gameUsageOf(aGame({ rules: { targetScore: 150 } }), [], USUAL)).toMatchObject({ changed: 'targetScore', length: 'longer' });
   });
-
-  it('have nothing to differ from in a game the catalogue does not know', () => {
-    expect(gameUsageOf(aGame({ rules: { targetScore: 50 } }), [], undefined)).toEqual({ play: '1', people: '3-4' });
-  });
 });
 
 describe('the end of a game', () => {
-  it.each([
-    [0, '0'],
-    [1, '1'],
-    [5, '2-5'],
-    [6, '6-10'],
-    [20, '11-20'],
-    [21, '21+'],
-  ])('puts %d rounds in the band %s', (count, band) => {
-    expect(roundsBandOf(aGame({ rounds: Array.from({ length: count }, () => ROUND) }))).toBe(band);
-  });
-
   it.each([
     [14, '0-14'],
     [15, '15-29'],

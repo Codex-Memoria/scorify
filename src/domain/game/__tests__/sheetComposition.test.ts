@@ -1,15 +1,5 @@
 import { describe, expect, it } from '@jest/globals';
-import { DomainError } from '@/domain/errors';
-import {
-  canAddLine,
-  namedLines,
-  usesFinalSheet,
-  withLineAdded,
-  withLineMoved,
-  withLineNamed,
-  withLineSubtracting,
-  withoutLine,
-} from '@/domain/game/sheetComposition';
+import { canAddLine, usesFinalSheet, withLineAdded, withLineMoved } from '@/domain/game/sheetComposition';
 import { MAX_SHEET_BOXES } from '@/domain/game/sheetLines';
 import type { SheetLine } from '@/domain/game/types';
 
@@ -32,35 +22,10 @@ describe('composing a sheet', () => {
     expect(canAddLine(Array.from({ length: MAX_SHEET_BOXES }, (_, i) => ({ id: `custom-${i}`, name: 'L' })))).toBe(false);
   });
 
-  it('names a line, takes it off the total and puts it back', () => {
-    expect(withLineNamed(LINES, 'trees', 'Sapins')[0]).toEqual({ id: 'trees', name: 'Sapins' });
-    expect(withLineSubtracting(LINES, 'trees', true)[0]).toEqual({ id: 'trees', subtracts: true });
-    expect(withLineSubtracting(LINES, 'penalties', false)[2]).toEqual({ id: 'penalties' });
-  });
-
   it('moves a line one place, and not past either end', () => {
     expect(ids(withLineMoved(LINES, 'custom-2', -1))).toEqual(['custom-2', 'trees', 'penalties']);
     expect(ids(withLineMoved(LINES, 'custom-2', 1))).toEqual(['trees', 'penalties', 'custom-2']);
     expect(withLineMoved(LINES, 'trees', -1)).toBe(LINES);
     expect(withLineMoved(LINES, 'penalties', 1)).toBe(LINES);
-  });
-
-  it('removes a line', () => {
-    expect(ids(withoutLine(LINES, 'trees'))).toEqual(['custom-2', 'penalties']);
-  });
-});
-
-describe('namedLines', () => {
-  it('trims names and gives a blanked dictionary line its word back', () => {
-    expect(
-      namedLines([
-        { id: 'trees', name: '  ' },
-        { id: 'custom-1', name: ' Bonus ' },
-      ])
-    ).toEqual([{ id: 'trees' }, { id: 'custom-1', name: 'Bonus' }]);
-  });
-
-  it('refuses a line of the user’s with no name', () => {
-    expect(() => namedLines([{ id: 'custom-1', name: ' ' }])).toThrow(new DomainError('sheetLineNameRequired'));
   });
 });

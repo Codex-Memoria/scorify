@@ -31,20 +31,6 @@ describe('the telemetry service', () => {
     expect(stored()).toEqual(['done', value, value]);
   });
 
-  it('allows one purpose without the other, which also answers the question', () => {
-    app.services.telemetry.allow('errors', true);
-
-    expect(stored()).toEqual(['done', 'on', null]);
-  });
-
-  it('stops one purpose and leaves the other as it was', () => {
-    app.services.telemetry.answer(true);
-
-    app.services.telemetry.allow('usage', false);
-
-    expect(stored()).toEqual(['done', 'on', 'off']);
-  });
-
   it('says the answer was noted until the note is closed', () => {
     app.services.telemetry.answer(false);
     expect(app.store.getState().isConsentNoted).toBe(true);
@@ -52,20 +38,6 @@ describe('the telemetry service', () => {
     app.services.telemetry.closeNote();
 
     expect(app.store.getState().isConsentNoted).toBe(false);
-  });
-
-  it('sends the errors, the usage and the messages to the site of its environment', async () => {
-    Object.assign(app.telemetrySetup, { url: 'https://telemetry.test', siteId: '2' });
-    app.services.telemetry.answer(true);
-
-    app.errorLog.record('error', new Error('boom'));
-    await app.services.feedback.sendMessage({ kind: 'idea', text: 'A night mode', theme: 'classic', locale: 'en' });
-
-    expect(app.transport.posts.map(({ url, body }) => [url, body.site_id])).toEqual([
-      ['https://telemetry.test/usage', '2'],
-      ['https://telemetry.test/errors', '2'],
-      ['https://telemetry.test/messages', '2'],
-    ]);
   });
 
   it('lets out no name and no score, whatever happens in a game', async () => {

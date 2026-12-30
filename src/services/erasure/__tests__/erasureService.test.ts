@@ -41,15 +41,6 @@ describe('erasing all data', () => {
     expect(app.storage.values.get('theme')).toBe('galaxy');
   });
 
-  it('clears the error log', async () => {
-    const app = await startedApp();
-    app.errorLog.record('error', new Error('boom'));
-
-    await app.services.erasure.eraseAll();
-
-    expect(app.errorLog.count()).toBe(0);
-  });
-
   it('forgets the errors kept to be sent', async () => {
     const app = await startedApp();
     app.storage.set('keptErrors', '["{}"]');

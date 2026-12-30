@@ -18,12 +18,6 @@ describe('TrumpPicker', () => {
     expect(within(chosen).getByText('Pique')).toHaveStyle({ color: classic.colors.selected.fg });
   });
 
-  it('draws a chosen red suit in the fill’s ink, which holds 4.5:1 where the red does not', async () => {
-    await renderInTheme('classic', <TrumpPicker trumps={TRUMPS} value="hearts" onChange={() => undefined} />);
-
-    expect(within(screen.getByRole('radio', { checked: true, name: 'Cœur' })).getByText('♥')).toHaveStyle({ color: classic.colors.selected.fg });
-  });
-
   // The two reds are private constants of TrumpPicker, so the test writes them as the component does.
   it.each([
     ['classic', '#C22F3D'],

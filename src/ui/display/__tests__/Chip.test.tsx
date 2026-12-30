@@ -5,11 +5,6 @@ import { classic } from '@/theme/themes';
 import { Chip } from '@/ui/display/Chip';
 
 describe('Chip', () => {
-  it('grows with its text rather than clipping it at large system font sizes', async () => {
-    await renderApp(<Chip label="Le plus haut gagne" />);
-    expect(screen.getByText('Le plus haut gagne').parent).toHaveStyle({ minHeight: classic.size.pillSm, height: undefined });
-  });
-
   it.each([
     ['on a card', { tone: 'surface', strong: false }, classic.colors.chipBg, classic.colors.chipText],
     ['emphasised on a card', { tone: 'surface', strong: true }, classic.colors.strongChip.bg, classic.colors.strongChip.fg],

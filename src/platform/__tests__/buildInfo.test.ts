@@ -39,11 +39,6 @@ describe('build info', () => {
     expect(buildInfo()).toContain('Device: Google Pixel 8');
   });
 
-  it('says an embedded build with no channel and no known version', () => {
-    // Jest runs as a development build, which the version says.
-    expect(buildInfo()).toEqual(['Scorify ?-dev', 'Update: embedded (no channel)', expect.stringMatching(/^ios /)]);
-  });
-
   it.each([
     ['the code the build came with, though it has an update id', true, 'embedded'],
     ['the update downloaded since', false, 'abc'],

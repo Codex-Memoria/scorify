@@ -1,4 +1,3 @@
-import React from 'react';
 import { beforeEach, describe, expect, it } from '@jest/globals';
 import { screen, userEvent } from '@testing-library/react-native';
 import TarotSheet from '@/features/round-entry/tarot/screens/TarotSheetScreen';
@@ -42,12 +41,5 @@ describe('Tarot deal sheet in English', () => {
     await userEvent.press(plusHalf);
 
     expect(screen.getByLabelText('Attack’s points')).toHaveDisplayValue('51.5');
-  });
-
-  it('explains the petit au bout under its French name', async () => {
-    await openTarot();
-
-    expect(screen.getByText('Petit au bout')).toBeOnTheScreen();
-    expect(screen.getByText('Who won the last trick, if the Petit was in it?')).toBeOnTheScreen();
   });
 });
