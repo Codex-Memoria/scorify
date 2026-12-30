@@ -51,7 +51,9 @@ export function SheetHeader({
     <View
       style={[
         { paddingBottom: th.space.sm },
-        isOnHero ? { backgroundColor: th.colors.hero } : { borderBottomWidth: 1, borderBottomColor: th.colors.border },
+        isOnHero
+          ? { backgroundColor: th.colors.hero }
+          : { backgroundColor: th.colors.surface, borderBottomWidth: 1, borderBottomColor: th.colors.border },
       ]}
     >
       <SheetDragZone>
