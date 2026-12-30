@@ -1,4 +1,5 @@
 import type { YamsBox } from '@/domain/game/types';
+import type { Locale } from '@/lib/format';
 
 /** The players and the games shown in the store captures: invented, and dated from the day they are asked for. */
 
@@ -62,13 +63,14 @@ const RULES = {
   papayoo: { ...SCORING, winCondition: 'lowest', maxRounds: 5, roundTotal: 250, minPlayers: 3, maxPlayers: 8 },
   yams: { ...SCORING, winCondition: 'highest', rotatingDealer: false, maxRounds: 13, minPlayers: 1, maxPlayers: 8, calculator: 'yams' },
 };
-/** The languages of the captures. */
-type SampleLocale = 'fr' | 'en';
 
-const NAMES: Readonly<Record<SampleLocale, Readonly<Record<GameKind, string>>>> = {
-  fr: { skyjo: 'Skyjo', belote: 'Belote', papayoo: 'Papayoo', yams: 'Yams' },
-  en: { skyjo: 'Skyjo', belote: 'Belote', papayoo: 'Papayoo', yams: 'Yahtzee' },
-};
+/** The names the app gives the games when they are added: only the dice game changes with the language. */
+function nameOf(kind: GameKind, locale: Locale): string {
+  if (kind !== 'yams') return { skyjo: 'Skyjo', belote: 'Belote', papayoo: 'Papayoo' }[kind];
+  if (locale === 'fr') return 'Yams';
+
+  return locale === 'de' ? 'Kniffel' : 'Yahtzee';
+}
 
 /** From the latest: every player wins some of them. */
 const GAMES: readonly SampleGame[] = [
@@ -229,17 +231,17 @@ function storedGame({ id, kind, startedAgoMs, end, scores, boxes }: SampleGame, 
  * @param locale - the language of the app, in which it named the games when they were added
  * @param nowMs - the time of the capture, which dates the games
  */
-export function sampleRecords(locale: SampleLocale, nowMs: number): SampleRecords {
+export function sampleRecords(locale: Locale, nowMs: number): SampleRecords {
   return {
     players: PLAYERS.map(({ id, name, avatar }, i) => ({ id, name, avatar, createdAt: nowMs - 60 * DAY_MS + i })),
     templates: KINDS.map((kind) => ({
       ...RULES[kind],
       id: `t-${kind}`,
-      name: NAMES[locale][kind],
+      name: nameOf(kind, locale),
       createdAt: nowMs - 50 * DAY_MS,
       catalogId: kind,
     })),
-    games: GAMES.map((game) => storedGame(game, NAMES[locale][game.kind], nowMs)),
+    games: GAMES.map((game) => storedGame(game, nameOf(game.kind, locale), nowMs)),
     typedRounds: { running: TYPED_ROUND },
   };
 }

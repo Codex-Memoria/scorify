@@ -13,21 +13,19 @@ import { sampleRecords } from './sample-games.ts';
 
 const APP_ID = 'fr.codexmemoria.scorify';
 const SCHEME = 'scorify';
-const LOCALES = ['fr', 'en'];
+const LOCALES = ['fr', 'en', 'de', 'es', 'it', 'nl', 'pl', 'pt'];
 const DEFAULT_THEME = 'classic';
 /** The screens a store page shows, by the name of their capture. */
 const SCREENS = {
-  home: '',
   game: 'game/running',
   calculator: 'game/dice/yams',
   round: 'game/running/round',
   podium: 'game/finished',
-  history: 'history',
   player: 'players/p-lea',
   catalogue: 'games/choose',
-  themes: 'themes',
 };
-const OTHER_THEMES = ['cards', 'toys', 'candy', 'pixel', 'knight', 'rock', 'vault', 'galaxy', 'ancient', 'wood', 'contrast'];
+/** The themes whose home a store page shows. */
+const HOME_THEMES = ['candy', 'vault', 'rock'];
 /** The launch animation lasts 3 s, and a simulator draws the first screen slowly. */
 const LAUNCH_MS = 12_000;
 const SCREEN_MS = 4_000;
@@ -56,7 +54,7 @@ function deviceId() {
 
 /**
  * @param {string} databases - the folder of the app's databases, which its first launch created
- * @param {'fr' | 'en'} locale - the language of the app
+ * @param {import('@/lib/format').Locale} locale - the language of the app
  * @param {string} theme - the theme of the app
  */
 function fill(databases, locale, theme) {
@@ -128,15 +126,13 @@ for (const locale of LOCALES) {
   mkdirSync(path.join(folder, locale), { recursive: true });
   await reopen(locale, DEFAULT_THEME);
   for (const [name, route] of Object.entries(SCREENS)) {
-    if (route) {
-      // Without a fresh app, the sheet of the previous screen would stay under this one.
-      await relaunch();
-      simctl('openurl', device, `${SCHEME}://${route}`);
-    }
+    // Without a fresh app, the sheet of the previous screen would stay under this one.
+    await relaunch();
+    simctl('openurl', device, `${SCHEME}://${route}`);
     await wait(SCREEN_MS);
     capture(`${locale}/${name}`);
   }
-  for (const theme of OTHER_THEMES) {
+  for (const theme of HOME_THEMES) {
     await reopen(locale, theme);
     capture(`${locale}/home-${theme}`);
   }
