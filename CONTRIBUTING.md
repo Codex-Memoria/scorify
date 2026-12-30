@@ -1,68 +1,85 @@
 # Contribuer à Scorify
 
-Merci de votre aide. Coder n'est qu'une façon de contribuer : signaler un bug, proposer un jeu ou relire une traduction
-compte autant. Chacun suit le [code de conduite](CODE_OF_CONDUCT.md), et une faille se signale
-[en privé](SECURITY.md).
+**Français** · [English](docs/en/CONTRIBUTING.md)
 
-## Démarrer
+Merci de votre envie d'aider ! Scorify est fait par une petite équipe de bénévoles. Nous cherchons des testeurs, des relecteurs de
+traductions, des graphistes et des designers. Le [code de conduite](CODE_OF_CONDUCT.md) vaut pour tout le monde.
 
-Il faut Node.js 24, la version de `.nvmrc` que la CI lit aussi.
+## 🎲 Tester l'app
 
-```bash
-npm ci
-npm run check
-```
+Le meilleur test, c'est une vraie partie avec de vrais amis.
 
-`npm run check` lance tout ce que la CI vérifie, sauf les messages de commit.
+1. Écrivez à <contact@codex-memoria.fr> avec « Testeur » dans l'objet. Dites si vous avez un Android ou un iPhone, et donnez l'adresse
+   de votre compte Google ou Apple. Ne la publiez pas dans une issue : elle serait visible de tous.
+2. Vous recevez une invitation quand une version d'essai est prête pour votre téléphone.
+3. Jouez, puis racontez : [signalez un bug](https://github.com/Codex-Memoria/scorify/issues/new?template=bug.yml), [demandez un jeu qui manque](https://github.com/Codex-Memoria/scorify/issues/new?template=idea.yml) ou répondez au
+   mail.
 
-Une pull request de performance cite les temps de `npm run bench` avant et après.
+Votre adresse ne sert qu'à vous inviter. Demandez-nous de l'effacer quand vous voulez.
 
-| Commande                | Rôle                                               |
-| ----------------------- | -------------------------------------------------- |
-| `npm start`             | Serveur de développement Expo                      |
-| `npm run android`       | Compile l'app et l'ouvre sur Android               |
-| `npm run ios`           | Compile l'app et l'ouvre sur iOS (sur un Mac)      |
-| `npm run lint`          | Oxlint, ESLint, puis le contrôle du React Compiler |
-| `npm run format`        | Met en forme avec Prettier                         |
-| `npm run typecheck`     | TypeScript strict                                  |
-| `npm test`              | Tests Jest                                         |
-| `npm run test:coverage` | Tests avec les seuils de couverture                |
-| `npm run deadcode`      | Fichiers, exports et dépendances inutilisés        |
-| `npm run bench`         | Temps de calcul sur 500 puis 1 000 parties         |
-| `npm run licences`      | Liste des licences montrée dans l'app              |
-| `npm run doctor`        | Cohérence des dépendances avec le SDK Expo         |
+Ce qui nous aide le plus :
 
-## De l'issue à la fusion
+- un jeu que vous cherchiez et que l'app ne connaît pas ;
+- l'endroit où vous avez hésité, même si vous avez fini par trouver ;
+- un score que l'app calcule autrement que votre table ;
+- un texte trop petit, un bouton difficile à toucher ou une traduction qui sonne faux.
 
-1. **Une issue** décrit le besoin ou le problème. Pour un changement important, attendez l'accord d'un mainteneur sur
-   l'approche.
-2. **Une branche** part de `develop`, ou de `preview` pour corriger la version en bêta.
-3. **De petits commits**, un sujet par commit, qui compilent chacun seul. Le message est en anglais, au format
-   [Conventional Commits](https://www.conventionalcommits.org/) : `fix(backup): merge the same players`. Le type décide du numéro de la
-   version suivante ([décision 0050](docs/decisions/0050-versions-from-commits.md)) : `feat` pour une nouveauté que les gens voient, `fix`
-   pour une correction, `!` après le type s'ils y perdent quelque chose.
-4. **Une pull request vers cette branche**, en français, dit quoi, pourquoi et ce qui a été vérifié. Elle se termine par
-   `Closes #N`.
-5. **La fusion** se fait en merge commit, une fois la CI verte. `main` ne reçoit que des versions, depuis `preview`.
-   [Publier Scorify](docs/RELEASING.md) décrit la suite.
+Une version d'essai peut contenir des erreurs. Exportez vos parties depuis les paramètres avant de l'installer.
 
-À chaque commit, un hook vérifie le message et met en forme les fichiers modifiés.
+## 🌍 Relire une traduction
 
-## Écrire le code
+L'app est écrite en français, puis traduite en allemand, anglais, espagnol, italien, néerlandais, polonais et portugais. La plupart de ces
+traductions viennent d'outils automatiques, puis ont été relues par une IA. Ce n'est pas infaillible : rien ne remplace quelqu'un qui
+parle la langue et qui joue.
 
-Lisez [l'architecture](docs/ARCHITECTURE.md) pour savoir où va un fichier, le [guide de style](docs/STYLE.md) pour l'écrire, et
-les [décisions](docs/decisions/README.md) pour comprendre un choix.
+Choisissez votre langue dans les paramètres, jouez une partie, et relevez ce qui sonne faux :
 
-- Le code, les commentaires et les messages de commit sont en anglais. Les issues, les pull requests et la
-  documentation sont en français.
-- Un commentaire dit pourquoi, pas quoi.
-- Une correction arrive avec un test qui échouait avant elle : celui du comportement touché, complété, ou un nouveau si rien ne le
-  couvrait.
-- Une dépendance s'ajoute avec `npx expo install`, qui choisit la version du SDK, et se discute d'abord dans l'issue. Lancez ensuite
-  `npm run licences` : la page Licences de l'app doit citer chaque composant.
+- une phrase que personne ne dirait autour d'une table ;
+- un mot de jeu qui n'est pas celui de votre pays, comme « manche », « donne » ou « atout » ;
+- une règle mal expliquée ou mal traduite ;
+- un texte coupé ou trop long pour son bouton.
 
-## Droits
+[Ouvrez une issue](https://github.com/Codex-Memoria/scorify/issues/new?template=idea.yml) avec la langue, le texte actuel et ce que vous diriez à la
+place. Une capture aide à retrouver l'endroit. Pas besoin de tout relire : une seule phrase corrigée compte déjà.
+Vous pouvez écrire en français ou en anglais.
 
-Ne proposez que ce que vous avez le droit de partager. Pour une image, une police, un son ou un texte que vous n'avez
-pas créé, donnez son origine et sa licence. Les règles d'un jeu s'expliquent avec vos mots, sans copier celles de
-l'éditeur.
+## 🎨 Dessiner
+
+| Visuel          | Format                                             |
+| --------------- | -------------------------------------------------- |
+| Avatar          | Carré, 288 × 288 px, lisible aussi à 96 px         |
+| Décor d'accueil | 1152 × 576 px, deux par thème                      |
+| Thème complet   | Deux décors, un emblème et une palette de couleurs |
+
+1. [Ouvrez une issue](https://github.com/Codex-Memoria/scorify/issues/new?template=idea.yml) avec un croquis ou une planche d'inspiration.
+2. Attendez notre retour avant de finaliser : nous ne voulons pas vous faire travailler pour rien.
+3. Envoyez l'image finale et, si possible, son fichier source.
+
+Le dessin doit être le vôtre, sans personnage, logo ni univers d'une marque.
+
+## 📱 Imaginer un écran
+
+Une maquette Figma, une image ou une photo de croquis : tout nous va. Partez d'un problème, « je ne trouve pas comment corriger un
+tour », plutôt que d'une envie de changement. Puis [ouvrez une issue](https://github.com/Codex-Memoria/scorify/issues/new?template=idea.yml) avec l'écran d'aujourd'hui, le vôtre et ce
+qu'il améliore.
+
+Un bon écran Scorify :
+
+- se comprend au milieu d'une partie, d'une seule main ;
+- fonctionne dans les douze thèmes, clairs et sombres ;
+- supporte des textes plus longs, car l'app parle huit langues, et plus gros, selon le réglage du téléphone ;
+- garde des boutons d'au moins 48 points de haut ;
+- ne dit jamais une information par la couleur seule.
+
+## Vos droits
+
+Vous restez l'auteur de ce que vous créez. Avant d'ajouter un dessin ou une maquette à l'app, nous convenons avec vous, par écrit, de ce
+que l'association peut en faire. Si vous le souhaitez, votre nom est cité dans les notes de version.
+
+## Et le code ?
+
+C'est l'équipe qui l'écrit, et nous ne cherchons pas de développeurs. Une pull request arrivée sans accord préalable sera sans doute
+fermée, même si elle est bonne. Si vous trouvez un bug, une issue claire nous aide davantage.
+
+Le code reste libre : vous pouvez le lire, le vérifier et le réutiliser selon sa [licence](LICENSE).
+[Développer Scorify](docs/fr/DEVELOPMENT.md) explique comment le compiler. Une faille de sécurité se signale [en privé](SECURITY.md).

@@ -65,7 +65,7 @@ const SELECT_ACTION = 'select';
  * One game: its leader, name and date, then where it stands in words; opens the game or its results.
  * While games are selected to delete, a game in progress is a checkbox, and a finished one reads as inert.
  */
-// memo (docs/STYLE.md): the SectionList calls renderItem again as it scrolls; a row with the same props is skipped.
+// memo (docs/fr/STYLE.md): the SectionList calls renderItem again as it scrolls; a row with the same props is skipped.
 export const HistoryRow = memo(function HistoryRow({
   game,
   leader,

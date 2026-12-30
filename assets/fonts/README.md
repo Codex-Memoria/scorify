@@ -8,7 +8,7 @@ Toutes sont sous licence SIL Open Font License 1.1. Le texte de chacune est dans
 ## Familles renommées
 
 Leur licence réserve leur nom, qu'une version réduite n'a pas le droit de porter
-([décision 0047](../../docs/decisions/0047-reserved-font-names.md)).
+([décision 0047](../../docs/fr/decisions/0047-reserved-font-names.md)).
 
 | Dans l'app            | Police d'origine | Auteurs                               |
 | --------------------- | ---------------- | ------------------------------------- |

@@ -5,7 +5,7 @@ import type { Announcement, CoincheDeal, TeamSide, Trump } from '@/domain/rulese
 import type { GameId, ParticipantId, PlayerId, TemplateId } from './ids';
 /**
  * The data model: players, saved games (templates) with their rules, games with their seats
- * (players, guests or teams) and rounds. Stored as described in docs/ARCHITECTURE.md.
+ * (players, guests or teams) and rounds. Stored as described in docs/fr/ARCHITECTURE.md.
  */
 
 /** Whether the highest or the lowest total wins. */

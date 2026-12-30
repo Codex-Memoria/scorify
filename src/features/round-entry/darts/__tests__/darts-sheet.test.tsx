@@ -49,7 +49,7 @@ async function keypadDart(ring: 'Simple' | 'Double' | 'Triple', key: string): Pr
   await userEvent.press(screen.getByRole('button', { name: key }));
 }
 
-/** The phone's text at `fontScale` on a 390 dp screen, the width of the cases in `docs/accessibility.md`. */
+/** The phone's text at `fontScale` on a 390 dp screen, the width of the cases in `docs/fr/ACCESSIBILITY.md`. */
 function atTextSizeOn390dp(fontScale: number): void {
   jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale });
 }

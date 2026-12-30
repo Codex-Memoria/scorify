@@ -2,7 +2,7 @@
 
 La carte de Scorify pour qui reprend le code : ce que fait chaque dossier, ce qu'il ne fait jamais, et les règles qui
 traversent tout le reste. Le pourquoi d'un choix se lit dans les [décisions](decisions/README.md), la façon d'écrire dans
-le [guide de style](STYLE.md), l'installation dans [CONTRIBUTING.md](../CONTRIBUTING.md).
+le [guide de style](STYLE.md), l'installation dans [DEVELOPMENT.md](DEVELOPMENT.md).
 
 > Le code arrive par lots ([issues](https://github.com/Codex-Memoria/scorify/issues)). Cette page décrit l'ensemble : un
 > dossier de la carte peut ne pas encore exister. Chaque lot complète la page avec ce qu'il apporte.
@@ -128,7 +128,7 @@ flowchart TD
   platform --> catalog --> domain --> lib
 ```
 
-ESLint refuse tout import qui n'est pas dans la table ([eslint.layers.js](../eslint.layers.js)), et Oxlint refuse les
+ESLint refuse tout import qui n'est pas dans la table ([eslint.layers.js](../../eslint.layers.js)), et Oxlint refuse les
 cycles. Un dossier absent de la table n'importe aucune couche : l'ajouter est un choix, qui se fait dans la table.
 
 ## Le domaine
@@ -170,7 +170,7 @@ du téléphone.
   ([décision 0005](decisions/0005-theme-tokens.md)).
 - **`scale.ts`** : les espacements, les tailles et les épaisseurs, les mêmes dans tous les thèmes.
 - **`fonts.ts`** : les polices embarquées. Leur origine et leur licence sont dans
-  [assets/fonts](../assets/fonts/README.md).
+  [assets/fonts](../../assets/fonts/README.md).
 
 Un thème ne change que l'apparence ([décision 0016](decisions/0016-themes-are-looks-only.md)).
 
@@ -249,7 +249,7 @@ La [décision 0048](decisions/0048-telemetry-with-consent.md) dit ce que l'app p
 
 **Le code étant public, l'app ne contient aucun secret**, et le serveur ne se fie à rien de ce qu'il reçoit : il n'accepte que ces trois
 envois et en limite le débit et la taille. Son installation n'est pas décrite ici. Une faille se signale comme le dit
-[SECURITY.md](../SECURITY.md).
+[SECURITY.md](../../SECURITY.md).
 
 ## Les composants d'interface
 

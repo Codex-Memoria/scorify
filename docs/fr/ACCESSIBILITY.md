@@ -1,5 +1,7 @@
 # Accessibilité
 
+**Français** · [English](../en/ACCESSIBILITY.md)
+
 Ce que Scorify fait pour être utilisable par tout le monde, et ce qui n'est pas encore fait ou pas encore essayé.
 
 ## Ce qui est fait, et contrôlé par un test
