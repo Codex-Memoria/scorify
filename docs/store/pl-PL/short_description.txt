@@ -1,0 +1,1 @@
+Liczy punkty w grach planszowych i karcianych, także bez internetu.

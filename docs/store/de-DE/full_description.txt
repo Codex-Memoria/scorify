@@ -1,0 +1,17 @@
+Scorify zählt die Punkte eurer Brett- und Kartenspiele, von der ersten Runde bis zum Podium.
+
+• 45 Spiele mit erklärter Wertung, davon 18, bei denen die App für euch rechnet: Belote, Coinche, Französisches Tarot, Manille, Hearts, Skyjo, Uno, Mille Bornes, Kniffel, Mölkky, Boule, Darts, Tischfußball, Tischtennis…
+• Eine schnelle Partie für jedes andere Spiel, oder ein Spiel, das ihr selbst anlegt.
+• Korrigiert eine frühere Runde, nehmt mitten in der Partie jemanden dazu oder heraus.
+• Die Tabelle der Runden, das Diagramm der Partie, die Endrangliste und ein Titel für alle, die ihn verdient haben.
+• Die Statistiken jedes Spielers.
+• 12 Designs, hell und dunkel, und 8 Sprachen.
+
+EURE PARTIEN BLEIBEN BEI EUCH
+Keine Registrierung, und alles funktioniert offline. Eure Spieler, Partien und Punkte bleiben auf eurem Handy. Exportiert sie in eine Datei, um sie zu sichern oder das Handy zu wechseln, oder löscht alles in den Einstellungen.
+
+FÜR ALLE
+Benannte Bedienelemente für Screenreader, die Textgröße eures Handys, Tippflächen von mindestens 48 Punkten Höhe, weniger Animationen, wenn das Handy es wünscht, und ein Design mit hohem Kontrast.
+
+OPEN SOURCE
+Scorify wird vom französischen Verein Codex Memoria entwickelt. Der Code ist öffentlich, unter der Lizenz GNU AGPL.

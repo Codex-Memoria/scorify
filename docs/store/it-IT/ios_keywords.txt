@@ -1,0 +1,1 @@
+punteggio,gioco da tavolo,carte,yahtzee,tarocchi,skyjo,freccette,petanque,calcio balilla,famiglia
