@@ -46,9 +46,9 @@ Gratuit, sans publicité, sans compte, hors ligne.
 
 Vos joueurs, vos parties et vos scores restent sur votre téléphone. Vous pouvez les exporter dans un fichier, ou tout effacer.
 
-À l'ouverture, l'app demande seulement à Expo s'il existe une correction à télécharger. Elle sait aussi envoyer ses erreurs et des statistiques
-d'usage, mais cet envoi est éteint. Le jour où il servira, il demandera votre accord, et ne contiendra jamais un nom ni un score. La
-[décision 0048](docs/decisions/0048-telemetry-with-consent.md) dit tout ce qui peut partir, et le code permet de le vérifier.
+Avec votre accord, l'app envoie ses erreurs et des statistiques d'usage à l'association : elles disent quoi corriger et quels jeux
+plaisent. Jamais un nom, ni un score. Dire non ne change rien à l'app, et vous pouvez changer d'avis dans les paramètres. La
+[décision 0048](docs/decisions/0048-telemetry-with-consent.md) dit tout ce qui part, et le code permet de le vérifier.
 
 ## L'essayer
 
