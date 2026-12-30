@@ -52,7 +52,7 @@ plaisent. Jamais un nom, ni un score. Dire non ne change rien à l'app, et vous 
 
 ## L'essayer
 
-Scorify 1.0.0 est en pré-version. Des testeurs l'essaient sur Android avant sa sortie publique ; l'iPhone est prévu ensuite. Chaque étape est décrite
+La 1.0.0 sortira sur Android et sur iPhone. Elle est en pré-version : des testeurs l'essaient déjà sur Android. Chaque étape est décrite
 dans les [versions](https://github.com/Codex-Memoria/scorify/releases).
 
 Pour l'essayer dès maintenant, compilez-la.
