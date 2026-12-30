@@ -27,7 +27,7 @@ const SCREENS = {
   catalogue: 'games/choose',
   themes: 'themes',
 };
-const OTHER_THEMES = ['toys', 'candy', 'pixel', 'knight', 'rock', 'vault', 'galaxy', 'ancient', 'wood', 'contrast'];
+const OTHER_THEMES = ['cards', 'toys', 'candy', 'pixel', 'knight', 'rock', 'vault', 'galaxy', 'ancient', 'wood', 'contrast'];
 /** The launch animation lasts 3 s, and a simulator draws the first screen slowly. */
 const LAUNCH_MS = 12_000;
 const SCREEN_MS = 4_000;
@@ -104,6 +104,13 @@ const databases = await install(device);
 /** @param {string} name - the capture, by language then screen */
 const capture = (name) => simctl('io', device, 'screenshot', path.join(folder, `${name}.png`));
 
+/** Closes the app and opens it again on its home screen. */
+async function relaunch() {
+  simctl('terminate', device, APP_ID);
+  simctl('launch', device, APP_ID);
+  await wait(LAUNCH_MS);
+}
+
 /**
  * @param {string} locale - the language of the app
  * @param {string} theme - the theme of the app
@@ -120,7 +127,11 @@ for (const locale of LOCALES) {
   mkdirSync(path.join(folder, locale), { recursive: true });
   await reopen(locale, DEFAULT_THEME);
   for (const [name, route] of Object.entries(SCREENS)) {
-    if (route) simctl('openurl', device, `${SCHEME}://${route}`);
+    if (route) {
+      // Without a fresh app, the sheet of the previous screen would stay under this one.
+      await relaunch();
+      simctl('openurl', device, `${SCHEME}://${route}`);
+    }
     await wait(SCREEN_MS);
     capture(`${locale}/${name}`);
   }
