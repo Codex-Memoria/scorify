@@ -1154,7 +1154,7 @@ const pt: Dict = {
   telemetry: {
     askTitle: 'Ajudas-nos a melhorar o Scorify?',
     askMessage:
-      'Se concordares, a app envia-nos os seus erros técnicos e algumas estatísticas de utilização. Nunca os nomes dos teus jogadores nem os teus pontos.',
+      'Se concordares, a app envia-nos os seus erros técnicos e algumas estatísticas de utilização. Nunca os nomes dos teus jogadores nem os teus pontos. Podes mudar de ideias, ou aceitar só uma das duas coisas, nas definições.',
     accept: 'De acordo',
     decline: 'Não, obrigado',
     notedTitle: 'Está anotado!',
@@ -1199,11 +1199,11 @@ const pt: Dict = {
       },
       {
         title: 'Internet',
-        body: 'Tudo no jogo funciona sem rede. Ao abrir, o Scorify só pergunta à Expo, o serviço que distribui as suas atualizações, se há uma correção. É descarregada enquanto jogas e aplica-se da próxima vez que abrires a app. A política de privacidade diz exatamente o que este pedido envia.',
+        body: 'Tudo no jogo funciona sem rede. Ao abrir, o Scorify pergunta à Expo, o serviço que distribui as suas atualizações, se há uma correção. É descarregada enquanto jogas e aplica-se da próxima vez que abrires a app. Se concordares, a app também nos envia os seus erros e algumas estatísticas. A política de privacidade diz exatamente o que é enviado.',
       },
       {
         title: 'Quando algo corre mal',
-        body: 'O Scorify anota o erro num registo, no teu telemóvel. Não tem nomes nem pontos, e nada sai se não o partilhares.',
+        body: 'O Scorify anota o erro num registo, no teu telemóvel. Não tem nomes nem pontos. Nada sai, a não ser que o partilhes ou que tenhas aceitado enviar os erros.',
       },
       {
         title: 'O código',
@@ -1221,26 +1221,43 @@ const pt: Dict = {
     title: 'Privacidade',
     row: 'Política de privacidade',
     rowSub: 'O que o Scorify faz (e não faz) com os teus dados',
-    updated: 'Atualizada a 28 de dezembro de 2026',
-    intro: 'O Scorify é grátis, sem anúncios e não precisa de conta. De jogadores, para jogadores: a app conta os pontos, não recolhe dados.',
+    updated: 'Atualizada a 30 de dezembro de 2026',
+    intro:
+      'O Scorify é grátis, sem anúncios e não precisa de conta. Os teus jogadores, os teus jogos e os teus pontos ficam no teu telemóvel. Esta página diz o que sai dele, quando e porquê.',
     sections: [
       {
         title: 'O que fica no teu telemóvel',
-        body: 'Jogadores, jogos, pontos, definições e o registo de erros ficam guardados só no teu aparelho. O Scorify não tem servidor para os receber e não envia cópia para lado nenhum. Só as cópias de segurança do teu iPhone, se as ativaste (iCloud, computador), e a transferência para um novo telemóvel Android que inicies os podem incluir. Desinstalar a app apaga tudo. «Apagar todos os meus dados», nas definições, apaga tudo menos as próprias definições.',
+        body: 'Jogadores, jogos, pontos e definições ficam guardados no teu aparelho. A app nunca nos envia por si só um jogador nem uma pontuação. O registo de erros também fica lá, a não ser que aceites enviar os erros. Só as cópias de segurança do teu iPhone, se as ativaste (iCloud, computador), e a transferência para um novo telemóvel Android que inicies os podem incluir. Desinstalar a app apaga tudo. «Apagar todos os meus dados», nas definições, apaga tudo menos as próprias definições.',
       },
-      {
-        title: 'O que o Scorify não faz',
-        body: 'Sem anúncios, sem estatísticas de utilização, sem rastreio, sem venda de dados, sem conta nem registo. Sem compras na app.',
-      },
+      { title: 'O que o Scorify não faz', body: 'Sem anúncios, sem rastreio, sem venda de dados, sem conta. Sem compras na app.' },
       {
         title: 'Atualizações',
-        body: 'Para receber correções sem passar pela loja, a app consulta o serviço de atualizações da Expo (expo.dev) ao arrancar. Este pedido envia informações técnicas (versão da app, sistema operativo, id da atualização instalada e um id aleatório desta instalação, que não diz nada sobre ti) e, como qualquer ligação, o teu endereço IP. Não contém nenhum dos teus jogos nem jogadores.',
+        body: 'Ao arrancar, a app pergunta à Expo, uma empresa americana, se há uma correção. A Expo recebe a versão da app, o sistema operativo, o id da atualização instalada, um id aleatório desta instalação e, como em qualquer ligação, o teu endereço IP. Se a app falhou ao arrancar, a Expo recebe também a mensagem técnica do erro e os ids das atualizações que não arrancaram. Nenhum jogador nem nenhum jogo é transmitido.\n\nEsta verificação serve para corrigir a app sem esperar pela loja: é o nosso interesse legítimo.',
+      },
+      {
+        title: 'O que podes aceitar enviar',
+        body: 'Nada disto sai sem o teu acordo (é o teu consentimento que nos autoriza), e podes retirá-lo a qualquer momento nas definições. Os erros servem para corrigir a app; as estatísticas, para saber que jogos e que definições melhorar.\n\nOs erros: a mensagem técnica e o sítio do código onde aconteceu, a hora, o ecrã aberto, a versão da app, a sua atualização e o sistema.\n\nAs estatísticas: o teu acordo, a abertura da app e a sua versão, os jogos jogados, terminados, apagados ou retomados, a forma como a partida terminou, as fichas de jogos consultadas, as regras alteradas (quais, e se a partida fica mais curta ou mais longa), a partilha de um resultado, as cópias de segurança. O número de jogadores, de rondas, de minutos e de partidas já jogadas desse jogo, e há quanto tempo tens a app, são enviados por intervalos, como «3 a 4 jogadores».\n\nNunca um nome, uma pontuação ou o nome de um jogo que criaste. Um id aleatório liga as estatísticas de uma mesma abertura da app e muda a cada abertura.',
+      },
+      {
+        title: 'Quando nos escreves na app',
+        body: 'A tua mensagem sai quando tocas em «Enviar», com o jogo em causa. Se for sobre um erro ou um jogo, a versão da app, a sua atualização, o sistema, o tema e a língua também vão. Não ponhas nela nome, morada nem telefone.\n\nLemos a tua mensagem para lhe dar seguimento; és tu que escolhes enviá-la.',
+      },
+      {
+        title: 'Para onde vai, e durante quanto tempo',
+        body: 'Passa, cifrado, pela Cloudflare, uma empresa americana, que vê passar o teu endereço IP e o conteúdo do envio, e chega ao nosso servidor, na União Europeia, que não regista o teu endereço IP.\n\nA Expo e a Cloudflare podem tratar estes dados nos Estados Unidos. Ambas declaram aderir ao Quadro de Privacidade de Dados UE-EUA, que a Comissão Europeia considerou adequado.\n\nOs relatórios de erro são apagados automaticamente ao fim de 90 dias, as estatísticas e as mensagens ao fim de 12 meses. Cópias de segurança cifradas, usadas apenas em caso de avaria, podem subsistir até mais 45 dias.\n\nSe nos escreveres por email, apagamos a nossa conversa, o mais tardar, 12 meses depois da última mensagem.',
       },
       {
         title: 'O que escolhes partilhar',
-        body: 'Exportar uma cópia de segurança, partilhar um resultado como imagem ou partilhar o registo de erros abre o menu de partilha do telemóvel: escolhes tu a app e o destinatário. O registo de erros só tem mensagens técnicas com a hora e o ecrã aberto, a versão da app e do sistema e o modelo do telemóvel, sem pontos nem nomes de jogadores. Escrever-nos abre a tua app de email, e nada sai antes de enviares a mensagem. Se for sobre um erro ou um jogo, já traz a versão da app e do sistema, o modelo do telemóvel se for Android, o tema, a língua e o jogo em causa: podes apagá-los. Como qualquer email, dá-nos o teu endereço.',
+        body: 'Exportar uma cópia de segurança, partilhar um resultado como imagem ou partilhar o registo de erros abre o menu de partilha do telemóvel: escolhes tu a app e o destinatário. O registo de erros só tem mensagens técnicas com a hora e o ecrã aberto, a versão da app e do sistema e, no Android, o modelo do telemóvel, sem pontos nem nomes de jogadores. Escrever-nos por email abre a tua app de email, e nada sai antes de enviares a mensagem. Se for sobre um erro ou um jogo, já traz a versão da app e do sistema, o modelo do telemóvel se for Android, o tema, a língua e o jogo em causa: podes apagá-los. Como qualquer email, dá-nos o teu endereço.',
       },
-      { title: 'Crianças', body: 'O Scorify não recolhe dados pessoais, incluindo os das crianças.' },
+      {
+        title: 'Crianças',
+        body: 'A app não te pergunta quem és, nem a tua idade, nem a tua morada. Se tens menos de 15 anos (16 em alguns países, como a Alemanha, os Países Baixos ou a Polónia), pergunta ao teu pai ou à tua mãe antes de aceitares um envio ou de nos escreveres.',
+      },
+      {
+        title: 'Os teus direitos',
+        body: 'O Scorify é editado pela associação Codex Memoria: contact@codex-memoria.fr.\n\nOs erros e as estatísticas não têm nada que nos diga que vêm de ti: não os conseguimos encontrar, e apagam-se sozinhos. Se nos escreveste, podes pedir para ver a tua mensagem, corrigi-la, receber uma cópia ou apagá-la: diz-nos quando e o que escreveste. Quando apagamos uma mensagem enviada pela app, as suas cópias de segurança desaparecem em 45 dias.\n\nTambém podes apresentar queixa à CNIL, a autoridade francesa de proteção de dados, ou à autoridade do teu país.',
+      },
       { title: 'Alterações', body: 'Se esta política mudar, a nova versão será publicada na app e nesta página, com a respetiva data.' },
     ],
   },

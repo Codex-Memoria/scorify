@@ -1157,7 +1157,7 @@ const de: Dict = {
   telemetry: {
     askTitle: 'Hilfst du mit, Scorify zu verbessern?',
     askMessage:
-      'Wenn du einverstanden bist, sendet uns die App ihre technischen Fehler und einige Nutzungsstatistiken. Nie die Namen deiner Spieler oder deine Punkte.',
+      'Wenn du einverstanden bist, sendet uns die App ihre technischen Fehler und einige Nutzungsstatistiken. Nie die Namen deiner Spieler oder deine Punkte. In den Einstellungen kannst du deine Meinung ändern oder nur eins von beiden erlauben.',
     accept: 'Einverstanden',
     decline: 'Nein danke',
     notedTitle: 'Ist notiert!',
@@ -1202,11 +1202,11 @@ const de: Dict = {
       },
       {
         title: 'Internet',
-        body: 'Das ganze Spiel funktioniert ohne Netz. Beim Öffnen fragt Scorify nur bei Expo, dem Dienst, der die Updates verteilt, ob es eine Korrektur gibt. Sie wird geladen, während du spielst, und gilt ab dem nächsten Öffnen. Die Datenschutzerklärung sagt genau, was diese Anfrage übermittelt.',
+        body: 'Das ganze Spiel funktioniert ohne Netz. Beim Öffnen fragt Scorify bei Expo, dem Dienst, der die Updates verteilt, ob es eine Korrektur gibt. Sie wird geladen, während du spielst, und gilt ab dem nächsten Öffnen. Wenn du einverstanden bist, sendet uns die App auch ihre Fehler und einige Statistiken. Die Datenschutzerklärung sagt genau, was gesendet wird.',
       },
       {
         title: 'Wenn etwas schiefgeht',
-        body: 'Scorify notiert den Fehler in einem Protokoll auf deinem Handy. Es enthält weder Namen noch Punkte, und nichts wird verschickt, wenn du es nicht teilst.',
+        body: 'Scorify notiert den Fehler in einem Protokoll auf deinem Handy. Es enthält weder Namen noch Punkte. Nichts wird verschickt, außer du teilst es oder hast dem Senden der Fehler zugestimmt.',
       },
       {
         title: 'Der Code',
@@ -1224,26 +1224,43 @@ const de: Dict = {
     title: 'Datenschutz',
     row: 'Datenschutzerklärung',
     rowSub: 'Was Scorify mit deinen Daten macht (und was nicht)',
-    updated: 'Aktualisiert am 28. Dezember 2026',
-    intro: 'Scorify ist kostenlos, werbefrei und braucht kein Konto. Von Spielern, für Spieler: Die App zählt Punkte, sie sammelt keine Daten.',
+    updated: 'Aktualisiert am 30. Dezember 2026',
+    intro:
+      'Scorify ist kostenlos, werbefrei und braucht kein Konto. Deine Spieler, deine Partien und deine Punkte bleiben auf deinem Handy. Hier steht, was es verlässt, wann und warum.',
     sections: [
       {
         title: 'Was auf deinem Handy bleibt',
-        body: 'Spieler, Spiele, Punkte, Einstellungen und das Fehlerprotokoll werden nur auf deinem Gerät gespeichert. Scorify hat keinen Server, der sie empfängt, und schickt nirgendwohin eine Kopie. Nur die Sicherungen deines iPhones, wenn du sie eingeschaltet hast (iCloud, Computer), und eine Übertragung auf ein neues Android-Handy, die du startest, können sie enthalten. Wenn du die App deinstallierst, wird alles gelöscht. „Alle meine Daten löschen“ in den Einstellungen löscht alles außer den Einstellungen selbst.',
+        body: 'Spieler, Spiele, Partien, Punkte und Einstellungen werden auf deinem Gerät gespeichert. Von sich aus schickt uns die App nie einen Spieler oder Punkte. Auch das Fehlerprotokoll bleibt dort, außer du stimmst dem Senden der Fehler zu. Nur die Sicherungen deines iPhones, wenn du sie eingeschaltet hast (iCloud, Computer), und eine Übertragung auf ein neues Android-Handy, die du startest, können sie enthalten. Wenn du die App deinstallierst, wird alles gelöscht. „Alle meine Daten löschen“ in den Einstellungen löscht alles außer den Einstellungen selbst.',
       },
-      {
-        title: 'Was Scorify nicht macht',
-        body: 'Keine Werbung, keine Analyse, kein Tracking, kein Verkauf von Daten, kein Konto und keine Registrierung. Keine In-App-Käufe.',
-      },
+      { title: 'Was Scorify nicht macht', body: 'Keine Werbung, kein Tracking, kein Verkauf von Daten, kein Konto. Keine In-App-Käufe.' },
       {
         title: 'Updates',
-        body: 'Um Korrekturen ohne den Store zu erhalten, fragt die App beim Start den Update-Dienst von Expo (expo.dev) ab. Diese Anfrage übermittelt technische Informationen (App-Version, Betriebssystem, ID des installierten Updates und eine zufällige ID dieser Installation, die nichts über dich verrät) und, wie jede Verbindung, deine IP-Adresse. Sie enthält keine deiner Partien oder Spieler.',
+        body: 'Beim Start fragt die App bei Expo, einem amerikanischen Unternehmen, ob es eine Korrektur gibt. Expo erhält die App-Version, das Betriebssystem, die ID des installierten Updates, eine zufällige ID dieser Installation und, wie bei jeder Verbindung, deine IP-Adresse. Wenn die App beim Start abgestürzt ist, erhält Expo auch die technische Fehlermeldung und die IDs der Updates, die nicht gestartet sind. Spieler oder Partien werden nicht übermittelt.\n\nDiese Abfrage dient dazu, die App zu korrigieren, ohne auf den Store zu warten: Das ist unser berechtigtes Interesse.',
+      },
+      {
+        title: 'Was du senden kannst, wenn du zustimmst',
+        body: 'Nichts davon wird ohne deine Zustimmung gesendet (deine Einwilligung ist die Grundlage dafür), und du kannst sie jederzeit in den Einstellungen widerrufen. Die Fehler helfen uns, die App zu korrigieren, die Statistiken zeigen uns, welche Spiele und Einstellungen wir verbessern sollten.\n\nFehler: die technische Meldung und die betroffene Stelle im Code, die Uhrzeit, der geöffnete Bildschirm, die App-Version, ihr Update und das System.\n\nStatistiken: deine Zustimmung, das Öffnen der App und ihre Version, die gespielten, beendeten, gelöschten oder wieder aufgenommenen Spiele, wie die Partie geendet hat, die gelesenen Spielanleitungen, die geänderten Regeln (welche, und ob die Partie dadurch kürzer oder länger wird), das Teilen eines Ergebnisses, die Sicherungen. Die Zahl der Spieler, Runden, Minuten und bisherigen Partien dieses Spiels und wie lange du die App schon hast, werden nur als Spanne gesendet, zum Beispiel „3 bis 4 Spieler“.\n\nNie ein Name, nie Punkte, nie der Name eines Spiels, das du angelegt hast. Eine zufällige ID verbindet die Statistiken eines einzigen Öffnens der App und wechselt bei jedem Öffnen.',
+      },
+      {
+        title: 'Wenn du uns aus der App schreibst',
+        body: 'Deine Nachricht wird gesendet, wenn du auf „Senden“ tippst, zusammen mit dem betreffenden Spiel. Bei einem Fehler oder einem Spiel gehen auch die App-Version, ihr Update, das System, das Design und die Sprache mit. Schreib keinen Namen, keine Adresse und keine Telefonnummer hinein.\n\nWir lesen deine Nachricht, um uns darum zu kümmern; ob du sie sendest, entscheidest du.',
+      },
+      {
+        title: 'Wohin das geht und wie lange es bleibt',
+        body: 'Es läuft verschlüsselt über Cloudflare, ein amerikanisches Unternehmen, bei dem deine IP-Adresse und der gesendete Inhalt sichtbar durchlaufen, und kommt dann auf unserem Server in der Europäischen Union an, der deine IP-Adresse nicht speichert.\n\nExpo und Cloudflare können diese Daten in den USA verarbeiten. Beide erklären, am EU-US-Datenschutzrahmen (Data Privacy Framework) teilzunehmen, den die Europäische Kommission als angemessen anerkannt hat.\n\nFehlerberichte werden nach 90 Tagen automatisch gelöscht, Statistiken und Nachrichten nach 12 Monaten. Verschlüsselte Sicherungskopien, die nur bei einem Ausfall gebraucht werden, können bis zu 45 Tage länger bestehen.\n\nWenn du uns per E-Mail schreibst, löschen wir unseren Austausch spätestens 12 Monate nach der letzten Nachricht.',
       },
       {
         title: 'Was du teilen willst',
-        body: 'Beim Exportieren einer Sicherung, beim Teilen eines Ergebnisses als Bild oder beim Teilen des Fehlerprotokolls öffnet sich das Teilen-Menü deines Handys: Du wählst die App und den Empfänger. Das Fehlerprotokoll enthält nur technische Meldungen mit ihrer Uhrzeit und dem geöffneten Bildschirm, die Version der App und des Systems und das Modell deines Handys, keine Punkte oder Spielernamen. Wenn du uns schreibst, öffnet sich deine Mail-App, und nichts wird verschickt, bevor du die Nachricht sendest. Bei einem Fehler oder einem Spiel enthält sie schon die Version der App und des Systems, das Modell deines Handys, wenn es mit Android läuft, das Design, die Sprache und das betreffende Spiel: Du kannst sie löschen. Wie jede E-Mail zeigt sie uns deine Adresse.',
+        body: 'Beim Exportieren einer Sicherung, beim Teilen eines Ergebnisses als Bild oder beim Teilen des Fehlerprotokolls öffnet sich das Teilen-Menü deines Handys: Du wählst die App und den Empfänger. Das Fehlerprotokoll enthält nur technische Meldungen mit ihrer Uhrzeit und dem geöffneten Bildschirm, die Version der App und des Systems und unter Android das Modell deines Handys, keine Punkte oder Spielernamen. Wenn du uns per E-Mail schreibst, öffnet sich deine Mail-App, und nichts wird verschickt, bevor du die Nachricht sendest. Bei einem Fehler oder einem Spiel enthält sie schon die Version der App und des Systems, das Modell deines Handys, wenn es mit Android läuft, das Design, die Sprache und das betreffende Spiel: Du kannst sie löschen. Wie jede E-Mail zeigt sie uns deine Adresse.',
       },
-      { title: 'Kinder', body: 'Scorify erhebt keine personenbezogenen Daten, auch nicht von Kindern.' },
+      {
+        title: 'Kinder',
+        body: 'Die App fragt nicht, wer du bist, wie alt du bist oder wo du wohnst. Wenn du unter 15 bist (unter 16 in manchen Ländern, etwa in Deutschland, den Niederlanden oder Polen), frag deine Eltern, bevor du dem Senden zustimmst oder uns schreibst.',
+      },
+      {
+        title: 'Deine Rechte',
+        body: 'Scorify wird vom Verein Codex Memoria herausgegeben: contact@codex-memoria.fr.\n\nFehler und Statistiken enthalten nichts, was uns verrät, dass sie von dir stammen: Wir können sie nicht wiederfinden, sie werden von selbst gelöscht. Wenn du uns geschrieben hast, kannst du verlangen, deine Nachricht zu sehen, zu berichtigen, zu erhalten oder löschen zu lassen: Sag uns, wann und was du geschrieben hast. Wenn wir eine Nachricht löschen, die aus der App kam, verschwinden ihre Sicherungskopien innerhalb von 45 Tagen.\n\nDu kannst dich auch bei der CNIL beschweren, der französischen Datenschutzbehörde, oder bei der Datenschutzbehörde deines Landes.',
+      },
       {
         title: 'Änderungen',
         body: 'Wenn sich diese Erklärung ändert, wird die neue Version mit Datum in der App und auf dieser Seite veröffentlicht.',

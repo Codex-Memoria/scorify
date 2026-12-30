@@ -207,7 +207,7 @@ d'abord, le store ensuite. Un écran ne montre donc jamais une donnée qui n'est
 - **`services/tour/`** : la visite guidée. Elle note ce qu'elle va créer avant de le créer : si l'app est fermée en route, la partie
   d'essai et ses joueurs sont effacés au démarrage suivant.
 - **`services/telemetry/`** : l'envoi des erreurs et des statistiques, seulement avec l'accord de la personne
-  ([décision 0048](decisions/0048-telemetry-with-consent.md)). Le serveur n'a pas encore d'adresse : rien ne part.
+  ([décision 0048](decisions/0048-telemetry-with-consent.md)), et celui des messages à l'équipe.
 
 Les tests de services partent de `test/testApp.ts` : le vrai store et les vrais services, sur une base et un téléphone en mémoire.
 
@@ -226,7 +226,7 @@ flowchart LR
     app --> journal
   end
   app -->|"à l'ouverture"| expo[Expo : mises à jour]
-  app -.->|"avec accord ou à la demande, inactif aujourd'hui"| recepteur[Serveur de l'association]
+  app -.->|"avec accord ou à la demande"| recepteur[Serveur de l'association]
   journal -.->|"si la personne le partage"| choix[L'app qu'elle choisit]
   base -.->|"si la personne exporte"| choix
 ```
@@ -244,8 +244,8 @@ la personne en écrirait un.
 Ces trois derniers envois disent aussi de quel environnement ils viennent, production, test ou développement, pour que les essais ne se
 mélangent pas à l'usage réel (`domain/telemetry/rybbitSite.ts`).
 
-**L'adresse du serveur de l'association est vide aujourd'hui** (`TELEMETRY_URL`) : la question n'est pas posée et rien ne part vers lui.
-La [décision 0048](decisions/0048-telemetry-with-consent.md) dit ce que l'app promet.
+L'adresse du serveur de l'association est dans `domain/telemetry/telemetryUrl.ts`. La
+[décision 0048](decisions/0048-telemetry-with-consent.md) dit ce que l'app promet.
 
 **Le code étant public, l'app ne contient aucun secret**, et le serveur ne se fie à rien de ce qu'il reçoit : il n'accepte que ces trois
 envois et en limite le débit et la taille. Son installation n'est pas décrite ici. Une faille se signale comme le dit
