@@ -84,7 +84,7 @@ export function linkGuest(seats: readonly Participant[], seatId: ParticipantId, 
 type Table = Pick<Game, 'status' | 'participants' | 'rulesSnapshot'>;
 
 /** Whether players can join or leave: the game is running, every seat is one person, and its sheet takes any number of them. */
-export function isTableOpen(game: Table): boolean {
+function isTableOpen(game: Table): boolean {
   if (game.status !== 'running' || game.participants.some(isTeam)) return false;
   return traitsOf(game.rulesSnapshot).openTable;
 }

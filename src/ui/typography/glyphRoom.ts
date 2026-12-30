@@ -8,7 +8,7 @@ type Side = 'Top' | 'Bottom';
  * How far, in em, the farthest glyph of any title font reaches from the middle of its line (Ǻ in Baloo 2, 0.801): Android
  * clips a line at its view's edges, so a glyph reaching past half the line height is cut.
  */
-export const GLYPH_REACH_EM = 0.81;
+const GLYPH_REACH_EM = 0.81;
 
 /** The room a title needs above its first line and below its last, so no glyph of its fonts is clipped. */
 export function glyphRoomPt(pt: number, leading: Leading): number {

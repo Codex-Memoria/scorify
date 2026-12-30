@@ -118,7 +118,7 @@ export function replayYamsRounds(rounds: readonly GameRound[]): GameRound[] {
 }
 
 /** Whether the entry can be written: a free box and a value it can hold. */
-export function canWrite(filled: ReadonlyMap<YamsBox, number>, entry: YamsEntry): boolean {
+function canWrite(filled: ReadonlyMap<YamsBox, number>, entry: YamsEntry): boolean {
   return !filled.has(entry.box) && boxValues(entry.box).includes(entry.points);
 }
 

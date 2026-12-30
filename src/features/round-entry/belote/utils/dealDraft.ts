@@ -23,7 +23,7 @@ export interface DealDraft {
 }
 
 /** The draft of a deal not entered yet: an even split, a contract of 100, nothing held. */
-export const NEW_DEAL_DRAFT: DealDraft = {
+const NEW_DEAL_DRAFT: DealDraft = {
   takerId: undefined,
   left: DEAL_POINTS / 2,
   capot: undefined,

@@ -20,7 +20,7 @@ export interface GameFact {
 const CATEGORY_STEP = 2;
 
 /** The category a game card leads with, « Plateau » or « Cartes »; none for a game of one's own. */
-export function gameCategoryLabel(tr: Dict, category: CatalogCategory | undefined): string | undefined {
+function gameCategoryLabel(tr: Dict, category: CatalogCategory | undefined): string | undefined {
   return category ? tr.catalog.categories[category] : undefined;
 }
 
