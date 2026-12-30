@@ -1231,7 +1231,7 @@ const pl: Dict = {
     sections: [
       {
         title: 'Co zostaje na Twoim telefonie',
-        body: 'Gracze, gry, partie, wyniki i ustawienia są zapisane na Twoim urządzeniu. Żaden gracz ani żaden wynik nigdy nie jest do nas wysyłany. Dziennik błędów też tam zostaje, chyba że zgodzisz się na wysyłanie błędów. Mogą je zawierać tylko kopie zapasowe Twojego iPhone’a, jeśli są włączone (iCloud, komputer), oraz przeniesienie danych na nowy telefon z Androidem, które sam uruchomisz. Odinstalowanie aplikacji usuwa wszystko. Opcja „Usuń wszystkie moje dane” w ustawieniach usuwa wszystko oprócz samych ustawień.',
+        body: 'Gracze, gry, partie, wyniki i ustawienia są zapisane na Twoim urządzeniu. Aplikacja sama nigdy nie wysyła nam gracza ani wyniku. Dziennik błędów też tam zostaje, chyba że zgodzisz się na wysyłanie błędów. Mogą je zawierać tylko kopie zapasowe Twojego iPhone’a, jeśli są włączone (iCloud, komputer), oraz przeniesienie danych na nowy telefon z Androidem, które sam uruchomisz. Odinstalowanie aplikacji usuwa wszystko. Opcja „Usuń wszystkie moje dane” w ustawieniach usuwa wszystko oprócz samych ustawień.',
       },
       { title: 'Czego Scorify nie robi', body: 'Bez reklam, bez śledzenia, bez sprzedaży danych, bez konta. Bez zakupów w aplikacji.' },
       {
@@ -1240,11 +1240,11 @@ const pl: Dict = {
       },
       {
         title: 'Na wysłanie czego możesz się zgodzić',
-        body: 'Nic z tego nie wychodzi bez Twojej zgody, a zdanie możesz zmienić w ustawieniach.\n\nBłędy: komunikat techniczny, godzina, otwarty ekran, wersja aplikacji i systemu.\n\nStatystyki: otwarcie aplikacji, rozegrane gry i przeglądane opisy gier, zmienione zasady, udostępnienie wyniku, kopie zapasowe. Liczba graczy, rund i minut oraz to, od jak dawna masz aplikację, są wysyłane w przedziałach, na przykład „od 3 do 4 graczy”.\n\nNigdy imię, wynik ani nazwa gry utworzonej przez Ciebie. Losowy identyfikator łączy statystyki z jednego otwarcia aplikacji, a potem znika.',
+        body: 'Nic z tego nie wychodzi bez Twojej zgody, a zdanie możesz zmienić w ustawieniach.\n\nBłędy: komunikat techniczny i miejsce w kodzie, którego dotyczy, godzina, otwarty ekran, wersja aplikacji, jej aktualizacja i system.\n\nStatystyki: otwarcie aplikacji i jej wersja, rozegrane gry i przeglądane opisy gier, zmienione zasady, udostępnienie wyniku, kopie zapasowe. Liczba graczy, rund i minut oraz to, od jak dawna masz aplikację, są wysyłane w przedziałach, na przykład „od 3 do 4 graczy”.\n\nNigdy imię, wynik ani nazwa gry utworzonej przez Ciebie. Losowy identyfikator łączy statystyki z jednego otwarcia aplikacji, a potem znika.',
       },
       {
         title: 'Gdy piszesz do nas z aplikacji',
-        body: 'Wiadomość wychodzi, gdy naciśniesz „Wyślij”, razem z informacją o grze, której dotyczy. W przypadku błędu lub gry wysyłane są też wersja aplikacji i systemu, motyw i język. Nie wpisuj imienia, adresu ani numeru telefonu.',
+        body: 'Wiadomość wychodzi, gdy naciśniesz „Wyślij”, razem z informacją o grze, której dotyczy. W przypadku błędu lub gry wysyłane są też wersja aplikacji, jej aktualizacja, system, motyw i język. Nie wpisuj imienia, adresu ani numeru telefonu.',
       },
       {
         title: 'Dokąd to trafia i na jak długo',
@@ -1252,11 +1252,11 @@ const pl: Dict = {
       },
       {
         title: 'Co sam udostępniasz',
-        body: 'Eksport kopii zapasowej, udostępnienie wyniku jako obrazu lub udostępnienie dziennika błędów otwiera menu udostępniania telefonu: to Ty wybierasz aplikację i odbiorcę. Dziennik błędów zawiera tylko komunikaty techniczne z ich godziną i otwartym ekranem, wersję aplikacji i systemu oraz model telefonu, bez wyników i imion graczy. Napisanie do nas e-maila otwiera Twoją aplikację pocztową i nic nie wychodzi, zanim nie wyślesz wiadomości. Jeśli dotyczy błędu lub gry, zawiera już wersję aplikacji i systemu, model telefonu, jeśli działa na Androidzie, motyw, język i grę, o którą chodzi: możesz je usunąć. Jak każdy e-mail, podaje nam Twój adres.',
+        body: 'Eksport kopii zapasowej, udostępnienie wyniku jako obrazu lub udostępnienie dziennika błędów otwiera menu udostępniania telefonu: to Ty wybierasz aplikację i odbiorcę. Dziennik błędów zawiera tylko komunikaty techniczne z ich godziną i otwartym ekranem, wersję aplikacji i systemu oraz, na Androidzie, model telefonu, bez wyników i imion graczy. Napisanie do nas e-maila otwiera Twoją aplikację pocztową i nic nie wychodzi, zanim nie wyślesz wiadomości. Jeśli dotyczy błędu lub gry, zawiera już wersję aplikacji i systemu, model telefonu, jeśli działa na Androidzie, motyw, język i grę, o którą chodzi: możesz je usunąć. Jak każdy e-mail, podaje nam Twój adres.',
       },
       {
         title: 'Dzieci',
-        body: 'Aplikacja nie pyta o imię, wiek ani adres. Jeśli nie masz jeszcze 15 lat, zapytaj rodzica, zanim zgodzisz się na wysyłanie albo do nas napiszesz.',
+        body: 'Aplikacja nie pyta, kim jesteś, ile masz lat ani gdzie mieszkasz. Jeśli nie masz jeszcze 15 lat, zapytaj rodzica, zanim zgodzisz się na wysyłanie albo do nas napiszesz.',
       },
       {
         title: 'Twoje prawa',

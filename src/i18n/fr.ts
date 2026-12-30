@@ -1241,7 +1241,7 @@ const fr = {
     sections: [
       {
         title: 'Ce qui reste sur ton téléphone',
-        body: 'Joueurs, jeux, parties, scores et réglages sont enregistrés sur ton appareil. Aucun joueur ni aucun score ne nous est jamais envoyé. Le journal d’erreurs y reste aussi, sauf si tu acceptes d’envoyer les erreurs. Seules les sauvegardes de ton iPhone que tu as activées (iCloud, ordinateur) et le transfert vers un nouveau téléphone Android que tu lances peuvent les inclure. Désinstaller l’app efface tout. « Effacer toutes mes données », dans les réglages, efface tout sauf les réglages eux-mêmes.',
+        body: 'Joueurs, jeux, parties, scores et réglages sont enregistrés sur ton appareil. L’app ne nous envoie jamais d’elle-même un joueur ni un score. Le journal d’erreurs y reste aussi, sauf si tu acceptes d’envoyer les erreurs. Seules les sauvegardes de ton iPhone que tu as activées (iCloud, ordinateur) et le transfert vers un nouveau téléphone Android que tu lances peuvent les inclure. Désinstaller l’app efface tout. « Effacer toutes mes données », dans les réglages, efface tout sauf les réglages eux-mêmes.',
       },
       {
         title: 'Ce que Scorify ne fait pas',
@@ -1253,11 +1253,11 @@ const fr = {
       },
       {
         title: 'Ce que tu peux accepter d’envoyer',
-        body: 'Rien de ceci ne part sans ton accord, et tu peux changer d’avis dans les paramètres.\n\nLes erreurs : le message technique, l’heure, l’écran ouvert, la version de l’app et du système.\n\nLes statistiques : l’ouverture de l’app, les jeux joués et leurs fiches consultées, les règles changées, le partage d’un résultat, les sauvegardes. Le nombre de joueurs, de tours et de minutes, et ton ancienneté, partent par tranches, comme « 3 à 4 joueurs ».\n\nJamais un nom, un score, ni le nom d’un jeu que tu as créé. Un identifiant tiré au hasard relie les statistiques d’une même ouverture de l’app, puis disparaît.',
+        body: 'Rien de ceci ne part sans ton accord, et tu peux changer d’avis dans les paramètres.\n\nLes erreurs : le message technique et l’endroit du code concerné, l’heure, l’écran ouvert, la version de l’app, sa mise à jour et le système.\n\nLes statistiques : l’ouverture de l’app et sa version, les jeux joués et leurs fiches consultées, les règles changées, le partage d’un résultat, les sauvegardes. Le nombre de joueurs, de tours et de minutes, et ton ancienneté, partent par tranches, comme « 3 à 4 joueurs ».\n\nJamais un nom, un score, ni le nom d’un jeu que tu as créé. Un identifiant tiré au hasard relie les statistiques d’une même ouverture de l’app, puis disparaît.',
       },
       {
         title: 'Quand tu nous écris depuis l’app',
-        body: 'Ton message part quand tu appuies sur « Envoyer », avec le jeu concerné. Pour un bug ou un jeu, la version de l’app et du système, le thème et la langue partent aussi. N’y mets ni nom, ni adresse, ni téléphone.',
+        body: 'Ton message part quand tu appuies sur « Envoyer », avec le jeu concerné. Pour un bug ou un jeu, la version de l’app, sa mise à jour, le système, le thème et la langue partent aussi. N’y mets ni nom, ni adresse, ni téléphone.',
       },
       {
         title: 'Où vont ces envois, et combien de temps',
@@ -1265,11 +1265,11 @@ const fr = {
       },
       {
         title: 'Ce que tu choisis de partager',
-        body: 'Exporter une sauvegarde, partager un résultat en image ou partager le journal d’erreurs ouvre le partage de ton téléphone : c’est toi qui choisis l’app et le destinataire. Le journal d’erreurs contient uniquement des messages techniques avec leur heure et l’écran ouvert, la version de l’app et du système, et le modèle de ton téléphone, sans scores ni noms de joueurs. Nous écrire par mail ouvre ton app mail, et rien ne part avant que tu envoies le message. Pour un bug ou un jeu, il contient déjà la version de l’app et du système, le modèle de ton téléphone s’il est sous Android, le thème, la langue et le jeu concerné : tu peux les effacer. Comme tout mail, il nous donne ton adresse.',
+        body: 'Exporter une sauvegarde, partager un résultat en image ou partager le journal d’erreurs ouvre le partage de ton téléphone : c’est toi qui choisis l’app et le destinataire. Le journal d’erreurs contient uniquement des messages techniques avec leur heure et l’écran ouvert, la version de l’app et du système et, sous Android, le modèle de ton téléphone, sans scores ni noms de joueurs. Nous écrire par mail ouvre ton app mail, et rien ne part avant que tu envoies le message. Pour un bug ou un jeu, il contient déjà la version de l’app et du système, le modèle de ton téléphone s’il est sous Android, le thème, la langue et le jeu concerné : tu peux les effacer. Comme tout mail, il nous donne ton adresse.',
       },
       {
         title: 'Enfants',
-        body: 'L’app ne demande ni nom, ni âge, ni adresse. Si tu as moins de 15 ans, demande à un parent avant d’accepter un envoi ou de nous écrire.',
+        body: 'L’app ne te demande ni qui tu es, ni ton âge, ni ton adresse. Si tu as moins de 15 ans, demande à un parent avant d’accepter un envoi ou de nous écrire.',
       },
       {
         title: 'Tes droits',

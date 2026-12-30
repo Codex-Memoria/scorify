@@ -1227,7 +1227,7 @@ const pt: Dict = {
     sections: [
       {
         title: 'O que fica no teu telemóvel',
-        body: 'Jogadores, jogos, pontos e definições ficam guardados no teu aparelho. Nenhum jogador nem nenhuma pontuação nos é enviado. O registo de erros também fica lá, a não ser que aceites enviar os erros. Só as cópias de segurança do teu iPhone, se as ativaste (iCloud, computador), e a transferência para um novo telemóvel Android que inicies os podem incluir. Desinstalar a app apaga tudo. «Apagar todos os meus dados», nas definições, apaga tudo menos as próprias definições.',
+        body: 'Jogadores, jogos, pontos e definições ficam guardados no teu aparelho. A app nunca nos envia por si só um jogador nem uma pontuação. O registo de erros também fica lá, a não ser que aceites enviar os erros. Só as cópias de segurança do teu iPhone, se as ativaste (iCloud, computador), e a transferência para um novo telemóvel Android que inicies os podem incluir. Desinstalar a app apaga tudo. «Apagar todos os meus dados», nas definições, apaga tudo menos as próprias definições.',
       },
       { title: 'O que o Scorify não faz', body: 'Sem anúncios, sem rastreio, sem venda de dados, sem conta. Sem compras na app.' },
       {
@@ -1236,11 +1236,11 @@ const pt: Dict = {
       },
       {
         title: 'O que podes aceitar enviar',
-        body: 'Nada disto sai sem o teu acordo, e podes mudar de ideias nas definições.\n\nOs erros: a mensagem técnica, a hora, o ecrã aberto, a versão da app e do sistema.\n\nAs estatísticas: a abertura da app, os jogos jogados e as suas fichas consultadas, as regras alteradas, a partilha de um resultado, as cópias de segurança. O número de jogadores, de rondas e de minutos, e há quanto tempo tens a app, são enviados por intervalos, como «3 a 4 jogadores».\n\nNunca um nome, uma pontuação ou o nome de um jogo que criaste. Um id aleatório liga as estatísticas de uma mesma abertura da app e depois desaparece.',
+        body: 'Nada disto sai sem o teu acordo, e podes mudar de ideias nas definições.\n\nOs erros: a mensagem técnica e o sítio do código onde aconteceu, a hora, o ecrã aberto, a versão da app, a sua atualização e o sistema.\n\nAs estatísticas: a abertura da app e a sua versão, os jogos jogados e as suas fichas consultadas, as regras alteradas, a partilha de um resultado, as cópias de segurança. O número de jogadores, de rondas e de minutos, e há quanto tempo tens a app, são enviados por intervalos, como «3 a 4 jogadores».\n\nNunca um nome, uma pontuação ou o nome de um jogo que criaste. Um id aleatório liga as estatísticas de uma mesma abertura da app e depois desaparece.',
       },
       {
         title: 'Quando nos escreves na app',
-        body: 'A tua mensagem sai quando tocas em «Enviar», com o jogo em causa. Se for sobre um erro ou um jogo, a versão da app e do sistema, o tema e a língua também vão. Não ponhas nela nome, morada nem telefone.',
+        body: 'A tua mensagem sai quando tocas em «Enviar», com o jogo em causa. Se for sobre um erro ou um jogo, a versão da app, a sua atualização, o sistema, o tema e a língua também vão. Não ponhas nela nome, morada nem telefone.',
       },
       {
         title: 'Para onde vai, e durante quanto tempo',
@@ -1248,11 +1248,11 @@ const pt: Dict = {
       },
       {
         title: 'O que escolhes partilhar',
-        body: 'Exportar uma cópia de segurança, partilhar um resultado como imagem ou partilhar o registo de erros abre o menu de partilha do telemóvel: escolhes tu a app e o destinatário. O registo de erros só tem mensagens técnicas com a hora e o ecrã aberto, a versão da app e do sistema e o modelo do telemóvel, sem pontos nem nomes de jogadores. Escrever-nos por email abre a tua app de email, e nada sai antes de enviares a mensagem. Se for sobre um erro ou um jogo, já traz a versão da app e do sistema, o modelo do telemóvel se for Android, o tema, a língua e o jogo em causa: podes apagá-los. Como qualquer email, dá-nos o teu endereço.',
+        body: 'Exportar uma cópia de segurança, partilhar um resultado como imagem ou partilhar o registo de erros abre o menu de partilha do telemóvel: escolhes tu a app e o destinatário. O registo de erros só tem mensagens técnicas com a hora e o ecrã aberto, a versão da app e do sistema e, no Android, o modelo do telemóvel, sem pontos nem nomes de jogadores. Escrever-nos por email abre a tua app de email, e nada sai antes de enviares a mensagem. Se for sobre um erro ou um jogo, já traz a versão da app e do sistema, o modelo do telemóvel se for Android, o tema, a língua e o jogo em causa: podes apagá-los. Como qualquer email, dá-nos o teu endereço.',
       },
       {
         title: 'Crianças',
-        body: 'A app não pede nome, idade nem morada. Se tens menos de 15 anos, pergunta ao teu pai ou à tua mãe antes de aceitares um envio ou de nos escreveres.',
+        body: 'A app não te pergunta quem és, nem a tua idade, nem a tua morada. Se tens menos de 15 anos, pergunta ao teu pai ou à tua mãe antes de aceitares um envio ou de nos escreveres.',
       },
       {
         title: 'Os teus direitos',

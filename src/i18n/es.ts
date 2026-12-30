@@ -1225,7 +1225,7 @@ const es: Dict = {
     sections: [
       {
         title: 'Lo que se queda en tu móvil',
-        body: 'Jugadores, juegos, partidas, puntos y ajustes se guardan en tu dispositivo. Nunca se nos envía ningún jugador ni ningún punto. El registro de errores también se queda ahí, salvo que aceptes enviar los errores. Solo las copias de seguridad de tu iPhone, si las activaste (iCloud, ordenador), y la transferencia a un nuevo móvil Android que inicies pueden incluirlos. Al desinstalar la app se borra todo. «Borrar todos mis datos», en los ajustes, borra todo salvo los propios ajustes.',
+        body: 'Jugadores, juegos, partidas, puntos y ajustes se guardan en tu dispositivo. La app nunca nos envía por sí sola un jugador ni una puntuación. El registro de errores también se queda ahí, salvo que aceptes enviar los errores. Solo las copias de seguridad de tu iPhone, si las activaste (iCloud, ordenador), y la transferencia a un nuevo móvil Android que inicies pueden incluirlos. Al desinstalar la app se borra todo. «Borrar todos mis datos», en los ajustes, borra todo salvo los propios ajustes.',
       },
       { title: 'Lo que Scorify no hace', body: 'Sin anuncios, sin rastreo, sin venta de datos, sin cuenta. Sin compras dentro de la app.' },
       {
@@ -1234,11 +1234,11 @@ const es: Dict = {
       },
       {
         title: 'Lo que puedes aceptar enviar',
-        body: 'Nada de esto sale sin tu acuerdo, y puedes cambiar de opinión en los ajustes.\n\nLos errores: el mensaje técnico, la hora, la pantalla abierta, la versión de la app y del sistema.\n\nLas estadísticas: la apertura de la app, los juegos jugados y sus fichas consultadas, las reglas cambiadas, compartir un resultado, las copias de seguridad. El número de jugadores, de rondas y de minutos, y el tiempo que llevas con la app, se envían por tramos, como «de 3 a 4 jugadores».\n\nNunca un nombre, unos puntos ni el nombre de un juego que hayas creado. Un identificador aleatorio une las estadísticas de una misma apertura de la app y luego desaparece.',
+        body: 'Nada de esto sale sin tu acuerdo, y puedes cambiar de opinión en los ajustes.\n\nLos errores: el mensaje técnico y el lugar del código donde ocurrió, la hora, la pantalla abierta, la versión de la app, su actualización y el sistema.\n\nLas estadísticas: la apertura de la app y su versión, los juegos jugados y sus fichas consultadas, las reglas cambiadas, compartir un resultado, las copias de seguridad. El número de jugadores, de rondas y de minutos, y el tiempo que llevas con la app, se envían por tramos, como «de 3 a 4 jugadores».\n\nNunca un nombre, unos puntos ni el nombre de un juego que hayas creado. Un identificador aleatorio une las estadísticas de una misma apertura de la app y luego desaparece.',
       },
       {
         title: 'Cuando nos escribes desde la app',
-        body: 'Tu mensaje sale cuando pulsas «Enviar», con el juego en cuestión. Si trata de un error o de un juego, también salen la versión de la app y del sistema, el tema y el idioma. No pongas en él ni nombre, ni dirección, ni teléfono.',
+        body: 'Tu mensaje sale cuando pulsas «Enviar», con el juego en cuestión. Si trata de un error o de un juego, también salen la versión de la app, su actualización, el sistema, el tema y el idioma. No pongas en él ni nombre, ni dirección, ni teléfono.',
       },
       {
         title: 'Adónde va y cuánto tiempo se guarda',
@@ -1246,11 +1246,11 @@ const es: Dict = {
       },
       {
         title: 'Lo que tú decides compartir',
-        body: 'Exportar una copia de seguridad, compartir un resultado como imagen o compartir el registro de errores abre el menú para compartir de tu móvil: tú eliges la app y el destinatario. El registro de errores solo contiene mensajes técnicos con su hora y la pantalla abierta, la versión de la app y del sistema, y el modelo de tu móvil, sin puntos ni nombres de jugadores. Escribirnos por correo abre tu app de correo, y no sale nada hasta que envías el mensaje. Si trata de un error o de un juego, ya contiene la versión de la app y del sistema, el modelo de tu móvil si es Android, el tema, el idioma y el juego en cuestión: puedes borrarlos. Como cualquier correo, nos da tu dirección.',
+        body: 'Exportar una copia de seguridad, compartir un resultado como imagen o compartir el registro de errores abre el menú para compartir de tu móvil: tú eliges la app y el destinatario. El registro de errores solo contiene mensajes técnicos con su hora y la pantalla abierta, la versión de la app y del sistema y, en Android, el modelo de tu móvil, sin puntos ni nombres de jugadores. Escribirnos por correo abre tu app de correo, y no sale nada hasta que envías el mensaje. Si trata de un error o de un juego, ya contiene la versión de la app y del sistema, el modelo de tu móvil si es Android, el tema, el idioma y el juego en cuestión: puedes borrarlos. Como cualquier correo, nos da tu dirección.',
       },
       {
         title: 'Menores',
-        body: 'La app no pide nombre, edad ni dirección. Si tienes menos de 15 años, pregunta a tu padre o a tu madre antes de aceptar un envío o de escribirnos.',
+        body: 'La app no te pregunta quién eres, ni tu edad ni tu dirección. Si tienes menos de 15 años, pregunta a tu padre o a tu madre antes de aceptar un envío o de escribirnos.',
       },
       {
         title: 'Tus derechos',

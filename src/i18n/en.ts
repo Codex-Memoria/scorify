@@ -1220,7 +1220,7 @@ const en: Dict = {
     sections: [
       {
         title: 'What stays on your phone',
-        body: 'Players, games, scores and settings are stored on your device. No player and no score is ever sent to us. The error log stays there too, unless you agree to send errors. Only your iPhone’s own backups, if you turned them on (iCloud, computer), and a transfer to a new Android phone you start may include them. Uninstalling the app deletes everything. Erase all my data, in the settings, deletes everything but the settings themselves.',
+        body: 'Players, games, scores and settings are stored on your device. The app never sends us a player or a score on its own. The error log stays there too, unless you agree to send errors. Only your iPhone’s own backups, if you turned them on (iCloud, computer), and a transfer to a new Android phone you start may include them. Uninstalling the app deletes everything. Erase all my data, in the settings, deletes everything but the settings themselves.',
       },
       { title: 'What Scorify does not do', body: 'No ads, no tracking, no selling of data, no account. No in-app purchases.' },
       {
@@ -1229,11 +1229,11 @@ const en: Dict = {
       },
       {
         title: 'What you can agree to send',
-        body: 'None of this leaves without your agreement, and you can change your mind in the settings.\n\nErrors: the technical message, the time, the screen that was open, the app and system versions.\n\nStatistics: opening the app, the games played and the guides read, the rules changed, sharing a result, backups. The number of players, rounds and minutes, and how long you have had the app, are sent as ranges, such as “3 to 4 players”.\n\nNever a name, a score, or the name of a game you made. A random id links the statistics of a single opening of the app, then disappears.',
+        body: 'None of this leaves without your agreement, and you can change your mind in the settings.\n\nErrors: the technical message and where it happened in the code, the time, the screen that was open, the app version, its update and the system.\n\nStatistics: opening the app and its version, the games played and the guides read, the rules changed, sharing a result, backups. The number of players, rounds and minutes, and how long you have had the app, are sent as ranges, such as “3 to 4 players”.\n\nNever a name, a score, or the name of a game you made. A random id links the statistics of a single opening of the app, then disappears.',
       },
       {
         title: 'When you write to us from the app',
-        body: 'Your message leaves when you press “Send”, with the game concerned. About a bug or a game, the app and system versions, the theme and the language go too. Do not put a name, an address or a phone number in it.',
+        body: 'Your message leaves when you press “Send”, with the game concerned. About a bug or a game, the app version, its update, the system, the theme and the language go too. Do not put a name, an address or a phone number in it.',
       },
       {
         title: 'Where it goes, and for how long',
@@ -1241,11 +1241,11 @@ const en: Dict = {
       },
       {
         title: 'What you choose to share',
-        body: 'Exporting a backup, sharing a result as an image or sharing the error log opens your phone’s share sheet: you choose the app and the recipient. The error log only holds technical messages with their time and the screen that was open, the app and system versions, and your phone’s model, no scores or player names. Writing to us by email opens your mail app, and nothing leaves until you send the message. About a bug or a game, it already holds the app and system versions, your phone’s model if it runs Android, the theme, the language and the game concerned: you can delete them. Like any email, it gives us your address.',
+        body: 'Exporting a backup, sharing a result as an image or sharing the error log opens your phone’s share sheet: you choose the app and the recipient. The error log only holds technical messages with their time and the screen that was open, the app and system versions and, on Android, your phone’s model, no scores or player names. Writing to us by email opens your mail app, and nothing leaves until you send the message. About a bug or a game, it already holds the app and system versions, your phone’s model if it runs Android, the theme, the language and the game concerned: you can delete them. Like any email, it gives us your address.',
       },
       {
         title: 'Children',
-        body: 'The app asks for no name, age or address. If you are under 15, ask a parent before you agree to send anything or write to us.',
+        body: 'The app does not ask who you are, your age or your address. If you are under 15, ask a parent before you agree to send anything or write to us.',
       },
       {
         title: 'Your rights',

@@ -1222,7 +1222,7 @@ const it: Dict = {
     sections: [
       {
         title: 'Cosa resta sul tuo telefono',
-        body: 'Giocatori, giochi, partite, punteggi e impostazioni sono salvati sul tuo dispositivo. Nessun giocatore e nessun punteggio ci viene mai inviato. Anche il registro errori resta lì, a meno che tu non accetti di inviare gli errori. Solo i backup del tuo iPhone, se li hai attivati (iCloud, computer), e il trasferimento a un nuovo telefono Android che avvii tu possono includerli. Disinstallando l’app si cancella tutto. «Cancella tutti i miei dati», nelle impostazioni, cancella tutto tranne le impostazioni stesse.',
+        body: 'Giocatori, giochi, partite, punteggi e impostazioni sono salvati sul tuo dispositivo. L’app non ci invia mai di sua iniziativa un giocatore o un punteggio. Anche il registro errori resta lì, a meno che tu non accetti di inviare gli errori. Solo i backup del tuo iPhone, se li hai attivati (iCloud, computer), e il trasferimento a un nuovo telefono Android che avvii tu possono includerli. Disinstallando l’app si cancella tutto. «Cancella tutti i miei dati», nelle impostazioni, cancella tutto tranne le impostazioni stesse.',
       },
       {
         title: 'Cosa Scorify non fa',
@@ -1234,11 +1234,11 @@ const it: Dict = {
       },
       {
         title: 'Cosa puoi accettare di inviare',
-        body: 'Niente di tutto questo parte senza il tuo consenso, e puoi cambiare idea nelle impostazioni.\n\nGli errori: il messaggio tecnico, l’ora, la schermata aperta, la versione dell’app e del sistema.\n\nLe statistiche: l’apertura dell’app, i giochi giocati e le loro schede consultate, le regole cambiate, la condivisione di un risultato, i backup. Il numero di giocatori, di turni e di minuti, e da quanto tempo hai l’app, partono per fasce, come «da 3 a 4 giocatori».\n\nMai un nome, un punteggio o il nome di un gioco creato da te. Un id casuale collega le statistiche di una stessa apertura dell’app, poi scompare.',
+        body: 'Niente di tutto questo parte senza il tuo consenso, e puoi cambiare idea nelle impostazioni.\n\nGli errori: il messaggio tecnico e il punto del codice in cui è avvenuto, l’ora, la schermata aperta, la versione dell’app, il suo aggiornamento e il sistema.\n\nLe statistiche: l’apertura dell’app e la sua versione, i giochi giocati e le loro schede consultate, le regole cambiate, la condivisione di un risultato, i backup. Il numero di giocatori, di turni e di minuti, e da quanto tempo hai l’app, partono per fasce, come «da 3 a 4 giocatori».\n\nMai un nome, un punteggio o il nome di un gioco creato da te. Un id casuale collega le statistiche di una stessa apertura dell’app, poi scompare.',
       },
       {
         title: 'Quando ci scrivi dall’app',
-        body: 'Il tuo messaggio parte quando premi «Invia», con il gioco in questione. Per un bug o un gioco partono anche la versione dell’app e del sistema, il tema e la lingua. Non scrivere né nome, né indirizzo, né telefono.',
+        body: 'Il tuo messaggio parte quando premi «Invia», con il gioco in questione. Per un bug o un gioco partono anche la versione dell’app, il suo aggiornamento, il sistema, il tema e la lingua. Non scrivere né nome, né indirizzo, né telefono.',
       },
       {
         title: 'Dove vanno questi dati, e per quanto tempo',
@@ -1246,11 +1246,11 @@ const it: Dict = {
       },
       {
         title: 'Cosa scegli di condividere',
-        body: 'Esportare un backup, condividere un risultato come immagine o condividere il registro errori apre il menu di condivisione del telefono: scegli tu l’app e il destinatario. Il registro errori contiene solo messaggi tecnici con la loro ora e la schermata aperta, la versione dell’app e del sistema e il modello del telefono, niente punteggi né nomi di giocatori. Scriverci per email apre la tua app di posta, e non parte nulla finché non invii il messaggio. Se riguarda un bug o un gioco, contiene già la versione dell’app e del sistema, il modello del telefono se è Android, il tema, la lingua e il gioco in questione: puoi cancellarli. Come ogni email, ci dà il tuo indirizzo.',
+        body: 'Esportare un backup, condividere un risultato come immagine o condividere il registro errori apre il menu di condivisione del telefono: scegli tu l’app e il destinatario. Il registro errori contiene solo messaggi tecnici con la loro ora e la schermata aperta, la versione dell’app e del sistema e, su Android, il modello del telefono, niente punteggi né nomi di giocatori. Scriverci per email apre la tua app di posta, e non parte nulla finché non invii il messaggio. Se riguarda un bug o un gioco, contiene già la versione dell’app e del sistema, il modello del telefono se è Android, il tema, la lingua e il gioco in questione: puoi cancellarli. Come ogni email, ci dà il tuo indirizzo.',
       },
       {
         title: 'Minori',
-        body: 'L’app non chiede né nome, né età, né indirizzo. Se hai meno di 15 anni, chiedi a un genitore prima di accettare un invio o di scriverci.',
+        body: 'L’app non ti chiede chi sei, né la tua età, né il tuo indirizzo. Se hai meno di 15 anni, chiedi a un genitore prima di accettare un invio o di scriverci.',
       },
       {
         title: 'I tuoi diritti',

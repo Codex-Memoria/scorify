@@ -1232,7 +1232,7 @@ const nl: Dict = {
     sections: [
       {
         title: 'Wat op je telefoon blijft',
-        body: 'Spelers, spellen, potjes, scores en instellingen worden op je apparaat opgeslagen. Er wordt nooit een speler of een score naar ons gestuurd. Ook de foutenlog blijft daar, tenzij je ermee akkoord gaat om fouten te versturen. Alleen de back-ups van je iPhone, als je die hebt ingeschakeld (iCloud, computer), en een overzetting naar een nieuwe Android-telefoon die je zelf start, kunnen ze bevatten. Als je de app verwijdert, is alles weg. ‘Al mijn gegevens wissen’ in de instellingen wist alles behalve de instellingen zelf.',
+        body: 'Spelers, spellen, potjes, scores en instellingen worden op je apparaat opgeslagen. De app stuurt ons nooit uit zichzelf een speler of een score. Ook de foutenlog blijft daar, tenzij je ermee akkoord gaat om fouten te versturen. Alleen de back-ups van je iPhone, als je die hebt ingeschakeld (iCloud, computer), en een overzetting naar een nieuwe Android-telefoon die je zelf start, kunnen ze bevatten. Als je de app verwijdert, is alles weg. ‘Al mijn gegevens wissen’ in de instellingen wist alles behalve de instellingen zelf.',
       },
       { title: 'Wat Scorify niet doet', body: 'Geen reclame, geen tracking, geen verkoop van gegevens, geen account. Geen in-app-aankopen.' },
       {
@@ -1241,11 +1241,11 @@ const nl: Dict = {
       },
       {
         title: 'Wat je kunt versturen als je akkoord gaat',
-        body: 'Niets hiervan gaat weg zonder jouw akkoord, en je kunt je keuze wijzigen in de instellingen.\n\nFouten: de technische melding, het tijdstip, het geopende scherm, de versie van de app en het systeem.\n\nStatistieken: het openen van de app, de gespeelde spellen en de bekeken uitleg ervan, de gewijzigde regels, het delen van een uitslag, de back-ups. Het aantal spelers, rondes en minuten, en hoe lang je de app al hebt, worden in groepen verstuurd, zoals ‘3 tot 4 spelers’.\n\nNooit een naam, een score of de naam van een spel dat je zelf hebt gemaakt. Een willekeurige id verbindt de statistieken van één keer openen van de app en verdwijnt daarna.',
+        body: 'Niets hiervan gaat weg zonder jouw akkoord, en je kunt je keuze wijzigen in de instellingen.\n\nFouten: de technische melding en de plek in de code waar het gebeurde, het tijdstip, het geopende scherm, de versie van de app, de update ervan en het systeem.\n\nStatistieken: het openen van de app en de versie ervan, de gespeelde spellen en de bekeken uitleg ervan, de gewijzigde regels, het delen van een uitslag, de back-ups. Het aantal spelers, rondes en minuten, en hoe lang je de app al hebt, worden in groepen verstuurd, zoals ‘3 tot 4 spelers’.\n\nNooit een naam, een score of de naam van een spel dat je zelf hebt gemaakt. Een willekeurige id verbindt de statistieken van één keer openen van de app en verdwijnt daarna.',
       },
       {
         title: 'Als je ons vanuit de app schrijft',
-        body: 'Je bericht gaat weg als je op ‘Versturen’ tikt, samen met het spel in kwestie. Gaat het over een fout of een spel, dan gaan ook de versie van de app en het systeem, het thema en de taal mee. Zet er geen naam, adres of telefoonnummer in.',
+        body: 'Je bericht gaat weg als je op ‘Versturen’ tikt, samen met het spel in kwestie. Gaat het over een fout of een spel, dan gaan ook de versie van de app, de update ervan, het systeem, het thema en de taal mee. Zet er geen naam, adres of telefoonnummer in.',
       },
       {
         title: 'Waar het heen gaat, en hoe lang het blijft',
@@ -1253,11 +1253,11 @@ const nl: Dict = {
       },
       {
         title: 'Wat je zelf deelt',
-        body: 'Een back-up exporteren, een uitslag als afbeelding delen of de foutenlog delen opent het deelmenu van je telefoon: jij kiest de app en de ontvanger. De foutenlog bevat alleen technische meldingen met hun tijdstip en het geopende scherm, de versie van de app en het systeem, en het model van je telefoon, geen scores of spelersnamen. Ons mailen opent je mail-app, en er gaat niets weg voordat je het bericht verstuurt. Gaat het over een fout of een spel, dan bevat het al de versie van de app en het systeem, het model van je telefoon als die op Android draait, het thema, de taal en het spel in kwestie: je kunt ze wissen. Zoals elke e-mail geeft het ons je adres.',
+        body: 'Een back-up exporteren, een uitslag als afbeelding delen of de foutenlog delen opent het deelmenu van je telefoon: jij kiest de app en de ontvanger. De foutenlog bevat alleen technische meldingen met hun tijdstip en het geopende scherm, de versie van de app en het systeem en, op Android, het model van je telefoon, geen scores of spelersnamen. Ons mailen opent je mail-app, en er gaat niets weg voordat je het bericht verstuurt. Gaat het over een fout of een spel, dan bevat het al de versie van de app en het systeem, het model van je telefoon als die op Android draait, het thema, de taal en het spel in kwestie: je kunt ze wissen. Zoals elke e-mail geeft het ons je adres.',
       },
       {
         title: 'Kinderen',
-        body: 'De app vraagt niet naar een naam, leeftijd of adres. Ben je jonger dan 15, vraag het dan aan een ouder voordat je akkoord gaat met versturen of ons schrijft.',
+        body: 'De app vraagt niet wie je bent, hoe oud je bent of waar je woont. Ben je jonger dan 15, vraag het dan aan een ouder voordat je akkoord gaat met versturen of ons schrijft.',
       },
       {
         title: 'Je rechten',

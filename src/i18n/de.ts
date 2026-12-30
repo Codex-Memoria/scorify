@@ -1230,7 +1230,7 @@ const de: Dict = {
     sections: [
       {
         title: 'Was auf deinem Handy bleibt',
-        body: 'Spieler, Spiele, Partien, Punkte und Einstellungen werden auf deinem Gerät gespeichert. Wir bekommen nie einen Spieler oder Punkte geschickt. Auch das Fehlerprotokoll bleibt dort, außer du stimmst dem Senden der Fehler zu. Nur die Sicherungen deines iPhones, wenn du sie eingeschaltet hast (iCloud, Computer), und eine Übertragung auf ein neues Android-Handy, die du startest, können sie enthalten. Wenn du die App deinstallierst, wird alles gelöscht. „Alle meine Daten löschen“ in den Einstellungen löscht alles außer den Einstellungen selbst.',
+        body: 'Spieler, Spiele, Partien, Punkte und Einstellungen werden auf deinem Gerät gespeichert. Von sich aus schickt uns die App nie einen Spieler oder Punkte. Auch das Fehlerprotokoll bleibt dort, außer du stimmst dem Senden der Fehler zu. Nur die Sicherungen deines iPhones, wenn du sie eingeschaltet hast (iCloud, Computer), und eine Übertragung auf ein neues Android-Handy, die du startest, können sie enthalten. Wenn du die App deinstallierst, wird alles gelöscht. „Alle meine Daten löschen“ in den Einstellungen löscht alles außer den Einstellungen selbst.',
       },
       { title: 'Was Scorify nicht macht', body: 'Keine Werbung, kein Tracking, kein Verkauf von Daten, kein Konto. Keine In-App-Käufe.' },
       {
@@ -1239,11 +1239,11 @@ const de: Dict = {
       },
       {
         title: 'Was du senden kannst, wenn du zustimmst',
-        body: 'Nichts davon wird ohne deine Zustimmung gesendet, und du kannst deine Meinung in den Einstellungen ändern.\n\nFehler: die technische Meldung, die Uhrzeit, der geöffnete Bildschirm, die Version der App und des Systems.\n\nStatistiken: das Öffnen der App, die gespielten Spiele und ihre gelesenen Anleitungen, die geänderten Regeln, das Teilen eines Ergebnisses, die Sicherungen. Die Zahl der Spieler, Runden und Minuten und wie lange du die App schon hast, werden nur als Spanne gesendet, zum Beispiel „3 bis 4 Spieler“.\n\nNie ein Name, nie Punkte, nie der Name eines Spiels, das du angelegt hast. Eine zufällige ID verbindet die Statistiken eines einzigen Öffnens der App und verschwindet dann.',
+        body: 'Nichts davon wird ohne deine Zustimmung gesendet, und du kannst deine Meinung in den Einstellungen ändern.\n\nFehler: die technische Meldung und die betroffene Stelle im Code, die Uhrzeit, der geöffnete Bildschirm, die App-Version, ihr Update und das System.\n\nStatistiken: das Öffnen der App und ihre Version, die gespielten Spiele und ihre gelesenen Anleitungen, die geänderten Regeln, das Teilen eines Ergebnisses, die Sicherungen. Die Zahl der Spieler, Runden und Minuten und wie lange du die App schon hast, werden nur als Spanne gesendet, zum Beispiel „3 bis 4 Spieler“.\n\nNie ein Name, nie Punkte, nie der Name eines Spiels, das du angelegt hast. Eine zufällige ID verbindet die Statistiken eines einzigen Öffnens der App und verschwindet dann.',
       },
       {
         title: 'Wenn du uns aus der App schreibst',
-        body: 'Deine Nachricht wird gesendet, wenn du auf „Senden“ tippst, zusammen mit dem betreffenden Spiel. Bei einem Fehler oder einem Spiel gehen auch die Version der App und des Systems, das Design und die Sprache mit. Schreib keinen Namen, keine Adresse und keine Telefonnummer hinein.',
+        body: 'Deine Nachricht wird gesendet, wenn du auf „Senden“ tippst, zusammen mit dem betreffenden Spiel. Bei einem Fehler oder einem Spiel gehen auch die App-Version, ihr Update, das System, das Design und die Sprache mit. Schreib keinen Namen, keine Adresse und keine Telefonnummer hinein.',
       },
       {
         title: 'Wohin das geht und wie lange es bleibt',
@@ -1251,11 +1251,11 @@ const de: Dict = {
       },
       {
         title: 'Was du teilen willst',
-        body: 'Beim Exportieren einer Sicherung, beim Teilen eines Ergebnisses als Bild oder beim Teilen des Fehlerprotokolls öffnet sich das Teilen-Menü deines Handys: Du wählst die App und den Empfänger. Das Fehlerprotokoll enthält nur technische Meldungen mit ihrer Uhrzeit und dem geöffneten Bildschirm, die Version der App und des Systems und das Modell deines Handys, keine Punkte oder Spielernamen. Wenn du uns per E-Mail schreibst, öffnet sich deine Mail-App, und nichts wird verschickt, bevor du die Nachricht sendest. Bei einem Fehler oder einem Spiel enthält sie schon die Version der App und des Systems, das Modell deines Handys, wenn es mit Android läuft, das Design, die Sprache und das betreffende Spiel: Du kannst sie löschen. Wie jede E-Mail zeigt sie uns deine Adresse.',
+        body: 'Beim Exportieren einer Sicherung, beim Teilen eines Ergebnisses als Bild oder beim Teilen des Fehlerprotokolls öffnet sich das Teilen-Menü deines Handys: Du wählst die App und den Empfänger. Das Fehlerprotokoll enthält nur technische Meldungen mit ihrer Uhrzeit und dem geöffneten Bildschirm, die Version der App und des Systems und unter Android das Modell deines Handys, keine Punkte oder Spielernamen. Wenn du uns per E-Mail schreibst, öffnet sich deine Mail-App, und nichts wird verschickt, bevor du die Nachricht sendest. Bei einem Fehler oder einem Spiel enthält sie schon die Version der App und des Systems, das Modell deines Handys, wenn es mit Android läuft, das Design, die Sprache und das betreffende Spiel: Du kannst sie löschen. Wie jede E-Mail zeigt sie uns deine Adresse.',
       },
       {
         title: 'Kinder',
-        body: 'Die App fragt weder nach Namen noch nach Alter oder Adresse. Wenn du unter 15 bist, frag deine Eltern, bevor du dem Senden zustimmst oder uns schreibst.',
+        body: 'Die App fragt nicht, wer du bist, wie alt du bist oder wo du wohnst. Wenn du unter 15 bist, frag deine Eltern, bevor du dem Senden zustimmst oder uns schreibst.',
       },
       {
         title: 'Deine Rechte',
