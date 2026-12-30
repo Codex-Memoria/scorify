@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { inspect } from 'node:util';
 import { Linking } from 'react-native';
 import { createFeedbackChannels } from '@/platform/feedback';
-import { causeOf } from '@/test/causeOf';
 
 // A phone whose review window the test sets; the URLs it opens are kept.
 const mockReview = { available: true, requested: 0 };
@@ -17,7 +17,6 @@ jest.mock('expo-constants', () => ({ expoConfig: { version: '1.2.0' } }));
 
 const opened: string[] = [];
 let refuseMail = false;
-const noActivity = new Error('No activity found');
 const logged: unknown[] = [];
 const channels = createFeedbackChannels({ record: (_kind: string, error: unknown) => void logged.push(error) });
 
@@ -27,7 +26,7 @@ beforeEach(() => {
   logged.length = 0;
   refuseMail = false;
   jest.spyOn(Linking, 'openURL').mockImplementation(async (url: string) => {
-    if (refuseMail && url.startsWith('mailto:')) throw noActivity;
+    if (refuseMail && url.startsWith('mailto:')) throw new Error(`Could not open URL '${url}': No Activity found`);
     opened.push(url);
   });
 });
@@ -38,12 +37,11 @@ describe('feedback channels', () => {
     expect(opened).toEqual(['mailto:team@scorify.test']);
   });
 
-  it('says when no app on the phone sends mail, and logs why', async () => {
+  it('says when no app on the phone sends mail, and logs it without what the person wrote', async () => {
     refuseMail = true;
-    await expect(channels.openMail('mailto:team@scorify.test')).resolves.toBe('noMailApp');
-    expect(logged).toEqual([expect.any(Error)]);
-    expect(logged[0]).toMatchObject({ message: 'Mail app not opened' });
-    expect(causeOf(logged[0])).toBe(noActivity);
+    await expect(channels.openMail('mailto:team@scorify.test?body=private')).resolves.toBe('noMailApp');
+    expect(logged).toEqual([expect.objectContaining({ message: 'Mail app not opened' })]);
+    expect(inspect(logged)).not.toContain('private');
   });
 
   it('tells whether the phone can show the review window', async () => {

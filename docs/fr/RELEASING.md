@@ -58,6 +58,7 @@ EAS tient le numéro de build et l'augmente à chaque build. La version affiché
 ## Sortir la version
 
 1. Ouvrez une pull request de `preview` vers `main`, attendez la CI et fusionnez-la. GitHub crée la version et ses notes.
+   Pour une grande version, ajoutez-leur une présentation : « Edit », sur la page de la version.
 2. Le workflow CD attend une approbation : ouvrez son exécution, « Review deployments », `production`. Il met la build Android en file
    d'attente. Sans approbation, rien ne part.
 3. Envoyez la build Android : `npx eas-cli@28.5.0 submit --platform android --profile production --latest`. Google Play reçoit un

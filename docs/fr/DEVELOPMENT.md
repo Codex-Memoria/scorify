@@ -80,7 +80,7 @@ Une pull request de performance cite les temps de `npm run bench` avant et aprè
    version suivante ([décision 0050](decisions/0050-versions-from-commits.md)) : `feat` pour une nouveauté que les gens voient, `fix`
    pour une correction, `!` après le type s'ils y perdent quelque chose.
 4. **Une pull request vers cette branche**, en français, dit quoi, pourquoi et ce qui a été vérifié. Elle se termine par
-   `Closes #N`.
+   `Closes #N`. Son titre paraît dans les notes de version : pour un `feat` ou un `fix`, écrivez-le pour les gens qui jouent.
 5. **La fusion** se fait en merge commit, une fois la CI verte. `main` ne reçoit que des versions, depuis `preview`.
    [Publier Scorify](RELEASING.md) décrit la suite.
 
