@@ -44,6 +44,7 @@ const fr = {
     deletedPlayer: 'Joueur supprimé',
     tie: 'Égalité',
     players: (count: number) => n(count, 'joueur', 'joueurs'),
+    teams: (count: number) => n(count, 'équipe', 'équipes'),
     points: (count: number) => pts(count),
     games: (count: number) => n(count, 'partie', 'parties'),
     duration: (minutes: number) => writtenDuration(minutes, { minute: 'min', hour: 'h', day: 'j' }),

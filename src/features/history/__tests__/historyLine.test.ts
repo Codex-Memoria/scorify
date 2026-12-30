@@ -33,6 +33,18 @@ describe('historyLine', () => {
 
     expect(historyLine(ranked, name, fr).counts).toEqual(['2 joueurs']);
   });
+
+  it('counts the teams of a team game, each being one seat', () => {
+    const teams = aGame({
+      participants: [
+        { id: toParticipantId('a'), members: [{ guestName: 'Ana' }, { guestName: 'Cléo' }], color: 0 },
+        { id: toParticipantId('b'), members: [{ guestName: 'Ben' }, { guestName: 'Dan' }], color: 1 },
+      ],
+      rounds: [round(1, 1, 0)],
+    });
+
+    expect(historyLine(teams, name, fr).counts).toEqual(['2 équipes', '1 tour']);
+  });
 });
 
 describe('historyLabel', () => {
