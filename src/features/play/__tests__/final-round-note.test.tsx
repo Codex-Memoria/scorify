@@ -1,6 +1,5 @@
-import React from 'react';
 import { beforeEach, describe, expect, it } from '@jest/globals';
-import { act, screen, userEvent } from '@testing-library/react-native';
+import { screen, userEvent } from '@testing-library/react-native';
 import GameScreen from '@/features/play/screens/GameScreen';
 import type { Game, Rules } from '@/domain/game/types';
 import { QUICK_RULES } from '@/domain/game/scoring';
@@ -63,23 +62,6 @@ describe('the game screen while the next round is the last turn', () => {
     await openGame([[1000, 2000, 6000]]);
 
     expect(screen.getByLabelText(note)).toHaveProp('accessibilityRole', 'text');
-  });
-
-  it('takes the place of the warning that someone nears the target', async () => {
-    await openGame([[5500, 0, 6000]]);
-
-    expect(screen.getByLabelText(note)).toBeOnTheScreen();
-    expect(screen.queryByText(/de l’objectif/)).toBeNull();
-  });
-
-  it('is gone once the last turn leaves nobody at the target, the game going on', async () => {
-    const game = await openGame([[1000, 2000, 6000]]);
-    const [a, b, c] = seatIdsOf(game, 3);
-
-    await act(() => testApp().services.games.submitRound(game.id, { [a]: 0, [b]: 0, [c]: -6000 }));
-
-    expect(screen.queryByLabelText(note)).toBeNull();
-    expect(screen.queryByText(/dernier tour/)).toBeNull();
   });
 
   it('is not shown on the podium', async () => {

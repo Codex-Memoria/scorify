@@ -23,7 +23,7 @@ const pt: Dict = {
     back: 'Voltar',
     cancel: 'Cancelar',
     close: 'Fechar',
-    tapToClose: 'Toque para fechar',
+    tapToClose: 'Toca para fechar',
     ok: 'Feito',
     next: 'Próximo',
     save: 'Guardar',
@@ -1072,6 +1072,27 @@ const pt: Dict = {
     tour: 'Visita guiada',
     tourSub: 'Rever a volta pela app',
   },
+  message: {
+    titles: { idea: 'Uma ideia', bug: 'Um erro', missingGame: 'Um jogo em falta' },
+    prompts: {
+      idea: 'A tua ideia',
+      bug: 'O que aconteceu e o que esperavas',
+      game: 'A gralha ou a variante em falta',
+      missingGame: 'O nome do jogo e como se contam os pontos',
+    },
+    privacy: 'Nada diz quem és: não escrevas nomes, moradas nem números de telefone.',
+    withBuild: 'A versão da app e do sistema, o tema e o idioma seguem com a mensagem.',
+    send: 'Enviar',
+    sending: 'A enviar…',
+    sentTitle: 'Obrigado!',
+    sent: 'A tua mensagem chegou.',
+    notSent: 'A tua mensagem não foi enviada. Verifica a ligação e tenta outra vez: o teu texto continua aqui.',
+    mail: 'Queres uma resposta? Escreve-nos por email',
+    missingGame: 'Falta um jogo?',
+    missingGameSub: 'Diz-nos qual adicionar',
+    missingGameSubject: 'Scorify: um jogo em falta',
+    propose: (name: string) => `Propor «${name}»`,
+  },
   tour: {
     next: 'Próximo',
     quit: 'Saltar',
@@ -1142,7 +1163,7 @@ const pt: Dict = {
     errors: 'Enviar os erros',
     errorsSub: 'Mensagens técnicas, sem nomes nem pontos',
     usage: 'Enviar estatísticas',
-    usageSub: 'Aberturas da app, partidas e cópias de segurança, sem nomes nem pontos',
+    usageSub: 'Jogos jogados, número de jogadores, duração, regras alteradas e cópias de segurança, sem nomes nem pontos',
   },
   errorLog: {
     section: 'Diagnóstico',
@@ -1161,7 +1182,34 @@ const pt: Dict = {
     retry: 'Tentar de novo',
     unreadableTitle: 'Dados ignorados',
     unreadable: (count: number) =>
-      `${n(count, 'registo ilegível foi ignorado', 'registos ilegíveis foram ignorados')}. Partilhe o registo de erros nas definições para o comunicar.`,
+      `${n(count, 'registo ilegível foi ignorado', 'registos ilegíveis foram ignorados')}. Partilha o registo de erros nas definições para o comunicar.`,
+  },
+  howItWorks: {
+    title: 'Como funciona',
+    rowSub: 'O que o Scorify faz no teu telemóvel e online',
+    intro: 'O Scorify faz tudo no teu telemóvel. Eis como, sem termos técnicos.',
+    sections: [
+      {
+        title: 'Um jogo',
+        body: 'Quando confirmas uma ronda, o Scorify guarda-a e volta a calcular os totais e a classificação a partir de todas as rondas. É por isso que corrigir ou apagar uma ronda atualiza tudo. Se a app se fechar enquanto escreves, encontras o que já tinhas escrito.',
+      },
+      {
+        title: 'Os teus dados',
+        body: 'Jogadores e jogos ficam guardados numa base de dados, no teu telemóvel. O Scorify não guarda nenhuma cópia online. Para não os perderes com o telemóvel, exporta uma cópia de segurança nas definições.',
+      },
+      {
+        title: 'Internet',
+        body: 'Tudo no jogo funciona sem rede. Ao abrir, o Scorify só pergunta à Expo, o serviço que distribui as suas atualizações, se há uma correção. É descarregada enquanto jogas e aplica-se da próxima vez que abrires a app. A política de privacidade diz exatamente o que este pedido envia.',
+      },
+      {
+        title: 'Quando algo corre mal',
+        body: 'O Scorify anota o erro num registo, no teu telemóvel. Não tem nomes nem pontos, e nada sai se não o partilhares.',
+      },
+      {
+        title: 'O código',
+        body: 'O código do Scorify é livre: qualquer pessoa pode ler como a app é feita e verificar o que envia, em github.com/Codex-Memoria/scorify.',
+      },
+    ],
   },
   licences: {
     title: 'Licenças',

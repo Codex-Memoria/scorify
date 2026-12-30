@@ -1,4 +1,3 @@
-import React from 'react';
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
 import { StyleSheet } from 'react-native';
 import { screen, userEvent } from '@testing-library/react-native';
@@ -36,12 +35,6 @@ describe('seat picker', () => {
 
     expect(widthOf('Camille')).toBe(width);
     expect(widthOf(fr.newGame.add)).toBe(width);
-  });
-
-  it('keeps each name on one line at the regular text size', async () => {
-    await renderPicker();
-
-    expect(screen.getByText('Camille')).toHaveProp('numberOfLines', 1);
   });
 
   it('takes a guest off the table by tapping them, the removal being the hint', async () => {

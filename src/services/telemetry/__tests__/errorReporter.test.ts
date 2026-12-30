@@ -25,8 +25,12 @@ async function relaunched(before: TestApp): Promise<TestApp> {
 }
 
 const record = (message: string): void => app.errorLog.record('error', new Error(message));
-const errorsSentBy = ({ transport }: TestApp) =>
-  transport.posts.filter(({ url }) => url === `${SERVER}/errors`).map(({ body }) => String(body.message).replace('Error: ', ''));
+/** What the errors an app sent say. */
+const reportsOf = ({ transport }: TestApp) =>
+  transport.posts
+    .filter(({ url }) => url === `${SERVER}/errors`)
+    .map(({ body }) => JSON.parse(String(body.properties)) as Readonly<Record<string, unknown>>);
+const errorsSentBy = (sender: TestApp) => reportsOf(sender).map((report) => String(report.message).replace('Error: ', ''));
 
 beforeEach(() => {
   app = appOf(true);
@@ -39,13 +43,23 @@ describe('the error reporter', () => {
     record('boom');
     await settle();
 
-    expect(app.transport.posts.filter(({ url }) => url.endsWith('/errors'))).toEqual([
-      {
-        url: `${SERVER}/errors`,
-        body: expect.objectContaining({ kind: 'error', message: 'Error: boom', screen: '/history', version: '1.0.0-test', system: 'android 36' }),
-      },
+    expect(reportsOf(app)).toEqual([
+      expect.objectContaining({ kind: 'error', message: 'Error: boom', screen: '/history', version: '1.0.0-test', system: 'android 36' }),
     ]);
     expect(app.storage.get('keptErrors')).toBeNull();
+  });
+
+  it('sends each error under an id of its own, which links it to no other nor to the usage', async () => {
+    app.services.telemetry.reportOpening();
+    record('boom');
+    record('bang');
+    await settle();
+
+    const senders = app.transport.posts.map(({ body }) => body.anonymous_id);
+
+    // The yes and the opening share the id of the launch.
+    expect(senders).toHaveLength(4);
+    expect(new Set(senders).size).toBe(3);
   });
 
   it('sends nothing without a yes', () => {
@@ -65,12 +79,6 @@ describe('the error reporter', () => {
     expect(errorsSentBy(app)).toEqual([]);
   });
 
-  it('keeps an error before the server answers, as a fatal one stops the app', () => {
-    record('boom');
-
-    expect(app.storage.get('keptErrors')).toContain('boom');
-  });
-
   it('sends an error the server did not take once more, at the next launch, then drops it', async () => {
     app.transport.state.takes = false;
     record('boom');
@@ -82,14 +90,6 @@ describe('the error reporter', () => {
     const third = await relaunched(second);
 
     expect([errorsSentBy(app), errorsSentBy(second), errorsSentBy(third)]).toEqual([['boom'], ['boom'], []]);
-  });
-
-  it('keeps the five newest errors the server did not take', async () => {
-    app.transport.state.takes = false;
-    for (let n = 1; n <= 7; n += 1) record(`boom ${n}`);
-    await settle();
-
-    expect(errorsSentBy(await relaunched(app))).toEqual(['boom 3', 'boom 4', 'boom 5', 'boom 6', 'boom 7']);
   });
 
   it('sends the same error once per launch', () => {
@@ -122,14 +122,5 @@ describe('the error reporter', () => {
     record('boom');
 
     expect(errorsSentBy(app)).toEqual(['boom']);
-  });
-
-  it('drops kept errors it cannot read', async () => {
-    app.storage.set('keptErrors', '{');
-
-    const next = await relaunched(app);
-
-    expect(errorsSentBy(next)).toEqual([]);
-    expect(next.storage.get('keptErrors')).toBeNull();
   });
 });

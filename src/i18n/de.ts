@@ -1072,6 +1072,27 @@ const de: Dict = {
     tour: 'Geführter Rundgang',
     tourSub: 'Den Rundgang durch die App noch einmal ansehen',
   },
+  message: {
+    titles: { idea: 'Eine Idee', bug: 'Ein Fehler', missingGame: 'Ein fehlendes Spiel' },
+    prompts: {
+      idea: 'Deine Idee',
+      bug: 'Was passiert ist und was du erwartet hast',
+      game: 'Der Fehler oder die fehlende Variante',
+      missingGame: 'Der Name des Spiels und wie die Punkte gezählt werden',
+    },
+    privacy: 'Nichts verrät, wer du bist: Schreib keine Namen, Adressen oder Telefonnummern.',
+    withBuild: 'Die Version der App und des Systems, das Design und die Sprache werden mitgeschickt.',
+    send: 'Senden',
+    sending: 'Wird gesendet…',
+    sentTitle: 'Danke!',
+    sent: 'Deine Nachricht ist angekommen.',
+    notSent: 'Deine Nachricht wurde nicht gesendet. Prüfe deine Verbindung und versuch es noch einmal: Dein Text ist noch da.',
+    mail: 'Möchtest du eine Antwort? Schreib uns per E-Mail',
+    missingGame: 'Fehlt ein Spiel?',
+    missingGameSub: 'Sag uns, welches wir hinzufügen sollen',
+    missingGameSubject: 'Scorify: ein fehlendes Spiel',
+    propose: (name: string) => `„${name}“ vorschlagen`,
+  },
   tour: {
     next: 'Weiter',
     quit: 'Überspringen',
@@ -1145,7 +1166,7 @@ const de: Dict = {
     errors: 'Fehler senden',
     errorsSub: 'Technische Meldungen, ohne Namen oder Punkte',
     usage: 'Statistiken senden',
-    usageSub: 'App-Starts, Partien und Sicherungen, ohne Namen oder Punkte',
+    usageSub: 'Gespielte Spiele, Spielerzahl, Dauer, geänderte Regeln und Sicherungen, ohne Namen oder Punkte',
   },
   errorLog: {
     section: 'Diagnose',
@@ -1165,6 +1186,33 @@ const de: Dict = {
     unreadableTitle: 'Daten übersprungen',
     unreadable: (count: number) =>
       `${n(count, 'Eintrag war', 'Einträge waren')} unlesbar und wurde${count === 1 ? '' : 'n'} übersprungen. Teile das Fehlerprotokoll in den Einstellungen, um es zu melden.`,
+  },
+  howItWorks: {
+    title: 'So funktioniert’s',
+    rowSub: 'Was Scorify auf deinem Handy und online macht',
+    intro: 'Scorify macht alles auf deinem Handy. Hier steht wie, ohne Fachbegriffe.',
+    sections: [
+      {
+        title: 'Eine Partie',
+        body: 'Wenn du eine Runde bestätigst, speichert Scorify sie und berechnet dann die Summen und die Rangliste aus allen Runden neu. Deshalb ist alles wieder aktuell, wenn du eine Runde korrigierst oder löschst. Schließt sich die App während der Eingabe, findest du wieder, was du getippt hattest.',
+      },
+      {
+        title: 'Deine Daten',
+        body: 'Spieler, Spiele und Partien liegen in einer Datenbank auf deinem Handy. Scorify behält keine Kopie im Internet. Damit du sie nicht mit deinem Handy verlierst, exportiere in den Einstellungen eine Sicherung.',
+      },
+      {
+        title: 'Internet',
+        body: 'Das ganze Spiel funktioniert ohne Netz. Beim Öffnen fragt Scorify nur bei Expo, dem Dienst, der die Updates verteilt, ob es eine Korrektur gibt. Sie wird geladen, während du spielst, und gilt ab dem nächsten Öffnen. Die Datenschutzerklärung sagt genau, was diese Anfrage übermittelt.',
+      },
+      {
+        title: 'Wenn etwas schiefgeht',
+        body: 'Scorify notiert den Fehler in einem Protokoll auf deinem Handy. Es enthält weder Namen noch Punkte, und nichts wird verschickt, wenn du es nicht teilst.',
+      },
+      {
+        title: 'Der Code',
+        body: 'Der Code von Scorify ist freie Software: Jeder kann nachlesen, wie die App gebaut ist, und prüfen, was sie sendet, auf github.com/Codex-Memoria/scorify.',
+      },
+    ],
   },
   licences: {
     title: 'Lizenzen',

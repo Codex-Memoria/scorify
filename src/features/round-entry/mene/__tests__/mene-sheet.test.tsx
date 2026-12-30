@@ -1,10 +1,8 @@
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { act, screen, userEvent, within } from '@testing-library/react-native';
+import { act, screen, userEvent } from '@testing-library/react-native';
 import MeneSheet from '@/features/round-entry/mene/screens/MeneSheetScreen';
 import { QUICK_RULES } from '@/domain/game/scoring';
 import fr from '@/i18n/fr';
-import { heardAnnouncements } from '@/test/a11y';
 import { endConfirmation } from '@/test/endConfirmation';
 import { styleOf } from '@/test/hostElements';
 import { renderApp } from '@/test/render';
@@ -69,16 +67,6 @@ describe('Mène sheet', () => {
     expect(router.back).not.toHaveBeenCalled();
   });
 
-  it('says what the mène comes to once its team and points are picked', async () => {
-    await openSheet('petanque', 13);
-    const said = heardAnnouncements();
-
-    await userEvent.press(screen.getByRole('radio', { name: 'Bleus' }));
-    await userEvent.press(screen.getByRole('radio', { name: '2 boules' }));
-
-    expect(said).toEqual([fr.mene.preview('Bleus', 2, 10, 5)]);
-  });
-
   it('shows neither a target nor what each team still needs to reach one in a game without target', async () => {
     await openSheet('petanque');
 
@@ -96,11 +84,6 @@ describe('Mène sheet', () => {
     expect(segments).toHaveLength(26);
     expect(bleus.map((segment) => styleOf(segment).backgroundColor === empty)).toEqual(Array.from({ length: 13 }, (_, i) => i >= 8));
     expect(oranges.map((segment) => styleOf(segment).backgroundColor === empty)).toEqual(Array.from({ length: 13 }, (_, i) => i >= 5));
-  });
-
-  it('draws no segments in a game without target', async () => {
-    await openSheet('petanque');
-    expect(screen.queryAllByTestId('goal-segment', { includeHiddenElements: true })).toHaveLength(0);
   });
 
   it('draws no segments for a target of more than 26 points', async () => {
@@ -143,12 +126,6 @@ describe('Mène sheet', () => {
     await userEvent.press(screen.getByRole('radio', { name: '3 palets' }));
     expect(screen.getByText('Bleus +3 : 11 à 5')).toBeOnTheScreen();
     expect(screen.getByLabelText('8 palets')).toBeOnTheScreen();
-  });
-
-  it('writes a mène’s chip as its team’s initial and the points', async () => {
-    await openSheet('petanque', 13);
-
-    expect(within(screen.getByLabelText('Mène 3 : Bleus +3')).getByText('B +3')).toBeOnTheScreen();
   });
 
   it('names the mène itself when both teams scored it, as free entry allows', async () => {

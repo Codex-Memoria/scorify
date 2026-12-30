@@ -16,7 +16,7 @@ export type DurationParts =
   | { readonly unit: 'days'; readonly days: number; readonly hours: number };
 
 /** The tier of `minutes` (whole, never negative): 47 is 47 min, 65 is 1 h 5, 11 240 is 7 d 19 h. */
-export function durationParts(minutes: number): DurationParts {
+function durationParts(minutes: number): DurationParts {
   if (minutes < MINUTES_PER_HOUR) return { unit: 'minutes', minutes };
   if (minutes < MINUTES_PER_DAY) return { unit: 'hours', hours: Math.floor(minutes / MINUTES_PER_HOUR), minutes: minutes % MINUTES_PER_HOUR };
   return { unit: 'days', days: Math.floor(minutes / MINUTES_PER_DAY), hours: Math.floor((minutes % MINUTES_PER_DAY) / MINUTES_PER_HOUR) };

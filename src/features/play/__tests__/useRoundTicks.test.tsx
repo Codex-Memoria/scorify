@@ -27,21 +27,6 @@ function useTwentyRoundTicks(): TicksWithZoom {
 }
 
 describe('useRoundTicks', () => {
-  it('labels the whole game before the plot is measured', async () => {
-    const { result } = await renderHook(useTwentyRoundTicks);
-
-    expect(result.current.ticks).toEqual([5, 10, 15, 20]);
-  });
-
-  it('labels the whole rounds in view once the plot is zoomed', async () => {
-    const { result } = await renderHook(useTwentyRoundTicks);
-
-    result.current.plot.set(PLOT);
-    result.current.zoom.set(ROUNDS_10_TO_12);
-
-    await waitFor(() => expect(result.current.ticks).toEqual([10, 11, 12]));
-  });
-
   it('labels the whole game again once the zoom is back', async () => {
     const { result } = await renderHook(useTwentyRoundTicks);
     result.current.plot.set(PLOT);

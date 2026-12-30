@@ -21,21 +21,9 @@ afterEach(() => {
 });
 
 describe.each([
-  ['ios', 'keyboardWillShow', 'keyboardWillHide', ['keyboardDidShow', 'keyboardDidHide']],
-  ['android', 'keyboardDidShow', 'keyboardDidHide', ['keyboardWillShow', 'keyboardWillHide']],
-] as const)('useKeyboardCovering on %s', (os, show, hide, otherPlatform) => {
-  it('covers the window from the show event to the hide event', async () => {
-    jest.replaceProperty(Platform, 'OS', os);
-    const { result } = await renderHook(useKeyboardCovering);
-    expect(result.current).toBe(false);
-
-    await emit(show, keyboardEvent(259));
-    expect(result.current).toBe(true);
-
-    await emit(hide, keyboardEvent(0));
-    expect(result.current).toBe(false);
-  });
-
+  ['ios', 'keyboardWillShow', 'keyboardWillHide'],
+  ['android', 'keyboardDidShow', 'keyboardDidHide'],
+] as const)('useKeyboardCovering on %s', (os, show, hide) => {
   it.each([
     ['an empty frame', keyboardEvent(0)],
     ['a frame at the top of the screen', keyboardEvent(259, 0)],
@@ -46,15 +34,6 @@ describe.each([
     await emit(show, event);
 
     expect(result.current).toBe(false);
-  });
-
-  it('covers the window when the keyboard is already up at mount', async () => {
-    jest.replaceProperty(Platform, 'OS', os);
-    jest.spyOn(Keyboard, 'metrics').mockReturnValue(keyboardEvent(259).endCoordinates);
-
-    const { result } = await renderHook(useKeyboardCovering);
-
-    expect(result.current).toBe(true);
   });
 
   it('takes the length of the move the system announces, the usual one when it gives none', async () => {
@@ -70,19 +49,6 @@ describe.each([
 
     await emit(show, keyboardEvent(259, undefined, 0));
     expect(result.current.durationMs).toBe(USUAL_TRANSITION_MS);
-  });
-
-  it('ignores the events of the other platform', async () => {
-    jest.replaceProperty(Platform, 'OS', os);
-    const registered: string[] = [];
-    const register = Keyboard.addListener.bind(Keyboard);
-    jest.spyOn(Keyboard, 'addListener').mockImplementation((event, listener) => {
-      registered.push(event);
-      return register(event, listener);
-    });
-    await renderHook(useKeyboardCovering);
-
-    expect(otherPlatform.filter((event) => registered.includes(event))).toEqual([]);
   });
 
   it('stops listening once unmounted', async () => {

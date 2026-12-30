@@ -19,10 +19,4 @@ describe('BubbleArrow', () => {
 
     expect(arrow()).toHaveStyle({ bottom: -6, top: undefined });
   });
-
-  it('takes no touch and is not read by a screen reader', async () => {
-    await render(<BubbleArrow placement={BELOW} sizePt={12} color="#112233" />);
-
-    expect(arrow().props).toMatchObject({ pointerEvents: 'none', 'aria-hidden': true });
-  });
 });

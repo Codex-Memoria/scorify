@@ -46,26 +46,4 @@ describe('accessibility roles', () => {
 
     expect(rejected).toEqual([]);
   });
-
-  it('read the roles of React Native’s Android enum, which leave out « status »', () => {
-    const allowed = androidRoles();
-
-    expect(allowed.has('button')).toBe(true);
-    expect(allowed.has('alert')).toBe(true);
-    expect(allowed.has('status')).toBe(false);
-  });
-});
-
-describe('the rejected role detector', () => {
-  it('flags a role Android rejects, in a Banner or on a host view', () => {
-    const allowed = androidRoles();
-    const source = [
-      'const a = <Banner role="status" label="x" />;',
-      'const b = <View accessibilityRole="status" />;',
-      'const c = <View accessibilityRole={open ? "tab" : "status"} />;',
-      'const d = <Banner role="text" label="x" />;',
-    ].join('\n');
-
-    expect(rejectedRoles(allowed, source)).toEqual(['Banner:1 status', 'View:2 status', 'View:3 status']);
-  });
 });

@@ -1,4 +1,7 @@
 import type { LogEntry } from '@/lib/errorLogFormat';
+import { withoutRecordIds } from '@/lib/newId';
+import { rybbitBodyOf } from './rybbitBody';
+import type { RybbitSiteId } from './rybbitSite';
 
 /** The app and the system an error happened on; the phone's model stays out, as it helps to tell people apart. */
 export interface InstalledBuild {
@@ -10,13 +13,48 @@ export interface InstalledBuild {
   readonly system: string;
 }
 
-/** What the server takes in one request; a longer body is refused. */
-const MAX_REPORT_BYTES = 16 * 1024;
+/** Where a report comes from: the build, and the site that keeps its environment apart. */
+export interface ReportOrigin {
+  readonly siteId: RybbitSiteId;
+  readonly build: InstalledBuild;
+}
 
-/** The body that reports `entry`, without its stack when the whole would be refused: the message alone always fits. */
-export function errorReportOf(entry: LogEntry, build: InstalledBuild): string {
-  const whole = JSON.stringify({ ...entry, ...build });
-  if (new TextEncoder().encode(whole).length <= MAX_REPORT_BYTES) return whole;
+/** What Rybbit takes of an error's properties, in characters of their JSON text; a longer one is refused. */
+const MAX_PROPERTIES = 4096;
 
-  return JSON.stringify({ ...entry, stack: undefined, ...build });
+/** How many characters of an error a report holds. */
+interface ReportCut {
+  readonly message: number;
+  readonly stack: number;
+}
+
+/** The cuts tried in turn: the message as the log bounds it, with the top of the stack, then alone. */
+const CUTS: readonly ReportCut[] = [
+  { message: 1001, stack: 2500 },
+  { message: 1001, stack: 0 },
+];
+
+/** Always fits, even when each character takes six once escaped. */
+const SHORTEST_CUT: ReportCut = { message: 500, stack: 0 };
+
+/** An error's name, which opens its message. */
+const ERROR_NAME = /^(\w+): /;
+
+/**
+ * The body that reports `entry` under `reportId`, which no other report nor event carries: nothing links two errors, nor an error
+ * to the usage. The ids of the user's records are taken out, for the same reason (decision 0048).
+ */
+export function errorReportOf(entry: LogEntry, { siteId, build }: ReportOrigin, reportId: string): string {
+  const message = withoutRecordIds(entry.message);
+  const stack = withoutRecordIds(entry.stack ?? '');
+  const propertiesOf = (cut: ReportCut) => ({
+    ...entry,
+    message: message.slice(0, cut.message),
+    stack: stack.slice(0, cut.stack) || undefined,
+    ...build,
+  });
+  const cut = CUTS.find((tried) => JSON.stringify(propertiesOf(tried)).length <= MAX_PROPERTIES) ?? SHORTEST_CUT;
+  const name = ERROR_NAME.exec(message)?.[1] ?? entry.kind;
+
+  return rybbitBodyOf({ type: 'error', siteId, name, senderId: reportId, properties: propertiesOf(cut) });
 }

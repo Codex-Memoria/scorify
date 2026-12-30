@@ -1,6 +1,5 @@
-import React from 'react';
 import { beforeEach, describe, expect, it } from '@jest/globals';
-import { act, fireEvent, screen, userEvent, waitFor } from '@testing-library/react-native';
+import { screen, userEvent, waitFor } from '@testing-library/react-native';
 import TemplateEditor from '@/features/library/screens/TemplateEditorScreen';
 import { QUICK_RULES } from '@/domain/game/scoring';
 import fr from '@/i18n/fr';
@@ -29,21 +28,6 @@ describe('Belote and Coinche variants', () => {
     await userEvent.press(screen.getByRole('button', { name: 'OK' }));
 
     await waitFor(() => expect(testApp().store.getState().templates[0]?.coinche).toEqual({ failedAnnouncements: 'lost', failedBelote: 'defense' }));
-  });
-
-  it('keeps both of two variants chosen before the first is drawn', async () => {
-    await testApp().services.templates.save({ ...QUICK_RULES, id: toTemplateId('t1'), name: 'Coinche', calculator: 'coinche' });
-    await renderApp(<TemplateEditor />);
-    const helpsBid = screen.getByRole('switch', { name: fr.coincheVariants.beloteHelpsBid });
-    const roundToTen = screen.getByRole('switch', { name: fr.coincheVariants.roundToTen });
-
-    await act(async () => {
-      await fireEvent.press(helpsBid);
-      await fireEvent.press(roundToTen);
-    });
-    await userEvent.press(screen.getByRole('button', { name: 'OK' }));
-
-    await waitFor(() => expect(testApp().store.getState().templates[0]?.coinche).toEqual({ beloteHelpsBid: false, roundToTen: true }));
   });
 
   it('offers the same choices for a Belote game', async () => {

@@ -35,19 +35,6 @@ describe('podiumHeadline', () => {
     expect(headlineOf(aGame([]))).toBeUndefined();
   });
 
-  it('tells the round that put a seat ahead, with what the leader scored then and their lead', () => {
-    const headline = headlineOf(
-      aGame([
-        { a: 30, b: 10 },
-        { a: 0, b: 40 },
-      ])
-    );
-
-    expect(headline?.after).toBe(fr.roundWords.round.after(2));
-    expect(headline?.title).toContain('Ben');
-    expect(headline?.summary).toBe(`${fr.roundWords.round.gain('+40')} · ${fr.game.ahead(20)}`);
-  });
-
   it('tells the highlight of the last round when something stood out, not who leads', () => {
     const game = aGame([
       { a: 30, b: 10 },

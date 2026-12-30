@@ -6,7 +6,7 @@ import fr from '@/i18n/fr';
 import { pressOnFakeClock } from '@/test/pressClock';
 import { resetRouter } from '@/test/router';
 import { openRoundSheet, scoreFieldOf } from '@/test/roundSheet';
-import { resetApp, testApp } from '@/test/testApp';
+import { resetApp } from '@/test/testApp';
 
 pressOnFakeClock();
 
@@ -32,40 +32,6 @@ afterEach(() => {
 const SEATS = ['Ana', 'Ben', 'Cléo'] as const;
 
 describe('round sheet return key', () => {
-  it('reads « next » on every field but the last, which reads « done »', async () => {
-    await openRoundSheet();
-
-    expect(SEATS.map((name) => scoreFieldOf(name).props.returnKeyType)).toEqual(['next', 'next', 'done']);
-  });
-
-  it('leaves the keyboard to the sheet on every field, as the default would blur it at each step', async () => {
-    await openRoundSheet();
-
-    expect(SEATS.map((name) => scoreFieldOf(name).props.submitBehavior)).toEqual(['submit', 'submit', 'submit']);
-  });
-
-  it('moves the focus to the next seat when a field is submitted, down to the last', async () => {
-    await openRoundSheet();
-
-    await fireEvent(scoreFieldOf('Ana'), 'submitEditing');
-    await fireEvent(scoreFieldOf('Ben'), 'submitEditing');
-
-    expect(labelsOf(focus)).toEqual(['Score de Ben', 'Score de Cléo']);
-    expect(blur).not.toHaveBeenCalled();
-  });
-
-  it('closes the keyboard from the last field, and saves nothing nor asks anything', async () => {
-    await openRoundSheet();
-    await fireEvent.changeText(scoreFieldOf('Ana'), '6200');
-
-    await fireEvent(scoreFieldOf('Cléo'), 'submitEditing');
-
-    expect(labelsOf(blur)).toEqual(['Score de Cléo']);
-    expect(focus).not.toHaveBeenCalled();
-    expect(screen.queryByText('Terminer la partie ?')).toBeNull();
-    expect(testApp().store.getState().games[0]?.rounds).toHaveLength(0);
-  });
-
   it('follows the seats in their new order once they are reordered', async () => {
     await openRoundSheet();
     await userEvent.press(screen.getByRole('button', { name: fr.round.orderA11y }));

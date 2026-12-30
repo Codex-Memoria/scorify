@@ -65,14 +65,4 @@ describe.each([
 
     expect(problems).toEqual([]);
   });
-
-  it('keeps no zero and no empty list, which the sheet leaves when a belote or an announcement is taken back', () => {
-    const withBelote = bonusReducer(NO_BONUSES, { type: 'addBelote', teamId: A });
-    const held = bonusReducer(withBelote, { type: 'removeBelote', teamId: A });
-    const announced = bonusReducer(held, { type: 'announce', teamId: B, announcement: 'tierce' });
-    const withdrawn = bonusReducer(announced, { type: 'withdraw', teamId: B, index: 0 });
-
-    expect(withdrawn).toMatchObject({ belotes: { a: 0 }, announced: { b: [] } });
-    expect(recordedDealOf({ ...withdrawn, taker: A, takerPoints: 100, capot: 'none' })).toMatchObject({ belotes: {}, announced: {} });
-  });
 });

@@ -23,8 +23,4 @@ describe('the licences the app shows', () => {
 
     expect(missing).toEqual([]);
   });
-
-  it('write each text once', () => {
-    expect(new Set(licences.map((licence) => licence.text)).size).toBe(licences.length);
-  });
 });

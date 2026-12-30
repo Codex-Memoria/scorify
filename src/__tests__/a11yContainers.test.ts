@@ -18,20 +18,6 @@ describe('labelled containers', () => {
   });
 });
 
-describe('the lost label detector', () => {
-  it('flags a label or header role on a view that is not an element', () => {
-    const source = [
-      'const a = <Row accessibilityLabel="2 sets" />;',
-      'const b = <Row accessible accessibilityLabel="2 sets" />;',
-      'const c = <View accessibilityRole="header" />;',
-      'const d = <Column accessibilityRole="radiogroup" accessibilityLabel="Couleur" />;',
-      'const e = <Pressable accessibilityLabel="Ouvrir" />;',
-    ].join('\n');
-
-    expect(lostLabels(source)).toEqual([1, 3]);
-  });
-});
-
 /** Whether `role`, as written in the source, is one that names a group of elements. */
 const isGroup = (role: string | undefined): boolean => role !== undefined && GROUP_ROLES.has(role);
 

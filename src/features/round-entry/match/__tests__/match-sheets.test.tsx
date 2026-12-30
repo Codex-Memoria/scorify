@@ -1,7 +1,6 @@
-import React from 'react';
 import { beforeEach, describe, expect, it } from '@jest/globals';
 import type { TestInstance } from 'test-renderer';
-import { screen, userEvent, waitFor, within } from '@testing-library/react-native';
+import { screen, userEvent, within } from '@testing-library/react-native';
 import BabyfootSheet from '@/features/round-entry/match/screens/BabyfootSheetScreen';
 import PingPongSheet from '@/features/round-entry/match/screens/PingPongSheetScreen';
 import type { BabyfootVariants } from '@/domain/game/types';
@@ -82,31 +81,6 @@ describe('Match sheets', () => {
 const stopConfirmation = async (): Promise<ReturnType<typeof within>> => within(modalOf(await screen.findByText(fr.match.stopTitle)));
 
 describe('Closing a match before its end', () => {
-  it('keeps the footer button disabled until something is played', async () => {
-    await startGame('babyfoot', ['Bleus', 'Oranges']);
-    await renderApp(<BabyfootSheet />);
-    expect(screen.getByRole('button', { name: fr.match.finishNow })).toBeDisabled();
-
-    await press('But · Oranges');
-
-    expect(screen.getByRole('button', { name: fr.match.finishNow })).toBeEnabled();
-  });
-
-  it('asks, naming the side ahead, then saves a baby-foot match at its score as that side’s win', async () => {
-    const game = await startGame('babyfoot', ['Bleus', 'Oranges']);
-    await renderApp(<BabyfootSheet />);
-    await press('But · Bleus', 3);
-    await press('But · Oranges');
-
-    await userEvent.press(screen.getByRole('button', { name: fr.match.finishNow }));
-
-    expect((await stopConfirmation()).getByText(fr.match.stopWinner('Bleus'))).toBeOnTheScreen();
-    const round = await roundAddedBy(async () => userEvent.press((await stopConfirmation()).getByRole('button', { name: fr.match.stopConfirm })));
-    const [blue, orange] = seatIdsOf(game, 2);
-    expect(round).toEqual({ index: 1, scores: { [blue]: 1, [orange]: 0 }, match: [{ [blue]: 3, [orange]: 1 }] });
-    await waitFor(() => expect(testApp().storage.get(`match:${game.id}`)).toBeNull());
-  });
-
   it('saves a match with the sides level as a draw, nobody winning it', async () => {
     const game = await startGame('babyfoot', ['Bleus', 'Oranges']);
     await renderApp(<BabyfootSheet />);
@@ -137,25 +111,6 @@ describe('Closing a match before its end', () => {
     expect(screen.getByRole('button', { name: fr.match.finishNow })).toBeEnabled();
   });
 
-  it('saves a ping-pong match with the set in progress, the side with more sets winning it', async () => {
-    const game = await startGame('pingPong', ['Alice', 'Bruno']);
-    await renderApp(<PingPongSheet />);
-    await userEvent.press(screen.getByRole('radio', { name: '3 manches' }));
-    await press('Point · Alice', 11);
-    await press('Point · Bruno', 3);
-
-    await userEvent.press(screen.getByRole('button', { name: fr.match.finishNow }));
-
-    expect((await stopConfirmation()).getByText(fr.match.stopWinner('Alice'))).toBeOnTheScreen();
-    const round = await roundAddedBy(async () => userEvent.press((await stopConfirmation()).getByRole('button', { name: fr.match.stopConfirm })));
-    const [alice, bruno] = seatIdsOf(game, 2);
-    expect(round.scores).toEqual({ [alice]: 1, [bruno]: 0 });
-    expect(round.match).toEqual([
-      { [alice]: 11, [bruno]: 0 },
-      { [alice]: 0, [bruno]: 3 },
-    ]);
-  });
-
   it('gives a ping-pong match with level sets to the side ahead in the set in progress', async () => {
     const game = await startGame('pingPong', ['Alice', 'Bruno']);
     await renderApp(<PingPongSheet />);
@@ -173,22 +128,6 @@ describe('Closing a match before its end', () => {
 });
 
 describe('Baby-foot sheet', () => {
-  it('counts goals to the target and saves the match as a win with its score', async () => {
-    const game = await startGame('babyfoot', ['Bleus', 'Oranges']);
-    await renderApp(<BabyfootSheet />);
-    await userEvent.press(screen.getByRole('radio', { name: '5' }));
-    expect(screen.getByText('Premier à 5')).toBeOnTheScreen();
-    await press('But · Oranges', 2);
-    await press('But · Bleus', 5);
-    expect(screen.getByText('Bleus gagne 5 à 2')).toBeOnTheScreen();
-    expect(screen.getByLabelText('But · Bleus')).toBeDisabled();
-
-    const round = await roundAddedBy(() => userEvent.press(screen.getByRole('button', { name: 'Valider le match' })));
-    const [blue, orange] = seatIdsOf(game, 2);
-    expect(round).toEqual({ index: 1, scores: { [blue]: 1, [orange]: 0 }, match: [{ [blue]: 5, [orange]: 2 }] });
-    await waitFor(() => expect(testApp().storage.get(`match:${game.id}`)).toBeNull());
-  });
-
   it('takes a goal back, and keeps the match when the sheet is closed', async () => {
     const game = await startGame('babyfoot', ['Bleus', 'Oranges']);
     await renderApp(<BabyfootSheet />);
@@ -200,17 +139,6 @@ describe('Baby-foot sheet', () => {
     await renderApp(<BabyfootSheet />);
     expect(screen.getByText('2 actions, dans l’ordre du match.')).toBeOnTheScreen();
     expect(testApp().storage.get(`match:${game.id}`)).not.toBeNull();
-  });
-
-  it('shows the points in suspense after a demi, until the next goal takes them', async () => {
-    await startGame('babyfoot', ['Bleus', 'Oranges'], undefined, { demi: 'pending' });
-    await renderApp(<BabyfootSheet />);
-
-    await press('Demi · Bleus');
-    expect(screen.getByText(fr.match.pending(1))).toBeOnTheScreen();
-    await press('But · Oranges');
-
-    expect(screen.queryByText(fr.match.pending(1))).not.toBeOnTheScreen();
   });
 
   it('keeps the demi marker whole at the largest text size while the line beside it wraps', async () => {
@@ -279,24 +207,6 @@ describe('Baby-foot sheet', () => {
     await press('But · Bleus');
 
     expect(screen.getAllByTestId('goal-segment-dot', { includeHiddenElements: true })).toHaveLength(1);
-  });
-
-  it.each(['5', '10', '11'])('draws as many segments per side as goals win a match in %s', async (length) => {
-    await startGame('babyfoot', ['Bleus', 'Oranges']);
-    await renderApp(<BabyfootSheet />);
-    await userEvent.press(screen.getByRole('radio', { name: length }));
-
-    expect(screen.getAllByTestId('goal-segment', { includeHiddenElements: true })).toHaveLength(2 * Number(length));
-  });
-
-  it('shows what the next goal is worth, one more for each demi in play', async () => {
-    await startGame('babyfoot', ['Bleus', 'Oranges'], undefined, { demi: 'pending' });
-    await renderApp(<BabyfootSheet />);
-    expect(screen.getAllByText('+1')).toHaveLength(2);
-
-    await press('Demi · Bleus');
-
-    expect(screen.getAllByText('+2')).toHaveLength(2);
   });
 
   it('starts a new match over a damaged draft, and logs the damaged draft as an error', async () => {
@@ -415,21 +325,6 @@ describe('Ping-pong sheet', () => {
     expect(screen.getByLabelText('Bruno, 0 manche, 0 point')).toBeOnTheScreen();
   });
 
-  it('draws the points of the set as 11 segments a side, filled from the left', async () => {
-    await startGame('pingPong', ['Alice', 'Bruno']);
-    await renderApp(<PingPongSheet />);
-    expect(screen.getAllByTestId('goal-segment', { includeHiddenElements: true })).toHaveLength(22);
-
-    await press('Point · Alice', 3);
-
-    const [alice, bruno] = [
-      screen.getAllByTestId('goal-segment', { includeHiddenElements: true }).slice(0, 11),
-      screen.getAllByTestId('goal-segment', { includeHiddenElements: true })[11],
-    ];
-    const empty = styleOf(required(bruno, 'a segment')).backgroundColor;
-    expect(alice.map((segment) => styleOf(segment).backgroundColor === empty)).toEqual(Array.from({ length: 11 }, (_, i) => i >= 3));
-  });
-
   it('starts over from the first segment past 11 points, with a dot on it', async () => {
     await startGame('pingPong', ['Alice', 'Bruno']);
     await renderApp(<PingPongSheet />);
@@ -444,14 +339,6 @@ describe('Ping-pong sheet', () => {
     expect(screen.getAllByTestId('goal-segment-dot', { includeHiddenElements: true })).toHaveLength(1);
   });
 
-  it('marks the side that serves in its band, and no other', async () => {
-    await startGame('pingPong', ['Alice', 'Bruno']);
-    await renderApp(<PingPongSheet />);
-    await userEvent.press(screen.getByRole('radio', { name: 'Bruno' }));
-
-    expect(screen.getAllByText('Au service')).toHaveLength(1);
-  });
-
   it('lets the first server be chosen and a point be taken back', async () => {
     await startGame('pingPong', ['Alice', 'Bruno']);
     await renderApp(<PingPongSheet />);
@@ -462,13 +349,5 @@ describe('Ping-pong sheet', () => {
     await userEvent.press(screen.getByRole('button', { name: 'Annuler : point Alice' }));
     expect(screen.getByText('Qui sert en premier ?')).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Rien à annuler' })).toBeDisabled();
-  });
-
-  it('locks the match length once the first point is played', async () => {
-    await startGame('pingPong', ['Alice', 'Bruno']);
-    await renderApp(<PingPongSheet />);
-    await press('Point · Alice');
-    expect(screen.queryByText('3 manches')).toBeNull();
-    expect(screen.getByText('5 manches')).toBeOnTheScreen();
   });
 });

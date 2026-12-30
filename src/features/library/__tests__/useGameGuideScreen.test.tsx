@@ -4,7 +4,8 @@ import { useGameGuideScreen } from '@/features/library/hooks/useGameGuideScreen'
 import fr from '@/i18n/fr';
 import { TestProviders } from '@/test/render';
 import { resetRouter, router, setParams } from '@/test/router';
-import { resetApp } from '@/test/testApp';
+import { resetApp, testApp } from '@/test/testApp';
+import { allowUsage, usageSent } from '@/test/usageSent';
 
 beforeEach(() => {
   resetApp();
@@ -38,5 +39,18 @@ describe('game guide', () => {
 
     expect(router.replace).not.toHaveBeenCalled();
     expect(router.push).not.toHaveBeenCalled();
+  });
+
+  it('tells that the guide of a catalogue game was opened, then that its play button was pressed', async () => {
+    allowUsage(testApp());
+    setParams({ catalogId: 'skyjo' });
+    const { result, rerender } = await renderHook(() => useGameGuideScreen(), { wrapper: TestProviders });
+    await rerender(undefined);
+
+    expect(usageSent(testApp())).toEqual([['guide_opened', { game: 'skyjo', from: 'library' }]]);
+
+    await act(() => result.current.play());
+
+    expect(usageSent(testApp()).at(-1)).toEqual(['guide_played', { game: 'skyjo' }]);
   });
 });

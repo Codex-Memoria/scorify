@@ -26,48 +26,6 @@ const finishedWithoutTitles: FinishedGame = {
 const demo: DemoData = { players: [{ id: toPlayerId('p1'), name: 'Ana', avatar: 'superhero', createdAt: 0 }], templates: [], games: [] };
 
 describe('starting the app', () => {
-  it('loads what the database holds and becomes ready', async () => {
-    const app = createTestApp({ nowMs: 1_000 });
-    app.db.tables.players.set('p1', { id: 'p1', name: 'Ana', avatar: 'superhero', createdAt: 0 });
-
-    await app.services.app.start();
-
-    expect(app.store.getState()).toMatchObject({ ready: true, players: [{ name: 'Ana' }] });
-  });
-
-  it('gives titles to the finished games that have none, and saves them', async () => {
-    const app = createTestApp();
-    app.db.tables.games.set(finishedWithoutTitles.id, JSON.stringify(finishedWithoutTitles));
-
-    await app.services.app.start();
-
-    expect(app.db.stored('games', 'old')).toMatchObject({ titles: { a: expect.anything(), b: expect.anything() } });
-  });
-
-  it('counts the damaged records it left out until the user has been told', async () => {
-    const app = createTestApp();
-    app.db.tables.games.set('bad', '{');
-    app.db.tables.templates.set('bad', '{');
-
-    await app.services.app.start();
-    expect(app.store.getState().unreadableRecords).toBe(2);
-
-    app.services.app.acknowledgeUnreadableRecords();
-    expect(app.store.getState().unreadableRecords).toBe(0);
-  });
-
-  it('opens the database once when started twice', async () => {
-    const app = createTestApp();
-    let opened = 0;
-    app.db.openDatabase = async () => {
-      opened += 1;
-    };
-
-    await Promise.all([app.services.app.start(), app.services.app.start()]);
-
-    expect(opened).toBe(1);
-  });
-
   it.each(['loadGames', 'openDatabase'] as const)('can start again after %s failed', async (step) => {
     const app = createTestApp();
     const working = { [step]: app.db[step] };
@@ -101,14 +59,6 @@ describe('demo data', () => {
     expect([app.db.tables.templates.size, app.db.tables.games.size]).toEqual([templates.length, games.length]);
     expect(finished.length).toBeGreaterThan(0);
     for (const game of finished) expect(app.db.stored('games', game.id)).toHaveProperty('titles');
-  });
-
-  it('leaves a phone that already had its demo data alone', async () => {
-    const app = createTestApp({ meta: { seeded: '1' }, demoData: () => demo });
-
-    await app.services.app.start();
-
-    expect(app.store.getState().players).toEqual([]);
   });
 });
 

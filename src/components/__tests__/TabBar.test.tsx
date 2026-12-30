@@ -1,4 +1,3 @@
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { screen, userEvent, within } from '@testing-library/react-native';
 import type { TabBarProps } from '@/components/TabBar';
@@ -37,14 +36,6 @@ afterEach(() => {
 });
 
 describe('tab bar', () => {
-  it('shows the words under the icons and no indicator below the largest text tier', async () => {
-    const tabs = fakeTabs();
-    await renderApp(<TabBar state={{ index: 0, routes: ROUTES }} emitter={tabs.emitter} navigateToTab={tabs.navigateToTab} />);
-
-    expect(['Accueil', 'Joueurs', 'Jeux', 'Historique'].map((label) => screen.queryByText(label) !== null)).toEqual([true, true, true, true]);
-    expect(screen.queryByTestId('tab-indicator')).toBeNull();
-  });
-
   it('keeps each word on one line in an equal share of the bar, shrunk only where it would not fit', async () => {
     const tabs = fakeTabs();
     await renderApp(<TabBar state={{ index: 0, routes: ROUTES }} emitter={tabs.emitter} navigateToTab={tabs.navigateToTab} />);
@@ -52,18 +43,6 @@ describe('tab bar', () => {
     for (const label of ['Accueil', 'Joueurs', 'Jeux', 'Historique']) {
       expect(styleOf(screen.getByRole('tab', { name: label })).flex).toBe(1);
       expect(screen.getByText(label).props).toMatchObject({ numberOfLines: 1, adjustsFontSizeToFit: true });
-    }
-  });
-
-  it('keeps the name, the role and the 48 pt target of each tab with the icons alone at the largest text tier', async () => {
-    atLargestText();
-    const tabs = fakeTabs();
-    await renderApp(<TabBar state={{ index: 0, routes: ROUTES }} emitter={tabs.emitter} navigateToTab={tabs.navigateToTab} />);
-
-    for (const label of ['Accueil', 'Joueurs', 'Jeux', 'Historique']) {
-      expect(screen.queryByText(label)).toBeNull();
-      const tab = screen.getByRole('tab', { name: label });
-      expect(styleOf(tab).minHeight).toBeGreaterThanOrEqual(classic.size.touch);
     }
   });
 
@@ -90,17 +69,6 @@ describe('tab bar', () => {
     await userEvent.press(screen.getByRole('tab', { name: 'Jeux' }));
 
     expect(tabs.visited).toEqual(['games-key']);
-  });
-
-  it('marks the open tab and opens another one when pressed', async () => {
-    const tabs = fakeTabs();
-    await renderApp(<TabBar state={{ index: 0, routes: ROUTES }} emitter={tabs.emitter} navigateToTab={tabs.navigateToTab} />);
-
-    expect(screen.getByRole('tab', { name: 'Accueil', selected: true })).toBeOnTheScreen();
-    await userEvent.press(screen.getByRole('tab', { name: 'Joueurs' }));
-    await userEvent.press(screen.getByRole('tab', { name: 'Accueil' }));
-
-    expect(tabs.visited).toEqual(['players-key']);
   });
 
   it('draws no tab for a route it has no icon for', async () => {

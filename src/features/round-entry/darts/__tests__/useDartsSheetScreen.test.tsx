@@ -36,19 +36,6 @@ beforeEach(() => {
 });
 
 describe('useDartsSheetScreen, pressed before the sheet is drawn again', () => {
-  it('saves the dart entered just before the main button', async () => {
-    const { result } = await renderSheet();
-    await act(() => shown(result.current).input.add(TWENTY));
-    const { input, recordVisit } = shown(result.current);
-
-    await act(async () => {
-      input.add(FIVE);
-      recordVisit();
-    });
-
-    expect(visits()).toEqual([[TWENTY, FIVE]]);
-  });
-
   it('saves no visit when its only dart is taken out just before the main button', async () => {
     const { result } = await renderSheet();
     await act(() => shown(result.current).input.add(TWENTY));

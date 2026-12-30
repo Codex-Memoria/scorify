@@ -1076,6 +1076,27 @@ const nl: Dict = {
     tour: 'Rondleiding',
     tourSub: 'Bekijk de rondleiding door de app opnieuw',
   },
+  message: {
+    titles: { idea: 'Een idee', bug: 'Een bug', missingGame: 'Een spel dat ontbreekt' },
+    prompts: {
+      idea: 'Je idee',
+      bug: 'Wat er gebeurde, en wat je verwachtte',
+      game: 'De fout of de variant die ontbreekt',
+      missingGame: 'De naam van het spel, en hoe je de punten telt',
+    },
+    privacy: 'Niets zegt wie je bent: schrijf geen namen, adressen of telefoonnummers op.',
+    withBuild: 'De versie van de app en het systeem, het thema en de taal gaan mee.',
+    send: 'Versturen',
+    sending: 'Versturen…',
+    sentTitle: 'Bedankt!',
+    sent: 'Je bericht is aangekomen.',
+    notSent: 'Je bericht is niet verstuurd. Controleer je verbinding en probeer het opnieuw: je tekst staat er nog.',
+    mail: 'Wil je antwoord? Mail ons',
+    missingGame: 'Ontbreekt er een spel?',
+    missingGameSub: 'Vertel ons welk spel erbij moet',
+    missingGameSubject: 'Scorify: een spel dat ontbreekt',
+    propose: (name: string) => `‘${name}’ voorstellen`,
+  },
   tour: {
     next: 'Volgende',
     quit: 'Overslaan',
@@ -1147,7 +1168,7 @@ const nl: Dict = {
     errors: 'Fouten versturen',
     errorsSub: 'Technische meldingen, zonder namen of scores',
     usage: 'Statistieken versturen',
-    usageSub: 'App-starts, potjes en back-ups, zonder namen of scores',
+    usageSub: 'Gespeelde spellen, aantal spelers, duur, gewijzigde regels en back-ups, zonder namen of scores',
   },
   errorLog: {
     section: 'Diagnose',
@@ -1167,6 +1188,33 @@ const nl: Dict = {
     unreadableTitle: 'Gegevens overgeslagen',
     unreadable: (count: number) =>
       `${n(count, 'onleesbaar item is', 'onleesbare items zijn')} overgeslagen. Deel het foutenlogboek via de instellingen om het te melden.`,
+  },
+  howItWorks: {
+    title: 'Hoe het werkt',
+    rowSub: 'Wat Scorify doet op je telefoon en online',
+    intro: 'Scorify doet alles op je telefoon. Zo werkt het, zonder vaktaal.',
+    sections: [
+      {
+        title: 'Een potje',
+        body: 'Als je een ronde bevestigt, slaat Scorify die op en berekent daarna de totalen en de stand opnieuw uit alle rondes. Daarom klopt alles weer als je een ronde verbetert of verwijdert. Sluit de app tijdens het invoeren, dan vind je terug wat je had getypt.',
+      },
+      {
+        title: 'Je gegevens',
+        body: 'Spelers, spellen en potjes staan in een database op je telefoon. Scorify bewaart er online geen kopie van. Exporteer een back-up via de instellingen, zodat je ze niet samen met je telefoon kwijtraakt.',
+      },
+      {
+        title: 'Internet',
+        body: 'Het hele spel werkt zonder netwerk. Bij het openen vraagt Scorify alleen aan Expo, de dienst die de updates verspreidt, of er een verbetering is. Die wordt gedownload terwijl je speelt en geldt vanaf de volgende keer dat je de app opent. Het privacybeleid zegt precies wat dit verzoek meestuurt.',
+      },
+      {
+        title: 'Als er iets misgaat',
+        body: 'Scorify noteert de fout in een log op je telefoon. Daar staan geen namen of scores in, en er gaat niets weg als je het niet deelt.',
+      },
+      {
+        title: 'De code',
+        body: 'De code van Scorify is vrije software: iedereen kan lezen hoe de app is gemaakt en nagaan wat hij verstuurt, op github.com/Codex-Memoria/scorify.',
+      },
+    ],
   },
   licences: {
     title: 'Licenties',

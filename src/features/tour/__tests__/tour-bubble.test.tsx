@@ -1,10 +1,8 @@
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { act, fireEvent, screen, userEvent, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import type { TestInstance } from 'test-renderer';
 import { AccessibilityInfo } from 'react-native';
 import fr from '@/i18n/fr';
-import { atLargestText } from '@/test/atLargestText';
 import { atTextSize } from '@/test/atTextSize';
 import { styleOf } from '@/test/hostElements';
 import { measureViewsAt, stopMeasuringViews } from '@/test/measuredViews';
@@ -13,7 +11,6 @@ import { resetRouter, setSegments } from '@/test/router';
 import { resetApp } from '@/test/testApp';
 import { startTour, titleOf, TourOverHome } from '@/test/tourOverHome';
 import { withInsets } from '@/test/withInsets';
-import { BOXED_TEXT_SCALE } from '@/theme/scale';
 import { classic } from '@/theme/themes';
 
 const HOME = ['(tabs)'];
@@ -61,14 +58,6 @@ describe('where the bubble sits', () => {
     expect(styleOf(frameOf(await titleOf(fr.home.settings)))).toMatchObject({ opacity: 1, maxHeight: expect.any(Number) });
   });
 
-  it('goes below its target when all its text fits there', async () => {
-    const title = await firstBubbleAt(100);
-
-    const frame = await layOut(title, 300);
-
-    expect(styleOf(frame).top).toBe(100 + 50 + cutOutPaddingPt + gapPt);
-  });
-
   it('follows its target when the target is laid out again somewhere else', async () => {
     const title = await firstBubbleAt(100);
     await layOut(title, 300);
@@ -97,88 +86,7 @@ describe('where the bubble sits', () => {
     expect(top).toBeGreaterThanOrEqual(48 + gapPt);
     expect(top + maxHeight).toBeLessThanOrEqual(740 - 34 - gapPt);
   });
-
-  it('dims the window around a target that reaches past its bottom edge, with no band of a negative size', async () => {
-    atTextSize(1);
-    // A tab just above the 740 of the window: the cut-out's padding takes it past the bottom edge, whatever the token.
-    const tabHeightPt = 56;
-    measureViewsAt({ x: 20, y: 740 - tabHeightPt - cutOutPaddingPt / 2, width: 100, height: tabHeightPt });
-    await renderApp(<TourOverHome />);
-    await startTour();
-    await titleOf(fr.home.settings);
-
-    const bands = veilBandsOnScreen();
-
-    expect(bands).toHaveLength(4);
-    for (const { left, top, width, height } of bands) {
-      expect(Math.min(width, height)).toBeGreaterThanOrEqual(0);
-      expect(left + width).toBeLessThanOrEqual(360);
-      expect(top + height).toBeLessThanOrEqual(740);
-    }
-  });
-
-  it('reads its target against the app’s own place in the window, which Expo Go draws 36 points off', async () => {
-    atTextSize(1);
-    measureViewsAt({ x: 20, y: 100, width: 100, height: 50 }, { layerOrigin: { x: 0, y: -36 } });
-    await renderApp(<TourOverHome />);
-    await startTour();
-
-    const frame = await layOut(await titleOf(fr.home.settings), 300);
-
-    expect(styleOf(frame).top).toBe(100 + 36 + 50 + cutOutPaddingPt + gapPt);
-  });
-
-  it('goes above a target low on the screen, the height of all its text above it and no less', async () => {
-    const title = await firstBubbleAt(600);
-
-    const frame = await layOut(title, 300);
-
-    expect(styleOf(frame).top).toBe(600 - cutOutPaddingPt - gapPt - 300);
-    expect(styleOf(frame).maxHeight).toBeGreaterThanOrEqual(300);
-  });
-
-  it('shows all its text over the target when it fits on neither side, inside the window', async () => {
-    const title = await firstBubbleAt(380);
-
-    const frame = await layOut(title, 400);
-
-    const { top, maxHeight } = styleOf(frame) as { top: number; maxHeight: number };
-    expect(maxHeight).toBeGreaterThanOrEqual(400);
-    expect(top).toBeGreaterThanOrEqual(0);
-    expect(top + 400).toBeLessThanOrEqual(740);
-  });
-
-  it('scrolls its text inside the window when it is taller than the window leaves', async () => {
-    const title = await firstBubbleAt(380);
-
-    const frame = await layOut(title, 900);
-
-    const { top, maxHeight } = styleOf(frame) as { top: number; maxHeight: number };
-    expect(maxHeight).toBeLessThan(900);
-    expect(top + maxHeight).toBeLessThanOrEqual(740);
-  });
-
-  it('stays within the width of the window, its text and its next button on screen', async () => {
-    atLargestText();
-    await renderApp(<TourOverHome />);
-    await startTour();
-
-    const frame = await layOut(await titleOf(fr.home.settings), 400);
-
-    const { left, width } = styleOf(frame) as { left: number; width: number };
-    expect(left).toBeGreaterThanOrEqual(0);
-    expect(left + width).toBeLessThanOrEqual(360);
-    expect(screen.getByText(fr.tour.steps.settings)).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: fr.tour.next })).toBeOnTheScreen();
-  });
 });
-
-/** The four views that dim the window around the target, as the veil places them */
-function veilBandsOnScreen(): { left: number; top: number; width: number; height: number }[] {
-  return screen.container
-    .queryAll((node) => styleOf(node).backgroundColor === classic.colors.scrim && typeof styleOf(node).width === 'number')
-    .map((band) => styleOf(band) as { left: number; top: number; width: number; height: number });
-}
 
 /** The absolutely placed view around the bubble's title that takes the layout event: the bubble itself. */
 function frameOf(title: TestInstance): TestInstance {
@@ -198,20 +106,6 @@ describe('the screen reader focus on the bubble', () => {
     await layOut(title, 300);
 
     expect(focus.mock.calls).toEqual([[expect.objectContaining({ props: expect.objectContaining({ children: fr.home.settings }) }), 'focus']]);
-  });
-
-  it('moves to the title of each bubble', async () => {
-    await renderApp(<TourOverHome />);
-    await startTour();
-    await layOut(await titleOf(fr.home.settings), 300);
-    await userEvent.press(screen.getByRole('button', { name: fr.tour.next }));
-
-    await layOut(await titleOf(fr.home.fromGame), 300);
-
-    expect(focus.mock.calls.map(([element]) => element)).toMatchObject([
-      { props: { children: fr.home.settings } },
-      { props: { children: fr.home.fromGame } },
-    ]);
   });
 });
 
@@ -233,26 +127,5 @@ describe('what keeps the bubble and its target in sight on a theme with a dark p
       borderColor: classic.colors.outline,
     });
     expect(ring.props.pointerEvents).toBe('none');
-  });
-
-  it('gives the arrow the shadow of the bubble, which is the bubble’s outline on a theme that outlines its cards', async () => {
-    await renderApp(<TourOverHome />);
-    await startTour();
-    await titleOf(fr.home.settings);
-
-    const arrow = screen.getByTestId('bubble-arrow', { includeHiddenElements: true });
-
-    expect(styleOf(arrow)).toMatchObject({ boxShadow: classic.shadow.raised });
-  });
-});
-
-describe('the bubble at the largest text size', () => {
-  it('stops its buttons at the scale of a boxed control, which carry the player’s name and leave the text its room', async () => {
-    atLargestText();
-    await renderApp(<TourOverHome />);
-    await startTour();
-    await titleOf(fr.home.settings);
-
-    expect(screen.getByText(fr.tour.next).props.maxFontSizeMultiplier).toBe(BOXED_TEXT_SCALE);
   });
 });

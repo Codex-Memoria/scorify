@@ -1075,6 +1075,27 @@ const pl: Dict = {
     tour: 'Przewodnik po aplikacji',
     tourSub: 'Zobacz jeszcze raz przegląd aplikacji',
   },
+  message: {
+    titles: { idea: 'Pomysł', bug: 'Błąd', missingGame: 'Brakująca gra' },
+    prompts: {
+      idea: 'Twój pomysł',
+      bug: 'Co się stało i czego się spodziewasz',
+      game: 'Błąd lub brakujący wariant',
+      missingGame: 'Nazwa gry i sposób liczenia punktów',
+    },
+    privacy: 'Nic nie zdradza, kim jesteś: nie podawaj imion, adresów ani numerów telefonu.',
+    withBuild: 'Razem z wiadomością wysyłamy wersję aplikacji i systemu, motyw oraz język.',
+    send: 'Wyślij',
+    sending: 'Wysyłanie…',
+    sentTitle: 'Dziękujemy!',
+    sent: 'Twoja wiadomość dotarła.',
+    notSent: 'Wiadomość nie została wysłana. Sprawdź połączenie i spróbuj ponownie: tekst nadal tu jest.',
+    mail: 'Chcesz odpowiedzi? Napisz do nas e-mail',
+    missingGame: 'Brakuje gry?',
+    missingGameSub: 'Napisz, którą dodać',
+    missingGameSubject: 'Scorify: brakująca gra',
+    propose: (name: string) => `Zaproponuj „${name}”`,
+  },
   tour: {
     next: 'Dalej',
     quit: 'Pomiń',
@@ -1145,7 +1166,7 @@ const pl: Dict = {
     errors: 'Wysyłaj błędy',
     errorsSub: 'Komunikaty techniczne, bez imion i wyników',
     usage: 'Wysyłaj statystyki',
-    usageSub: 'Uruchomienia aplikacji, partie i kopie zapasowe, bez imion i wyników',
+    usageSub: 'Rozegrane gry, liczba graczy, czas, zmienione zasady i kopie zapasowe, bez imion i wyników',
   },
   errorLog: {
     section: 'Diagnostyka',
@@ -1166,6 +1187,33 @@ const pl: Dict = {
     unreadableTitle: 'Pominięte dane',
     unreadable: (count: number) =>
       `${n(count, 'nieczytelny rekord', 'nieczytelne rekordy', 'nieczytelnych rekordów')} pominięto. Udostępnij dziennik błędów z ustawień, aby to zgłosić.`,
+  },
+  howItWorks: {
+    title: 'Jak to działa',
+    rowSub: 'Co Scorify robi na Twoim telefonie i w sieci',
+    intro: 'Scorify robi wszystko na Twoim telefonie. Oto jak, prostymi słowami.',
+    sections: [
+      {
+        title: 'Partia',
+        body: 'Gdy zatwierdzasz rundę, Scorify ją zapisuje, a potem na nowo liczy sumy i ranking ze wszystkich rund. Dlatego poprawienie lub usunięcie rundy aktualizuje wszystko. Jeśli aplikacja zamknie się podczas wpisywania, znajdziesz to, co było już wpisane.',
+      },
+      {
+        title: 'Twoje dane',
+        body: 'Gracze, gry i partie są zapisane w bazie danych na Twoim telefonie. Scorify nie trzyma ich kopii w sieci. Aby nie stracić ich razem z telefonem, wyeksportuj kopię zapasową w ustawieniach.',
+      },
+      {
+        title: 'Internet',
+        body: 'Cała gra działa bez sieci. Przy otwarciu Scorify pyta tylko Expo, usługę, która dostarcza aktualizacje, czy jest jakaś poprawka. Pobiera się ona podczas gry i działa od następnego otwarcia aplikacji. Polityka prywatności mówi dokładnie, co wysyła to zapytanie.',
+      },
+      {
+        title: 'Gdy coś pójdzie nie tak',
+        body: 'Scorify zapisuje błąd w dzienniku na Twoim telefonie. Nie ma w nim imion ani wyników i nic nie wychodzi, dopóki go nie udostępnisz.',
+      },
+      {
+        title: 'Kod',
+        body: 'Kod Scorify to wolne oprogramowanie: każdy może przeczytać, jak zbudowana jest aplikacja, i sprawdzić, co wysyła, na github.com/Codex-Memoria/scorify.',
+      },
+    ],
   },
   licences: {
     title: 'Licencje',

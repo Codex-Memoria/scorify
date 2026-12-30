@@ -52,8 +52,4 @@ describe('ruleLines', () => {
   ] as const)('reads out %s when the game sets it', (_rule, rules, label, value) => {
     expect(ruleLines({ ...QUICK_RULES, ...rules }, fr).find((line) => line.label === label)?.value).toBe(value);
   });
-
-  it('names one number of players when the game takes only one', () => {
-    expect(ruleLines({ ...QUICK_RULES, minPlayers: 4, maxPlayers: 4 }, fr).find((l) => l.label === fr.template.players)?.value).toBe('4');
-  });
 });

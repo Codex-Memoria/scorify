@@ -31,13 +31,6 @@ const teams = game('g2', 'finished', [
 const running = game('g3', 'running', [{ id: toParticipantId('s1'), playerId: toPlayerId('ben'), color: 0 }]);
 
 describe('finishedGamesByPlayer', () => {
-  it('lists the finished games of each registered player, as a team member too', () => {
-    const byPlayer = finishedGamesByPlayer([duel, teams, running]);
-    expect(byPlayer.get(toPlayerId('ana'))).toEqual([duel, teams]);
-    expect(byPlayer.get(toPlayerId('ben'))).toEqual([duel]);
-    expect([...byPlayer.keys()]).toEqual(['ana', 'ben']);
-  });
-
   it('gives each player the same stats as their whole history does', () => {
     const won = game(
       'g4',

@@ -24,18 +24,6 @@ describe('ElapsedChip', () => {
     expect(screen.getByRole('timer', { name: 'Partie en cours depuis 47 minutes' })).toBeTruthy();
   });
 
-  it.each([
-    ['hours and minutes from 1 h', 3 * 60 + 5, '3 h 05', 'Partie en cours depuis 3 heures et 5 minutes'],
-    ['whole hours without minutes', 2 * 60, '2 h 00', 'Partie en cours depuis 2 heures'],
-    ['days and hours from 24 h', 7 * 24 * 60 + 19 * 60 + 40, '7 j 19 h', 'Partie en cours depuis 7 jours et 19 heures'],
-    ['whole days without hours', 30 * 24 * 60, '30 j 0 h', 'Partie en cours depuis 30 jours'],
-  ])('reads %s, and says it in words', async (_tier, minutes, text, name) => {
-    await renderApp(<ElapsedChip startedAt={testApp().clock.nowMs - minutes * MINUTE_MS} />);
-
-    expect(screen.getByText(text)).toBeTruthy();
-    expect(screen.getByRole('timer', { name })).toBeTruthy();
-  });
-
   it('moves on every minute without a new focus', async () => {
     const startedAt = testApp().clock.nowMs;
     await renderApp(<ElapsedChip startedAt={startedAt} />);

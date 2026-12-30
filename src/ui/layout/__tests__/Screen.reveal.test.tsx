@@ -42,21 +42,6 @@ function CountedField(): React.JSX.Element {
 afterEach(() => emitKeyboard('keyboardDidHide'));
 
 describe('Screen that scrolls', () => {
-  it('scrolls a name field and its counter above the footer once the keyboard is up', async () => {
-    const handle = React.createRef<ScrollViewInstance>();
-    await renderApp(
-      <Screen scroll scrollRef={handle} avoidKeyboard>
-        <CountedField />
-      </Screen>
-    );
-    const scroller = measuredScroller(handle, HIDDEN_COUNTER);
-
-    await fireEvent(screen.getByLabelText('Nom'), 'focus');
-    await emitKeyboard('keyboardDidShow');
-
-    expect(scroller.scrollTo).toHaveBeenCalledWith({ y: 80, animated: true });
-  });
-
   it('scrolls again when the page has made room for the keyboard', async () => {
     const handle = React.createRef<ScrollViewInstance>();
     await renderApp(

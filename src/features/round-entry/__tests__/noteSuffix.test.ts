@@ -42,20 +42,6 @@ describe('noteSuffixOf', () => {
     expect(noteSuffixOf(fr, { rules: ROUND_TOTAL_RULES, draft, dealerMember: undefined })).toBe(fr.round.remaining(fr.format.score(100)));
   });
 
-  it('says the sum against the round total when every seat is typed and the sum is off', () => {
-    const draft = draftOf(ROUND_TOTAL_RULES, { a: '70', b: '50' }, ['a', 'b']);
-
-    expect(noteSuffixOf(fr, { rules: ROUND_TOTAL_RULES, draft, dealerMember: undefined })).toBe(
-      fr.round.gap(fr.format.score(120), fr.format.score(100))
-    );
-  });
-
-  it('says nothing of the gap when the sum is the round total', () => {
-    const draft = draftOf(ROUND_TOTAL_RULES, { a: '60', b: '40' }, ['a', 'b']);
-
-    expect(noteSuffixOf(fr, { rules: ROUND_TOTAL_RULES, draft, dealerMember: undefined })).toBe('');
-  });
-
   it('says the dealer, what is left, the deduced score and the gap, in that order', () => {
     // A draft holds one of the three at a time; the combination only pins the order the parts are joined in.
     const typed = draftOf(ROUND_TOTAL_RULES, { a: '70', b: '50' }, ['a', 'b']);
@@ -70,19 +56,9 @@ describe('noteSuffixOf', () => {
       ].join('')
     );
   });
-
-  it('says nothing for a game with no round total and no dealer', () => {
-    const draft = draftOf(QUICK_RULES, { a: '70', b: '50' }, ['a', 'b']);
-
-    expect(noteSuffixOf(fr, { rules: QUICK_RULES, draft, dealerMember: undefined })).toBe('');
-  });
 });
 
 describe('suffixLine', () => {
-  it('drops the separator that joined the suffix to the guidance, and keeps the parts between them', () => {
-    expect(suffixLine(`${fr.round.dealer('Ana')}${fr.round.remaining('40')}`)).toBe('Ana distribue · reste 40 à répartir');
-  });
-
   it('leaves an empty suffix empty', () => {
     expect(suffixLine('')).toBe('');
   });

@@ -1066,6 +1066,27 @@ const it: Dict = {
     tour: 'Visita guidata',
     tourSub: 'Rivedi il giro dell’app',
   },
+  message: {
+    titles: { idea: 'Un’idea', bug: 'Un bug', missingGame: 'Un gioco che manca' },
+    prompts: {
+      idea: 'La tua idea',
+      bug: 'Cos’è successo e cosa ti aspettavi',
+      game: 'Il refuso o la variante che manca',
+      missingGame: 'Il nome del gioco e come si contano i punti',
+    },
+    privacy: 'Niente dice chi sei: non scrivere nomi, indirizzi o numeri di telefono.',
+    withBuild: 'Partono anche la versione dell’app e del sistema, il tema e la lingua.',
+    send: 'Invia',
+    sending: 'Invio…',
+    sentTitle: 'Grazie!',
+    sent: 'Il tuo messaggio è arrivato.',
+    notSent: 'Il tuo messaggio non è partito. Controlla la connessione e riprova: il testo è ancora qui.',
+    mail: 'Vuoi una risposta? Scrivici per email',
+    missingGame: 'Manca un gioco?',
+    missingGameSub: 'Dicci quale aggiungere',
+    missingGameSubject: 'Scorify: un gioco che manca',
+    propose: (name: string) => `Proponi «${name}»`,
+  },
   tour: {
     next: 'Avanti',
     quit: 'Salta',
@@ -1137,7 +1158,7 @@ const it: Dict = {
     errors: 'Invia gli errori',
     errorsSub: 'Messaggi tecnici, senza nomi né punteggi',
     usage: 'Invia statistiche',
-    usageSub: 'Aperture dell’app, partite e backup, senza nomi né punteggi',
+    usageSub: 'Giochi giocati, numero di giocatori, durata, regole cambiate e backup, senza nomi né punteggi',
   },
   errorLog: {
     section: 'Diagnostica',
@@ -1157,6 +1178,33 @@ const it: Dict = {
     unreadableTitle: 'Dati scartati',
     unreadable: (count: number) =>
       `${n(count, 'elemento illeggibile è stato scartato', 'elementi illeggibili sono stati scartati')}. Condividi il registro degli errori dalle impostazioni per segnalarlo.`,
+  },
+  howItWorks: {
+    title: 'Come funziona',
+    rowSub: 'Cosa fa Scorify sul tuo telefono e online',
+    intro: 'Scorify fa tutto sul tuo telefono. Ecco come, senza tecnicismi.',
+    sections: [
+      {
+        title: 'Una partita',
+        body: 'Quando confermi un turno, Scorify lo salva e ricalcola i totali e la classifica a partire da tutti i turni. Per questo, se correggi o elimini un turno, si aggiorna tutto. Se l’app si chiude mentre inserisci i punti, ritrovi quello che avevi scritto.',
+      },
+      {
+        title: 'I tuoi dati',
+        body: 'Giocatori, giochi e partite sono salvati in un database, sul tuo telefono. Scorify non ne conserva nessuna copia online. Per non perderli insieme al telefono, esporta un backup dalle impostazioni.',
+      },
+      {
+        title: 'Internet',
+        body: 'Tutto il gioco funziona senza rete. All’avvio Scorify chiede solo a Expo, il servizio che distribuisce i suoi aggiornamenti, se c’è una correzione. Si scarica mentre giochi e si applica alla prossima apertura. L’informativa sulla privacy dice esattamente cosa invia questa richiesta.',
+      },
+      {
+        title: 'Quando qualcosa va storto',
+        body: 'Scorify annota l’errore in un registro, sul tuo telefono. Non contiene né nomi né punteggi, e non parte nulla se non lo condividi.',
+      },
+      {
+        title: 'Il codice',
+        body: 'Il codice di Scorify è libero: chiunque può leggere com’è fatta l’app e verificare cosa invia, su github.com/Codex-Memoria/scorify.',
+      },
+    ],
   },
   licences: {
     title: 'Licenze',

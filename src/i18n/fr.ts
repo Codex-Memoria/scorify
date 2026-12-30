@@ -1081,9 +1081,30 @@ const fr = {
     bugSubject: 'Scorify : un bug',
     bugBody: 'Ce qui s’est passé :\n\nCe que j’attendais :\n\nComment le reproduire :',
     noMailTitle: 'Aucune app mail',
-    noMailBody: (email: string) => `Écrivez-nous à ${email}.`,
+    noMailBody: (email: string) => `Écris-nous à ${email}.`,
     tour: 'Visite guidée',
     tourSub: 'Revoir le tour de l’app',
+  },
+  message: {
+    titles: { idea: 'Une idée', bug: 'Un bug', missingGame: 'Un jeu qui manque' },
+    prompts: {
+      idea: 'Ton idée',
+      bug: 'Ce qui s’est passé, et ce que tu attendais',
+      game: 'La coquille ou la variante qui manque',
+      missingGame: 'Le nom du jeu, et comment on compte les points',
+    },
+    privacy: 'Rien ne dit qui tu es : n’écris ni nom, ni adresse, ni téléphone.',
+    withBuild: 'La version de l’app et du système, le thème et la langue partent avec.',
+    send: 'Envoyer',
+    sending: 'Envoi…',
+    sentTitle: 'Merci !',
+    sent: 'Ton message est bien arrivé.',
+    notSent: 'Ton message n’est pas parti. Vérifie ta connexion et réessaie : ton texte est toujours là.',
+    mail: 'Tu veux une réponse ? Écris-nous par mail',
+    missingGame: 'Un jeu manque ?',
+    missingGameSub: 'Dis-nous lequel ajouter',
+    missingGameSubject: 'Scorify : un jeu qui manque',
+    propose: (name: string) => `Proposer « ${name} »`,
   },
   tour: {
     next: 'Suivant',
@@ -1156,7 +1177,7 @@ const fr = {
     errors: 'Envoyer les erreurs',
     errorsSub: 'Des messages techniques, sans noms ni scores',
     usage: 'Envoyer des statistiques',
-    usageSub: 'Ouvertures de l’app, parties et sauvegardes, sans noms ni scores',
+    usageSub: 'Jeux joués, nombre de joueurs, durée, règles changées et sauvegardes, sans noms ni scores',
   },
   errorLog: {
     section: 'Diagnostic',
@@ -1175,7 +1196,34 @@ const fr = {
     retry: 'Réessayer',
     unreadableTitle: 'Données écartées',
     unreadable: (count: number) =>
-      `${n(count, 'élément illisible a été écarté', 'éléments illisibles ont été écartés')}. Partagez le journal d’erreurs depuis les réglages pour le signaler.`,
+      `${n(count, 'élément illisible a été écarté', 'éléments illisibles ont été écartés')}. Partage le journal d’erreurs depuis les réglages pour le signaler.`,
+  },
+  howItWorks: {
+    title: 'Comment ça marche',
+    rowSub: 'Ce que Scorify fait sur ton téléphone, et en ligne',
+    intro: 'Scorify fait tout sur ton téléphone. Voici comment, sans jargon.',
+    sections: [
+      {
+        title: 'Une partie',
+        body: 'Quand tu valides une manche, Scorify l’enregistre, puis recalcule les totaux et le classement à partir de toutes les manches. C’est pour cela que corriger ou supprimer une manche remet tout à jour. Si l’app se ferme pendant une saisie, tu retrouves ce que tu avais tapé.',
+      },
+      {
+        title: 'Tes données',
+        body: 'Joueurs, jeux et parties sont rangés dans une base de données, sur ton téléphone. Scorify n’en garde aucune copie en ligne. Pour ne pas les perdre avec ton téléphone, exporte une sauvegarde depuis les paramètres.',
+      },
+      {
+        title: 'Internet',
+        body: 'Tout le jeu marche sans réseau. À l’ouverture, Scorify demande seulement à Expo, le service qui distribue ses mises à jour, s’il y a une correction. Elle se télécharge pendant que tu joues et s’applique à l’ouverture suivante. La politique de confidentialité dit exactement ce que cette demande transmet.',
+      },
+      {
+        title: 'Quand quelque chose ne va pas',
+        body: 'Scorify note l’erreur dans un journal, sur ton téléphone. Il ne contient ni nom ni score, et rien ne part si tu ne le partages pas.',
+      },
+      {
+        title: 'Le code',
+        body: 'Le code de Scorify est libre : chacun peut lire comment l’app est faite et vérifier ce qu’elle envoie, sur github.com/Codex-Memoria/scorify.',
+      },
+    ],
   },
   licences: {
     title: 'Licences',

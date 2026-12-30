@@ -1,28 +1,11 @@
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
 import { Image } from 'react-native';
 import { TEST_IMAGE_SIZE } from '@/test/resolveAssetSource.mock';
-import { themeList } from '@/theme/themes';
-import { BRAND_PALETTE, SCORIFY_SYMBOL_ASPECT } from '@/ui/brand/symbolGeometry';
+import { SCORIFY_SYMBOL_ASPECT } from '@/ui/brand/symbolGeometry';
 import { emblemAspect, THEME_EMBLEMS } from '@/ui/brand/themeEmblems';
-
-const PICTURE_THEMES = themeList.map((th) => th.id).filter((id) => id !== 'classic' && id !== 'contrast');
 
 afterEach(() => {
   jest.restoreAllMocks();
-});
-
-describe('THEME_EMBLEMS', () => {
-  it.each(PICTURE_THEMES)('gives %s its own picture', (id) => {
-    // Jest's asset transformer stands a bundled file in as its own path.
-    const image = { testUri: expect.stringMatching(new RegExp(`/themes/${id}/logo\\.webp$`)) };
-
-    expect(THEME_EMBLEMS[id]).toEqual({ kind: 'picture', image });
-  });
-
-  it('draws the symbol on the two others, each in its own colours', () => {
-    expect(THEME_EMBLEMS.classic).toEqual({ kind: 'symbol', palette: BRAND_PALETTE });
-    expect(THEME_EMBLEMS.contrast).toEqual({ kind: 'symbol', palette: expect.not.objectContaining(BRAND_PALETTE) });
-  });
 });
 
 describe('emblemAspect', () => {

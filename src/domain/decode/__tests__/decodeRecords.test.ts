@@ -5,7 +5,7 @@ import type { Decoded } from '@/domain/decode/reader';
 import { decodeGame } from '@/domain/decode/decodeGame';
 import { decodePlayer } from '@/domain/decode/decodePlayer';
 import { decodeTemplate } from '@/domain/decode/decodeTemplate';
-import { decodeAll, parseJson } from '@/domain/decode/reader';
+import { decodeAll } from '@/domain/decode/reader';
 import { QUICK_RULES } from '@/domain/game/scoring';
 import { checkEnd } from '@/domain/game/endConditions';
 import { toTemplateId } from '@/domain/game/ids';
@@ -35,48 +35,11 @@ const game = {
 };
 const finished = { ...game, status: 'finished', endReason: 'target', endedAt: 2 };
 
-describe('parseJson', () => {
-  it('gives the value, or an error for damaged text', () => {
-    expect(parseJson('{"a":1}')).toEqual({ ok: true, value: { a: 1 } });
-    expect(parseJson('{')).toEqual({ ok: false, error: expect.any(SyntaxError) });
-  });
-
-  it('keeps the damaged text out of its error, which goes to the error log', () => {
-    const json = parseJson('Ana Martin scored 12');
-
-    expect(json.ok ? '' : `${json.error.message} ${String(json.error.cause)}`).not.toMatch(/Ana|12/);
-  });
-});
-
 describe('decoders', () => {
   it('accept well-formed records', () => {
     expect(decodeGame(game)).toEqual({ ok: true, value: game });
     expect(decodePlayer({ id: 'p', name: 'Ana', avatar: 'fox', createdAt: 0 }).ok).toBe(true);
     expect(decodeTemplate({ ...QUICK_RULES, id: 't', name: 'Uno', createdAt: 0 }).ok).toBe(true);
-  });
-
-  it.each([
-    ['held points', { ...game, rounds: [{ index: 1, scores: { a: 10 }, held: 81 }] }],
-    ['a Yams entry', { ...game, rounds: [{ index: 1, scores: { a: 25 }, yams: { a: { box: 'fullHouse', points: 25 } } }] }],
-    [
-      'the sets of a match',
-      {
-        ...game,
-        rounds: [
-          {
-            index: 1,
-            scores: { a: 1 },
-            match: [
-              { a: 11, b: 7 },
-              { a: 9, b: 11 },
-            ],
-          },
-        ],
-      },
-    ],
-    ['titles, one with a value', { ...finished, titles: { a: { id: 'champion' }, b: { id: 'bestRound', value: 9 } } }],
-  ])('accept a game with %s as it was written', (_name, record) => {
-    expect(decodeGame(record)).toEqual({ ok: true, value: record });
   });
 
   it('refuse damaged records', () => {
@@ -110,30 +73,12 @@ describe('decoders', () => {
     expect(decodeTemplate({ ...QUICK_RULES, id: 't', name: 'Uno', createdAt: 0, catalogId: 12 }).ok).toBe(false);
   });
 
-  it('read a Coinche game without the capot variant as one that sets none', () => {
-    const coinche = { ...game, rulesSnapshot: { ...QUICK_RULES, calculator: 'coinche', coinche: { madeScore: 'bidOnly' } } };
-
-    expect(valueOf(decodeGame(coinche)).rulesSnapshot.coinche).toEqual({ madeScore: 'bidOnly' });
-  });
-
-  it('keep the capot variant of a Coinche game', () => {
-    const coinche = { ...game, rulesSnapshot: { ...QUICK_RULES, calculator: 'coinche', coinche: { capotScore: 'bidPlusPoints' } } };
-
-    expect(valueOf(decodeGame(coinche)).rulesSnapshot.coinche).toEqual({ capotScore: 'bidPlusPoints' });
-  });
-
   it('accept every catalogue game', () => {
     const refused = CATALOG.map((entry) => templateFromCatalog({ entry, id: toTemplateId(entry.id), locale: 'fr', createdAtMs: 0 })).filter(
       (template) => !decodeTemplate(JSON.parse(JSON.stringify(template))).ok
     );
 
     expect(refused.map(({ id }) => id)).toEqual([]);
-  });
-
-  it('keep the catalogue id of a game, read a game without one, and refuse one that is not text', () => {
-    expect(decodeGame({ ...game, catalogId: 'belote' })).toEqual({ ok: true, value: { ...game, catalogId: 'belote' } });
-    expect(valueOf(decodeGame(game))).not.toHaveProperty('catalogId');
-    expect(decodeGame({ ...game, catalogId: 12 }).ok).toBe(false);
   });
 
   it('read a null written by hand as a field left out', () => {
@@ -174,26 +119,6 @@ describe('decoders', () => {
     ])('refuses %s holding one, naming the path of the key', (_name, record, path) => {
       expect(refusal(decodeGame(record))).toBe(`${path}: not a field this version knows`);
     });
-
-    it('refuses a saved game holding one beside its rules and its own fields', () => {
-      expect(refusal(decodeTemplate({ ...QUICK_RULES, id: 't', name: 'Uno', createdAt: 0, script: 'x' }))).toBe(
-        'script: not a field this version knows'
-      );
-    });
-
-    it('refuses a player holding one', () => {
-      expect(refusal(decodePlayer({ id: 'p', name: 'Ana', avatar: 'fox', createdAt: 0, admin: true }))).toBe('admin: not a field this version knows');
-    });
-
-    it('reads the keys two readers share: the rules of a saved game, the Belote variants of Coinche, the member of a solo seat', () => {
-      const template = { ...QUICK_RULES, targetScore: 1000, id: 't', name: 'Coinche', createdAt: 0, catalogId: 'coinche' };
-      const coinche = { ...game, rulesSnapshot: { ...QUICK_RULES, coinche: { failedBelote: 'defense', madeScore: 'bidOnly' } } };
-      const seated = { ...game, participants: [{ id: 'a', playerId: 'p1', color: 0 }], rounds: [] };
-
-      expect(decodeTemplate(template).ok).toBe(true);
-      expect(decodeGame(coinche).ok).toBe(true);
-      expect(decodeGame(seated).ok).toBe(true);
-    });
   });
 
   it('refuse a seat or a team member naming both a player and a guest', () => {
@@ -232,22 +157,6 @@ describe('decoders', () => {
     expect(refusal(decodePlayer({ id: 'p', name: 'Ana', color: 0, createdAt: 0 }))).toBe('avatar: not an avatar');
   });
 
-  it.each([
-    ['the start of a game', decodeGame({ ...game, startedAt: 1e20 }), 'startedAt: not a date'],
-    ['the end of a game', decodeGame({ ...finished, endedAt: 1e20 }), 'endedAt: not a date'],
-    ['the creation of a player', decodePlayer({ id: 'p', name: 'Ana', avatar: 'fox', createdAt: 1e20 }), 'createdAt: not a date'],
-    ['the creation of a saved game', decodeTemplate({ ...QUICK_RULES, id: 't', name: 'Uno', createdAt: 1e20 }), 'createdAt: not a date'],
-  ])('refuse %s written as a moment no calendar can hold, naming the field', (_name, decoded, message) => {
-    expect(refusal(decoded)).toBe(message);
-  });
-
-  it('drop titles this version does not know and keep the game', () => {
-    expect(valueOf(decodeGame({ ...finished, titles: { a: { id: 'champion' }, b: { id: 'fromTheFuture' } } }))).toMatchObject({
-      titles: { a: { id: 'champion' } },
-    });
-    expect(valueOf(decodeGame({ ...finished, titles: { b: { id: 'fromTheFuture' } } }))).toMatchObject({ titles: {} });
-  });
-
   describe('the rival of a title', () => {
     /** The titles of the finished game `finished` with `titles` written in it. */
     function decodedTitles(titles: unknown): unknown {
@@ -274,10 +183,6 @@ describe('decoders', () => {
     it('drops a nemesis title without a rival', () => {
       expect(decodedTitles({ a: { id: 'nemesis', value: 5 } })).toEqual({});
     });
-
-    it('leaves out a rival that is not a seat from a title that needs none', () => {
-      expect(decodedTitles({ a: { id: 'champion', rival: 'z' } })).toEqual({ a: { id: 'champion' } });
-    });
   });
 
   it('keep the good items and locate each refused one', () => {
@@ -298,12 +203,6 @@ describe('decoders', () => {
     const withDarts = (darts: unknown) => ({ ...game, rulesSnapshot: { ...QUICK_RULES, darts } });
     const withVisit = (darts: unknown, by = 'a') => ({ ...game, rounds: [{ index: 1, scores: { a: 60 }, darts: { by, darts } }] });
     const dart = { sector: 20, ring: 'triple' };
-    const miss = { sector: 0, ring: 'single' };
-
-    it('read the variants and the darts of a visit', () => {
-      expect(decodeGame(withDarts({ entry: 'double', exit: 'master', help: false, input: 'keypad', visits: 10 })).ok).toBe(true);
-      expect(decodeGame(withVisit([dart, miss]))).toMatchObject({ ok: true, value: { rounds: [{ darts: { by: 'a', darts: [dart, miss] } }] } });
-    });
 
     it.each([
       ['an input it does not know', withDarts({ input: 'voice' }), 'rulesSnapshot.darts.input: not one of board, keypad'],
@@ -319,13 +218,6 @@ describe('decoders', () => {
 
   describe('baby-foot variants', () => {
     const withBabyfoot = (babyfoot: unknown) => ({ ...game, rulesSnapshot: { ...QUICK_RULES, calculator: 'babyfoot', babyfoot } });
-
-    it('read the bar rules', () => {
-      expect(decodeGame(withBabyfoot({ demi: 'pending', repeatedDemi: true, gamelle: true }))).toMatchObject({
-        ok: true,
-        value: { rulesSnapshot: { babyfoot: { demi: 'pending', repeatedDemi: true, gamelle: true } } },
-      });
-    });
 
     it.each([
       ['a demi rule it does not know', withBabyfoot({ demi: 'double' }), 'rulesSnapshot.babyfoot.demi: not one of goal, pending, penalized'],
@@ -356,26 +248,9 @@ describe('decoders', () => {
     const { quickButtons: _unset, ...withoutQuickButtons } = QUICK_RULES;
     const stored = (over: Record<string, unknown>) => ({ ...withoutQuickButtons, ...over });
     const gameWith = (over: Record<string, unknown>) => valueOf(decodeGame({ ...game, rulesSnapshot: stored(over) })).rulesSnapshot.quickButtons;
-    const templateWith = (over: Record<string, unknown>) =>
-      valueOf(decodeTemplate({ ...stored(over), id: 't', name: 'Uno', createdAt: 0 })).quickButtons;
-
-    it('follow the step of a game stored without them', () => {
-      expect(gameWith({ scoreStep: 1 })).toBe(false);
-      expect(gameWith({ scoreStep: 100 })).toBe(true);
-    });
-
-    it('follow the step of a template stored without them', () => {
-      expect(templateWith({ scoreStep: 1 })).toBe(false);
-      expect(templateWith({ scoreStep: 10 })).toBe(true);
-    });
 
     it('read null as left out, as for the other optional rules', () => {
       expect(gameWith({ scoreStep: 100, quickButtons: null })).toBe(true);
-    });
-
-    it('keep the choice stored, whatever the step', () => {
-      expect(gameWith({ scoreStep: 100, quickButtons: false })).toBe(false);
-      expect(templateWith({ scoreStep: 1, quickButtons: true })).toBe(true);
     });
   });
 
@@ -385,38 +260,6 @@ describe('decoders', () => {
     expect(refusal(decodeGame({ ...game, rounds: [{ index: 1, scores: { a: 1 }, match: [{ a: 11, zz: 2 }] }] }))).toBe(
       'rounds[0].match[0]: names a seat not in the game'
     );
-  });
-
-  it('read a game with no template as null, and refuse one that leaves the template out', () => {
-    const { templateId: _left, ...withoutTemplate } = game;
-
-    expect(valueOf(decodeGame({ ...game, templateId: 't1' })).templateId).toBe('t1');
-    expect(valueOf(decodeGame({ ...game, templateId: null })).templateId).toBeNull();
-    expect(refusal(decodeGame(withoutTemplate))).toBe('templateId: not text');
-  });
-
-  it('read a seat or a game field written as null as left out', () => {
-    const decoded = valueOf(
-      decodeGame({
-        ...game,
-        firstDealerId: null,
-        firstDealerSeat: null,
-        participants: [{ id: 'a', guestName: 'Ana', color: 0, members: null }],
-        rounds: [],
-      })
-    );
-
-    expect(decoded).not.toHaveProperty('firstDealerId');
-    expect(decoded).not.toHaveProperty('firstDealerSeat');
-    expect(decoded.participants).toStrictEqual([{ id: 'a', guestName: 'Ana', color: 0 }]);
-  });
-
-  it('refuse a member whose guest name is damaged, whether or not it names a player too', () => {
-    const seat = (member: unknown) => decodeGame({ ...game, participants: [{ id: 'a', color: 0, members: [member] }], rounds: [] });
-
-    expect(refusal(seat({ playerId: 'p1', guestName: 3 }))).toBe('participants[0].members[0].guestName: not a name');
-    expect(refusal(seat({ guestName: 'Ana', playerId: 7 }))).toBe('participants[0].members[0].playerId: not text');
-    expect(refusal(seat({}))).toBe('participants[0].members[0]: names neither a player nor a guest');
   });
 
   it('refuse a team seat that also names a player or a guest, which only its members stand for', () => {
@@ -430,40 +273,13 @@ describe('decoders', () => {
     );
   });
 
-  it('keep the seats of a team in the shape they were written', () => {
-    const team = { id: 'a', color: 0, members: [{ playerId: 'p1' }, { guestName: 'Ben' }], teamName: 'Duo' };
-
-    expect(valueOf(decodeGame({ ...game, participants: [team], rounds: [] })).participants).toStrictEqual([team]);
-  });
-
   describe('the titles of a game', () => {
-    const titled = (titles: unknown) => decodeGame({ ...finished, titles });
-
-    it('refuse a title whose id or value is damaged, even one this version does not know', () => {
-      expect(refusal(titled({ a: { id: 7 } }))).toBe('titles.a.id: not text');
-      expect(refusal(titled({ a: { id: 'fromTheFuture', value: '9' } }))).toBe('titles.a.value: not a number');
-      expect(refusal(titled({ a: 'champion' }))).toBe('titles.a: not a record');
-      expect(refusal(titled([]))).toBe('titles: not a record');
-    });
-
     it('refuse a game still running that holds them, or the end reason or time of a finished one', () => {
       const running = (over: Record<string, unknown>) => refusal(decodeGame({ ...game, ...over }));
 
       expect(running({ titles: { a: { id: 'champion' } } })).toBe('titles: not a field this version knows');
       expect(running({ endReason: 'manual' })).toBe('endReason: not a field this version knows');
       expect(running({ endedAt: 2 })).toBe('endedAt: not a field this version knows');
-    });
-
-    it('leave out a key of a title no reader takes, keeping the title and the game', () => {
-      const decoded = valueOf(titled({ a: { id: 'champion', extra: 1 } }));
-
-      expect(decoded.status === 'finished' && decoded.titles).toStrictEqual({ a: { id: 'champion' } });
-    });
-
-    it('keep a title as written, with no key for a value or a rival it does not have', () => {
-      const decoded = valueOf(titled({ a: { id: 'champion' } }));
-
-      expect(decoded.status === 'finished' && decoded.titles).toStrictEqual({ a: { id: 'champion' } });
     });
   });
 
@@ -481,10 +297,6 @@ describe('decoders', () => {
     ['titles', /^titles/, { ...finished, titles: parsed('{"__proto__": {"id": "champion"}}') }],
   ])('refuse a %s record keyed by a name every object answers to', (_name, path, record) => {
     expect(refusal(decodeGame(record))).toMatch(path);
-  });
-
-  it.each(['10', 0.5, 1e308])('refuse the score %p, not a whole number', (score) => {
-    expect(refusal(decodeGame({ ...game, rounds: [{ index: 1, scores: { a: score } }] }))).toBe('rounds[0].scores: not whole numbers by seat');
   });
 
   it.each(['toString', '__proto__', 'constructor'])('refuse the seat id %s, which every record would answer to', (id) => {

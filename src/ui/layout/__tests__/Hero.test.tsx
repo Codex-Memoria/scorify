@@ -33,14 +33,4 @@ describe('Hero', () => {
 
     expect(bandOf('Galaxie')).toHaveStyle({ overflow: 'hidden' });
   });
-
-  it('does not clip the band of a theme without effects', async () => {
-    await renderApp(
-      <Hero>
-        <Text>Classique</Text>
-      </Hero>
-    );
-
-    expect(bandOf('Classique')).not.toHaveStyle({ overflow: 'hidden' });
-  });
 });

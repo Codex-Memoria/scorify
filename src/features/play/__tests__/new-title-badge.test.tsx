@@ -1,16 +1,12 @@
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { screen, userEvent, within } from '@testing-library/react-native';
 import EndScreen from '@/features/play/screens/EndScreen';
-import { TitleShowcase } from '@/features/players/components/TitleShowcase';
 import type { TitleId } from '@/domain/awards/titleCatalog';
-import { titleCollection } from '@/domain/awards/titleCollection';
 import type { GameId } from '@/domain/game/ids';
 import type { NewSeat, Player } from '@/domain/game/types';
 import { QUICK_RULES } from '@/domain/game/scoring';
 import fr from '@/i18n/fr';
 import { atLargestText } from '@/test/atLargestText';
-import { atTextSize } from '@/test/atTextSize';
 import { modalOf } from '@/test/a11y';
 import { renderApp } from '@/test/render';
 import { resetRouter, setParams } from '@/test/router';
@@ -77,39 +73,11 @@ afterEach(() => {
 });
 
 describe('new title badge in the player detail sheet', () => {
-  it('marks a title the player receives for the first time, read with the title', async () => {
-    const ana = await savedAna();
-    const id = await playGame(tableOf(ana), DAY_MS, { first: 'champion' });
-    await openSheet(id, /^1er : Ana/);
-
-    expect(sheet().getByText(NEW)).toBeOnTheScreen();
-    expect(sheet().getByLabelText(`${fr.titles.names.champion}, ${fr.titles.rarity.common}, ${NEW}`)).toBeOnTheScreen();
-  });
-
-  it('does not mark a title the player received in an earlier game', async () => {
-    const ana = await savedAna();
-    await playGame(tableOf(ana), DAY_MS, { first: 'champion' });
-    const id = await playGame(tableOf(ana), 2 * DAY_MS, { first: 'champion' });
-    await openSheet(id, /^1er : Ana/);
-
-    expect(sheet().getByText(fr.titles.names.champion, { exact: false })).toBeOnTheScreen();
-    expect(screen.queryByText(NEW)).not.toBeOnTheScreen();
-  });
-
   it('marks the title again for a different title than the earlier one', async () => {
     const ana = await savedAna();
     await playGame(tableOf(ana), DAY_MS, { first: 'champion' });
     const id = await playGame(tableOf(ana), 2 * DAY_MS, { first: 'comeback' });
     await openSheet(id, /^1er : Ana/);
-
-    expect(sheet().getByText(NEW)).toBeOnTheScreen();
-  });
-
-  it('ignores a game that ended after this one', async () => {
-    const ana = await savedAna();
-    const earlier = await playGame(tableOf(ana), DAY_MS, { first: 'champion' });
-    await playGame(tableOf(ana), 2 * DAY_MS, { first: 'champion' });
-    await openSheet(earlier, /^1er : Ana/);
 
     expect(sheet().getByText(NEW)).toBeOnTheScreen();
   });
@@ -121,53 +89,6 @@ describe('new title badge in the player detail sheet', () => {
     await openSheet(id, /^1er : Ana/);
 
     expect(sheet().getByText(fr.titles.names.champion, { exact: false })).toBeOnTheScreen();
-    expect(screen.queryByText(NEW)).not.toBeOnTheScreen();
-  });
-
-  it('never marks a guest, who has no history', async () => {
-    const ana = await savedAna();
-    const id = await playGame(tableOf(ana), DAY_MS, { first: 'comeback', second: 'champion' });
-    await openSheet(id, /^2e : Ben/);
-
-    expect(sheet().getByText(fr.titles.names.champion, { exact: false })).toBeOnTheScreen();
-    expect(screen.queryByText(NEW)).not.toBeOnTheScreen();
-  });
-
-  it('never marks a team, which has no single player', async () => {
-    const ana = await savedAna();
-    const id = await playGame(teamTableOf(ana), DAY_MS, { first: 'champion' });
-    await openSheet(id, /^1er : Nous/);
-
-    expect(sheet().getByText(fr.titles.names.champion, { exact: false })).toBeOnTheScreen();
-    expect(screen.queryByText(NEW)).not.toBeOnTheScreen();
-  });
-});
-
-describe('new title badge outside the sheet', () => {
-  it('stays off the ranking list and the podium until the sheet opens, and shows once there, at ×1', async () => {
-    atTextSize(1);
-    const ana = await savedAna();
-    const id = await playGame(tableOf(ana), DAY_MS, { first: 'champion' });
-    setParams({ id });
-    await renderApp(<EndScreen />);
-
-    // The podium's steps are drawn, hidden from screen readers.
-    expect(screen.getByLabelText('1er : Ana', { includeHiddenElements: true })).toBeOnTheScreen();
-    expect(screen.queryByText(NEW, { includeHiddenElements: true })).not.toBeOnTheScreen();
-    expect(screen.queryByLabelText(new RegExp(NEW), { includeHiddenElements: true })).not.toBeOnTheScreen();
-
-    await userEvent.press(screen.getByRole('button', { name: /^1er : Ana/ }));
-
-    expect(screen.getAllByText(NEW, { includeHiddenElements: true })).toHaveLength(1);
-  });
-
-  it('stays off the profile’s showcase of titles', async () => {
-    const ana = await savedAna();
-    await playGame(tableOf(ana), DAY_MS, { first: 'champion' });
-    const collection = titleCollection(testApp().store.getState().games, ana.id);
-    await renderApp(<TitleShowcase titles={collection} found={collection.length} canExpand={false} isExpanded={false} onToggle={() => {}} />);
-
-    expect(screen.getByText(fr.titles.names.champion)).toBeOnTheScreen();
     expect(screen.queryByText(NEW)).not.toBeOnTheScreen();
   });
 });

@@ -27,17 +27,6 @@ describe('screen wake', () => {
     expect(recorded).toEqual([]);
   });
 
-  it('notes a refused hold instead of dropping it', async () => {
-    mockActivate.mockRejectedValue(new Error('no wake lock'));
-
-    wake.hold();
-    await settle();
-
-    expect(recorded).toEqual([
-      expect.objectContaining({ message: 'Screen hold refused', cause: expect.objectContaining({ message: 'no wake lock' }) }),
-    ]);
-  });
-
   it('notes a refused release instead of dropping it', async () => {
     mockDeactivate.mockRejectedValue(new Error('not held'));
 

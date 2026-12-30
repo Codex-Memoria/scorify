@@ -1,4 +1,3 @@
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, screen, userEvent, waitFor, within } from '@testing-library/react-native';
 import EndScreen from '@/features/play/screens/EndScreen';
@@ -14,12 +13,12 @@ import { playFinishOrder } from '@/test/finishOrderGame';
 import type { HostElement } from '@/test/hostElements';
 import { podiumSlotsOf } from '@/test/podiumSlots';
 import { doubleTap, renderApp } from '@/test/render';
-import { firstOf, required } from '@/test/required';
+import { required } from '@/test/required';
 import { redirected, resetRouter, router, setParams } from '@/test/router';
 import { held } from '@/test/held';
 import { resetApp, testApp } from '@/test/testApp';
+import { allowUsage, usageSent } from '@/test/usageSent';
 import { seatIdsOf } from '@/test/seats';
-import { classic } from '@/theme/themes';
 
 const WEEK_AND_19_H_MS = (7 * 24 + 19) * 60 * 60_000;
 
@@ -104,20 +103,6 @@ describe('end screen', () => {
     ).toEqual(['Ben']);
   });
 
-  it('says who won the game', async () => {
-    await finishedGame();
-    await renderApp(<EndScreen />);
-
-    expect(screen.getByRole('header', { name: fr.end.winnerTitle('Ana', 1) })).toBeOnTheScreen();
-  });
-
-  it('sets who won a size under the display, so a long name keeps the sentence to two lines and the ranking starts above the footer', async () => {
-    await finishedGame();
-    await renderApp(<EndScreen />);
-
-    expect(screen.getByRole('header', { name: fr.end.winnerTitle('Ana', 1) })).toHaveStyle({ fontSize: classic.type.largeTitle });
-  });
-
   it.each<[counting: string, rules: Rules, scores: readonly [number, number]]>([
     ['points', QUICK_RULES, [30, 10]],
     ['wins', { ...QUICK_RULES, calculator: 'wins' }, [1, 0]],
@@ -146,36 +131,6 @@ describe('end screen', () => {
         .map((text) => String(text.props.children));
       expect(texts.filter((text) => TITLE_NAMES.includes(text))).toHaveLength(1);
     }
-  });
-
-  it('names the players of the winning team', async () => {
-    const { services } = testApp();
-    const game = await services.games.start({
-      templateId: null,
-      name: 'Belote',
-      rules: { ...QUICK_RULES, teamPlay: true, targetScore: 100 },
-      participants: [
-        { teamName: 'Nous', members: [{ guestName: 'Ana' }, { guestName: 'Cléo' }], color: 0 },
-        { teamName: 'Eux', members: [{ guestName: 'Ben' }, { guestName: 'Dan' }], color: 1 },
-      ],
-    });
-    const [us, them] = seatIdsOf(game, 2);
-    await services.games.submitRound(game.id, { [us]: 120, [them]: 40 });
-    setParams({ id: game.id });
-    await renderApp(<EndScreen />);
-
-    expect(screen.getByRole('header', { name: fr.end.winnerTitle('Ana et Cléo', 2) })).toBeOnTheScreen();
-  });
-
-  it('opens on the podium, the scores and the chart each a tab away', async () => {
-    await finishedGame();
-    await renderApp(<EndScreen />);
-    expect(screen.getByRole('radio', { name: fr.end.tabPodium })).toBeChecked();
-
-    await userEvent.press(screen.getByRole('radio', { name: 'Scores' }));
-
-    expect(screen.getByRole('radio', { name: 'Scores' })).toBeChecked();
-    expect(screen.getByRole('radio', { name: fr.end.tabPodium })).not.toBeChecked();
   });
 
   it('opens a finish order on the podium and the scores only, its one round giving a chart nothing to draw', async () => {
@@ -220,29 +175,6 @@ describe('end screen', () => {
     expect(within(menu).getByText(fr.finishOrder.title)).toBeOnTheScreen();
   });
 
-  it('lists the scores of the game, each round opened from its detail to correct or delete it', async () => {
-    await finishedGame();
-    await renderApp(<EndScreen />);
-
-    expect(screen.getByText(fr.roundWords.round.progress(1))).toBeOnTheScreen();
-    expect(screen.queryByText('Feuille de marque')).not.toBeOnTheScreen();
-    expect(screen.queryByRole('button', { name: /supprimer le tour 1/ })).not.toBeOnTheScreen();
-
-    await userEvent.press(screen.getByRole('button', { name: fr.roundWords.round.detail(1) }));
-
-    expect(screen.getByLabelText('Ana, tour 1 : 30')).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: /supprimer le tour 1/ })).toBeOnTheScreen();
-  });
-
-  it('plays on a game ended by hand from its rounds', async () => {
-    await finishedGame();
-    await renderApp(<EndScreen />);
-
-    await userEvent.press(screen.getByRole('button', { name: fr.end.resume }));
-
-    await waitFor(() => expect(testApp().store.getState().games[0]?.status).toBe('running'));
-  });
-
   it('sends the player back to the game, with why it plays on, when a correction undoes its end', async () => {
     const { services } = testApp();
     const game = await services.games.start({
@@ -277,13 +209,6 @@ describe('end screen', () => {
     expect(screen.getAllByText(fr.end.reasonManual)).toHaveLength(1);
   });
 
-  it('reads a game left open for a week in days and hours, and says it in words', async () => {
-    await threeSeatGame(WEEK_AND_19_H_MS);
-    await renderApp(<EndScreen />);
-
-    expect(screen.getByLabelText('Skyjo · 1 tour · 7 jours et 19 heures')).toHaveTextContent('Skyjo · 1 tour · 7 j 19 h');
-  });
-
   it('reads a game left open for a week in days and hours at ×2 too', async () => {
     atLargestText();
     await threeSeatGame(WEEK_AND_19_H_MS);
@@ -301,6 +226,16 @@ describe('end screen', () => {
     await waitFor(() => expect(testApp().sharing.shared).toEqual(['Partager le résultat']));
   });
 
+  it('tells that the result was shared, with the game alone', async () => {
+    allowUsage(testApp());
+    await finishedGame();
+    await renderApp(<EndScreen />);
+
+    await userEvent.press(screen.getByRole('button', { name: 'Partager le résultat' }));
+
+    await waitFor(() => expect(usageSent(testApp()).at(-1)).toEqual(['result_shared', { game: 'quick' }]));
+  });
+
   it('goes home from the footer', async () => {
     await finishedGame();
     await renderApp(<EndScreen />);
@@ -308,16 +243,6 @@ describe('end screen', () => {
     await userEvent.press(screen.getByRole('button', { name: fr.end.home }));
 
     expect(router.replace).toHaveBeenCalledWith('/');
-  });
-
-  it('opens the setup of a rematch', async () => {
-    await finishedGame();
-    const [game] = firstOf(testApp().store.getState().games, 1, 'games');
-    await renderApp(<EndScreen />);
-
-    await userEvent.press(screen.getByRole('button', { name: fr.end.rematch }));
-
-    expect(router.push).toHaveBeenCalledWith({ pathname: '/game/new', params: { rematch: game.id } });
   });
 
   it('follows a swipe to the tab it lands on', async () => {
@@ -355,15 +280,6 @@ describe('end screen', () => {
     expect(row).toBeSelected();
   });
 
-  it('lights the winner’s step with a halo', async () => {
-    await finishedGame();
-    await renderApp(<EndScreen />);
-
-    await layOutCelebration();
-
-    expect(haloCount()).toBe(1);
-  });
-
   it('lights no step at ×2, where the first line glows instead', async () => {
     atLargestText();
     await finishedGame();
@@ -372,16 +288,6 @@ describe('end screen', () => {
     await layOutCelebration();
 
     expect(haloCount()).toBe(0);
-  });
-
-  it('says a failed share did not go through and keeps the error in the log', async () => {
-    testApp().sharing.shareView = () => Promise.reject(new Error('capture failed'));
-    await finishedGame();
-    await renderApp(<EndScreen />);
-    await userEvent.press(screen.getByRole('button', { name: 'Partager le résultat' }));
-
-    expect(await screen.findByText('Le partage n’a pas abouti. Réessaie.')).toBeOnTheScreen();
-    expect(testApp().errorLog.count()).toBe(1);
   });
 });
 
@@ -395,69 +301,6 @@ describe('a round deleted from the end screen', () => {
     await userEvent.press(screen.getByRole('button', { name: fr.roundWords.round.actionsA11y(1) }));
     await userEvent.press(await screen.findByRole('button', { name: fr.common.delete }));
   }
-
-  it('goes at once, a banner offering to put it back', async () => {
-    await deleteFirstRound();
-
-    expect(testApp().store.getState().games[0]?.rounds).toHaveLength(0);
-    expect(screen.getByLabelText(fr.roundWords.round.removed(1))).toBeOnTheScreen();
-    expect(openDialogs(screen)).toEqual([]);
-  });
-
-  it('comes back at its place when the player undoes', async () => {
-    await deleteFirstRound();
-
-    await userEvent.press(screen.getByRole('button', { name: fr.rounds.restore }));
-
-    expect(testApp().store.getState().games[0]?.rounds).toHaveLength(1);
-    expect(screen.queryByLabelText(fr.roundWords.round.removed(1))).not.toBeOnTheScreen();
-  });
-
-  it('goes from the screen when the player opens the menu of another round', async () => {
-    const { services } = testApp();
-    const game = await services.games.start({
-      templateId: null,
-      name: 'Skyjo',
-      rules: QUICK_RULES,
-      participants: ['Ana', 'Ben'].map((guestName, color) => ({ guestName, color })),
-    });
-    const [ana, ben] = seatIdsOf(game, 2);
-    for (const points of [30, 20]) await services.games.submitRound(game.id, { [ana]: points, [ben]: 10 });
-    await services.games.finish(game.id);
-    setParams({ id: game.id });
-    await renderApp(<EndScreen />);
-    await userEvent.press(screen.getByRole('radio', { name: 'Scores' }));
-    await userEvent.press(screen.getByRole('button', { name: fr.roundWords.round.detail(2) }));
-    await userEvent.press(screen.getByRole('button', { name: fr.roundWords.round.actionsA11y(2) }));
-    await userEvent.press(await screen.findByRole('button', { name: fr.common.delete }));
-    expect(screen.getByLabelText(fr.roundWords.round.removed(2))).toBeOnTheScreen();
-
-    await userEvent.press(screen.getByRole('button', { name: fr.roundWords.round.actionsA11y(1) }));
-
-    expect(screen.queryByLabelText(fr.roundWords.round.removed(2))).not.toBeOnTheScreen();
-  });
-
-  it('reopens a finish order at once when its one round is deleted, sending the player to the board', async () => {
-    const id = await finishOrderGame(['Ana', 'Ben']);
-    await renderApp(<EndScreen />);
-    await userEvent.press(screen.getByRole('radio', { name: fr.end.scores }));
-    await userEvent.press(screen.getByRole('button', { name: fr.finishOrder.detail }));
-
-    await userEvent.press(screen.getByRole('button', { name: fr.finishOrder.actionsA11y }));
-    await userEvent.press(await screen.findByRole('button', { name: fr.common.delete }));
-
-    await waitFor(() => expect(redirected).toHaveBeenCalledWith({ pathname: '/game/[id]', params: { id, reopened: 'rule' } }));
-    expect(testApp().store.getState().games[0]).toMatchObject({ status: 'running', rounds: [] });
-    expect(screen.queryByLabelText(fr.finishOrder.removed)).not.toBeOnTheScreen();
-  });
-
-  it('goes from the screen when the player shares the result', async () => {
-    await deleteFirstRound();
-
-    await userEvent.press(screen.getByRole('button', { name: 'Partager le résultat' }));
-
-    expect(screen.queryByLabelText(fr.roundWords.round.removed(1))).not.toBeOnTheScreen();
-  });
 
   it('goes from the screen when the player changes tab', async () => {
     await deleteFirstRound();

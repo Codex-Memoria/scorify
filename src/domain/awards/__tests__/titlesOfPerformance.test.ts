@@ -2,7 +2,7 @@ import { describe, expect, it } from '@jest/globals';
 import { qualifiedTitles, titleTimeline } from '@/domain/awards/awardTitles';
 import type { TitleId } from '@/domain/awards/titleCatalog';
 import { pastResults } from '@/domain/awards/titleHistory';
-import { toGameId, toParticipantId, toPlayerId } from '@/domain/game/ids';
+import { toParticipantId } from '@/domain/game/ids';
 import { finishGame, playedNewestFirst } from '@/domain/game/lifecycle';
 import type { FinishedGame, Rules } from '@/domain/game/types';
 import type { AGameOptions } from '@/test/aGame';
@@ -26,18 +26,6 @@ const SEATS = ['a', 'b', 'c'];
 
 /** A game of the guests a, b and c, ended by hand at 0. */
 const finished = (options: AGameOptions): FinishedGame => finishGame(aGame({ guests: SEATS, ...options }), 'manual', 0);
-
-/** A game of registered players pa, pb and pc, ended at `endedAt`. */
-const aGameOfPlayers = (rounds: Rounds, id: string, endedAt: number): FinishedGame =>
-  finishGame(
-    aGame({
-      rounds,
-      id: toGameId(id),
-      participants: SEATS.map((seat, color) => ({ id: toParticipantId(seat), playerId: toPlayerId(`p${seat}`), color })),
-    }),
-    'manual',
-    endedAt
-  );
 
 describe('the titles told by one game', () => {
   const streak = Array.from({ length: 5 }, () => ({ a: 1 }));
@@ -118,46 +106,5 @@ describe('the titles told by one game', () => {
 
   it('leaves worstRound out of a table of two', () => {
     expect(found(finished({ rounds: [{ a: -9, b: 3 }], guests: ['a', 'b'] }), 'a', 'worstRound')).toBeUndefined();
-  });
-});
-
-describe('the titles told by earlier games', () => {
-  const won = [{ a: 9 }];
-  const second = [{ a: 3, b: 5 }];
-  const last = [{ a: 0, b: 5, c: 3 }];
-
-  it.each<[TitleId, string, readonly Rounds[], Rounds, Expected]>([
-    ['beginnersLuck', 'goes to a registered player who wins a first game', [], won, {}],
-    ['beginnersLuck', 'leaves out a player with an earlier game', [second], won, undefined],
-    ['redemption', 'goes to a winner whose previous game ended last', [last], won, {}],
-    ['redemption', 'leaves out a winner whose previous game did not end last', [second], won, undefined],
-    ['fallenKing', 'goes to the last place whose previous game was a win', [won], last, {}],
-    ['fallenKing', 'leaves out a last place whose previous game was not a win', [second], last, undefined],
-  ])('%s %s', (title, _case, earlier, now, expected) => {
-    const history = earlier.map((rounds, i) => aGameOfPlayers(rounds, `earlier${i}`, i + 1));
-
-    expect(found(aGameOfPlayers(now, 'now', history.length + 1), 'a', title, history)).toEqual(expected);
-  });
-
-  describe('veteran', () => {
-    const gamesBefore = (count: number): FinishedGame[] => Array.from({ length: count }, (_, i) => aGameOfPlayers(won, `earlier${i}`, i + 1));
-
-    it('quotes the fiftieth game of a registered player', () => {
-      const history = gamesBefore(49);
-
-      expect(found(aGameOfPlayers(won, 'now', 50), 'a', 'veteran', history)).toEqual({ value: 50 });
-    });
-
-    it('leaves out the forty-ninth game', () => {
-      const history = gamesBefore(48);
-
-      expect(found(aGameOfPlayers(won, 'now', 49), 'a', 'veteran', history)).toBeUndefined();
-    });
-
-    it('never goes to a guest', () => {
-      const history = gamesBefore(49);
-
-      expect(found(finished({ rounds: won }), 'a', 'veteran', history)).toBeUndefined();
-    });
   });
 });

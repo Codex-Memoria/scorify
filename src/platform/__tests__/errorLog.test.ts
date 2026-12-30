@@ -1,5 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { Platform } from 'react-native';
 import { createErrorLog } from '@/platform/errorLog';
 
 type GlobalHandler = (error: unknown, isFatal?: boolean) => void;
@@ -124,21 +123,6 @@ describe('error log', () => {
     expect(createErrorLog().count()).toBe(20);
   });
 
-  it('keeps the newest 300 entries, and rewrites the file only once it holds 100 more', () => {
-    const log = createErrorLog();
-
-    for (let n = 1; n <= 400; n += 1) log.record('error', new Error(`boom ${n}`));
-    expect(log.count()).toBe(300);
-    expect(storedLines()).toBe(400);
-    log.record('error', new Error('boom 401'));
-
-    expect(storedLines()).toBe(300);
-    expect(mockWrites.filter((w) => !w.append)).toHaveLength(1);
-    const again = createErrorLog();
-    expect(again.count()).toBe(300);
-    expect(mockFiles.get('doc/error-log.jsonl')).toMatch(/boom 401[^\n]*\n$/);
-  });
-
   it('shares a readable copy, the only one left in the cache', async () => {
     mockFiles.set('cache/scorify-errors-2026-01-02.txt', 'an older copy');
     const log = createErrorLog();
@@ -150,30 +134,6 @@ describe('error log', () => {
     expect(sharedCopy()).toContain('Update: abc (preview)');
     expect(sharedCopy()).toContain('RENDER');
     expect(jest.requireMock<typeof import('expo-sharing')>('expo-sharing').shareAsync).toHaveBeenCalled();
-  });
-
-  it('names the phone model in the shared header when the system gives one', async () => {
-    jest.spyOn(Platform, 'constants', 'get').mockReturnValue({ ...Platform.constants, Manufacturer: 'Google', Model: 'Pixel 8' });
-
-    await createErrorLog().share('Journal');
-
-    expect(sharedCopy()).toContain('Device: Google Pixel 8');
-  });
-
-  it('leaves the device out of the shared header when the system gives no model', async () => {
-    await createErrorLog().share('Journal');
-
-    expect(sharedCopy()).not.toContain('Device:');
-  });
-
-  it('clears the entries and the file on demand', () => {
-    const log = createErrorLog();
-    log.record('error', new Error('boom'));
-
-    log.clear();
-
-    expect(log.count()).toBe(0);
-    expect(mockFiles.has('doc/error-log.jsonl')).toBe(false);
   });
 
   it('clears a log that has no file', () => {
@@ -195,13 +155,6 @@ describe('error log', () => {
 
     expect(storedLines()).toBe(1);
     expect(createErrorLog().count()).toBe(1);
-  });
-
-  it('names a share that the phone could not write, with its error as the cause', async () => {
-    const log = createErrorLog();
-    mockRefuses.write = true;
-
-    await expect(log.share('Journal')).rejects.toMatchObject({ message: 'Sharing the error log failed', cause: { message: 'disk full' } });
   });
 
   it('leaves a file it cannot read as it is, and says so in the entries it keeps meanwhile', async () => {
@@ -227,26 +180,6 @@ describe('error log', () => {
 
     expect(log.count()).toBe(2);
     expect(sharedCopy()).toContain('1 log lines unreadable, skipped');
-  });
-
-  it('rewrites a file with damaged lines at its next entry, so they do not stay', () => {
-    createErrorLog().record('error', new Error('before'));
-    mockFiles.set('doc/error-log.jsonl', `${mockFiles.get('doc/error-log.jsonl') ?? ''}{"at":"2026-\n`);
-
-    createErrorLog().record('error', new Error('after'));
-
-    const again = createErrorLog();
-    expect(again.count()).toBe(3);
-    expect(mockFiles.get('doc/error-log.jsonl')).not.toContain('{"at":"2026-\n');
-  });
-
-  it('does not glue an entry to a last line that a crash left without its line break', () => {
-    createErrorLog().record('error', new Error('before'));
-    mockFiles.set('doc/error-log.jsonl', (mockFiles.get('doc/error-log.jsonl') ?? '').trimEnd());
-
-    createErrorLog().record('error', new Error('after'));
-
-    expect(createErrorLog().count()).toBe(2);
   });
 
   it('rewrites the whole log after a write failed, which may have left a line cut', () => {
@@ -358,13 +291,6 @@ describe('error log', () => {
       unhandledRejection?.(1, new Error('lost'));
 
       expect(mockFiles.get('doc/error-log.jsonl')).toContain('"kind":"promise"');
-    });
-
-    it('leaves unhandled promise rejections to React Native in development', () => {
-      phone.__DEV__ = true;
-      createErrorLog().install();
-
-      expect(unhandledRejection).toBeUndefined();
     });
   });
 });

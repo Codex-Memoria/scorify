@@ -18,7 +18,7 @@ type Decide = (game: DecidedGame) => DecidedEnd | undefined;
 const none: Decide = () => undefined;
 
 /** How the calculator's end named the winner of `game`; undefined while it goes on and for every ranking by totals. */
-export function decidedEndOf(game: DecidedGame): DecidedEnd | undefined {
+function decidedEndOf(game: DecidedGame): DecidedEnd | undefined {
   const { calculator } = game.rulesSnapshot;
 
   return calculator === undefined ? undefined : DECIDED_WINNERS[calculator](game);

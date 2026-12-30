@@ -8,7 +8,7 @@ import type { ViewStyle } from 'react-native';
 const FILL_WEIGHT = 0.3;
 
 /** The fill of the zone of line `id`. */
-export function zoneFill(th: Theme, id: string): string {
+function zoneFill(th: Theme, id: string): string {
   return blend(th.colors.surface, playerColor(th, lineLookOf(id).color).bg, FILL_WEIGHT);
 }
 

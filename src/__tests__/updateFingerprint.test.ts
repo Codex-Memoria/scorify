@@ -1,9 +1,18 @@
-import { describe, expect, it } from '@jest/globals';
-import app from '../../app.json';
-import fingerprintConfig from '../../fingerprint.config';
+import { describe, expect, it, jest } from '@jest/globals';
+
+/** What the fingerprint takes of the app at `version`. */
+function sourcesAt(version: string): unknown {
+  let sources: unknown;
+  jest.isolateModules(() => {
+    jest.doMock('../../app.json', () => ({ expo: { version } }));
+    sources = jest.requireActual<{ extraSources: unknown }>('../../fingerprint.config').extraSources;
+  });
+
+  return sources;
+}
 
 describe('the fingerprint that says which builds an update reaches', () => {
-  it('changes with the version of the app', () => {
-    expect(fingerprintConfig.extraSources).toEqual([expect.objectContaining({ type: 'contents', contents: app.expo.version })]);
+  it('is the same for a patch, which an update may bring', () => {
+    expect(sourcesAt('1.0.1')).toEqual(sourcesAt('1.0.0'));
   });
 });

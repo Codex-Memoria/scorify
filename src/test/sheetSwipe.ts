@@ -17,14 +17,6 @@ export function sheetOffsetOf(panel: HostElement): number {
   return animated?.value.transform?.[0]?.translateY ?? 0;
 }
 
-/** Whether a sheet's swipe is attached around `element`: a finger put down on it moves the sheet, and so does not scroll it. */
-export function isUnderSheetSwipe(element: HostElement): boolean {
-  for (let node = element.parent; node; node = node.parent) {
-    if (node.props.handlerTags !== undefined) return true;
-  }
-  return false;
-}
-
 /** Where on the window a test puts the finger down. */
 const FINGER_DOWN_Y_PT = 700;
 

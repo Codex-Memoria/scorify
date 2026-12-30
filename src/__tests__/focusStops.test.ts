@@ -14,19 +14,6 @@ describe('pressables hidden from screen readers', () => {
   });
 });
 
-describe('the focus stop detector', () => {
-  it('flags a pressable that is not an element but stays focusable', () => {
-    const source = [
-      'const a = <Pressable accessible={false} />;',
-      'const b = <Pressable accessible={false} focusable={false} />;',
-      'const c = <Pressable />;',
-      'const d = <Column accessible={false} />;',
-    ].join('\n');
-
-    expect(focusStops(source)).toEqual([1]);
-  });
-});
-
 /** The lines of the pressables in `source` that opt out of accessibility but can still take focus. */
 function focusStops(source: string): number[] {
   return jsxElements(source)

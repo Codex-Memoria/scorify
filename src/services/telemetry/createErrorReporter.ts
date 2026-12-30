@@ -24,6 +24,7 @@ export interface ErrorReporterDeps {
   readonly storage: KeyValueStorage;
   readonly store: AppStore;
   readonly transport: TelemetryTransport;
+  readonly newId: () => string;
 }
 
 /** Where the reports to send again are stored. */
@@ -32,11 +33,11 @@ const KEPT_KEY = 'keptErrors';
 /** Only the newest are kept: the last error before a crash is the one that explains it. */
 const MAX_KEPT = 5;
 
-/** What one launch may send, below the 20 the server takes at once: an error in a loop must not send for as long as it runs. */
+/** What one launch may send, below what the server takes at once: an error in a loop must not send for as long as it runs. */
 const MAX_SENT = 10;
 
 /** Builds the error reporter, which listens to the error log from then on. */
-export function createErrorReporter({ telemetrySetup, errorLog, errors, storage, store, transport }: ErrorReporterDeps): ErrorReporter {
+export function createErrorReporter({ telemetrySetup, errorLog, errors, storage, store, transport, newId }: ErrorReporterDeps): ErrorReporter {
   let kept: readonly string[] = [];
   let sent = 0;
   let hasSentKept = false;
@@ -67,11 +68,11 @@ export function createErrorReporter({ telemetrySetup, errorLog, errors, storage,
   };
 
   const reportEntry = (entry: LogEntry): void => {
-    const { url, build } = telemetrySetup;
+    const { url } = telemetrySetup;
     const signature = `${entry.message}\n${entry.stack ?? ''}`;
     if (url === null || isStoring || sent >= MAX_SENT || seen.has(signature) || !isAllowed()) return;
     seen.add(signature);
-    const report = errorReportOf(entry, build);
+    const report = errorReportOf(entry, telemetrySetup, newId());
     // Before it is sent: a fatal error stops the app before the server answers.
     keep([...kept, report].slice(-MAX_KEPT));
     void send(url, report);

@@ -162,7 +162,7 @@ export const CATALOG: readonly CatalogGame[] = GAMES;
  * `unconfirmed` instead (decision 0043). A template already added from one keeps its guide and scoring help;
  * delete an id here to bring the game back.
  */
-export const DISABLED_GAMES: ReadonlySet<CatalogId> = new Set<CatalogId>([
+const DISABLED_GAMES: ReadonlySet<CatalogId> = new Set<CatalogId>([
   // cards
   'chateau-combo',
   'flip-7',

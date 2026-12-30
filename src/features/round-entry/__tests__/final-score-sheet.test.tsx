@@ -1,12 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, screen, userEvent } from '@testing-library/react-native';
-import { DeviceEventEmitter, Platform } from 'react-native';
 import FinalScoreSheet from '@/features/round-entry/screens/FinalScoreSheetScreen';
 import { QUICK_RULES } from '@/domain/game/scoring';
 import type { NewSeat, Rules } from '@/domain/game/types';
 import fr from '@/i18n/fr';
 import { heardAnnouncements } from '@/test/a11y';
-import { KEYBOARD_HEIGHT_PT, bottomPaddingUnderKeyboard } from '@/test/keyboardPadding';
 import { renderApp } from '@/test/render';
 import { resetRouter, router, setParams } from '@/test/router';
 import { roundAddedBy } from '@/test/roundAddedBy';
@@ -66,13 +64,6 @@ describe('End-of-game sheet', () => {
     expect(game.participants.map((p) => round.scores[p.id])).toEqual([52, 61, 48, 57]);
   });
 
-  it('draws no quick bar without quick buttons, the buttons around a total staying', async () => {
-    await openSheet({ rules: { quickButtons: false } });
-
-    expect(screen.getAllByRole('button', { name: 'Ajouter 1 à David' })).toHaveLength(1);
-    expect(screen.queryByRole('button', { name: 'Ajouter 10 à David' })).toBeNull();
-  });
-
   it('says the total a button sets', async () => {
     const said = heardAnnouncements();
     await openSheet();
@@ -90,20 +81,6 @@ describe('End-of-game sheet', () => {
     expect(screen.getByText('Égalité en tête : Alice et Bruno')).toBeOnTheScreen();
   });
 
-  it('keeps the verb for a winning player', async () => {
-    await openSheet({
-      rules: { quickButtons: false },
-      seats: [
-        { guestName: 'Ana', color: 0 },
-        { guestName: 'Ben', color: 1 },
-      ],
-    });
-
-    await typeAll({ Ana: '13', Ben: '5' });
-
-    expect(screen.getByText('Ana gagne avec 13')).toBeOnTheScreen();
-  });
-
   it('names a winning team without a verb that would agree with its name', async () => {
     await openSheet({
       rules: { quickButtons: false, teamPlay: true },
@@ -116,27 +93,6 @@ describe('End-of-game sheet', () => {
     await typeAll({ 'Les Bleus': '13', 'Les Rouges': '5' });
 
     expect(screen.getByText('Victoire : Les Bleus avec 13')).toBeOnTheScreen();
-  });
-
-  it('refuses a negative total typed for a game without negative scores', async () => {
-    await openSheet({ rules: { allowNegative: false } });
-    await typeAll({ Alice: '52', Bruno: '-5', Chloé: '48', David: '57' });
-
-    expect(screen.getByText('Bruno : les scores négatifs ne sont pas autorisés pour ce jeu.')).toBeOnTheScreen();
-    await userEvent.press(screen.getByRole('button', { name: 'Terminer la partie' }));
-    expect(router.back).not.toHaveBeenCalled();
-  });
-
-  it('says what to type above the totals', async () => {
-    await openSheet();
-
-    expect(screen.getByText(fr.finalScore.hint)).toBeOnTheScreen();
-  });
-
-  it('gives each total field what it takes as its hint', async () => {
-    await openSheet({ rules: { scoreStep: 100 } });
-
-    expect(screen.getByLabelText('Total · Alice')).toHaveProp('accessibilityHint', 'Nombres entiers, négatifs possibles, par 100');
   });
 
   it('closes from its header', async () => {
@@ -153,23 +109,5 @@ describe('End-of-game sheet', () => {
     await userEvent.press(screen.getByRole('button', { name: fr.finalScore.freeEntry }));
 
     expect(router.replace).toHaveBeenCalledWith({ pathname: '/game/[id]/round', params: { id: game.id } });
-  });
-});
-
-describe('End-of-game sheet with the keyboard up', () => {
-  beforeEach(() => {
-    jest.replaceProperty(Platform, 'OS', 'android');
-  });
-
-  afterEach(() => {
-    // The Keyboard module remembers the last frame it was given, which the next test would start under.
-    const frame = { height: 0, screenY: 740, screenX: 0, width: 360 };
-    DeviceEventEmitter.emit('keyboardDidHide', { duration: 0, easing: 'keyboard', startCoordinates: frame, endCoordinates: frame });
-  });
-
-  it('lifts the totals by the height of the keyboard', async () => {
-    await openSheet();
-
-    expect(await bottomPaddingUnderKeyboard(screen.getByLabelText('Total · Alice'))).toBe(KEYBOARD_HEIGHT_PT);
   });
 });

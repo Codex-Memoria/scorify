@@ -38,7 +38,9 @@ Une pull request de performance cite les temps de `npm run bench` avant et aprè
    l'approche.
 2. **Une branche** part de `develop`, ou de `preview` pour corriger la version en bêta.
 3. **De petits commits**, un sujet par commit, qui compilent chacun seul. Le message est en anglais, au format
-   [Conventional Commits](https://www.conventionalcommits.org/) : `fix(backup): merge the same players`.
+   [Conventional Commits](https://www.conventionalcommits.org/) : `fix(backup): merge the same players`. Le type décide du numéro de la
+   version suivante ([décision 0050](docs/decisions/0050-versions-from-commits.md)) : `feat` pour une nouveauté que les gens voient, `fix`
+   pour une correction, `!` après le type s'ils y perdent quelque chose.
 4. **Une pull request vers cette branche**, en français, dit quoi, pourquoi et ce qui a été vérifié. Elle se termine par
    `Closes #N`.
 5. **La fusion** se fait en merge commit, une fois la CI verte. `main` ne reçoit que des versions, depuis `preview`.
@@ -54,7 +56,8 @@ les [décisions](docs/decisions/README.md) pour comprendre un choix.
 - Le code, les commentaires et les messages de commit sont en anglais. Les issues, les pull requests et la
   documentation sont en français.
 - Un commentaire dit pourquoi, pas quoi.
-- Une correction arrive avec le test qui échouait avant elle.
+- Une correction arrive avec un test qui échouait avant elle : celui du comportement touché, complété, ou un nouveau si rien ne le
+  couvrait.
 - Une dépendance s'ajoute avec `npx expo install`, qui choisit la version du SDK, et se discute d'abord dans l'issue. Lancez ensuite
   `npm run licences` : la page Licences de l'app doit citer chaque composant.
 

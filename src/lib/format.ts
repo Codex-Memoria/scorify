@@ -78,7 +78,7 @@ const ORDINALS: Readonly<Record<Locale, (rank: number) => string>> = {
 };
 
 /** "2 400" in French, "2,400" in English, "2.400" in German…; "−1 500" for negatives. */
-export function formatScore(value: number, locale: Locale): string {
+function formatScore(value: number, locale: Locale): string {
   const sign = value < 0 ? '−' : '';
   const digits = Math.abs(Math.trunc(value)).toString();
   return sign + digits.replace(/\B(?=(\d{3})+(?!\d))/g, THOUSANDS[locale]);
@@ -91,7 +91,7 @@ export function formatDelta(value: number, locale: Locale): string {
 }
 
 /** Card points to the half point, as the Tarot counts them: "40,5" in French, "40.5" in English. */
-export function formatHalfPoints(value: number, locale: Locale): string {
+function formatHalfPoints(value: number, locale: Locale): string {
   return Number.isInteger(value) ? String(value) : `${Math.trunc(value)}${DECIMAL[locale]}5`;
 }
 

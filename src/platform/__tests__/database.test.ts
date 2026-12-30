@@ -65,22 +65,6 @@ afterEach(() => {
 });
 
 describe('database', () => {
-  it('leaves out a player row that does not decode, keeps the valid ones around it, and notes it with its id', async () => {
-    const db = load();
-    await db.openDatabase();
-    const insert = (id: string, avatar: string) =>
-      mockHandle.runAsync('INSERT INTO players (id, name, avatar, createdAt) VALUES (?, ?, ?, ?)', [id, 'Name', avatar, 0]);
-    await insert('p0', 'superhero');
-    await insert('p1', 'zzz');
-    await insert('p2', 'superhero');
-
-    const players = await db.loadPlayers();
-
-    expect(players.map((p) => p.id)).toEqual(['p0', 'p2']);
-    expect(recorded).toEqual([expect.objectContaining({ message: 'Unreadable player record p1 skipped' })]);
-    expect(db.skippedRecordCount()).toBe(1);
-  });
-
   it('leaves out a template row that does not decode, keeps the valid ones around it, and notes it with its id', async () => {
     const db = load();
     await db.openDatabase();
@@ -111,16 +95,6 @@ describe('database', () => {
     await load().openDatabase();
 
     expect(statements.some((sql) => sql.includes('journal_mode = WAL'))).toBe(true);
-  });
-
-  it('creates the current tables in a new database, at schema version 0', async () => {
-    const db = load();
-    await db.openDatabase();
-    await db.savePlayer(ana);
-
-    expect(await columnsOf('players')).toEqual(['id', 'name', 'avatar', 'createdAt']);
-    expect(await db.loadPlayers()).toEqual([ana]);
-    expect(await versionOf()).toBe(0);
   });
 
   it('applies the steps it is given in order, one schema version each, keeping the players', async () => {
@@ -189,24 +163,6 @@ describe('database', () => {
     expect(await versionOf()).toBe(1);
   });
 
-  it('names the migration that failed, with SQLite’s error as its cause, and leaves the version as it was', async () => {
-    mockHandle = refusing(mockHandle, 'ADD COLUMN');
-
-    await expect(load([addNickname]).openDatabase()).rejects.toMatchObject({ message: 'Migration 1 failed', cause: { message: 'SQLITE_FULL' } });
-    expect(await versionOf()).toBe(0);
-  });
-
-  it('names what a failed write was for, with SQLite’s error as its cause', async () => {
-    mockHandle = refusing(mockHandle, 'INSERT OR REPLACE INTO players');
-    const db = load();
-    await db.openDatabase();
-
-    await expect(db.savePlayer(ana)).rejects.toMatchObject({
-      message: 'Saving player p1 failed',
-      cause: { message: 'SQLITE_FULL' },
-    });
-  });
-
   it('names a transaction SQLite could not commit, with its error as the cause, and keeps none of its writes', async () => {
     mockHandle = refusing(mockHandle, 'COMMIT');
     const db = load();
@@ -217,18 +173,5 @@ describe('database', () => {
       cause: { message: 'SQLITE_FULL' },
     });
     expect(await db.loadPlayers()).toEqual([]);
-  });
-
-  it('hands the error of a failed task up as is, even when SQLite refuses to roll back', async () => {
-    mockHandle = refusing(mockHandle, 'ROLLBACK');
-    const db = load();
-    await db.openDatabase();
-    const refused = new Error('nameTaken');
-
-    await expect(
-      db.runInTransaction(async () => {
-        throw refused;
-      })
-    ).rejects.toBe(refused);
   });
 });

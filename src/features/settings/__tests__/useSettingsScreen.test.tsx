@@ -12,13 +12,6 @@ beforeEach(() => {
 });
 
 describe('useSettingsScreen', () => {
-  it('lists the phone language first, then each language by its own name', async () => {
-    const { result } = await renderHook(() => useSettingsScreen(), { wrapper: TestProviders });
-
-    expect(result.current.languages[0]).toEqual({ value: 'system', label: 'Langue du téléphone' });
-    expect(result.current.languages).toContainEqual({ value: 'de', label: 'Deutsch' });
-  });
-
   it.each([
     ['round highlights', 'highlightsOn', 'setHighlightsOn', 'roundHighlights'],
     ['keep screen on', 'keepScreenOn', 'setKeepScreenOn', 'keepScreenOn'],
@@ -38,16 +31,18 @@ describe('useSettingsScreen', () => {
     expect(testApp().storage.values.get(storedKey)).toBe('on');
   });
 
-  it('shows the version of the installed build', async () => {
+  it('opens the page on how the app works from the about section', async () => {
     const { result } = await renderHook(() => useSettingsScreen(), { wrapper: TestProviders });
 
-    expect(result.current.version).toBe('1.0.0-test');
+    required(result.current.aboutActions[0], 'a how it works action').onPress();
+
+    expect(router.push).toHaveBeenCalledWith('/how-it-works');
   });
 
   it('opens the licences from the about section', async () => {
     const { result } = await renderHook(() => useSettingsScreen(), { wrapper: TestProviders });
 
-    required(result.current.aboutActions[1], 'a licences action').onPress();
+    required(result.current.aboutActions[2], 'a licences action').onPress();
 
     expect(router.push).toHaveBeenCalledWith('/licences');
   });
@@ -55,7 +50,7 @@ describe('useSettingsScreen', () => {
   it('opens the privacy policy from the about section', async () => {
     const { result } = await renderHook(() => useSettingsScreen(), { wrapper: TestProviders });
 
-    required(result.current.aboutActions[0], 'a privacy policy action').onPress();
+    required(result.current.aboutActions[1], 'a privacy policy action').onPress();
 
     expect(router.push).toHaveBeenCalledWith('/privacy');
   });

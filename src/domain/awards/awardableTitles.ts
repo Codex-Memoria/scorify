@@ -11,7 +11,7 @@ import { TITLES } from './titleCatalog';
  * order those points are only the seats minus the place, so each would read the places as a score:
  * a gap of one place is « 1 point », a round's score is a place.
  */
-export const SCORE_READING_TITLES: ReadonlySet<TitleId> = new Set<TitleId>([
+const SCORE_READING_TITLES: ReadonlySet<TitleId> = new Set<TitleId>([
   // The winner's total against the runner-up's, as a ratio.
   'otherDimension',
   'merciless',
@@ -69,7 +69,7 @@ export const STANDING_TITLES: ReadonlySet<TitleId> = new Set<TitleId>([
 const POINT_ROUND_TITLES: ReadonlySet<TitleId> = new Set<TitleId>(['bestRound', 'worstRound', 'blank', 'metronome', 'diesel', 'fireworks']);
 
 /** Titles that read a 0 as a round played for nothing: where a round is one seat's turn, it is the turn of another. */
-export const IDLE_SEAT_TITLES: ReadonlySet<TitleId> = new Set<TitleId>(['blank', 'metronome']);
+const IDLE_SEAT_TITLES: ReadonlySet<TitleId> = new Set<TitleId>(['blank', 'metronome']);
 
 const NO_TITLES: ReadonlySet<TitleId> = new Set();
 

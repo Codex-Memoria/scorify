@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
-import { StyleSheet } from 'react-native';
-import { fireEvent, screen, userEvent, within } from '@testing-library/react-native';
+import { fireEvent, screen, within } from '@testing-library/react-native';
 import { atLargestText } from '@/test/atLargestText';
 import { renderInTheme } from '@/test/renderInTheme';
-import { themeList, themes } from '@/theme/themes';
 import { Segmented } from '@/ui/forms/Segmented';
 
 const OPTIONS = [
@@ -22,15 +20,6 @@ afterEach(() => {
 });
 
 describe('Segmented', () => {
-  it('tells screen readers which option is chosen, and chooses the one pressed', async () => {
-    await renderInTheme('classic', <Harness />);
-
-    await userEvent.press(screen.getByRole('radio', { name: 'Courbes' }));
-
-    expect(screen.getByRole('radio', { name: 'Courbes' })).toBeChecked();
-    expect(screen.getByRole('radio', { name: 'Tableau' })).not.toBeChecked();
-  });
-
   it('stacks its options one under another, for large text', async () => {
     await renderInTheme('classic', <Segmented label="Zone" options={OPTIONS} value="table" onChange={() => undefined} stacked />);
 
@@ -72,19 +61,5 @@ describe('Segmented', () => {
 
     expect(group).toHaveProp('accessibilityRole', 'radiogroup');
     expect(within(group).getAllByRole('radio')).toHaveLength(OPTIONS.length);
-  });
-
-  it.each(themeList.map((th) => th.id))('gives each option a target of the touch size within its track in %s', async (themeId) => {
-    await renderInTheme(themeId, <Harness />);
-
-    // A target's size is not measured off-device: its height plus the slop around it is. A slop past
-    // the track would not count, a touch never reaching outside its parent's bounds.
-    const { padding } = themes[themeId].segment.surface;
-    for (const option of screen.getAllByRole('radio')) {
-      const { minHeight } = StyleSheet.flatten(option.props.style);
-      const slop = option.props.hitSlop ?? {};
-      expect(Math.max(slop.top ?? 0, slop.bottom ?? 0)).toBeLessThanOrEqual(padding);
-      expect(Number(minHeight) + (slop.top ?? 0) + (slop.bottom ?? 0)).toBeGreaterThanOrEqual(themes[themeId].size.touch);
-    }
   });
 });

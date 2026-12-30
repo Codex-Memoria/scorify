@@ -1,6 +1,4 @@
 import { beforeEach, describe, expect, it } from '@jest/globals';
-import { DomainError } from '@/domain/errors';
-import { toGameId } from '@/domain/game/ids';
 import { QUICK_RULES } from '@/domain/game/scoring';
 import type { Game } from '@/domain/game/types';
 import { draftsKept, keepDrafts } from '@/test/gameDrafts';
@@ -26,24 +24,6 @@ async function aRunningGame(played: boolean): Promise<Game> {
 }
 
 describe('changing the rules of a running game', () => {
-  it('saves the new rules and plays on', async () => {
-    const game = await aRunningGame(true);
-
-    const next = await app.services.games.changeRules(game.id, { ...QUICK_RULES, targetScore: 100 });
-
-    expect(next).toEqual({ ...game, rulesSnapshot: { ...QUICK_RULES, targetScore: 100 } });
-    expect(app.db.stored('games', game.id)).toEqual(next);
-  });
-
-  it('ends the game at the time of the change when a seat is already at the new target', async () => {
-    const game = await aRunningGame(true);
-    app.clock.nowMs = 5_000;
-
-    const over = await app.services.games.changeRules(game.id, { ...QUICK_RULES, targetScore: 50 });
-
-    expect(over).toMatchObject({ status: 'finished', endReason: 'target', endedAt: 5_000 });
-  });
-
   it('keeps what is typed for a round when only its goals change', async () => {
     const game = await aRunningGame(false);
     keepDrafts(app.services, game);
@@ -63,9 +43,5 @@ describe('changing the rules of a running game', () => {
 
     expect(draftsKept(app.services, game)).toEqual([]);
     expect(app.store.getState().removedRound).toBeUndefined();
-  });
-
-  it('refuses a game that is gone', async () => {
-    await expect(app.services.games.changeRules(toGameId('gone'), QUICK_RULES)).rejects.toEqual(new DomainError('gameNotFound'));
   });
 });

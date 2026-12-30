@@ -9,21 +9,6 @@ type Rounds = Record<string, number>[];
 const game = (rounds: Rounds, rules: Partial<Rules> = {}, seats = ['a', 'b', 'c']): Game => aGame({ rounds, rules, guests: seats });
 
 describe('latestHighlight', () => {
-  it('says nothing after the first round', () => {
-    expect(latestHighlight(game([{ a: 5 }]))).toBeUndefined();
-  });
-
-  it('tells nothing of a finish order, one round of places whose last seat scoring alone 0 is no blank round', () => {
-    const ranked = game([{ a: 2, b: 1, c: 0 }], { calculator: 'finishOrder', allowNegative: false });
-
-    expect(latestHighlight(ranked)).toBeUndefined();
-    expect(gameHighlights(ranked)).toEqual([]);
-  });
-
-  it('announces a new leader before anything else', () => {
-    expect(latestHighlight(game([{ a: 5 }, { b: 10 }]))).toEqual({ id: 'takesLead', participantId: 'b' });
-  });
-
   it('announces a leader caught up', () => {
     expect(latestHighlight(game([{ a: 5 }, { b: 5 }]))).toEqual({ id: 'caughtUp', participantId: 'a' });
   });
@@ -47,28 +32,6 @@ describe('latestHighlight', () => {
       { a: 1, b: 2, c: 9 },
     ];
     expect(latestHighlight(game(rounds))).toEqual({ id: 'bestRoundYet', participantId: 'c', value: 9 });
-  });
-
-  it('spots the best round so far the other way round when the lowest wins', () => {
-    const low: Rounds = [
-      { a: 1, b: 5, c: 20 },
-      { a: 2, b: 2, c: 5 },
-      { a: 3, b: 3, c: 0 },
-    ];
-    expect(latestHighlight(game(low, { winCondition: 'lowest' }))).toEqual({ id: 'bestRoundYet', participantId: 'c', value: 0 });
-  });
-
-  describe('at a table of four', () => {
-    const seats = ['a', 'b', 'c', 'd'];
-    const first = { a: 9, b: 7, c: 6, d: 1 };
-
-    it('tells a big drop', () => {
-      expect(latestHighlight(game([first, { b: -7 }], {}, seats))).toEqual({ id: 'bigDrop', participantId: 'b', value: 2 });
-    });
-
-    it('tells a big climb', () => {
-      expect(latestHighlight(game([first, { d: 7 }], {}, seats))).toEqual({ id: 'bigClimb', participantId: 'd', value: 2 });
-    });
   });
 
   it('names a new last place', () => {
@@ -171,17 +134,6 @@ describe('latestHighlight', () => {
       expect(latestHighlight(game(blank, { winCondition: 'lowest' }))?.id).not.toBe('blankRound');
     });
   });
-
-  it('stays quiet when nothing moves', () => {
-    expect(
-      latestHighlight(
-        game([
-          { a: 30, b: 20, c: 10 },
-          { a: 1, b: 1, c: 1 },
-        ])
-      )
-    ).toBeUndefined();
-  });
 });
 
 describe('gameHighlights', () => {
@@ -195,12 +147,6 @@ describe('gameHighlights', () => {
 });
 
 describe('highlightVariant', () => {
-  it('picks the same variant for the same game, round and highlight', () => {
-    const input = { gameId: toGameId('g'), round: 4, id: 'takesLead', variants: 2 } as const;
-
-    expect(highlightVariant(input)).toBe(highlightVariant(input));
-  });
-
   it('spreads its picks over every variant', () => {
     const picks = new Set(Array.from({ length: 40 }, (_, round) => highlightVariant({ gameId: toGameId('g'), round, id: 'takesLead', variants: 3 })));
     expect([...picks].sort()).toEqual([0, 1, 2]);

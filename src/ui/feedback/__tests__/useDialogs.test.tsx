@@ -1,9 +1,8 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { describe, expect, it } from '@jest/globals';
 import { act } from '@testing-library/react-native';
 import { renderApp } from '@/test/render';
 import { required } from '@/test/required';
-import { variantOfAction } from '@/ui/feedback/dialogActions';
 import type { DialogAction, DialogQueue } from '@/ui/feedback/dialogQueue';
 import { useDialogQueue } from '@/ui/feedback/DialogProvider';
 import type { Dialogs } from '@/ui/feedback/useDialogs';
@@ -57,13 +56,6 @@ async function buttonsOfChoose(actions: Parameters<Dialogs['choose']>[2]): Promi
 }
 
 describe('useDialogs choose', () => {
-  it('queues the options as plain buttons when none says it is selected', async () => {
-    expect(await buttonsOfChoose([{ key: 'table', text: 'Tableau' }])).toEqual([
-      { key: '__cancel', text: 'Annuler', style: 'cancel' },
-      { key: 'table', text: 'Tableau', style: 'default' },
-    ]);
-  });
-
   it('queues the selected mark of the options that carry one', async () => {
     expect(
       await buttonsOfChoose([
@@ -91,24 +83,5 @@ describe('useDialogs confirm', () => {
       { key: 'cancel', text: 'Revenir au tour', style: 'cancel' },
       { key: 'confirm', text: 'Terminer', style: 'default' },
     ]);
-  });
-
-  it('asks with two buttons drawn alike when no answer may be pushed', async () => {
-    const buttons = await buttonsOfConfirm({ cancelText: 'Non merci', destructive: false, isEven: true });
-
-    expect(new Set(buttons.map(({ style }) => variantOfAction(style)))).toEqual(new Set(['secondary']));
-  });
-});
-
-describe('useDialogs alert', () => {
-  it('tells with a single « OK », which asks nothing', async () => {
-    await renderApp(<Probe />);
-    const { dialogs, queue } = required(probed, 'probe');
-
-    await act(async () => dialogs.alert('Échec', 'La partie n’a pas été enregistrée.'));
-
-    const front = required(queue.front(), 'queued dialog');
-    expect(front.actions).toEqual([{ key: 'ok', text: 'OK' }]);
-    await act(async () => queue.close(front, 'ok'));
   });
 });

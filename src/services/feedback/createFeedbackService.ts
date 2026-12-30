@@ -1,9 +1,12 @@
 import type { FeedbackMail } from '@/domain/feedback/feedbackMail';
 import { feedbackMailUrl } from '@/domain/feedback/feedbackMail';
+import type { TeamMessage } from '@/domain/feedback/teamMessage';
+import { teamMessageBodyOf } from '@/domain/feedback/teamMessage';
 import { hasPlayedEnoughToReview } from '@/domain/feedback/reviewTiming';
 import { preferenceValue, REVIEW_REQUEST } from '@/domain/preferences';
-import type { ErrorLog, FeedbackChannels } from '@/services/ports';
+import type { Delivery, ErrorLog, FeedbackChannels, TelemetryTransport } from '@/services/ports';
 import type { PreferencesService } from '@/services/preferences/createPreferencesService';
+import type { TelemetrySetup } from '@/services/telemetry/telemetrySetup';
 import type { AppStore } from '@/store/store';
 
 /** Where Scorify stands outside the app: where its team is reached, and where its reviews are written. */
@@ -17,7 +20,7 @@ export interface FeedbackSetup {
 /** What became of a message: opened in the mail app, no mail app to open it, or no address to send it to. */
 export type FeedbackOutcome = 'opened' | 'noMailApp' | 'noAddress';
 
-/** Messages mailed to the team, and the store review. */
+/** Messages to the team, sent from the app or mailed, and the store review. */
 export interface FeedbackService {
   /** Where the messages land, null while there is no address. */
   readonly supportEmail: () => string | null;
@@ -29,6 +32,13 @@ export interface FeedbackService {
    * @throws Error when the store refuses the request, which stays due.
    */
   readonly requestDueReview: () => Promise<void>;
+  /** Whether a message can be sent from the app: there is a server to take it. */
+  readonly takesMessages: () => boolean;
+  /**
+   * Sends a message to the team, whatever the user agreed to send on its own: pressing the button is the yes to this one
+   * (decision 0048). Says whether the server took it.
+   */
+  readonly sendMessage: (message: Readonly<TeamMessage>) => Promise<Delivery>;
   /** Opens the mail app with the message; says when no mail app or no address could take it. */
   readonly send: (mail: Readonly<FeedbackMail>) => Promise<FeedbackOutcome>;
 }
@@ -40,10 +50,22 @@ export interface FeedbackServiceDeps {
   readonly store: AppStore;
   readonly preferences: Pick<PreferencesService, 'set'>;
   readonly errorLog: Pick<ErrorLog, 'hasRecorded'>;
+  readonly telemetrySetup: TelemetrySetup;
+  readonly transport: TelemetryTransport;
+  readonly newId: () => string;
 }
 
-/** Builds the feedback service over the phone's mail app and review window, for the address and the page of `feedbackSetup`. */
-export function createFeedbackService({ feedback, feedbackSetup, store, preferences, errorLog }: FeedbackServiceDeps): FeedbackService {
+/** Builds the feedback service over the server, the phone's mail app and its review window, for the address and the page of `feedbackSetup`. */
+export function createFeedbackService({
+  feedback,
+  feedbackSetup,
+  store,
+  preferences,
+  errorLog,
+  telemetrySetup,
+  transport,
+  newId,
+}: FeedbackServiceDeps): FeedbackService {
   const isReviewDue = (): boolean => {
     const { games, tour, preferences: kept } = store.getState();
     // The tour's trial game is among the games until the tour ends.
@@ -59,6 +81,13 @@ export function createFeedbackService({ feedback, feedbackSetup, store, preferen
       if (!isReviewDue() || !(await feedback.canRequestReview())) return;
       await feedback.requestReview();
       preferences.set(REVIEW_REQUEST.key, 'done');
+    },
+    takesMessages: () => telemetrySetup.url !== null,
+    sendMessage: async (message) => {
+      const { url } = telemetrySetup;
+      if (url === null) return 'notTaken';
+
+      return transport.post(`${url}/messages`, teamMessageBodyOf(message, telemetrySetup, newId()));
     },
     send: async (mail) => {
       const address = feedbackSetup.supportEmail;

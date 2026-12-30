@@ -120,3 +120,21 @@ jobs:
             echo "::error title=Wrong head branch::main only takes pull requests from preview of $GITHUB_REPOSITORY, not from $HEAD_REPO:$HEAD_REF."
             exit 1
           fi
+
+  version:
+    name: Version matches the commits
+    if: github.event_name == 'pull_request' && github.base_ref != 'develop'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      # Before the merge: the release that follows it is refused for the same reason (decision 0050).
+      - run: node scripts/release.mjs check

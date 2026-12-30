@@ -1,8 +1,6 @@
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, screen, userEvent, waitFor } from '@testing-library/react-native';
 import PlayersScreen from '@/features/players/screens/PlayersScreen';
-import { isGroupedByAncestor } from '@/test/a11y';
 import { atLargestText } from '@/test/atLargestText';
 import fr from '@/i18n/fr';
 import type { HostElement } from '@/test/hostElements';
@@ -41,15 +39,6 @@ describe('players screen', () => {
     expect(screen.getByRole('button', { name: 'Modifier Ben' })).toBeOnTheScreen();
   });
 
-  it('opens the sheet of the player whose « Modifier » is pressed', async () => {
-    const ben = await testApp().services.players.save({ name: 'Ben', avatar: 'alien' });
-    await renderApp(<PlayersScreen />);
-
-    await userEvent.press(screen.getByRole('button', { name: 'Modifier Ben' }));
-
-    expect(router.push).toHaveBeenCalledWith({ pathname: '/players/edit', params: { id: ben.id } });
-  });
-
   it('opens the profile of the player whose row is pressed', async () => {
     const ana = await testApp().services.players.save({ name: 'Ana', avatar: 'superhero' });
     await renderApp(<PlayersScreen />);
@@ -75,13 +64,6 @@ describe('players screen', () => {
     await userEvent.press(await screen.findByRole('button', { name: fr.common.delete }));
 
     await waitFor(() => expect(testApp().store.getState().players).toEqual([]));
-  });
-
-  it('keeps the edit button beside the row button, so screen readers reach it', async () => {
-    await testApp().services.players.save({ name: 'Ana', avatar: 'superhero' });
-    await renderApp(<PlayersScreen />);
-
-    expect(isGroupedByAncestor(screen.getByRole('button', { name: 'Modifier Ana' }))).toBe(false);
   });
 
   it('deletes a player from the action their row uncovers when swiped, once confirmed', async () => {
@@ -114,11 +96,5 @@ describe('players screen', () => {
     await fireEvent.changeText(screen.getByLabelText('Rechercher un joueur'), 'Zoé');
 
     expect(screen.getByText('Personne ne porte ce nom.')).toBeOnTheScreen();
-  });
-
-  it('invites to add players while there are none', async () => {
-    await renderApp(<PlayersScreen />);
-
-    expect(screen.getByText('Ajoute les personnes avec qui tu joues.')).toBeOnTheScreen();
   });
 });

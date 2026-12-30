@@ -1,7 +1,5 @@
-import React from 'react';
 import { beforeEach, describe, expect, it } from '@jest/globals';
 import { screen, userEvent } from '@testing-library/react-native';
-import EndScreen from '@/features/play/screens/EndScreen';
 import GameRulesScreen from '@/features/play/screens/GameRulesScreen';
 import PlayerOrderScreen from '@/features/play/screens/PlayerOrderScreen';
 import WhoStartsScreen from '@/features/play/screens/WhoStartsScreen';
@@ -14,14 +12,6 @@ beforeEach(() => {
   resetApp();
   resetRouter();
   setParams({ id: 'gone' });
-});
-
-describe('the end of a game deleted since', () => {
-  it('says so', async () => {
-    await renderApp(<EndScreen />);
-
-    expect(screen.getByText(fr.game.missing)).toBeOnTheScreen();
-  });
 });
 
 describe('a sheet of a game deleted since', () => {

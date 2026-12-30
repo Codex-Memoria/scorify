@@ -71,9 +71,11 @@ export async function resume({ requireGame, putGame }: GameContext, gameId: Game
 }
 
 /** Deletes a game from the database and the store, then its drafts (GamesService.delete). */
-export async function deleteGame({ db, drafts, store }: GameContext, gameId: GameId): Promise<void> {
+export async function deleteGame({ db, drafts, store, usage }: GameContext, gameId: GameId): Promise<void> {
+  const game = store.getState().games.find((g) => g.id === gameId);
   await db.deleteGame(gameId);
   store.getState().removeGame(gameId);
+  if (game) usage.reportDeletion(game);
   // Last: a draft that fails to clear must not leave the store showing a game the database no longer holds.
   drafts.clear(gameId);
 }

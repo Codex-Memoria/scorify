@@ -164,7 +164,7 @@ export interface GamesServiceDeps {
   readonly drafts: GameDrafts;
   readonly players: Pick<PlayersService, 'save'>;
   readonly templates: Pick<TemplatesService, 'ensureCatalogGame'>;
-  readonly usage: Pick<UsageReporter, 'reportGame'>;
+  readonly usage: Pick<UsageReporter, 'reportGame' | 'reportDeletion'>;
   readonly nowMs: () => number;
   readonly newId: () => string;
 }

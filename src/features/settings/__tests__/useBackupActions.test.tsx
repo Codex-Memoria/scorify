@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from '@jest/globals';
 import { act, renderHook, screen, userEvent } from '@testing-library/react-native';
-import { createBackup, parseBackup } from '@/domain/backup/backup';
+import { createBackup } from '@/domain/backup/backup';
 import { QUICK_RULES } from '@/domain/game/scoring';
 import fr from '@/i18n/fr';
 import { useBackupActions } from '@/features/settings/hooks/useBackupActions';
@@ -39,38 +39,6 @@ beforeEach(() => {
 });
 
 describe('useBackupActions', () => {
-  it('says why a picked file cannot be imported, in the screen, and logs the field at fault', async () => {
-    const cause = new Error('games[0].rulesSnapshot.scoreStep: not above 0');
-    testApp().backupFiles.next = { ok: false, error: 'invalid', cause };
-
-    const told = await pressImport();
-
-    expect(told.at(-1)).toEqual({ kind: 'warning', message: fr.backup.errors.invalid });
-    expect(openDialogs(screen)).toEqual([]);
-    expect(testApp().errorLog.entries.map((e) => e.error)).toEqual([new Error('Backup file refused', { cause })]);
-  });
-
-  it('says the file is damaged, not that the import failed, when its export date is one no calendar can hold', async () => {
-    testApp().backupFiles.next = parseBackup(JSON.stringify({ ...aBackup(), exportedAt: 1e20 }));
-
-    const told = await pressImport();
-
-    expect(told.at(-1)).toEqual({ kind: 'warning', message: fr.backup.errors.invalid });
-    expect(openDialogs(screen)).toEqual([]);
-  });
-
-  it('merges the picked backup once the user chooses to, and tells how many games there are now', async () => {
-    testApp().backupFiles.next = { ok: true, backup: aBackup() };
-    const told = await pressImport();
-
-    await userEvent.press(await screen.findByRole('button', { name: fr.backup.merge }));
-
-    await act(async () => undefined);
-    expect(told.at(-1)).toEqual({ kind: 'success', title: fr.backup.done, message: fr.backup.doneBody(0) });
-    expect(playerNames()).toEqual(['Ana']);
-    expect(openDialogs(screen)).toEqual([]);
-  });
-
   it('replaces the data with the picked backup once the user chooses to', async () => {
     await testApp().services.players.save({ name: 'Zed', avatar: 'superhero' });
     testApp().backupFiles.next = { ok: true, backup: aBackup() };

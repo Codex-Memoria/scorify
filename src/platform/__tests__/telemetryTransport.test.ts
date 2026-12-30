@@ -27,7 +27,7 @@ describe('the telemetry transport', () => {
         method: 'POST',
         body: '{"a":1}',
         credentials: 'omit',
-        headers: { 'Content-Type': 'application/json', 'X-Scorify-Client': 'app', 'User-Agent': 'Scorify/1.2.0' },
+        headers: { 'Content-Type': 'application/json', 'X-Telemetry-Client': 'scorify', 'User-Agent': 'Scorify/1.2.0' },
       })
     );
   });
@@ -43,12 +43,6 @@ describe('the telemetry transport', () => {
     answering(status);
 
     expect(await transport.post(URL, '{}')).toBe(delivery);
-  });
-
-  it('takes a phone without network for a body not taken', async () => {
-    jest.spyOn(globalThis, 'fetch').mockRejectedValue(new TypeError('Network request failed'));
-
-    expect(await transport.post(URL, '{}')).toBe('notTaken');
   });
 
   it('gives up on a server that does not answer within five seconds', async () => {

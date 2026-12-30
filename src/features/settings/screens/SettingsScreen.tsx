@@ -1,11 +1,10 @@
 import React from 'react';
 import { useT } from '@/i18n';
-import { NoticeBanner } from '@/ui/feedback/NoticeBanner';
+import { NoticeInSight } from '@/ui/feedback/NoticeInSight';
 import { Screen } from '@/ui/layout/Screen';
 import { Body } from '@/ui/typography/Body';
 import { AboutCard } from '@/features/settings/components/AboutCard';
 import { ActionRows } from '@/features/settings/components/ActionRows';
-import { LanguagePicker } from '@/features/settings/components/LanguagePicker';
 import { LinkCard } from '@/features/settings/components/LinkCard';
 import { PageHero } from '@/features/settings/components/PageHero';
 import { SettingsSection } from '@/features/settings/components/SettingsSection';
@@ -26,12 +25,16 @@ export default function SettingsScreen(): React.JSX.Element {
       <AppearanceSection settings={settings} />
 
       <SettingsSection title={tr.settings.language}>
-        <LanguagePicker label={tr.settings.language} options={settings.languages} selected={settings.language} onSelect={settings.setLanguage} />
+        <LinkCard
+          title={settings.languageName}
+          accessibilityLabel={`${tr.settings.language}. ${settings.languageName}`}
+          onPress={settings.openLanguages}
+        />
       </SettingsSection>
 
       <SettingsSection title={tr.settings.data} note={tr.settings.dataText}>
         <ActionRows actions={settings.dataActions} />
-        {settings.dataNotice ? <NoticeBanner {...settings.dataNotice} /> : null}
+        {settings.dataNotice ? <NoticeInSight {...settings.dataNotice} /> : null}
       </SettingsSection>
 
       <SettingsSection title={tr.errorLog.section} note={tr.errorLog.note}>
@@ -48,7 +51,7 @@ export default function SettingsScreen(): React.JSX.Element {
 
       <SettingsSection title={tr.feedback.section}>
         <ActionRows actions={settings.helpActions} />
-        {settings.helpNotice ? <NoticeBanner {...settings.helpNotice} /> : null}
+        {settings.helpNotice ? <NoticeInSight {...settings.helpNotice} /> : null}
       </SettingsSection>
 
       <SettingsSection title={tr.settings.about}>

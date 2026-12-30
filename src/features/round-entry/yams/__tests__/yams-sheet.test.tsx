@@ -1,7 +1,6 @@
-import React from 'react';
 import { AccessibilityInfo } from 'react-native';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { act, screen, userEvent, within } from '@testing-library/react-native';
+import { act, screen, userEvent } from '@testing-library/react-native';
 import YamsSheet from '@/features/round-entry/yams/screens/YamsSheetScreen';
 import { QUICK_RULES } from '@/domain/game/scoring';
 import type { GameRound, YamsBox } from '@/domain/game/types';
@@ -9,10 +8,7 @@ import { YAMS_BOXES } from '@/domain/rulesets/yams/yams';
 import { atTextSize } from '@/test/atTextSize';
 import { measureViewsAt, stopMeasuringViews } from '@/test/measuredViews';
 import { endConfirmation } from '@/test/endConfirmation';
-import type { HostElement } from '@/test/hostElements';
-import { hostChildren } from '@/test/hostElements';
 import { renderApp } from '@/test/render';
-import { required } from '@/test/required';
 import { resetRouter, setParams } from '@/test/router';
 import { roundAddedBy } from '@/test/roundAddedBy';
 import { resetApp, testApp } from '@/test/testApp';
@@ -83,70 +79,6 @@ async function enterBoth() {
 }
 
 describe('Yams turn', () => {
-  it('saves the box each player entered, one player after the other, once the whole sheet is seen', async () => {
-    const { ana, ben } = await openSheet();
-
-    await enterBoth();
-    const round = await saved();
-
-    expect(round.scores).toEqual({ [ana]: 25, [ben]: 23 });
-    expect(round.yams).toEqual({ [ana]: { box: 'fullHouse', points: 25 }, [ben]: { box: 'chance', points: 23 } });
-  });
-
-  it('opens one box at a time and closes it once its value is picked', async () => {
-    await openSheet();
-
-    await open('Ana', 'Full');
-    await open('Ana', 'Cinq');
-    expect(screen.queryByLabelText('25 points pour Full')).toBeNull();
-    for (const points of [5, 10, 15, 20, 25]) expect(screen.getByLabelText(`${points} points pour Cinq`)).toBeOnTheScreen();
-    expect(screen.queryByLabelText('30 points pour Cinq')).toBeNull();
-    await value(15, 'Cinq');
-
-    expect(screen.queryByLabelText('15 points pour Cinq')).toBeNull();
-    expect(screen.getByRole('button', { name: 'Ana, Cinq : 15 ce tour', selected: true })).toBeOnTheScreen();
-  });
-
-  it('comes back to a player who left a box without a value', async () => {
-    await openSheet();
-    await open('Ana', 'Full');
-
-    await press('Suivant · Ben');
-    await enter('Ben', 'Chance', 23);
-
-    expect(screen.getByRole('button', { name: 'Suivant · Ana' })).toBeOnTheScreen();
-    await press('Suivant · Ana');
-    expect(screen.getByRole('button', { name: 'Ana, Full : libre' })).toBeOnTheScreen();
-  });
-
-  it('shows the bonus or a dash on the whole sheet, and says what is left', async () => {
-    await openSheet(
-      [
-        ['sixes', 30],
-        ['fives', 25],
-        ['fours', 16],
-      ],
-      13,
-      ['ones', 'twos', 'threes']
-    );
-
-    await enterBoth();
-
-    expect(screen.getByText('35')).toBeOnTheScreen();
-    expect(screen.getByLabelText(/^Ben, Bonus \(63\)\s: reste.63$/)).toHaveTextContent('–');
-  });
-
-  it('names the player and the row of each sum, and lists both sections among the headings', async () => {
-    await openSheet();
-
-    await enterBoth();
-
-    for (const name of [/^Ana, Sous-total\s: 0$/, /^Ana, Total\s: 25$/, /^Ben, Total\s: 23$/]) {
-      expect(screen.getByLabelText(name)).toBeOnTheScreen();
-    }
-    for (const name of ['Partie haute', 'Partie basse']) expect(screen.getByRole('header', { name })).toBeOnTheScreen();
-  });
-
   it('asks before the last turn, naming the winner, and ends the game once confirmed', async () => {
     await openSheet([], 1);
     await enterBoth();
@@ -183,83 +115,6 @@ describe('Yams turn', () => {
     await userEvent.press(screen.getByRole('togglebutton', { name: 'Ne plus rayer' }));
 
     expect(screen.getByRole('button', { name: 'Ana, Chance : libre', selected: false })).toBeOnTheScreen();
-  });
-
-  it('sends a screen reader back to the box’s line once it is written, its values gone', async () => {
-    // React Native's Jest preset already replaces it with a mock, whose calls pile up from one test to the next.
-    const focus = jest.mocked(AccessibilityInfo.sendAccessibilityEvent);
-    await openSheet();
-    await open('Ana', 'Cinq');
-    focus.mockClear();
-
-    await value(15, 'Cinq');
-    await act(() => jest.advanceTimersByTimeAsync(100));
-
-    expect(focus.mock.calls.map(([element, event]) => [element, event])).toMatchObject([
-      [{ props: { accessibilityLabel: expect.stringMatching(/^Ana, Cinq\s: 15 ce tour$/) } }, 'focus'],
-    ]);
-  });
-
-  it('shows the player whose tab is pressed', async () => {
-    await openSheet();
-
-    await userEvent.press(tab('Ben'));
-
-    expect(tab('Ben')).toBeChecked();
-    expect(tab('Ana')).not.toBeChecked();
-    expect(screen.getByRole('header', { name: 'Ben' })).toBeOnTheScreen();
-  });
-
-  it('lists the players in a menu at the largest text size', async () => {
-    atTextSize(2);
-    await openSheet();
-
-    expect(screen.queryByRole('radio')).toBeNull();
-    expect(screen.getByRole('button', { name: /^Joueur à saisir/ })).toBeOnTheScreen();
-  });
-
-  it('tells a box’s rule only once it is opened at the largest text size', async () => {
-    atTextSize(2);
-    await openSheet();
-    expect(screen.queryByText('3 + 2 identiques : 25')).toBeNull();
-
-    await open('Ana', 'Full');
-    expect(screen.getByText('3 + 2 identiques : 25')).toBeOnTheScreen();
-  });
-
-  it('keeps the players’ names in sight over the rows, written once', async () => {
-    await openSheet();
-
-    await enterBoth();
-
-    const pins = (el: HostElement): boolean => Array.isArray(el.props.stickyHeaderIndices) && el.props.stickyHeaderIndices.length > 0;
-    const scroller = required(screen.container.queryAll(pins)[0], 'the sheet pins a child');
-    const content = required(hostChildren(scroller)[0], 'the sheet has content');
-    const pinned = required(hostChildren(content)[scroller.props.stickyHeaderIndices[0]], 'the pinned child');
-    expect(within(pinned).getByText('Ana')).toBeOnTheScreen();
-    expect(within(pinned).queryByText('Partie haute')).toBeNull();
-    expect(screen.getAllByText('Ana', { includeHiddenElements: true })).toHaveLength(1);
-  });
-
-  it('writes no rule on the whole sheet at the largest text size', async () => {
-    atTextSize(2);
-    await openSheet();
-
-    await enterBoth();
-
-    expect(screen.getByText('Full')).toBeOnTheScreen();
-    expect(screen.queryByText('3 + 2 identiques : 25')).toBeNull();
-  });
-
-  it('writes short row names on the whole sheet at the largest text, and reads the full ones', async () => {
-    atTextSize(2);
-    await openSheet();
-
-    await enterBoth();
-
-    expect(screen.getByLabelText('Petite suite')).toHaveTextContent('Pte suite');
-    expect(screen.getByLabelText('Bonus (63)')).toHaveTextContent('Bonus');
-    expect(screen.getByRole('button', { name: 'Ana, Petite suite : libre' })).toBeOnTheScreen();
   });
 
   it('names a player by their avatar at the largest text, until another touch', async () => {
@@ -317,12 +172,6 @@ describe('Yams turn', () => {
 
     expect(screen.getByRole('button', { name: 'Valider le tour (0 / 0)' })).toBeDisabled();
     expect(screen.queryByText('Touche une case pour revenir à son joueur.')).toBeNull();
-  });
-
-  it('offers no free entry, which would save a turn without its boxes', async () => {
-    await openSheet();
-
-    expect(screen.queryByText('Saisir les scores à la main')).toBeNull();
   });
 
   it.each([

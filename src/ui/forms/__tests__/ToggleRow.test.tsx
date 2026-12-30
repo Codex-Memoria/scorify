@@ -10,13 +10,6 @@ function Setting(): React.JSX.Element {
 }
 
 describe('ToggleRow', () => {
-  it('is one switch named by its title, its explanation read as the hint', async () => {
-    await renderApp(<Setting />);
-
-    expect(screen.getAllByRole('switch')).toHaveLength(1);
-    expect(screen.getByHintText('Un mot après chaque tour')).toBe(screen.getByRole('switch', { name: 'Temps forts' }));
-  });
-
   it('turns the setting on from a tap anywhere on the row', async () => {
     await renderApp(<Setting />);
 

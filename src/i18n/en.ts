@@ -1066,6 +1066,27 @@ const en: Dict = {
     tour: 'Guided tour',
     tourSub: 'See the app tour again',
   },
+  message: {
+    titles: { idea: 'An idea', bug: 'A bug', missingGame: 'A missing game' },
+    prompts: {
+      idea: 'Your idea',
+      bug: 'What happened, and what you expected',
+      game: 'The mistake, or the missing variant',
+      missingGame: 'The name of the game, and how points are counted',
+    },
+    privacy: 'Nothing says who you are: leave out names, addresses and phone numbers.',
+    withBuild: 'The app and system versions, the theme and the language go with it.',
+    send: 'Send',
+    sending: 'Sending…',
+    sentTitle: 'Thank you!',
+    sent: 'Your message has arrived.',
+    notSent: 'Your message was not sent. Check your connection and try again: your text is still here.',
+    mail: 'Want an answer? Write to us by email',
+    missingGame: 'A game is missing?',
+    missingGameSub: 'Tell us which one to add',
+    missingGameSubject: 'Scorify: a missing game',
+    propose: (name: string) => `Suggest “${name}”`,
+  },
   tour: {
     next: 'Next',
     quit: 'Skip',
@@ -1135,7 +1156,7 @@ const en: Dict = {
     errors: 'Send errors',
     errorsSub: 'Technical messages, no names or scores',
     usage: 'Send statistics',
-    usageSub: 'App starts, games and backups, no names or scores',
+    usageSub: 'Games played, number of players, length, changed rules and backups, no names or scores',
   },
   errorLog: {
     section: 'Diagnostics',
@@ -1155,6 +1176,33 @@ const en: Dict = {
     unreadableTitle: 'Data left out',
     unreadable: (count: number) =>
       `${n(count, 'record was', 'records were')} unreadable and left out. Share the error log from the settings to report it.`,
+  },
+  howItWorks: {
+    title: 'How it works',
+    rowSub: 'What Scorify does on your phone, and online',
+    intro: 'Scorify does everything on your phone. Here is how, in plain words.',
+    sections: [
+      {
+        title: 'A game',
+        body: 'When you confirm a round, Scorify saves it, then works out the totals and the ranking again from every round. That is why correcting or deleting a round updates everything. If the app closes while you are entering scores, you find what you had typed.',
+      },
+      {
+        title: 'Your data',
+        body: 'Players, games and scores are kept in a database on your phone. Scorify keeps no copy online. To avoid losing them with your phone, export a backup from the settings.',
+      },
+      {
+        title: 'Internet',
+        body: 'Everything in the game works offline. When it opens, Scorify only asks Expo, the service that delivers its updates, whether there is a fix. It downloads while you play and applies the next time you open the app. The privacy policy says exactly what this request sends.',
+      },
+      {
+        title: 'When something goes wrong',
+        body: 'Scorify notes the error in a log on your phone. It holds no names or scores, and nothing leaves unless you share it.',
+      },
+      {
+        title: 'The code',
+        body: 'Scorify’s code is free software: anyone can read how the app is made and check what it sends, at github.com/Codex-Memoria/scorify.',
+      },
+    ],
   },
   licences: {
     title: 'Licences',

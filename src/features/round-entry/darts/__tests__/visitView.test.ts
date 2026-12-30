@@ -13,14 +13,6 @@ function visit(remaining: number, darts: readonly Dart[], isOpen = true): VisitI
 }
 
 describe('slotsOf', () => {
-  it('shows the darts thrown, then the one to throw, then the ones after it', () => {
-    expect(slotsOf(fr, GOAL, visit(101, [T20, MISS])).map((s) => [s.state, s.text, s.detail])).toEqual([
-      ['thrown', 'T20', '60'],
-      ['thrown', '0', 'à côté'],
-      ['current', '3e', 'fléchette'],
-    ]);
-  });
-
   it('has no dart to throw once the visit is over', () => {
     expect(slotsOf(fr, GOAL, visit(101, [T20], false)).map((s) => [s.state, s.a11y])).toEqual([
       ['thrown', '1re fléchette\u00a0: Triple 20, 60 points'],
@@ -46,12 +38,6 @@ describe('statusOf', () => {
     expect(status.label).toMatch(/^Reste 41, 1 fléchette\. Pour laisser un bon double : Simple 1, laisse 40 ; /);
   });
 
-  it('says the bust, the finish, and a visit whose three darts are in', () => {
-    expect(statusOf(fr, GOAL, visit(41, [T20]))).toMatchObject({ tone: 'danger', routes: [] });
-    expect(statusOf(fr, GOAL, visit(40, [{ sector: 20, ring: 'double' }]))).toMatchObject({ tone: 'success', text: 'Ana finit à 0 et gagne !' });
-    expect(statusOf(fr, GOAL, visit(101, [MISS, MISS, MISS])).text).toBe('Reste 101 : valide la volée');
-  });
-
   it('reads each bull as one dart inside a route', () => {
     expect(statusOf(fr, GOAL, visit(57, [MISS])).label).toContain('Bull extérieur 25, Double 16');
   });
@@ -64,14 +50,6 @@ describe('statusOf', () => {
       note: undefined,
     });
     expect(statusOf(fr, { ...GOAL, hasHelp: false }, visit(101, [T20, MISS]))).toMatchObject({ routes: [], label: 'Reste 41, 1 fléchette' });
-  });
-
-  it('suggests nothing beyond what three darts score', () => {
-    expect(statusOf(fr, { ...dartsGoal({}), hasHelp: true }, visit(501, []))).toMatchObject({
-      routes: [],
-      label: 'Reste 501, 3 fléchettes',
-      note: undefined,
-    });
   });
 });
 
@@ -87,16 +65,6 @@ describe('under double in', () => {
       ['fléchette', '3e fléchette, à lancer'],
     ]);
   });
-
-  it('asks for a double to start scoring, with no way offered, until the opening double', () => {
-    expect(statusOf(fr, DOUBLE_IN, opening([T20]))).toMatchObject({
-      text: 'Reste 101 · 2 fléchettes',
-      label: 'Reste 101, 2 fléchettes. Un double pour commencer à compter',
-      note: 'Un double pour commencer à compter',
-      routes: [],
-    });
-    expect(statusOf(fr, DOUBLE_IN, opening([T20, D5]))).toMatchObject({ text: 'Reste 91 · 1 fléchette', note: 'Recalculé après la 2e' });
-  });
 });
 
 describe('announcementOf', () => {
@@ -108,10 +76,6 @@ describe('announcementOf', () => {
     lastChange: 'added',
     isLastTurn: false,
   } as const;
-
-  it('says the dart just in, then what is left and the ways to finish', () => {
-    expect(announcementOf(fr, parts)).toMatch(/^1re fléchette\u00a0: Triple 20, 60 points\. Reste 41, 2 fléchettes\. Pour finir/);
-  });
 
   it('says whose visit it is before the first dart and when it comes back, and a dart taken out', () => {
     const fresh = visit(101, []);

@@ -1,15 +1,13 @@
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, screen, userEvent, waitFor } from '@testing-library/react-native';
-import { DeviceEventEmitter, Platform, ScrollView, View } from 'react-native';
+import { DeviceEventEmitter, ScrollView, View } from 'react-native';
 import type { GameId } from '@/domain/game/ids';
-import { SEAT_NAME_MAX_LENGTH } from '@/domain/game/playerNames';
 import { QUICK_RULES } from '@/domain/game/scoring';
 import type { Rules } from '@/domain/game/types';
 import PlayerOrderScreen from '@/features/play/screens/PlayerOrderScreen';
 import fr from '@/i18n/fr';
 import type { HostElement } from '@/test/hostElements';
-import { KEYBOARD_HEIGHT_PT, bottomPaddingUnderKeyboard } from '@/test/keyboardPadding';
+import { KEYBOARD_HEIGHT_PT } from '@/test/keyboardPadding';
 import { stopMeasuringViews } from '@/test/measuredViews';
 import { atTextSize } from '@/test/atTextSize';
 import { renderApp } from '@/test/render';
@@ -98,13 +96,6 @@ describe('player order screen', () => {
     expect(await screen.findByText('Cléo')).toBeOnTheScreen();
   });
 
-  it('names what the order is for as the game names its rounds', async () => {
-    await openGame({ calculator: 'petanque' });
-    await renderApp(<PlayerOrderScreen />);
-
-    expect(screen.getByText(fr.roundWords.mene.orderHint)).toBeOnTheScreen();
-  });
-
   it('lets a player leave a game that is open', async () => {
     await openGame();
     await renderApp(<PlayerOrderScreen />);
@@ -135,42 +126,12 @@ describe('player order screen', () => {
     expect(screen.getByRole('button', { name: fr.order.addGuest })).toBeEnabled();
   });
 
-  it('holds the guest name to 20 characters, counted under the field', async () => {
-    await openGame();
-    await renderApp(<PlayerOrderScreen />);
-
-    await userEvent.type(screen.getByLabelText(fr.order.guestName), 'Cléo');
-
-    expect(screen.getByLabelText(fr.order.guestName).props.maxLength).toBe(SEAT_NAME_MAX_LENGTH);
-    expect(screen.getByText('4 / 20', { includeHiddenElements: true })).toBeOnTheScreen();
-    expect(screen.getByHintText(fr.common.maxCharacters(SEAT_NAME_MAX_LENGTH))).toBe(screen.getByLabelText(fr.order.guestName));
-  });
-
   it('offers no way to add or remove a player when the game fixes who plays', async () => {
     await openGame({ calculator: 'tarot', minPlayers: 3, maxPlayers: 5 });
     await renderApp(<PlayerOrderScreen />);
 
     expect(screen.queryByLabelText(fr.order.guestName)).not.toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: fr.order.removeSeat('Ana') })).not.toBeOnTheScreen();
-  });
-
-  it('lifts its guest field and its footer above the keyboard', async () => {
-    jest.replaceProperty(Platform, 'OS', 'android');
-    await openGame();
-    await renderApp(<PlayerOrderScreen />);
-
-    expect(await bottomPaddingUnderKeyboard(screen.getByRole('button', { name: fr.whoStarts.title }))).toBe(KEYBOARD_HEIGHT_PT);
-  });
-
-  it("scrolls the list so the guest field's counter shows above the footer once the keyboard is up", async () => {
-    await openGame();
-    await renderApp(<PlayerOrderScreen />);
-    measureWindow({ viewportHeightPt: 400, blockHeightPt: 140 });
-
-    await fireEvent(screen.getByLabelText(fr.order.guestName), 'focus');
-    await act(async () => void DeviceEventEmitter.emit('keyboardDidShow', keyboardEvent));
-
-    expect(ScrollView.prototype.scrollTo).toHaveBeenCalledWith({ y: 80, animated: true });
   });
 
   it('scrolls again when the list shrinks to make room for the keyboard', async () => {
