@@ -1,5 +1,7 @@
 # Code de conduite 3.0 _Contributor Covenant_
 
+**Français** · [English](docs/en/CODE_OF_CONDUCT.md)
+
 ## Notre engagement
 
 Nous nous engageons à faire de notre communauté un espace accueillant, positif, et équitable pour toutes et tous.

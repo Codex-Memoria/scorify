@@ -1,5 +1,7 @@
 # Politique de sécurité
 
+**Français** · [English](docs/en/SECURITY.md)
+
 ## Signaler une faille
 
 N'ouvrez ni issue ni pull request publique pour une faille.
