@@ -31,6 +31,8 @@ const OTHER_THEMES = ['toys', 'candy', 'pixel', 'knight', 'rock', 'vault', 'gala
 /** The launch animation lasts 3 s, and a simulator draws the first screen slowly. */
 const LAUNCH_MS = 12_000;
 const SCREEN_MS = 4_000;
+/** A new simulator greets its owner with notifications in its first minutes, over the screen to capture. */
+const GREETINGS_MS = 120_000;
 
 const [app, deviceName, folder] = process.argv.slice(2);
 if (!app || !deviceName || !folder) throw new Error('Usage: node scripts/ios-captures.mjs APP DEVICE FOLDER');
@@ -90,7 +92,7 @@ async function install(device) {
   simctl('status_bar', device, 'override', '--dataNetwork', 'wifi', '--wifiBars', '3', '--cellularBars', '4');
   simctl('install', device, app);
   simctl('launch', device, APP_ID);
-  await wait(LAUNCH_MS);
+  await wait(GREETINGS_MS);
 
   return path.join(simctl('get_app_container', device, APP_ID, 'data'), 'Documents/SQLite');
 }
