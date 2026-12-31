@@ -37,6 +37,11 @@ const TEXT_PAIRS: [string, (c: Theme['colors']) => [string, string]][] = [
   ['text behind sheets', (c) => [c.backdropText, c.backdrop]],
   ['add points button', (c) => [c.gain.fg, c.gain.bg]],
   ['take points button', (c) => [c.loss.fg, c.loss.bg]],
+  // Read on the stage in the ranking, and the other way round in the pill of a player's sheet.
+  ...(['common', 'rare', 'epic', 'legendary'] as const).map((r): [string, (c: Theme['colors']) => [string, string]] => [
+    `${r} title on the stage`,
+    (c) => [c.rarity[r], c.stage.bg],
+  ]),
 ];
 
 /** Text the theme's controls and palette draw, each pair as the screens use it. */
@@ -102,7 +107,6 @@ const HINT_PAIRS: [string, (c: Theme['colors']) => [string, string]][] = [
   ]),
   ...(['common', 'rare', 'epic', 'legendary'] as const).flatMap((r): [string, (c: Theme['colors']) => [string, string]][] => [
     [`${r} title on cards`, (c) => [c.rarityOnSurface[r], c.surface]],
-    [`${r} title on the stage`, (c) => [c.rarity[r], c.stage.bg]],
   ]),
 ];
 
