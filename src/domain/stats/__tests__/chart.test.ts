@@ -44,7 +44,7 @@ describe('niceMax', () => {
     expect(niceMax(300)).toBe(300);
     expect(niceMax(7.5)).toBe(7.5);
     expect(niceMax(301)).toBe(600);
-    expect(niceMax(1400)).toBe(3000);
+    expect(niceMax(1400)).toBe(1500);
     expect(niceMax(0.7)).toBeCloseTo(0.75);
   });
 

@@ -8,7 +8,7 @@ import type { ParticipantId } from '@/domain/game/ids';
 export type ChartMode = 'cumul' | 'round';
 
 /** Multiples of a power of ten that make round axis steps. */
-const NICE_STEPS = [1, 2, 2.5, 5, 10];
+const NICE_STEPS = [0.5, 1, 2, 2.5, 5];
 
 /** The chart's rounds' axis: the rounds its points stand on, and the ends of its scale. */
 export interface RoundsAxis {
@@ -39,13 +39,13 @@ export function chartSeries(game: Scored, mode: ChartMode): number[][] {
 }
 
 /**
- * Top of the axis: three equal steps of 1, 2, 2.5, 5 or 10 times the power of ten of `value`, the
+ * Top of the axis: three equal steps of 0.5, 1, 2, 2.5 or 5 times the power of ten of `value`, the
  * smallest that reaches it; 10 when nothing is above 0.
  */
 export function niceMax(value: number): number {
   if (value <= 0) return 10;
   const pow = 10 ** Math.floor(Math.log10(value));
-  // value < 10 × pow, so the step of 10 always reaches it and the list is never empty.
+  // value < 10 × pow, so three steps of 5 always reach it and the list is never empty.
   const step = Math.min(...NICE_STEPS.filter((s) => s * pow * 3 >= value));
   return step * pow * 3;
 }
