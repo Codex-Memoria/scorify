@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, screen, userEvent, within } from '@testing-library/react-native';
 import FinalScoreSheet from '@/features/round-entry/screens/FinalScoreSheetScreen';
+import { sevenWonders } from '@/catalog/games/7-wonders.game';
 import { cascadia } from '@/catalog/games/cascadia.game';
 import { chateauCombo } from '@/catalog/games/chateau-combo.game';
 import { dominion } from '@/catalog/games/dominion.game';
@@ -105,6 +106,17 @@ describe('the Dominion sheet', () => {
 
     expect(screen.getByText(PER_PROVINCE)).toBeOnTheScreen();
     expect(screen.getByText(`1 point par carte, ${fr.finalScore.subtracted}`)).toBeOnTheScreen();
+  });
+});
+
+describe('the 7 Wonders sheet', () => {
+  it('opens the number pad and its « next » button on every line but the military one, the only one with a minus', async () => {
+    await open(await started(sevenWonders.rules));
+    const { civic, military, treasury } = fr.sheetLines;
+
+    expect(box(treasury, 'Alice')).toHaveProp('keyboardType', 'number-pad');
+    expect(box(military, 'Alice')).toHaveProp('keyboardType', 'numbers-and-punctuation');
+    expect(box(civic, 'Alice')).toHaveProp('keyboardType', 'number-pad');
   });
 });
 

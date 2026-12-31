@@ -1,4 +1,5 @@
 import React from 'react';
+import { canBeNegative } from '@/domain/game/sheetLines';
 import type { ScoreInputFrame } from '@/features/round-entry/components/ScoreInput';
 import { ScoreInput } from '@/features/round-entry/components/ScoreInput';
 import type { LineSheetView } from '@/features/round-entry/lines/hooks/useLineSheetScreen';
@@ -43,7 +44,7 @@ export function LineBox({ entry, line, box, isWide }: Readonly<LineBoxProps>): R
       size="headline"
       value={box.text}
       onChangeText={(text) => onType(seat.participant.id, box.id, text)}
-      keyboardType={numberKeyboard(allowNegative && !line.line.subtracts)}
+      keyboardType={numberKeyboard(canBeNegative(line.line, { allowNegative }))}
       label={tr.finalScore.boxA11y(box.name, seat.name)}
       frame={box.isRefused ? refusedFrame(th) : undefined}
     />
