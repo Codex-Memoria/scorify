@@ -1220,7 +1220,7 @@ const es: Dict = {
     title: 'Privacidad',
     row: 'Política de privacidad',
     rowSub: 'Lo que Scorify hace (y no hace) con tus datos',
-    updated: 'Actualizada el 30 de diciembre de 2026',
+    updated: 'Actualizada el 31 de diciembre de 2026',
     intro:
       'Scorify es gratis, sin anuncios y no necesita cuenta. Tus jugadores, tus partidas y tus puntos se quedan en tu móvil. Esta página dice qué sale de él, cuándo y por qué.',
     sections: [
@@ -1235,7 +1235,7 @@ const es: Dict = {
       },
       {
         title: 'Lo que puedes aceptar enviar',
-        body: 'Nada de esto sale sin tu acuerdo (es tu consentimiento lo que nos autoriza), y puedes retirarlo en cualquier momento en los ajustes. Los errores sirven para corregir la app; las estadísticas, para saber qué juegos y qué ajustes mejorar.\n\nLos errores: el mensaje técnico y el lugar del código donde ocurrió, la hora, la pantalla abierta, la versión de la app, su actualización y el sistema.\n\nLas estadísticas: tu acuerdo, la apertura de la app y su versión, los juegos jugados, terminados, borrados o retomados, la forma en que terminó la partida, las fichas de juegos consultadas, las reglas cambiadas (cuáles, y si la partida se vuelve más corta o más larga), compartir un resultado, las copias de seguridad. El número de jugadores, de rondas, de minutos y de partidas ya jugadas a ese juego, y el tiempo que llevas con la app, se envían por tramos, como «de 3 a 4 jugadores».\n\nNunca un nombre, unos puntos ni el nombre de un juego que hayas creado. Un identificador aleatorio une las estadísticas de una misma apertura de la app y cambia en cada apertura.',
+        body: 'Nada de esto sale sin tu acuerdo (es tu consentimiento lo que nos autoriza), y puedes retirarlo en cualquier momento en los ajustes. Los errores sirven para corregir la app; las estadísticas, para saber qué juegos y qué ajustes mejorar.\n\nLos errores: el mensaje técnico y el lugar del código donde ocurrió, la hora, la pantalla abierta, la versión de la app, su actualización y el sistema.\n\nLas estadísticas: tu acuerdo, la apertura de la app y su versión, el sistema (iPhone o Android), los juegos jugados, terminados, borrados o retomados, la forma en que terminó la partida, las fichas de juegos consultadas, las reglas cambiadas (cuáles, y si la partida se vuelve más corta o más larga), compartir un resultado, las copias de seguridad. El número de jugadores, de rondas, de minutos y de partidas ya jugadas a ese juego, y el tiempo que llevas con la app, se envían por tramos, como «de 3 a 4 jugadores».\n\nNunca un nombre, unos puntos ni el nombre de un juego que hayas creado. Un identificador aleatorio une las estadísticas de una misma apertura de la app y cambia en cada apertura.',
       },
       {
         title: 'Cuando nos escribes desde la app',

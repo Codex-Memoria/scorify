@@ -1216,7 +1216,7 @@ const en: Dict = {
     title: 'Privacy',
     row: 'Privacy policy',
     rowSub: 'What Scorify does (and does not do) with your data',
-    updated: 'Updated on 30 December 2026',
+    updated: 'Updated on 31 December 2026',
     intro:
       'Scorify is free, ad-free and needs no account. Your players, games and scores stay on your phone. This page says what leaves it, when and why.',
     sections: [
@@ -1231,7 +1231,7 @@ const en: Dict = {
       },
       {
         title: 'What you can agree to send',
-        body: 'None of this leaves without your agreement (your consent is what allows us to receive it), and you can withdraw it at any time in the settings. Errors help us fix the app, statistics tell us which games and settings to improve.\n\nErrors: the technical message and where it happened in the code, the time, the screen that was open, the app version, its update and the system.\n\nStatistics: your agreement, opening the app and its version, the games played, finished, deleted or resumed, how the game ended, the game guides read, the rules changed (which ones, and whether they make the game shorter or longer), sharing a result, backups. The number of players, rounds, minutes and earlier plays of that game, and how long you have had the app, are sent as ranges, such as “3 to 4 players”.\n\nNever a name, a score, or the name of a game you made. A random id links the statistics of a single opening of the app, and changes each time you open it.',
+        body: 'None of this leaves without your agreement (your consent is what allows us to receive it), and you can withdraw it at any time in the settings. Errors help us fix the app, statistics tell us which games and settings to improve.\n\nErrors: the technical message and where it happened in the code, the time, the screen that was open, the app version, its update and the system.\n\nStatistics: your agreement, opening the app and its version, the system (iPhone or Android), the games played, finished, deleted or resumed, how the game ended, the game guides read, the rules changed (which ones, and whether they make the game shorter or longer), sharing a result, backups. The number of players, rounds, minutes and earlier plays of that game, and how long you have had the app, are sent as ranges, such as “3 to 4 players”.\n\nNever a name, a score, or the name of a game you made. A random id links the statistics of a single opening of the app, and changes each time you open it.',
       },
       {
         title: 'When you write to us from the app',

@@ -1,5 +1,6 @@
 import type { InstalledBuild } from '@/domain/telemetry/errorReport';
 import type { RybbitSiteId } from '@/domain/telemetry/rybbitSite';
+import type { PhonePlatform } from '@/domain/telemetry/usageEvent';
 
 /** Where what the user agreed to send goes, and the build it comes from. */
 export interface TelemetrySetup {
@@ -8,4 +9,5 @@ export interface TelemetrySetup {
   /** The site of the build's environment. */
   readonly siteId: RybbitSiteId;
   readonly build: InstalledBuild;
+  readonly platform: PhonePlatform;
 }

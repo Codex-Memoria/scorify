@@ -10,9 +10,13 @@ export function allowUsage(app: TestApp): void {
   app.store.getState().setPreference(SEND_USAGE.key, 'on');
 }
 
-/** The usage events `app` sent: each name with its properties. */
+/** The usage events `app` sent: each name with its own properties, without the kind of phone, which every one of them carries. */
 export function usageSent({ transport }: TestApp): readonly (readonly [name: unknown, properties: unknown])[] {
   return transport.posts
     .filter(({ url }) => url === `${TELEMETRY_SERVER}/usage`)
-    .map(({ body }) => [body.event_name, JSON.parse(String(body.properties)) as unknown]);
+    .map(({ body }) => {
+      const { platform: _platform, ...properties } = JSON.parse(String(body.properties)) as Record<string, unknown>;
+
+      return [body.event_name, properties];
+    });
 }

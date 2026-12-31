@@ -64,7 +64,12 @@ export const services: Services = createServices({
     supportEmail: SUPPORT_EMAIL,
     reviewPage: Platform.select({ ...REVIEW_PAGES, default: null }),
   },
-  telemetrySetup: { url: TELEMETRY_URL, siteId: rybbitSiteOf(updateChannel()), build: installedBuild() },
+  telemetrySetup: {
+    url: TELEMETRY_URL,
+    siteId: rybbitSiteOf(updateChannel()),
+    build: installedBuild(),
+    platform: Platform.select({ ios: 'ios', default: 'android' }),
+  },
   transport: createTelemetryTransport({ version: displayVersion() }),
   storage,
   version: displayVersion(),
