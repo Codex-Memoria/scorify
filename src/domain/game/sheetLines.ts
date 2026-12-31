@@ -97,14 +97,27 @@ export interface SheetBox {
 
 const KEYS: ReadonlySet<string> = new Set(SHEET_LINE_KEYS);
 
+/** The dictionary lines worth less than nothing at times: 7 Wonders' defeats, Terraforming Mars' cards with negative points. */
+const NEGATIVE_KEYS: ReadonlySet<string> = new Set<SheetLineKey>(['cards', 'military']);
+
 /** Whether the dictionaries name the line `id`. */
 export function isSheetLineKey(id: string): id is SheetLineKey {
   return KEYS.has(id);
 }
 
-/** Why `line` refuses `value`, null when it takes it: a whole number, negative only on an added line of a game that counts negatives. */
-export function lineValueError(value: number, line: Pick<SheetLine, 'subtracts'>, rules: Pick<Rules, 'allowNegative'>): ScoreError | null {
-  return validateScore(value, line.subtracts ? { allowNegative: false } : rules);
+/**
+ * Whether `line` takes negative numbers: an added line of a game that counts them, when the user named it or its points can go
+ * below zero. The game's own setting is not enough: Qwixx counts negatives for its total, and none of its rows has any.
+ */
+export function canBeNegative({ id, name, subtracts }: Readonly<SheetLine>, rules: Pick<Rules, 'allowNegative'>): boolean {
+  if (!rules.allowNegative || subtracts) return false;
+
+  return name !== undefined || !isSheetLineKey(id) || NEGATIVE_KEYS.has(id);
+}
+
+/** Why `line` refuses `value`, null when it takes it: a whole number, negative only where the line can be. */
+export function lineValueError(value: number, line: SheetLine, rules: Pick<Rules, 'allowNegative'>): ScoreError | null {
+  return validateScore(value, { allowNegative: canBeNegative(line, rules) });
 }
 
 /** Every box of `lines`, in the order they are filled. */
