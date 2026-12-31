@@ -4,6 +4,7 @@ import { Body } from '@/ui/typography/Body';
 import { Score } from '@/ui/typography/Score';
 import { Pressable } from './Pressable';
 import { pressShadow } from './pressShadow';
+import { useHeldStep } from './useHeldStep';
 import { BOXED_TEXT_SCALE } from '@/theme/scale';
 
 /** A stepper button's symbol and action; `sm` draws it at the small control size, `md` at the control size. */
@@ -22,14 +23,16 @@ interface StepLabelProps {
   readonly amount: string | undefined;
 }
 
-/** Rounded −/+ button of steppers, a bare symbol or the step it moves by. */
+/** Rounded −/+ button of steppers, a bare symbol or the step it moves by; held, it keeps stepping. */
 export function StepButton({ label, symbol, amount, onPress, size = 'md', disabled = false }: Readonly<StepButtonProps>): React.JSX.Element {
   const th = useTheme();
+  const heldStep = useHeldStep(onPress, disabled);
   const isSmall = size === 'sm';
   // `md` is the full 48 pt target, for score steps pressed fast with the phone lying on the table; `sm` is 36 pt and borrows its slop below.
   const side = isSmall ? th.size.controlSm : th.size.control;
   return (
     <Pressable
+      {...heldStep}
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
