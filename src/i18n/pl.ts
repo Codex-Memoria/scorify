@@ -585,7 +585,7 @@ const pl: Dict = {
     roundHighlights: 'Najlepsze momenty na żywo',
     roundHighlightsSub: 'Ogłaszaj, co się dzieje po każdej rundzie',
     scorePad: 'Klawiatura Scorify',
-    scorePadSub: 'Wpisuj wyniki klawiszami aplikacji',
+    scorePadSub: 'Do wpisywania wyników, zamiast klawiatury telefonu',
     haptics: 'Wibracje',
     hapticsSub: 'Delikatna wibracja przy wyborze lub zapisanej rundzie',
     keepScreenOn: 'Nie wygaszaj ekranu',

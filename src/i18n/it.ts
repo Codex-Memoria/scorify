@@ -570,7 +570,7 @@ const it: Dict = {
     roundHighlights: 'Momenti clou in diretta',
     roundHighlightsSub: 'Annunciare cosa succede dopo ogni turno',
     scorePad: 'Tastiera di Scorify',
-    scorePadSub: 'Inserire i punti con i tasti dell’app',
+    scorePadSub: 'Per inserire i punti, al posto della tastiera del telefono',
     haptics: 'Vibrazione',
     hapticsSub: 'Un leggero tocco per una scelta o un turno salvato',
     keepScreenOn: 'Tieni lo schermo acceso',

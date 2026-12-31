@@ -1,4 +1,4 @@
-# 0051 — Les scores se saisissent au clavier du téléphone ou à celui de Scorify
+# 0051 — Les scores se saisissent au clavier de Scorify, ou à celui du téléphone
 
 **Statut.** Acceptée le 2026-12-31.
 
@@ -9,11 +9,12 @@ la dernière case passe sous le clavier.
 
 **Décision.**
 
-- **Le clavier du téléphone reste celui par défaut.** Sur iPhone, le pavé de chiffres sert partout, sous une barre qui fait partie de la
-  page (`KeyboardBar`) : « ± » quand le score peut être négatif, puis « Suivant » ou « OK ». Le clavier d'Android a déjà ces touches.
-- **Un réglage donne le clavier de Scorify** (`SCORE_KEYS`, `NumberPad`), le même sur Android et iPhone : les chiffres, « ± » ou la
-  virgule selon le champ, effacer, fermer, puis « Suivant » ou « OK ». Le premier chiffre remplace le score déjà écrit ;
-  « effacer » et « ± » le corrigent.
+- **Le clavier de Scorify est celui par défaut** (`NumberPad`), le même sur Android et iPhone : les chiffres, « ± » ou la virgule selon
+  le champ, effacer, fermer, puis « Suivant » ou « OK ». Le premier chiffre remplace le score déjà écrit ; « effacer » et « ± » le
+  corrigent.
+- **Un réglage rend le clavier du téléphone** (`SCORE_KEYS`). Sur iPhone, le pavé de chiffres sert partout, sous une barre qui fait
+  partie de la page (`KeyboardBar`) : « ± » quand le score peut être négatif, puis « Suivant » ou « OK ». Le clavier d'Android a déjà
+  ces touches.
 - **Un seul champ se saisit à la fois**, et l'app le connaît (`NumberEntryProvider`) : la barre, le pavé, le pied de page et le défilement
   le suivent. Le pavé compte comme un clavier ouvert (`useKeyboardCover`).
 - **Le clavier de Scorify se dessine d'après la fenêtre** (`numberPadLayoutOf`), pas d'après l'appareil. Ses touches font
@@ -39,5 +40,5 @@ demandent un module natif.
 
 - Un champ de score dit ce qu'il accepte (`takes`), et non quel clavier ouvrir.
 - Avec le clavier de Scorify, une case de score est un bouton pour les lecteurs d'écran, qui lisent sa valeur.
-- Un clavier physique n'écrit pas dans ces cases-là : il lui faut le réglage par défaut.
+- Un clavier physique et la dictée n'écrivent pas dans ces cases-là : il leur faut le clavier du téléphone, dans les réglages.
 - Les réglages d'une partie (`NumberField`) gardent le clavier du téléphone.

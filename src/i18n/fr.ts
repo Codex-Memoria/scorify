@@ -585,7 +585,7 @@ const fr = {
     roundHighlights: 'Temps forts en direct',
     roundHighlightsSub: 'Annoncer ce qui se passe après chaque tour',
     scorePad: 'Clavier Scorify',
-    scorePadSub: 'Saisir les scores avec les touches de l’application',
+    scorePadSub: 'Pour saisir les scores, à la place du clavier du téléphone',
     haptics: 'Vibrations',
     hapticsSub: 'Un léger retour au toucher pour un choix ou un tour enregistré',
     keepScreenOn: 'Garder l’écran allumé',

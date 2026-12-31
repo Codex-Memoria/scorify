@@ -573,7 +573,7 @@ const es: Dict = {
     roundHighlights: 'Momentos clave en directo',
     roundHighlightsSub: 'Anunciar lo que pasa tras cada ronda',
     scorePad: 'Teclado de Scorify',
-    scorePadSub: 'Escribir los puntos con las teclas de la aplicación',
+    scorePadSub: 'Para escribir los puntos, en lugar del teclado del móvil',
     haptics: 'Vibración',
     hapticsSub: 'Un toque suave al elegir o al guardar una ronda',
     keepScreenOn: 'Mantener la pantalla encendida',

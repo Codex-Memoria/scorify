@@ -573,7 +573,7 @@ const en: Dict = {
     roundHighlights: 'Live highlights',
     roundHighlightsSub: 'Announce what happens after each round',
     scorePad: 'Scorify keypad',
-    scorePadSub: 'Type scores with the app’s own keys',
+    scorePadSub: 'To type scores, instead of the phone’s keyboard',
     haptics: 'Vibrations',
     hapticsSub: 'A light tick on a choice or a saved round',
     keepScreenOn: 'Keep the screen on',

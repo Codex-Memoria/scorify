@@ -2,8 +2,11 @@ import { beforeEach, describe, expect, it } from '@jest/globals';
 import { fireEvent, screen, userEvent, within } from '@testing-library/react-native';
 import TarotSheet from '@/features/round-entry/tarot/screens/TarotSheetScreen';
 import { QUICK_RULES } from '@/domain/game/scoring';
+import { SCORE_KEYS } from '@/domain/preferences';
 import type { Rules } from '@/domain/game/types';
+import fr from '@/i18n/fr';
 import { endConfirmation } from '@/test/endConfirmation';
+import { pressKey } from '@/test/numberKeys';
 import { renderApp } from '@/test/render';
 import { resetRouter, router, setParams } from '@/test/router';
 import { roundAddedBy } from '@/test/roundAddedBy';
@@ -213,14 +216,16 @@ describe('Tarot deal sheet', () => {
   });
 
   it('rewrites the points typed as the sheet reads them once the field is left', async () => {
+    testApp().services.preferences.set(SCORE_KEYS.key, 'app');
     await openTarot(['Ana', 'Ben', 'Cléo', 'Dan']);
-    const field = screen.getByLabelText('Points de l’attaque');
+    const pointsRead = () => screen.getByRole('button', { name: 'Points de l’attaque' }).props.accessibilityValue?.text;
 
-    await fireEvent.changeText(field, '999');
-    expect(field).toHaveDisplayValue('999');
-    await fireEvent(field, 'endEditing');
+    await userEvent.press(screen.getByRole('button', { name: 'Points de l’attaque' }));
+    for (const name of ['9', '9', '9', ',', '5']) await pressKey(name);
+    expect(pointsRead()).toBe('999,5');
+    await pressKey(fr.numberPad.close);
 
-    expect(field).toHaveDisplayValue('91');
+    expect(pointsRead()).toBe('91');
   });
 
   it('keeps the confirmed slam with its side when the points change', async () => {

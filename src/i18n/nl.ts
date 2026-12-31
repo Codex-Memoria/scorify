@@ -573,7 +573,7 @@ const nl: Dict = {
     roundHighlights: 'Live hoogtepunten',
     roundHighlightsSub: 'Na elke ronde melden wat er gebeurt',
     scorePad: 'Scorify-toetsenbord',
-    scorePadSub: 'Scores invoeren met de toetsen van de app',
+    scorePadSub: 'Om scores in te voeren, in plaats van het toetsenbord van de telefoon',
     haptics: 'Trillingen',
     hapticsSub: 'Een lichte trilling bij een keuze of een opgeslagen ronde',
     keepScreenOn: 'Scherm aan houden',
