@@ -1236,7 +1236,7 @@ const fr = {
     title: 'Confidentialité',
     row: 'Politique de confidentialité',
     rowSub: 'Ce que Scorify fait (et ne fait pas) de tes données',
-    updated: 'Mise à jour le 30 décembre 2026',
+    updated: 'Mise à jour le 31 décembre 2026',
     intro:
       'Scorify est gratuit, sans publicité et sans compte. Tes joueurs, tes parties et tes scores restent sur ton téléphone. Cette page dit ce qui en sort, quand et pourquoi.',
     sections: [
@@ -1254,7 +1254,7 @@ const fr = {
       },
       {
         title: 'Ce que tu peux accepter d’envoyer',
-        body: 'Rien de ceci ne part sans ton accord (c’est ton consentement qui nous y autorise), et tu peux le retirer à tout moment dans les paramètres. Les erreurs servent à corriger l’app, les statistiques à savoir quels jeux et quels réglages améliorer.\n\nLes erreurs : le message technique et l’endroit du code concerné, l’heure, l’écran ouvert, la version de l’app, sa mise à jour et le système.\n\nLes statistiques : ton accord, l’ouverture de l’app et sa version, les jeux joués, finis, supprimés ou repris, la façon dont la partie s’est terminée, les fiches de jeux consultées, les règles changées (lesquelles, et si la partie en devient plus courte ou plus longue), le partage d’un résultat, les sauvegardes. Le nombre de joueurs, de tours, de minutes et de parties déjà jouées à ce jeu, et ton ancienneté, partent par tranches, comme « 3 à 4 joueurs ».\n\nJamais un nom, un score, ni le nom d’un jeu que tu as créé. Un identifiant tiré au hasard relie les statistiques d’une même ouverture de l’app, et change à chaque ouverture.',
+        body: 'Rien de ceci ne part sans ton accord (c’est ton consentement qui nous y autorise), et tu peux le retirer à tout moment dans les paramètres. Les erreurs servent à corriger l’app, les statistiques à savoir quels jeux et quels réglages améliorer.\n\nLes erreurs : le message technique et l’endroit du code concerné, l’heure, l’écran ouvert, la version de l’app, sa mise à jour et le système.\n\nLes statistiques : ton accord, l’ouverture de l’app et sa version, le système (iPhone ou Android), les jeux joués, finis, supprimés ou repris, la façon dont la partie s’est terminée, les fiches de jeux consultées, les règles changées (lesquelles, et si la partie en devient plus courte ou plus longue), le partage d’un résultat, les sauvegardes. Le nombre de joueurs, de tours, de minutes et de parties déjà jouées à ce jeu, et ton ancienneté, partent par tranches, comme « 3 à 4 joueurs ».\n\nJamais un nom, un score, ni le nom d’un jeu que tu as créé. Un identifiant tiré au hasard relie les statistiques d’une même ouverture de l’app, et change à chaque ouverture.',
       },
       {
         title: 'Quand tu nous écris depuis l’app',

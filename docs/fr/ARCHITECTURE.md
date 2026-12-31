@@ -235,7 +235,7 @@ flowchart LR
 | ------------ | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Mise à jour  | À l'ouverture                            | Version, système, identifiant de la mise à jour installée, identifiant aléatoire de l'installation                                                                     |
 | Erreurs      | Quand une erreur survient, avec accord   | L'erreur telle que le journal la note, sans identifiant de partie ni de joueur, la version, la mise à jour installée et le système (`domain/telemetry/errorReport.ts`) |
-| Statistiques | Pendant l'usage, avec accord             | Un événement d'une liste fermée et un identifiant tiré à chaque lancement (`domain/telemetry/usageEvent.ts`)                                                           |
+| Statistiques | Pendant l'usage, avec accord             | Un événement d'une liste fermée, le système (iPhone ou Android, sans sa version) et un identifiant tiré à chaque lancement (`domain/telemetry/usageEvent.ts`)          |
 | Message      | Quand la personne appuie sur « Envoyer » | Son texte et, pour un bug ou un jeu, la version, le système, le thème et la langue (`domain/feedback/teamMessage.ts`)                                                  |
 
 Comme toute connexion, chacune montre l'adresse IP du téléphone à celui qui la reçoit. Aucune ne contient un nom ni un score, sauf un message où

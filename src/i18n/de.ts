@@ -1225,7 +1225,7 @@ const de: Dict = {
     title: 'Datenschutz',
     row: 'Datenschutzerklärung',
     rowSub: 'Was Scorify mit deinen Daten macht (und was nicht)',
-    updated: 'Aktualisiert am 30. Dezember 2026',
+    updated: 'Aktualisiert am 31. Dezember 2026',
     intro:
       'Scorify ist kostenlos, werbefrei und braucht kein Konto. Deine Spieler, deine Partien und deine Punkte bleiben auf deinem Handy. Hier steht, was es verlässt, wann und warum.',
     sections: [
@@ -1240,7 +1240,7 @@ const de: Dict = {
       },
       {
         title: 'Was du senden kannst, wenn du zustimmst',
-        body: 'Nichts davon wird ohne deine Zustimmung gesendet (deine Einwilligung ist die Grundlage dafür), und du kannst sie jederzeit in den Einstellungen widerrufen. Die Fehler helfen uns, die App zu korrigieren, die Statistiken zeigen uns, welche Spiele und Einstellungen wir verbessern sollten.\n\nFehler: die technische Meldung und die betroffene Stelle im Code, die Uhrzeit, der geöffnete Bildschirm, die App-Version, ihr Update und das System.\n\nStatistiken: deine Zustimmung, das Öffnen der App und ihre Version, die gespielten, beendeten, gelöschten oder wieder aufgenommenen Spiele, wie die Partie geendet hat, die gelesenen Spielanleitungen, die geänderten Regeln (welche, und ob die Partie dadurch kürzer oder länger wird), das Teilen eines Ergebnisses, die Sicherungen. Die Zahl der Spieler, Runden, Minuten und bisherigen Partien dieses Spiels und wie lange du die App schon hast, werden nur als Spanne gesendet, zum Beispiel „3 bis 4 Spieler“.\n\nNie ein Name, nie Punkte, nie der Name eines Spiels, das du angelegt hast. Eine zufällige ID verbindet die Statistiken eines einzigen Öffnens der App und wechselt bei jedem Öffnen.',
+        body: 'Nichts davon wird ohne deine Zustimmung gesendet (deine Einwilligung ist die Grundlage dafür), und du kannst sie jederzeit in den Einstellungen widerrufen. Die Fehler helfen uns, die App zu korrigieren, die Statistiken zeigen uns, welche Spiele und Einstellungen wir verbessern sollten.\n\nFehler: die technische Meldung und die betroffene Stelle im Code, die Uhrzeit, der geöffnete Bildschirm, die App-Version, ihr Update und das System.\n\nStatistiken: deine Zustimmung, das Öffnen der App und ihre Version, das System (iPhone oder Android), die gespielten, beendeten, gelöschten oder wieder aufgenommenen Spiele, wie die Partie geendet hat, die gelesenen Spielanleitungen, die geänderten Regeln (welche, und ob die Partie dadurch kürzer oder länger wird), das Teilen eines Ergebnisses, die Sicherungen. Die Zahl der Spieler, Runden, Minuten und bisherigen Partien dieses Spiels und wie lange du die App schon hast, werden nur als Spanne gesendet, zum Beispiel „3 bis 4 Spieler“.\n\nNie ein Name, nie Punkte, nie der Name eines Spiels, das du angelegt hast. Eine zufällige ID verbindet die Statistiken eines einzigen Öffnens der App und wechselt bei jedem Öffnen.',
       },
       {
         title: 'Wenn du uns aus der App schreibst',
