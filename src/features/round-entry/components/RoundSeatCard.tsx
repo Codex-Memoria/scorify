@@ -10,7 +10,6 @@ import type { Theme } from '@/theme/theme.types';
 import { playerColor } from '@/theme/themes';
 import { Body } from '@/ui/typography/Body';
 import { IconButton } from '@/ui/buttons/IconButton';
-import { numberKeyboard } from '@/ui/forms/numberKeyboard';
 import type { ChainedField } from '@/ui/forms/useFieldChain';
 import { Score } from '@/ui/typography/Score';
 import { scoreHint } from '@/features/round-entry/utils/scoreGuidance';
@@ -129,12 +128,12 @@ function SeatEntry({ seat, step, quickButtons, allowNegative, actions, field }: 
     <>
       <ScoreStepper name={seat.name} step={step} quickButtons={quickButtons} onAdd={(delta) => actions.bump(id, delta)}>
         <ScoreInput
-          {...field}
+          chained={field}
           value={seat.text}
           onChangeText={(text) => actions.type(id, text)}
           onFocus={() => actions.focus(id)}
           onBlur={() => actions.blur(id)}
-          keyboardType={numberKeyboard(allowNegative)}
+          takes={allowNegative ? 'signed' : 'counts'}
           label={tr.round.scoreA11y(seat.name)}
           hint={scoreHint(tr, { allowNegative, step })}
           widthPt={FIELD_WIDTH_PT}

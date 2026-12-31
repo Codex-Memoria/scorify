@@ -552,6 +552,12 @@ const de: Dict = {
     accessibility: 'Barrierefreiheit',
     ambiance: 'Stimmungen',
   },
+  numberPad: {
+    erase: 'Löschen',
+    empty: 'leer',
+    close: 'Tastatur schließen',
+    sign: 'Vorzeichen wechseln',
+  },
   settings: {
     title: 'Einstellungen',
     appearance: 'Aussehen',
@@ -566,6 +572,8 @@ const de: Dict = {
     data: 'Daten',
     roundHighlights: 'Highlights live',
     roundHighlightsSub: 'Nach jeder Runde ansagen, was passiert',
+    scorePad: 'Scorify-Tastatur',
+    scorePadSub: 'Punkte mit den Tasten der App eingeben',
     haptics: 'Vibration',
     hapticsSub: 'Ein leichtes Feedback bei einer Auswahl oder einer gespeicherten Runde',
     keepScreenOn: 'Bildschirm anlassen',

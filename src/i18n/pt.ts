@@ -551,6 +551,12 @@ const pt: Dict = {
     accessibility: 'Acessibilidade',
     ambiance: 'Ambientes',
   },
+  numberPad: {
+    erase: 'Apagar',
+    empty: 'vazio',
+    close: 'Fechar o teclado',
+    sign: 'Mudar o sinal',
+  },
   settings: {
     title: 'Definições',
     appearance: 'Aspeto',
@@ -565,6 +571,8 @@ const pt: Dict = {
     data: 'Dados',
     roundHighlights: 'Destaques ao vivo',
     roundHighlightsSub: 'Anunciar o que acontece após cada rodada',
+    scorePad: 'Teclado do Scorify',
+    scorePadSub: 'Escrever os pontos com as teclas da aplicação',
     haptics: 'Vibração',
     hapticsSub: 'Um toque leve numa escolha ou numa ronda guardada',
     keepScreenOn: 'Manter o ecrã ligado',

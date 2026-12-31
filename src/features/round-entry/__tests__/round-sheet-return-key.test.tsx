@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, screen, userEvent } from '@testing-library/react-native';
 import type { TextInputProps } from 'react-native';
-import { TextInput } from 'react-native';
+import { Platform, TextInput } from 'react-native';
 import fr from '@/i18n/fr';
 import { pressOnFakeClock } from '@/test/pressClock';
 import { resetRouter } from '@/test/router';
@@ -21,6 +21,7 @@ const labelsOf = (method: jest.Mock): (string | undefined)[] =>
 beforeEach(() => {
   resetApp();
   resetRouter();
+  jest.replaceProperty(Platform, 'OS', 'android');
   focus.mockClear();
   blur.mockClear();
 });

@@ -3,7 +3,6 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import { fireEvent, screen } from '@testing-library/react-native';
 import type { TextInputProps } from 'react-native';
 import { TextInput } from 'react-native';
-import fr from '@/i18n/fr';
 import { renderApp } from '@/test/render';
 import { TextField } from '@/ui/forms/TextField';
 import { useFieldChain } from '@/ui/forms/useFieldChain';
@@ -44,12 +43,6 @@ describe('useFieldChain', () => {
     await renderApp(<Chain />);
 
     expect(KEYS.map((key) => screen.getByLabelText(key).props.returnKeyType)).toEqual(['next', 'next', 'done']);
-  });
-
-  it('words the button iOS draws above a number pad in the app’s language', async () => {
-    await renderApp(<Chain />);
-
-    expect(KEYS.map((key) => screen.getByLabelText(key).props.inputAccessoryViewButtonLabel)).toEqual([fr.common.next, fr.common.next, fr.common.ok]);
   });
 
   it('closes the keyboard from the last field', async () => {

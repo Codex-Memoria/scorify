@@ -9,6 +9,7 @@ export type SettingKey =
   | 'scoringHelp'
   | 'keepScreenOn'
   | 'haptics'
+  | 'scoreKeys'
   | 'consentQuestion'
   | 'sendErrors'
   | 'sendUsage'

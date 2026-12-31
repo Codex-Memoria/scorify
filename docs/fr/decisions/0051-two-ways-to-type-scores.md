@@ -1,0 +1,43 @@
+# 0051 — Les scores se saisissent au clavier du téléphone ou à celui de Scorify
+
+**Statut.** Acceptée le 2026-12-31.
+
+**Contexte.** Le pavé de chiffres d'un iPhone n'a ni signe moins, ni touche de retour. React Native dessine alors un bouton
+« Suivant » qui flotte au-dessus du pavé, et qui cache la ligne en cours de saisie. Pour un score négatif, il fallait ouvrir le clavier
+de lettres. Dans une feuille, `KeyboardAvoidingView` se trompe en plus de la hauteur que la feuille laisse au-dessus d'elle, et
+la dernière case passe sous le clavier.
+
+**Décision.**
+
+- **Le clavier du téléphone reste celui par défaut.** Sur iPhone, le pavé de chiffres sert partout, sous une barre qui fait partie de la
+  page (`KeyboardBar`) : « ± » quand le score peut être négatif, puis « Suivant » ou « OK ». Le clavier d'Android a déjà ces touches.
+- **Un réglage donne le clavier de Scorify** (`SCORE_KEYS`, `NumberPad`), le même sur Android et iPhone : les chiffres, « ± » ou la
+  virgule selon le champ, effacer, fermer, puis « Suivant » ou « OK ». Le premier chiffre remplace le score déjà écrit ;
+  « effacer » et « ± » le corrigent.
+- **Un seul champ se saisit à la fois**, et l'app le connaît (`NumberEntryProvider`) : la barre, le pavé, le pied de page et le défilement
+  le suivent. Le pavé compte comme un clavier ouvert (`useKeyboardCover`).
+- **Le clavier de Scorify se dessine d'après la fenêtre** (`numberPadLayoutOf`), pas d'après l'appareil. Ses touches font
+  au moins 48 pt de haut, grandissent avec l'écran et restent groupées au milieu d'une tablette. Dans une fenêtre trop basse (écran partagé,
+  téléphone plié, petite tablette couchée), les dix chiffres tiennent sur deux rangées.
+- **Le pied de page s'efface pendant la saisie** quand il ne reste pas de place pour lui et la case (`useIsPadShortOfRoom`) : dans une
+  fenêtre basse, ou au palier de texte `largest`. Il revient dès que le clavier se ferme.
+- **Chaque doigt est suivi à part**, par un geste natif (`useKeyTouch`). React Native n'en suit qu'un, et Android attribue le second de
+  deux pouces à la touche du premier : « 25 » s'écrirait « 22 ».
+- **Une touche écrit dès que le doigt se pose, et se reprend** s'il glisse hors d'elle ou commence un geste du système, comme le retour
+  d'Android. « Suivant », « OK » et fermer n'agissent qu'au lever du doigt. Effacer se répète tant qu'on le tient.
+- **Une touche écrit dans le champ du moment**, même dessinée pour le précédent : après « Suivant », un pouce rapide se pose avant que
+  la page soit redessinée. Et le pied de page ignore un second appui qui suit de près la fermeture : « OK » touché deux fois ne
+  valide pas le tour.
+- **Un lecteur d'écran suit la saisie** : il passe sur le pavé quand on touche une case, reste sur « Suivant » en entendant de qui est
+  le score suivant, et revient à la case à la fermeture.
+- **Sur iPhone, la page laisse toute la hauteur du clavier** (`KeyboardPadding`) : une feuille finit toujours au bas de la fenêtre.
+
+Écarté : `InputAccessoryView`, que React Native abandonne ; une bibliothèque de pavé, car celles qui existent ne sont plus suivies ou
+demandent un module natif.
+
+**Conséquences.**
+
+- Un champ de score dit ce qu'il accepte (`takes`), et non quel clavier ouvrir.
+- Avec le clavier de Scorify, une case de score est un bouton pour les lecteurs d'écran, qui lisent sa valeur.
+- Un clavier physique n'écrit pas dans ces cases-là : il lui faut le réglage par défaut.
+- Les réglages d'une partie (`NumberField`) gardent le clavier du téléphone.

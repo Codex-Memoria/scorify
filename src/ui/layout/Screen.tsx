@@ -3,6 +3,9 @@ import type { ScrollViewInstance, ViewStyle } from 'react-native';
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme/ThemeProvider';
+import { NumberEntryKeys } from '@/ui/keyboard/NumberEntryKeys';
+import { useNumberEntryControl } from '@/ui/keyboard/NumberEntryProvider';
+import { useIsPadShortOfRoom } from '@/ui/keyboard/useIsPadShortOfRoom';
 import type { Theme } from '@/theme/theme.types';
 import { FocusedFieldProvider } from './FocusedFieldProvider';
 import { KeyboardPadding } from './KeyboardPadding';
@@ -29,7 +32,7 @@ export interface ScreenProps extends SpacingProps {
   readonly scrollRef?: React.Ref<ScrollViewInstance>;
   /** The place among `children` of the one that stays at the top once the content scrolls past it; only with `scroll`. */
   readonly pinnedChild?: number | undefined;
-  /** Pads the page by the keyboard's height, so the focused field and the footer stay above it. */
+  /** Keeps the focused field and the footer above the keyboard, the phone's or the app's own, which shows under the footer. */
   readonly avoidKeyboard?: boolean;
   /** Pads the content below the status bar, for a screen without a Hero. */
   readonly insetTop?: boolean;
@@ -37,6 +40,10 @@ export interface ScreenProps extends SpacingProps {
 
 /** The page background, a sheet's surface, or the dark stage of the podium and the end screen. */
 export type ScreenTone = Extract<Tone, 'page' | 'surface' | 'stage'>;
+
+interface FooterAboveKeysProps {
+  readonly children: React.ReactNode;
+}
 
 interface ScreenFrameProps {
   readonly background: string;
@@ -76,9 +83,19 @@ export function Screen({
       <ScreenBody scroll={scroll} scrollRef={scrollRef} pinnedChild={pinnedChild} hasFooter={Boolean(footer)} style={content}>
         {children}
       </ScreenBody>
-      {footer}
+      {avoidKeyboard ? <FooterAboveKeys>{footer}</FooterAboveKeys> : footer}
+      {avoidKeyboard ? <NumberEntryKeys /> : null}
     </ScreenFrame>
   );
+}
+
+/** The footer of a page with number keys: away while they need its room, and deaf to the second tap of a finger that just closed them. */
+function FooterAboveKeys({ children }: Readonly<FooterAboveKeysProps>): React.JSX.Element | null {
+  const isPadShortOfRoom = useIsPadShortOfRoom();
+  const { isPadJustGone } = useNumberEntryControl();
+  if (isPadShortOfRoom) return null;
+
+  return <View onStartShouldSetResponderCapture={isPadJustGone}>{children}</View>;
 }
 
 /** The content's padding and gap, pushed down by `topInsetPt` below the status bar. */

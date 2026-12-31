@@ -56,6 +56,8 @@ export function SeatSheet({ sheet }: Readonly<SeatSheetProps>): React.JSX.Elemen
         onOpenGuide={sheet.openGuide}
       />
       <SeatLinesCard
+        // A box is known by its line: kept from one seat to the next, it would go on being typed in, for another player.
+        key={current.participant.id}
         entry={{ seat: current, fields, allowNegative: sheet.allowNegative, onType: sheet.type }}
         sections={sheetSections(tr, locale, { lines: page, values: sheet.valuesOf(current.participant.id) })}
       />

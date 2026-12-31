@@ -564,6 +564,12 @@ const pl: Dict = {
     accessibility: 'Dostępność',
     ambiance: 'Klimaty',
   },
+  numberPad: {
+    erase: 'Usuń',
+    empty: 'puste',
+    close: 'Zamknij klawiaturę',
+    sign: 'Zmień znak',
+  },
   settings: {
     title: 'Ustawienia',
     appearance: 'Wygląd',
@@ -578,6 +584,8 @@ const pl: Dict = {
     data: 'Dane',
     roundHighlights: 'Najlepsze momenty na żywo',
     roundHighlightsSub: 'Ogłaszaj, co się dzieje po każdej rundzie',
+    scorePad: 'Klawiatura Scorify',
+    scorePadSub: 'Wpisuj wyniki klawiszami aplikacji',
     haptics: 'Wibracje',
     hapticsSub: 'Delikatna wibracja przy wyborze lub zapisanej rundzie',
     keepScreenOn: 'Nie wygaszaj ekranu',

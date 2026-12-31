@@ -1,5 +1,4 @@
 import { useEffect, useEffectEvent, useState } from 'react';
-import type { PressableProps } from './Pressable';
 
 /** The wait after the first step of a held button: slow enough to let go on the value read. */
 const FIRST_WAIT_MS = 300;
@@ -11,7 +10,10 @@ const SHORTEST_WAIT_MS = 100;
 const WAIT_RATIO = 0.9;
 
 /** What a button takes to step while held, beside its own `onPress`: React Native leaves that one out of a long press. */
-type HeldStepProps = Required<Pick<PressableProps, 'onLongPress' | 'onPressOut'>>;
+interface HeldStepProps {
+  readonly onLongPress: () => void;
+  readonly onPressOut: () => void;
+}
 
 /**
  * Steps again and again while a button is held, faster and faster, until it is let go or disabled.

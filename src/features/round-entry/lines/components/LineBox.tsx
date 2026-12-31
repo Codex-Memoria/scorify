@@ -9,7 +9,6 @@ import { besideWidthPt } from '@/features/round-entry/lines/utils/zoneBoxes';
 import { useT } from '@/i18n';
 import { useTheme } from '@/theme/ThemeProvider';
 import type { Theme } from '@/theme/theme.types';
-import { numberKeyboard } from '@/ui/forms/numberKeyboard';
 import type { ChainedField } from '@/ui/forms/useFieldChain';
 
 /** Whose boxes are typed in, how the return key goes through them, and what typing does. */
@@ -37,14 +36,14 @@ export function LineBox({ entry, line, box, isWide }: Readonly<LineBoxProps>): R
   const { seat, fields, allowNegative, onType } = entry;
   return (
     <ScoreInput
-      {...fields.get(box.id)}
+      chained={fields.get(box.id)}
       widthPt={isWide ? 0 : besideWidthPt(box.text)}
       flexible={isWide}
       heightPt={boxHeightPt}
       size="headline"
       value={box.text}
       onChangeText={(text) => onType(seat.participant.id, box.id, text)}
-      keyboardType={numberKeyboard(canBeNegative(line.line, { allowNegative }))}
+      takes={canBeNegative(line.line, { allowNegative }) ? 'signed' : 'counts'}
       label={tr.finalScore.boxA11y(box.name, seat.name)}
       frame={box.isRefused ? refusedFrame(th) : undefined}
     />

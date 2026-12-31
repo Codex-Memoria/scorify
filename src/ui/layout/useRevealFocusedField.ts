@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import type { RefObject } from 'react';
 import type { HostInstance, ScrollViewInstance } from 'react-native';
 import { Keyboard } from 'react-native';
+import { useNumberEntryControl } from '@/ui/keyboard/NumberEntryProvider';
 import { scrollYToReveal } from './scrollYToReveal';
 import { spanOf } from './spanOf';
 import { windowRectOf } from './windowRectOf';
@@ -28,37 +29,42 @@ export interface FocusedFieldReveal {
 }
 
 /**
- * Keeps the focused field's block, its counter included, above the footer once the keyboard is up: the native focus scroll only reveals the
- * input, and the page makes room after `keyboardDidShow`, so the block is revealed again on each layout of the viewport.
+ * Keeps the focused field's block, its counter included, above the footer once a keyboard is up, the phone's or the app's pad:
+ * the native focus scroll only reveals the input, and the page makes room after `keyboardDidShow`, so the block is revealed
+ * again on each layout of the viewport.
  * @param scroller - the scroll view holding the fields.
  */
 export function useRevealFocusedField(scroller: RefObject<RevealScroller | null>): FocusedFieldReveal {
   const focused = useRef<Measurable | null>(null);
+  const { isPadUp } = useNumberEntryControl();
+  const reveal = useCallback((): void => {
+    if (Keyboard.isVisible() || isPadUp()) void revealFocused(scroller, focused);
+  }, [scroller, isPadUp]);
   useEffect(() => {
-    const shown = Keyboard.addListener('keyboardDidShow', () => void revealFocused(scroller, focused));
+    const shown = Keyboard.addListener('keyboardDidShow', reveal);
     return () => shown.remove();
-  }, [scroller]);
+  }, [reveal]);
   const tracker = useMemo<FocusedFieldTracker>(
     () => ({
       focus: (block) => {
         focused.current = block;
-        void revealFocused(scroller, focused);
+        reveal();
       },
       blur: (block) => {
         if (focused.current === block) focused.current = null;
       },
     }),
-    [scroller]
+    [reveal]
   );
-  return { tracker, onViewportLayout: () => void revealFocused(scroller, focused) };
+  return { tracker, onViewportLayout: reveal };
 }
 
-/** Scrolls down just enough for the focused block to show, when the keyboard is up and it does not already. */
+/** Scrolls down just enough for the focused block to show, when it does not already. */
 async function revealFocused(scroller: RefObject<RevealScroller | null>, focused: RefObject<Measurable | null>): Promise<void> {
   const block = focused.current;
   const list = scroller.current;
   const content = list?.getInnerViewRef();
-  if (!block || !list || !content || !Keyboard.isVisible()) return;
+  if (!block || !list || !content) return;
   const [blockRect, viewportRect, contentRect] = await Promise.all([windowRectOf(block), windowRectOf(list), windowRectOf(content)]);
   const y = scrollYToReveal(spanOf(blockRect), spanOf(viewportRect), contentRect.y);
   // Animated, as Android clamps the offset at every frame: the viewport may not have shrunk natively when the command lands.

@@ -11,7 +11,6 @@ import type { GridEntryMode, SkyjoSheetAction } from '@/features/round-entry/sky
 import type { SkyjoSeat } from '@/features/round-entry/skyjo/hooks/useSkyjoSheetScreen';
 import { useT } from '@/i18n';
 import { useTheme } from '@/theme/ThemeProvider';
-import { numberKeyboard } from '@/ui/forms/numberKeyboard';
 import { Segmented } from '@/ui/forms/Segmented';
 import { Column } from '@/ui/layout/Column';
 import { Body } from '@/ui/typography/Body';
@@ -126,7 +125,7 @@ function TotalEntry({ entry, step, quickButtons, dispatch }: Readonly<SkyjoSeatC
           value={entry.text}
           onChangeText={(text) => dispatch({ type: 'typeTotal', participantId, text })}
           placeholder="0"
-          keyboardType={numberKeyboard(true)}
+          takes="signed"
           label={tr.skyjo.totalLabel(entry.name)}
           hint={scoreHint(tr, { allowNegative: true, step })}
           widthPt={TOTAL_INPUT_WIDTH_PT}

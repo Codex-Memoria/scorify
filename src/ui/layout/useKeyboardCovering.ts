@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import type { KeyboardEvent, KeyboardEventName, KeyboardMetrics, PlatformOSType } from 'react-native';
 import { Keyboard, Platform } from 'react-native';
+import { useNumberEntry } from '@/ui/keyboard/NumberEntryProvider';
 
-/** Whether the keyboard covers the window, how much of it, and how long its last move took. */
+/** Whether a keyboard takes the bottom of the window, and how long its last move took. */
 export interface KeyboardCover {
+  /** The phone's keyboard is up, or the app's own pad, which the page makes room for in the same way. */
   readonly covering: boolean;
-  /** How much of the window the keyboard lies over. */
+  /** How much of the window the phone's keyboard lies over; the app's pad is part of the page and lies over nothing. */
   readonly heightPt: number;
   readonly durationMs: number;
 }
@@ -33,7 +35,7 @@ function durationOf({ duration }: KeyboardEvent): number {
 }
 
 /**
- * Whether the keyboard covers the window, and how much of it, from its show and hide events, with the length of its last move.
+ * Whether a keyboard covers the window, from the phone's show and hide events and the app's pad, with the length of its last move.
  * It is taken to overlap the window: iOS is iPhone-only, Android multi-window is not handled.
  */
 export function useKeyboardCover(): KeyboardCover {
@@ -53,11 +55,12 @@ export function useKeyboardCover(): KeyboardCover {
       hidden.remove();
     };
   }, []);
+  const isPadUp = useNumberEntry()?.isOnPad === true;
 
-  return cover;
+  return isPadUp ? { ...cover, covering: true } : cover;
 }
 
-/** Whether the keyboard covers the window; `useKeyboardCover` says as much of how it moves. */
+/** Whether a keyboard covers the window; `useKeyboardCover` says as much of how it moves. */
 export function useKeyboardCovering(): boolean {
   return useKeyboardCover().covering;
 }

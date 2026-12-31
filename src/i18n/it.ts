@@ -549,6 +549,12 @@ const it: Dict = {
     accessibility: 'Accessibilità',
     ambiance: 'Atmosfere',
   },
+  numberPad: {
+    erase: 'Cancella',
+    empty: 'vuoto',
+    close: 'Chiudi la tastiera',
+    sign: 'Cambia il segno',
+  },
   settings: {
     title: 'Impostazioni',
     appearance: 'Aspetto',
@@ -563,6 +569,8 @@ const it: Dict = {
     data: 'Dati',
     roundHighlights: 'Momenti clou in diretta',
     roundHighlightsSub: 'Annunciare cosa succede dopo ogni turno',
+    scorePad: 'Tastiera di Scorify',
+    scorePadSub: 'Inserire i punti con i tasti dell’app',
     haptics: 'Vibrazione',
     hapticsSub: 'Un leggero tocco per una scelta o un turno salvato',
     keepScreenOn: 'Tieni lo schermo acceso',

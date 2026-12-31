@@ -552,6 +552,12 @@ const nl: Dict = {
     accessibility: 'Toegankelijkheid',
     ambiance: 'Sferen',
   },
+  numberPad: {
+    erase: 'Wissen',
+    empty: 'leeg',
+    close: 'Toetsenbord sluiten',
+    sign: 'Teken wisselen',
+  },
   settings: {
     title: 'Instellingen',
     appearance: 'Weergave',
@@ -566,6 +572,8 @@ const nl: Dict = {
     data: 'Gegevens',
     roundHighlights: 'Live hoogtepunten',
     roundHighlightsSub: 'Na elke ronde melden wat er gebeurt',
+    scorePad: 'Scorify-toetsenbord',
+    scorePadSub: 'Scores invoeren met de toetsen van de app',
     haptics: 'Trillingen',
     hapticsSub: 'Een lichte trilling bij een keuze of een opgeslagen ronde',
     keepScreenOn: 'Scherm aan houden',

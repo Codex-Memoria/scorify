@@ -8,6 +8,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { DialogProvider } from '@/ui/feedback/DialogProvider';
 import { LaunchScreen } from '@/ui/feedback/LaunchScreen';
+import { NumberEntryProvider } from '@/ui/keyboard/NumberEntryProvider';
 import { TourTargetsProvider } from '@/ui/tour/TourTargetsProvider';
 import { useStatusBarHeight } from '@/ui/layout/useStatusBarHeight';
 import { useReviewRequest } from '@/features/play/hooks/useReviewRequest';
@@ -121,7 +122,9 @@ function StartupGate(): React.JSX.Element | null {
         <ThemeProvider preference={themePreference} locale={locale}>
           <DialogProvider>
             <TourTargetsProvider>
-              <RootStack />
+              <NumberEntryProvider>
+                <RootStack />
+              </NumberEntryProvider>
             </TourTargetsProvider>
           </DialogProvider>
         </ThemeProvider>

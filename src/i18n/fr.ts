@@ -564,6 +564,12 @@ const fr = {
     accessibility: 'Accessibilité',
     ambiance: 'Ambiances',
   },
+  numberPad: {
+    erase: 'Effacer',
+    empty: 'vide',
+    close: 'Fermer le clavier',
+    sign: 'Changer le signe',
+  },
   settings: {
     title: 'Paramètres',
     appearance: 'Apparence',
@@ -578,6 +584,8 @@ const fr = {
     data: 'Données',
     roundHighlights: 'Temps forts en direct',
     roundHighlightsSub: 'Annoncer ce qui se passe après chaque tour',
+    scorePad: 'Clavier Scorify',
+    scorePadSub: 'Saisir les scores avec les touches de l’application',
     haptics: 'Vibrations',
     hapticsSub: 'Un léger retour au toucher pour un choix ou un tour enregistré',
     keepScreenOn: 'Garder l’écran allumé',

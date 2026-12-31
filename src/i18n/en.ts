@@ -552,6 +552,12 @@ const en: Dict = {
     accessibility: 'Accessibility',
     ambiance: 'Moods',
   },
+  numberPad: {
+    erase: 'Delete',
+    empty: 'empty',
+    close: 'Close the keypad',
+    sign: 'Change the sign',
+  },
   settings: {
     title: 'Settings',
     appearance: 'Appearance',
@@ -566,6 +572,8 @@ const en: Dict = {
     data: 'Data',
     roundHighlights: 'Live highlights',
     roundHighlightsSub: 'Announce what happens after each round',
+    scorePad: 'Scorify keypad',
+    scorePadSub: 'Type scores with the app’s own keys',
     haptics: 'Vibrations',
     hapticsSub: 'A light tick on a choice or a saved round',
     keepScreenOn: 'Keep the screen on',

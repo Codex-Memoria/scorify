@@ -4,7 +4,6 @@ import { useT } from '@/i18n';
 import { useTheme } from '@/theme/ThemeProvider';
 import type { Theme } from '@/theme/theme.types';
 import { scoreHint } from '@/features/round-entry/utils/scoreGuidance';
-import { numberKeyboard } from '@/ui/forms/numberKeyboard';
 import type { ScoreInputFrame } from './ScoreInput';
 import { ScoreInput } from './ScoreInput';
 import { ScoreStepper } from './ScoreStepper';
@@ -35,7 +34,7 @@ export function FinalSeatCard({ seat, step, quickButtons, allowNegative, onType,
           value={seat.text}
           onChangeText={onType}
           placeholder="0"
-          keyboardType={numberKeyboard(allowNegative)}
+          takes={allowNegative ? 'signed' : 'counts'}
           label={tr.finalScore.totalA11y(seat.name)}
           hint={scoreHint(tr, { allowNegative, step })}
           widthPt={FIELD_WIDTH_PT}

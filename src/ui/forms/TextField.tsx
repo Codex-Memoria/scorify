@@ -20,7 +20,6 @@ export interface TextFieldProps extends Pick<
   | 'placeholder'
   | 'autoFocus'
   | 'returnKeyType'
-  | 'inputAccessoryViewButtonLabel'
   | 'submitBehavior'
   | 'keyboardType'
   | 'selectTextOnFocus'

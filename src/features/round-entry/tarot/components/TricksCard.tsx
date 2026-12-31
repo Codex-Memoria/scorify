@@ -49,7 +49,7 @@ export function TricksCard({ tricks }: Readonly<TricksCardProps>): React.JSX.Ele
           value={tricks.pointsText}
           onChangeText={tricks.typePoints}
           onEndEditing={tricks.settlePoints}
-          keyboardType="decimal-pad"
+          takes="halves"
           label={tr.tarot.points}
           widthPt={FIELD_WIDTH_PT}
           size="largeTitle"
