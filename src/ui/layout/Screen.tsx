@@ -1,10 +1,11 @@
 import React, { useRef } from 'react';
 import type { ScrollViewInstance, ViewStyle } from 'react-native';
-import { KeyboardAvoidingView, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme/ThemeProvider';
 import type { Theme } from '@/theme/theme.types';
 import { FocusedFieldProvider } from './FocusedFieldProvider';
+import { KeyboardPadding } from './KeyboardPadding';
 import { ScrollIntoViewProvider } from './ScrollIntoViewProvider';
 import { scrollIntoView } from './scrollIntoView';
 import type { SpacingProps } from './spacingStyle';
@@ -100,14 +101,8 @@ function backgroundOf(th: Theme, tone: ScreenTone): string {
  */
 function ScreenFrame({ background, avoidKeyboard, children }: Readonly<ScreenFrameProps>): React.JSX.Element {
   const style: ViewStyle = { flex: 1, backgroundColor: background };
-  if (avoidKeyboard) {
-    // Android pads too: its root view reports the keyboard through the window insets, and the window is not resized.
-    return (
-      <KeyboardAvoidingView behavior="padding" style={style} collapsable={false}>
-        {children}
-      </KeyboardAvoidingView>
-    );
-  }
+  if (avoidKeyboard) return <KeyboardPadding style={style}>{children}</KeyboardPadding>;
+
   return (
     <View style={style} collapsable={false}>
       {children}

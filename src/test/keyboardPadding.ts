@@ -1,9 +1,9 @@
 import { act, fireEvent } from '@testing-library/react-native';
 import { DeviceEventEmitter, StyleSheet } from 'react-native';
 import type { HostElement } from './hostElements';
+import { KEYBOARD_HEIGHT_PT } from './keyboard';
 
-/** The height of the keyboard the tests raise, and of the window it rises over. */
-export const KEYBOARD_HEIGHT_PT = 259;
+/** The height of the window the keyboard rises over. */
 const WINDOW_HEIGHT_PT = 740;
 
 /** The nearest ancestor of `element` that lays out as a frame and pads its bottom: a `KeyboardAvoidingView`. */
