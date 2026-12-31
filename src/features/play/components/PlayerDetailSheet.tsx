@@ -34,6 +34,7 @@ export interface PlayerDetailSheetProps {
 interface TitleHeadingProps {
   /** The title's name and rarity as the sheet writes them. */
   readonly earned: Pick<EarnedDetail, 'title' | 'rarity'>;
+  readonly rarity: EarnedTitle['rarity'];
   readonly isNew: boolean;
 }
 
@@ -71,9 +72,9 @@ export function PlayerDetailSheet({ game, row, title, onClose, onRegister }: Rea
             <Body size="lead" weight="bold">
               {detail.summary}
             </Body>
-            {detail.earned ? (
+            {title && detail.earned ? (
               <>
-                <TitleHeading earned={detail.earned} isNew={isNew} />
+                <TitleHeading earned={detail.earned} rarity={title.rarity} isNew={isNew} />
                 <Body muted>{detail.earned.phrase}</Body>
               </>
             ) : null}
@@ -101,10 +102,11 @@ export function PlayerDetailSheet({ game, row, title, onClose, onRegister }: Rea
 }
 
 /**
- * The title's name, its rarity in a pill so it does not read as part of the name, and a « Nouveau »
+ * The title's name, its rarity in a pill of the ranking's colour, so it does not read as part of the name, and a « Nouveau »
  * pill when the player never received it; read as one: « Revanche, Commun, Nouveau ».
  */
-function TitleHeading({ earned, isNew }: Readonly<TitleHeadingProps>): React.JSX.Element {
+function TitleHeading({ earned, rarity, isNew }: Readonly<TitleHeadingProps>): React.JSX.Element {
+  const th = useTheme();
   const tr = useT();
   const label = [earned.title, earned.rarity, ...(isNew ? [tr.end.detail.newTitle] : [])].join(', ');
   return (
@@ -112,7 +114,7 @@ function TitleHeading({ earned, isNew }: Readonly<TitleHeadingProps>): React.JSX
       <Body weight="semi" style={{ flexShrink: 1 }}>
         {earned.title}
       </Body>
-      <Chip label={earned.rarity} />
+      <Chip label={earned.rarity} colors={{ bg: th.colors.rarity[rarity], fg: th.colors.stage.bg }} />
       {isNew ? <Chip strong label={tr.end.detail.newTitle} /> : null}
     </Row>
   );
