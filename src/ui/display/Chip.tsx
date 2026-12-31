@@ -1,7 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import { useTheme } from '@/theme/ThemeProvider';
-import type { Theme } from '@/theme/theme.types';
+import type { PlayerColor, Theme } from '@/theme/theme.types';
 import type { Tone } from '@/ui/layout/tone';
 import type { BodyWeight } from '@/ui/typography/Body';
 import { Body } from '@/ui/typography/Body';
@@ -12,6 +12,8 @@ export interface ChipProps {
   readonly strong?: boolean;
   /** `hero` sits on the dark header band, a little taller, in the band's own colours. */
   readonly tone?: Extract<Tone, 'surface' | 'hero'>;
+  /** A fill and an ink that carry a meaning of their own, such as a rarity, over those of the chip's place. */
+  readonly colors?: PlayerColor;
 }
 
 interface ChipLook {
@@ -22,9 +24,9 @@ interface ChipLook {
 }
 
 /** A small pill that tags a rule or a property; it grows with its text. */
-export function Chip({ label, strong = false, tone = 'surface' }: Readonly<ChipProps>): React.JSX.Element {
+export function Chip({ label, strong = false, tone = 'surface', colors }: Readonly<ChipProps>): React.JSX.Element {
   const th = useTheme();
-  const look = chipLook(th, { tone, strong });
+  const look = { ...chipLook(th, { tone, strong }), ...colors };
   return (
     <View
       style={{
