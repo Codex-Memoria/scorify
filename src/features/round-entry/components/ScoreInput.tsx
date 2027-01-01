@@ -5,8 +5,7 @@ import type { ChainedField } from '@/ui/forms/useFieldChain';
 import type { TextSize } from '@/theme/scale';
 import type { Theme } from '@/theme/theme.types';
 import { useTheme } from '@/theme/ThemeProvider';
-import { KeyboardScoreInput } from './KeyboardScoreInput';
-import { PadScoreInput } from './PadScoreInput';
+import { ScoreField } from './ScoreField';
 import type { ScoreFieldEvents, ScoreKind } from '@/features/round-entry/utils/scoreField';
 
 /** A score field's text, what it takes, its look and events; `widthPt` and `size` set its size. */
@@ -63,11 +62,11 @@ export function ScoreInput({
   const th = useTheme();
   const [keys] = usePreference(SCORE_KEYS);
   const { border, bg, ink, thick } = frame ?? plainFrame(th);
-  const Field = keys === 'app' ? PadScoreInput : KeyboardScoreInput;
 
   return (
-    <Field
+    <ScoreField
       takes={takes}
+      isOnPad={keys === 'app'}
       chained={chained}
       events={events}
       field={{

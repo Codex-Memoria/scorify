@@ -59,7 +59,7 @@ describe('Belote deal sheet', () => {
   it('puts the app’s pad away once a capot locks the points it was typing', async () => {
     testApp().services.preferences.set(SCORE_KEYS.key, 'app');
     await openSheet('belote');
-    await userEvent.press(itemAt(screen.getAllByLabelText(/^Points de cartes · /), 0, 'points'));
+    await fireEvent(itemAt(screen.getAllByLabelText(/^Points de cartes · /), 0, 'points'), 'focus');
     expect(screen.getByRole('button', { name: fr.numberPad.close })).toBeOnTheScreen();
 
     await userEvent.press(itemAt(screen.getAllByLabelText(/^Capot /), 0, 'capot'));

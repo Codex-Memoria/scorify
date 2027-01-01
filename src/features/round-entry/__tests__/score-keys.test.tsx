@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { act, fireEvent, screen, userEvent } from '@testing-library/react-native';
+import { act, fireEvent, screen } from '@testing-library/react-native';
 import { AccessibilityInfo, Dimensions, Platform } from 'react-native';
 import { KEY_HAPTICS, SCORE_KEYS } from '@/domain/preferences';
 import fr from '@/i18n/fr';
@@ -8,7 +8,7 @@ import { hideKeyboard, showKeyboard } from '@/test/keyboard';
 import { landOnKey, pressKey } from '@/test/numberKeys';
 import { pressOnFakeClock } from '@/test/pressClock';
 import { resetRouter, setFocused } from '@/test/router';
-import { MILLE_SABORDS_RULES, openRoundSheet, scoreFieldOf } from '@/test/roundSheet';
+import { MILLE_SABORDS_RULES, openRoundSheet, reachScoreField, scoreFieldOf } from '@/test/roundSheet';
 import { resetApp, testApp } from '@/test/testApp';
 
 pressOnFakeClock();
@@ -75,7 +75,7 @@ describe('the phone’s keyboard', () => {
 });
 
 describe('the app’s number pad', () => {
-  const valueOf = (name: string): unknown => scoreFieldOf(name).props.accessibilityValue?.text;
+  const valueOf = (name: string): unknown => scoreFieldOf(name).props.value;
 
   beforeEach(() => {
     testApp().services.preferences.set(SCORE_KEYS.key, 'app');
@@ -84,7 +84,7 @@ describe('the app’s number pad', () => {
   it('types each seat’s score, then goes on to the next one until the last, which puts it away', async () => {
     await openRoundSheet({ names: ['Ana', 'Ben'] });
 
-    await userEvent.press(scoreFieldOf('Ana'));
+    await reachScoreField('Ana');
     for (const name of ['5', '0', '7', fr.numberPad.erase, '0', fr.numberPad.sign]) await pressKey(name);
     await pressKey(fr.common.next);
     await pressKey('8');
@@ -99,7 +99,7 @@ describe('the app’s number pad', () => {
 
   it('keeps the second tap of a double tap on « OK » from the button it uncovers', async () => {
     await openRoundSheet({ names: ['Ana', 'Ben'] });
-    await userEvent.press(scoreFieldOf('Ben'));
+    await reachScoreField('Ben');
     const isTakenFromFooter = () => fireEvent(key(fr.roundWords.round.validate), 'startShouldSetResponderCapture');
 
     await pressKey(fr.common.ok);
@@ -111,7 +111,7 @@ describe('the app’s number pad', () => {
 
   it('types both digits of two thumbs, the second landing before the first is drawn or lifted', async () => {
     await openRoundSheet();
-    await userEvent.press(scoreFieldOf('Ana'));
+    await reachScoreField('Ana');
 
     await act(async () => {
       const [first, second] = [landOnKey('2'), landOnKey('5')];
@@ -122,9 +122,32 @@ describe('the app’s number pad', () => {
     expect(valueOf('Ana')).toBe('25');
   });
 
+  it('goes on from what a physical keyboard or a paste wrote, over which the phone’s own stays down', async () => {
+    await openRoundSheet();
+    await reachScoreField('Ana');
+    expect(scoreFieldOf('Ana')).toHaveProp('showSoftInputOnFocus', false);
+
+    await fireEvent.changeText(scoreFieldOf('Ana'), '12');
+    await pressKey('5');
+
+    expect(valueOf('Ana')).toBe('125');
+  });
+
+  it('keeps the digit typed before the phone says that « next » moved the focus', async () => {
+    await openRoundSheet();
+    await reachScoreField('Ana');
+
+    await pressKey(fr.common.next);
+    await pressKey('8');
+    await fireEvent(scoreFieldOf('Ben'), 'focus');
+    await pressKey('9');
+
+    expect(valueOf('Ben')).toBe('89');
+  });
+
   it('makes what it types felt under the finger, until the setting is turned off', async () => {
     await openRoundSheet();
-    await userEvent.press(scoreFieldOf('Ana'));
+    await reachScoreField('Ana');
 
     await pressKey('7');
     await pressKey(fr.numberPad.erase);
@@ -136,19 +159,19 @@ describe('the app’s number pad', () => {
 
   it('takes back the key a system gesture began on', async () => {
     await openRoundSheet();
-    await userEvent.press(scoreFieldOf('Ana'));
+    await reachScoreField('Ana');
     await pressKey('7');
 
     await act(async () => landOnKey(fr.numberPad.erase).cancel());
     await act(async () => landOnKey(fr.common.next).cancel());
 
     expect(valueOf('Ana')).toBe('7');
-    expect(scoreFieldOf('Ana')).toBeSelected();
+    expect(isPadUp()).toBe(true);
   });
 
   it('types the key TalkBack or VoiceOver presses, which no finger lands on', async () => {
     await openRoundSheet();
-    await userEvent.press(scoreFieldOf('Ana'));
+    await reachScoreField('Ana');
 
     await fireEvent(key('4'), 'click', { nativeEvent: {} });
     await fireEvent(key('2'), 'accessibilityTap');
@@ -162,7 +185,7 @@ describe('the app’s number pad', () => {
     const footer = () => screen.queryByRole('button', { name: fr.roundWords.round.validate });
     expect(footer()).toBeOnTheScreen();
 
-    await userEvent.press(scoreFieldOf('Ana'));
+    await reachScoreField('Ana');
     expect(footer()).toBeNull();
 
     await pressKey(fr.numberPad.close);
@@ -171,7 +194,7 @@ describe('the app’s number pad', () => {
 
   it('erases on and on while its key is held', async () => {
     await openRoundSheet();
-    await userEvent.press(scoreFieldOf('Ana'));
+    await reachScoreField('Ana');
     for (const name of ['1', '2', '3', '4']) await pressKey(name);
 
     const erase = await act(async () => landOnKey(fr.numberPad.erase));
@@ -186,7 +209,7 @@ describe('the app’s number pad', () => {
   it('says whose score comes next, which its keys do not', async () => {
     const said = jest.spyOn(AccessibilityInfo, 'announceForAccessibility');
     await openRoundSheet();
-    await userEvent.press(scoreFieldOf('Ana'));
+    await reachScoreField('Ana');
 
     await pressKey(fr.common.next);
 
@@ -196,23 +219,23 @@ describe('the app’s number pad', () => {
   it('brings the screen reader to its keys for a field reached by hand, and leaves it on « next »', async () => {
     const focus = jest.mocked(AccessibilityInfo.sendAccessibilityEvent);
     await openRoundSheet();
-    await userEvent.press(scoreFieldOf('Ana'));
+    await reachScoreField('Ana');
     focus.mockClear();
 
     await pressKey(fr.common.next);
     expect(focus).not.toHaveBeenCalled();
 
-    await userEvent.press(scoreFieldOf('Ana'));
+    await reachScoreField('Ana');
     expect(focus).toHaveBeenCalledTimes(1);
   });
 
   it('starts the number of a field reached again anew', async () => {
     await openRoundSheet();
-    await userEvent.press(scoreFieldOf('Ana'));
+    await reachScoreField('Ana');
     await pressKey('5');
     await pressKey(fr.numberPad.close);
 
-    await userEvent.press(scoreFieldOf('Ana'));
+    await reachScoreField('Ana');
     await pressKey('7');
 
     expect(valueOf('Ana')).toBe('7');
@@ -220,7 +243,7 @@ describe('the app’s number pad', () => {
 
   it('closes on Android’s back button, which then leaves the page', async () => {
     await openRoundSheet();
-    await userEvent.press(scoreFieldOf('Ana'));
+    await reachScoreField('Ana');
 
     await act(async () => expect(backButton.press()).toBe(true));
 
@@ -230,7 +253,7 @@ describe('the app’s number pad', () => {
 
   it('closes under a page opened over the sheet', async () => {
     await openRoundSheet();
-    await userEvent.press(scoreFieldOf('Ana'));
+    await reachScoreField('Ana');
 
     await act(async () => setFocused(false));
 

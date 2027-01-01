@@ -31,6 +31,8 @@ export interface NumberEntryControl extends NumberEntryKeysControl {
   readonly close: (id: string) => void;
   /** Closes the entry of a field that leaves the screen, which has nothing left to do. */
   readonly forget: (id: string) => void;
+  /** Whether a field is the one typed in as it stands, for an event that comes before it is drawn so. */
+  readonly isTypedIn: (id: string) => boolean;
   /** Whether the app's pad is up as it stands, for a measure taken outside a render. */
   readonly isPadUp: () => boolean;
   /** Whether the app's pad went so lately that a finger tapping twice on its last key lands on what it covered. */
@@ -78,6 +80,7 @@ export function NumberEntryProvider({ children }: Readonly<NumberEntryProviderPr
       takeBack: (key) => current.current?.takeBack(key),
       submit: () => current.current?.submit(),
       dismiss: () => current.current?.dismiss(),
+      isTypedIn: (id) => current.current?.id === id,
       isPadUp: () => current.current?.isOnPad ?? false,
       isPadJustGone: () => Date.now() - padGoneAtMs.current < DOUBLE_TAP_MS,
     };

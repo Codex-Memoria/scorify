@@ -18,6 +18,8 @@ export interface TypedNumber {
   readonly takeBack: (key: NumberKey) => void;
   /** The field was just reached: the next digit begins its number again, as over a selected text. */
   readonly startOver: () => void;
+  /** The field was written in by the phone's keyboard, a physical one, a paste or a voice: the keys go on from there. */
+  readonly byHand: (text: string) => void;
 }
 
 /** A key's press: what the field held before it, and what a digit was to replace. */
@@ -41,9 +43,9 @@ export function useTypedNumber(text: Readonly<TypedText>): TypedNumber {
   const write = (value: string): void => {
     latest.current = { ...latest.current, value };
     latest.current.onChangeText(value);
-    // A screen reader stays on the key, and hears the number as a keyboard would echo it.
-    announce(value === '' ? tr.numberPad.empty : value);
   };
+  /** A screen reader stays on the key, and hears the number as a keyboard would echo it. */
+  const say = (value: string): void => announce(value === '' ? tr.numberPad.empty : value);
 
   return {
     press: (key) => {
@@ -55,17 +57,25 @@ export function useTypedNumber(text: Readonly<TypedText>): TypedNumber {
       if (after === before) return;
       device.haptics.key();
       write(after);
+      say(after);
     },
     takeBack: (key) => {
       const typed = last.current;
       if (typed?.key !== key) return;
       last.current = undefined;
       replaced.current = typed.replaced;
-      if (typed.before !== latest.current.value) write(typed.before);
+      if (typed.before === latest.current.value) return;
+      write(typed.before);
+      say(typed.before);
     },
     startOver: () => {
       last.current = undefined;
       replaced.current = 'number';
+    },
+    byHand: (value) => {
+      last.current = undefined;
+      replaced.current = 'nothing';
+      write(value);
     },
   };
 }

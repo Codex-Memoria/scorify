@@ -218,14 +218,14 @@ describe('Tarot deal sheet', () => {
   it('rewrites the points typed as the sheet reads them once the field is left', async () => {
     testApp().services.preferences.set(SCORE_KEYS.key, 'app');
     await openTarot(['Ana', 'Ben', 'Cléo', 'Dan']);
-    const pointsRead = () => screen.getByRole('button', { name: 'Points de l’attaque' }).props.accessibilityValue?.text;
+    const points = () => screen.getByLabelText('Points de l’attaque');
 
-    await userEvent.press(screen.getByRole('button', { name: 'Points de l’attaque' }));
+    await fireEvent(points(), 'focus');
     for (const name of ['9', '9', '9', ',', '5']) await pressKey(name);
-    expect(pointsRead()).toBe('999,5');
+    expect(points()).toHaveProp('value', '999,5');
     await pressKey(fr.numberPad.close);
 
-    expect(pointsRead()).toBe('91');
+    expect(points()).toHaveProp('value', '91');
   });
 
   it('keeps the confirmed slam with its side when the points change', async () => {

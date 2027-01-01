@@ -116,8 +116,8 @@ describe('the 7 Wonders sheet', () => {
   it('puts the app’s pad away with the next player, whose scores it would go on typing', async () => {
     testApp().services.preferences.set(SCORE_KEYS.key, 'app');
     await open(await started(sevenWonders.rules));
-    await userEvent.press(box(fr.sheetLines.treasury, 'Alice'));
-    await userEvent.press(screen.getByRole('button', { name: '4' }));
+    await fireEvent(box(fr.sheetLines.treasury, 'Alice'), 'focus');
+    expect(screen.getByRole('button', { name: fr.numberPad.close })).toBeOnTheScreen();
 
     await userEvent.press(screen.getByLabelText(/^Bruno/));
 
