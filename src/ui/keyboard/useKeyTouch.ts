@@ -10,12 +10,14 @@ export interface KeyTouchOptions {
   readonly label: string;
   readonly onPress: () => void;
   /**
-   * Undoes the press, for a key that acts as the finger lands: called when the finger slides off the key, or was the start of a system
+   * Undoes the press, for a key that acts as the finger lands: called when the finger slides away, or was the start of a system
    * gesture. A key without it acts as the finger lifts.
    */
   readonly onTakeBack?: (() => void) | undefined;
   /** Presses again and again while held, as a phone's erase key does. */
   readonly isRepeating?: boolean | undefined;
+  /** How far around the key a finger still lands on it: up to its neighbours, for a touch between two keys not to be lost. */
+  readonly reachPt: number;
 }
 
 /** The gesture a key carries, and whether a finger is on it. */
@@ -26,6 +28,8 @@ export interface KeyTouch {
 
 /** A finger may rest on a key as long as it likes: a tap gesture would give it up after half a second. */
 const LONGEST_PRESS_MS = 60_000;
+/** How far a finger may roll from where it landed and still press the key, which it can leave by a hair when it lands on its edge. */
+const MAX_ROLL_PT = 24;
 /** How long a finger holds a repeating key before it presses again: the time a phone takes for a long press. */
 const REPEAT_AFTER_MS = 500;
 
@@ -38,7 +42,7 @@ export function keyTouchId(label: string): string {
  * The touches of a key, from a native gesture: React Native follows one finger at a time, and Android hands it the second of two thumbs as
  * if it were on the first one's key.
  */
-export function useKeyTouch({ label, onPress, onTakeBack, isRepeating = false }: Readonly<KeyTouchOptions>): KeyTouch {
+export function useKeyTouch({ label, onPress, onTakeBack, isRepeating = false, reachPt }: Readonly<KeyTouchOptions>): KeyTouch {
   const isGhost = useGhostPress();
   const [pressed, setPressed] = useState(false);
   const isCounted = useRef(false);
@@ -61,6 +65,9 @@ export function useKeyTouch({ label, onPress, onTakeBack, isRepeating = false }:
   const gesture = useTapGesture({
     testID: keyTouchId(label),
     maxDuration: LONGEST_PRESS_MS,
+    hitSlop: reachPt,
+    shouldCancelWhenOutside: false,
+    maxDistance: MAX_ROLL_PT,
     // Timed on the UI thread, as the touch begins: a busy JavaScript thread hands over at once two presses made well apart.
     onBegin: () => {
       scheduleOnRN(land, Date.now());

@@ -11,7 +11,7 @@ import type { KeyTouchOptions } from './useKeyTouch';
 import { useKeyTouch } from './useKeyTouch';
 
 /** A key's action, what a screen reader calls it, and what is drawn on it. */
-export interface NumberKeyFaceProps extends KeyTouchOptions {
+export interface NumberKeyFaceProps extends Omit<KeyTouchOptions, 'reachPt'> {
   /** Writes in the field, changes or leaves what is written, or leads on in the theme's main colour. */
   readonly kind?: 'character' | 'tool' | 'main';
   /** The field the screen reader comes to this key for: the keys are read last on the page, far from it. */
@@ -37,7 +37,8 @@ export function NumberKeyFace({
   children,
 }: Readonly<NumberKeyFaceProps>): React.JSX.Element {
   const th = useTheme();
-  const { gesture, pressed } = useKeyTouch({ label, onPress, onTakeBack, isRepeating });
+  const reachPt = th.space.xs;
+  const { gesture, pressed } = useKeyTouch({ label, onPress, onTakeBack, isRepeating, reachPt });
   const key = useRef<HostInstance>(null);
   useEffect(() => {
     if (readFor !== undefined) moveScreenReaderFocusTo(key.current);
@@ -48,6 +49,7 @@ export function NumberKeyFace({
     <GestureDetector gesture={gesture}>
       <Pressable
         ref={key}
+        hitSlop={reachPt}
         onPress={(event) => {
           if (isWithoutTouch(event)) onPress();
         }}
