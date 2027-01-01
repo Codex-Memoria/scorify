@@ -4,8 +4,9 @@ import type { ScoreFieldProps } from '@/features/round-entry/utils/scoreField';
 import type { TextFieldProps } from '@/ui/forms/TextField';
 import { useNumberEntry } from '@/ui/keyboard/NumberEntryProvider';
 
-/** Whether the keys type in a score field, and how its input tells that it was reached or left. */
-export interface ScoreFieldFocus extends Required<Pick<TextFieldProps, 'onPressIn' | 'onFocus' | 'onBlur'>> {
+/** Whether the keys type in a score field, how its input tells that it was reached or left, and what of its text is selected. */
+export interface ScoreFieldFocus extends Required<Pick<TextFieldProps, 'onPressIn' | 'onFocus' | 'onBlur' | 'selectTextOnFocus'>> {
+  readonly selection: TextFieldProps['selection'];
   readonly isTyped: boolean;
 }
 
@@ -14,7 +15,7 @@ export interface ScoreFieldFocus extends Required<Pick<TextFieldProps, 'onPressI
  * does not: a field it leads to is typed in at once, as the phone reports the focus later than a fast thumb types.
  */
 export function useScoreFieldFocus(
-  { id, inputRef, enter, leave }: Readonly<ScoreEntry>,
+  { id, inputRef, writer, enter, leave }: Readonly<ScoreEntry>,
   { field, chained, isOnPad }: Readonly<Pick<ScoreFieldProps, 'field' | 'chained' | 'isOnPad'>>
 ): ScoreFieldFocus {
   const isTyped = useNumberEntry()?.id === id;
@@ -35,6 +36,11 @@ export function useScoreFieldFocus(
 
   return {
     isTyped,
+    // Android selects the text again the first time a field typed in changes size, as when a lone minus is refused. The pad's field is
+    // typed in before the phone gives it the focus, and has its text selected until something is written.
+    selectTextOnFocus: !isTyped || (isOnPad && writer === undefined),
+    // The pad writes at the end of the number, where another keyboard goes on.
+    selection: isOnPad && isTyped && writer === 'keys' ? { start: field.value.length, end: field.value.length } : undefined,
     onPressIn: () => {
       isLedTo.current = false;
     },

@@ -28,10 +28,8 @@ export function ScoreField({ field, takes, box, look, chained, isOnPad, events }
         {...(chained && Platform.OS !== 'ios' && { returnKeyType: chained.returnKeyType })}
         keyboardType={keyboardOf(takes)}
         showSoftInputOnFocus={!isOnPad}
-        // The pad writes at the end of the number, wherever the caret stands.
+        // The pad's digits show what is typed; a caret would invite to move it, which its keys do not follow.
         caretHidden={isOnPad}
-        // Android selects the text again the first time a field typed in changes size, as when a lone minus is refused.
-        selectTextOnFocus={!isTyped}
         onChangeText={onChangeText}
         style={[look, isOnPad && isTyped && { borderWidth: th.border.heavy, borderColor: th.colors.accent }]}
       />

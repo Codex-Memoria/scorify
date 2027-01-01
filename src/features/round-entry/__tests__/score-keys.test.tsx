@@ -64,17 +64,6 @@ describe('the bar above an iPhone’s keyboard', () => {
   });
 });
 
-describe('the phone’s keyboard', () => {
-  it('has its text selected on the way in only, which Android would do again after the first key', async () => {
-    await openRoundSheet();
-    expect(scoreFieldOf('Ana')).toHaveProp('selectTextOnFocus', true);
-
-    await fireEvent(scoreFieldOf('Ana'), 'focus');
-
-    expect(scoreFieldOf('Ana')).toHaveProp('selectTextOnFocus', false);
-  });
-});
-
 describe('the app’s number pad', () => {
   const valueOf = (name: string): unknown => scoreFieldOf(name).props.value;
 
@@ -89,9 +78,12 @@ describe('the app’s number pad', () => {
     for (const name of ['5', '0', '7', fr.numberPad.erase, '0', fr.numberPad.sign]) await pressKey(name);
     await pressKey(fr.common.next);
     await pressKey('8');
+    // The phone says that the focus moved later than a fast thumb types.
+    await fireEvent(scoreFieldOf('Ben'), 'focus');
+    await pressKey('9');
 
     expect(valueOf('Ana')).toBe('-500');
-    expect(valueOf('Ben')).toBe('8');
+    expect(valueOf('Ben')).toBe('89');
 
     await pressKey(fr.common.ok);
 
@@ -134,18 +126,6 @@ describe('the app’s number pad', () => {
     expect(valueOf('Ana')).toBe('125');
   });
 
-  it('keeps the digit typed before the phone says that « next » moved the focus', async () => {
-    await openRoundSheet();
-    await reachScoreField('Ana');
-
-    await pressKey(fr.common.next);
-    await pressKey('8');
-    await fireEvent(scoreFieldOf('Ben'), 'focus');
-    await pressKey('9');
-
-    expect(valueOf('Ben')).toBe('89');
-  });
-
   it('makes what it types heard, and felt under the finger until the setting is turned off', async () => {
     await openRoundSheet();
     await reachScoreField('Ana');
@@ -160,26 +140,15 @@ describe('the app’s number pad', () => {
     expect(testApp().keySound.heard()).toBe(4);
   });
 
-  it('takes back the key a system gesture began on', async () => {
-    await openRoundSheet();
-    await reachScoreField('Ana');
-    await pressKey('7');
-
-    await act(async () => landOnKey(fr.numberPad.erase).cancel());
-    await act(async () => landOnKey(fr.common.next).cancel());
-
-    expect(valueOf('Ana')).toBe('7');
-    expect(isPadUp()).toBe(true);
-  });
-
-  it('leaves the score deduced from the round total deduced, once the key pressed on it is taken back', async () => {
+  it('takes back the key a system gesture began on, and leaves a score deduced from the round total deduced', async () => {
     await openRoundSheet({ names: ['Ana', 'Ben'], rules: { ...QUICK_RULES, roundTotal: 100 } });
     await reachScoreField('Ben');
 
-    await act(async () => landOnKey('4').cancel());
+    for (const name of ['4', fr.numberPad.erase, fr.common.ok]) await act(async () => landOnKey(name).cancel());
+    expect(isPadUp()).toBe(true);
+
     await reachScoreField('Ana');
     for (const name of ['3', '0']) await pressKey(name);
-
     expect(valueOf('Ben')).toBe('70');
   });
 
@@ -243,16 +212,18 @@ describe('the app’s number pad', () => {
     expect(focus).toHaveBeenCalledTimes(1);
   });
 
-  it('starts the number of a field reached again anew', async () => {
+  it('starts the number of a field reached again anew, selected until then', async () => {
     await openRoundSheet();
     await reachScoreField('Ana');
     await pressKey('5');
     await pressKey(fr.numberPad.close);
 
     await reachScoreField('Ana');
-    await pressKey('7');
+    expect(scoreFieldOf('Ana')).toHaveProp('selectTextOnFocus', true);
+    await pressKey('5');
 
-    expect(valueOf('Ana')).toBe('7');
+    expect(valueOf('Ana')).toBe('5');
+    expect(scoreFieldOf('Ana')).toHaveProp('selection', { start: 1, end: 1 });
   });
 
   it('closes on Android’s back button, which then leaves the page', async () => {

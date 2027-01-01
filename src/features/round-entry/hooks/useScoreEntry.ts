@@ -3,6 +3,7 @@ import type { RefObject } from 'react';
 import type { TextInputInstance } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import type { ScoreFieldProps, ScoreKind } from '@/features/round-entry/utils/scoreField';
+import type { Writer } from '@/features/round-entry/hooks/useTypedNumber';
 import { useTypedNumber } from '@/features/round-entry/hooks/useTypedNumber';
 import { useServices } from '@/hooks/useServices';
 import { useLatest } from '@/hooks/useLatest';
@@ -27,6 +28,8 @@ export interface ScoreEntry {
   /** `by`: the finger or the phone's own keyboard on the field itself, or the pad's key that leads to it. */
   readonly enter: (by: 'touch' | 'key') => void;
   readonly leave: () => void;
+  /** Undefined until something is written in the field since it was reached. */
+  readonly writer: Writer | undefined;
   /** The field was written in by the phone's keyboard, a physical one, a paste or a voice. */
   readonly onChangeText: (text: string) => void;
 }
@@ -82,7 +85,7 @@ export function useScoreEntry(input: Readonly<ScoreEntryInput>): ScoreEntry {
     input.events.onFocus?.();
   };
 
-  return { id, blockRef, inputRef, enter, leave, onChangeText: typed.byHand };
+  return { id, blockRef, inputRef, enter, leave, writer: typed.writer, onChangeText: typed.byHand };
 }
 
 /** Takes back the focus the phone gave up, as for a tap beside the fields: another keyboard and the key's sound need it. */

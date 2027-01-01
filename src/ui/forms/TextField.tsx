@@ -26,6 +26,7 @@ export interface TextFieldProps extends Pick<
   | 'caretHidden'
   | 'onPressIn'
   | 'selectTextOnFocus'
+  | 'selection'
   | 'editable'
   | 'maxLength'
   | 'maxFontSizeMultiplier'
