@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import { BookOpen, Scale, ShieldCheck } from 'lucide-react-native';
 import { LANGUAGE_NAMES, useI18n } from '@/i18n';
 import { useServices } from '@/hooks/useServices';
-import { HAPTICS, KEEP_SCREEN_ON, ROUND_HIGHLIGHTS } from '@/domain/preferences';
+import { HAPTICS, KEEP_SCREEN_ON, KEY_HAPTICS, ROUND_HIGHLIGHTS, SCORE_KEYS } from '@/domain/preferences';
 import { usePreference } from '@/hooks/usePreference';
 import { useTheme } from '@/theme/ThemeProvider';
 import type { NoticeContent } from '@/ui/feedback/NoticeBanner';
@@ -23,6 +23,13 @@ export interface SettingsOverview {
   readonly setHapticsOn: (on: boolean) => void;
   readonly keepScreenOn: boolean;
   readonly setKeepScreenOn: (on: boolean) => void;
+  /** Whether the app's own number pad types the scores, rather than the phone's keyboard. */
+  readonly scorePadOn: boolean;
+  readonly setScorePadOn: (on: boolean) => void;
+  /** Whether what the pad types is felt under the finger. */
+  readonly keyHapticsOn: boolean;
+  /** Undefined while nothing can be felt: the pad or the vibrations are off. */
+  readonly setKeyHapticsOn: ((on: boolean) => void) | undefined;
   readonly highlightsOn: boolean;
   readonly setHighlightsOn: (on: boolean) => void;
   /** The language chosen, by its own name, or that the app follows the phone's. */
@@ -54,6 +61,8 @@ export function useSettingsScreen(): SettingsOverview {
   const [highlights, setHighlights] = usePreference(ROUND_HIGHLIGHTS);
   const [keepScreenOn, setKeepScreenOn] = usePreference(KEEP_SCREEN_ON);
   const [haptics, setHaptics] = usePreference(HAPTICS);
+  const [scoreKeys, setScoreKeys] = usePreference(SCORE_KEYS);
+  const [keyHaptics, setKeyHaptics] = usePreference(KEY_HAPTICS);
   const [dataNotice, setDataNotice] = useState<NoticeContent | undefined>();
   const [helpNotice, setHelpNotice] = useState<NoticeContent | undefined>();
   const backupActions = useBackupActions(setDataNotice);
@@ -66,6 +75,10 @@ export function useSettingsScreen(): SettingsOverview {
     setHapticsOn: (on) => setHaptics(on ? 'on' : 'off'),
     keepScreenOn: keepScreenOn === 'on',
     setKeepScreenOn: (on) => setKeepScreenOn(on ? 'on' : 'off'),
+    scorePadOn: scoreKeys === 'app',
+    setScorePadOn: (on) => setScoreKeys(on ? 'app' : 'phone'),
+    keyHapticsOn: keyHaptics === 'on',
+    setKeyHapticsOn: scoreKeys === 'app' && haptics === 'on' ? (on) => setKeyHaptics(on ? 'on' : 'off') : undefined,
     highlightsOn: highlights === 'on',
     setHighlightsOn: (on) => setHighlights(on ? 'on' : 'off'),
     languageName: setting === 'system' ? tr.settings.languageSystem : LANGUAGE_NAMES[setting],
@@ -75,21 +88,28 @@ export function useSettingsScreen(): SettingsOverview {
     telemetrySwitches: useTelemetrySwitches(),
     helpActions,
     helpNotice,
-    aboutActions: [
-      {
-        key: 'howItWorks',
-        icon: BookOpen,
-        title: tr.howItWorks.title,
-        sub: tr.howItWorks.rowSub,
-        opensPage: true,
-        onPress: () => router.push('/how-it-works'),
-      },
-      { key: 'privacy', icon: ShieldCheck, title: tr.privacy.row, sub: tr.privacy.rowSub, opensPage: true, onPress: () => router.push('/privacy') },
-      { key: 'licences', icon: Scale, title: tr.licences.title, sub: tr.licences.rowSub, opensPage: true, onPress: () => router.push('/licences') },
-    ],
+    aboutActions: useAboutActions(),
     version: device.version,
     openThemes: () => router.push('/themes'),
     openLanguages: () => router.push('/language'),
     back,
   };
+}
+
+/** How the app works, what it does with the data, and what it is built with. */
+function useAboutActions(): readonly SettingsAction[] {
+  const { tr } = useI18n();
+  const router = useRouter();
+  return [
+    {
+      key: 'howItWorks',
+      icon: BookOpen,
+      title: tr.howItWorks.title,
+      sub: tr.howItWorks.rowSub,
+      opensPage: true,
+      onPress: () => router.push('/how-it-works'),
+    },
+    { key: 'privacy', icon: ShieldCheck, title: tr.privacy.row, sub: tr.privacy.rowSub, opensPage: true, onPress: () => router.push('/privacy') },
+    { key: 'licences', icon: Scale, title: tr.licences.title, sub: tr.licences.rowSub, opensPage: true, onPress: () => router.push('/licences') },
+  ];
 }

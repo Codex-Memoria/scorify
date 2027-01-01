@@ -7,7 +7,7 @@ import type { Rules } from '@/domain/game/types';
 import PlayerOrderScreen from '@/features/play/screens/PlayerOrderScreen';
 import fr from '@/i18n/fr';
 import type { HostElement } from '@/test/hostElements';
-import { KEYBOARD_HEIGHT_PT } from '@/test/keyboardPadding';
+import { KEYBOARD_HEIGHT_PT } from '@/test/keyboard';
 import { stopMeasuringViews } from '@/test/measuredViews';
 import { atTextSize } from '@/test/atTextSize';
 import { renderApp } from '@/test/render';

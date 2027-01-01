@@ -8,6 +8,7 @@ import type {
   ExternalLinks,
   FeedbackChannels,
   Haptics,
+  KeySound,
   ImageSharing,
   KeyValueStorage,
   ScreenWake,
@@ -74,7 +75,24 @@ export function createMemoryScreenWake(): MemoryScreenWake {
 
 /** Vibrations that only remember which ones were felt. */
 export interface MemoryHaptics extends Haptics {
-  readonly felt: ('selection' | 'success')[];
+  readonly felt: (keyof Haptics)[];
+}
+
+/** The sounds of the number pad's keys, counted. */
+export interface MemoryKeySound extends KeySound {
+  readonly heard: () => number;
+}
+
+/** Key sounds with none heard. */
+export function createMemoryKeySound(): MemoryKeySound {
+  let count = 0;
+
+  return {
+    heard: () => count,
+    play: () => {
+      count += 1;
+    },
+  };
 }
 
 /** Vibrations with none felt. */
@@ -87,6 +105,9 @@ export function createMemoryHaptics(): MemoryHaptics {
     },
     success: () => {
       felt.push('success');
+    },
+    key: () => {
+      felt.push('key');
     },
   };
 }

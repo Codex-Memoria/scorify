@@ -70,7 +70,7 @@ src/
 ├── services/        cas d'usage, un service par ensemble métier ; ports.ts
 ├── store/           l'état de l'app (Zustand) : tranches et sélecteurs
 ├── domain/          règles pures : parties, calculateurs, titres, statistiques, sauvegardes
-├── platform/        accès au téléphone : SQLite, fichiers, partage, vibrations, journal
+├── platform/        accès au téléphone : SQLite, fichiers, partage, vibrations, son des touches, journal
 ├── catalog/         les jeux du catalogue et leurs fiches traduites
 ├── ui/              design system, sans métier
 ├── theme/           thèmes, échelles et polices
@@ -264,6 +264,8 @@ textes et des valeurs, et prennent leurs couleurs, leurs tailles et leurs espace
   ([décision 0012](decisions/0012-keyboard-owned-by-the-screen.md)), et `useTextScale` dit quelle mise en page prendre quand le
   texte est agrandi ([décision 0014](decisions/0014-screen-sizes-and-text-tiers.md)).
 - **`ui/forms/`** : ce qui se saisit et se choisit : champs, interrupteurs, choix, filtres.
+- **`ui/keyboard/`** : les touches de l'app pour les scores, et le seul champ qu'elles saisissent
+  ([décision 0051](decisions/0051-two-ways-to-type-scores.md)).
 - **`ui/feedback/`** : ce que l'app répond. Un écran pose ses questions par `useDialogs`, dans une feuille du bas
   ([décision 0013](decisions/0013-dialogs-as-bottom-sheets.md)) ; une information se lit dans un bandeau. Les lecteurs d'écran
   l'annoncent.

@@ -1,4 +1,5 @@
-import { TOUR_OFFERED } from '@/domain/preferences';
+import type { PreferenceKey } from '@/domain/preferences';
+import { SCORE_KEYS, TOUR_OFFERED } from '@/domain/preferences';
 import type { Services } from '@/services/createServices';
 import { createServices } from '@/services/createServices';
 import type { DemoDataSource } from '@/services/ports';
@@ -10,6 +11,7 @@ import type {
   MemoryErrorLog,
   MemoryFeedback,
   MemoryHaptics,
+  MemoryKeySound,
   MemoryLifecycle,
   MemoryLinks,
   MemoryScreenWake,
@@ -22,6 +24,7 @@ import {
   createMemoryErrorLog,
   createMemoryFeedback,
   createMemoryHaptics,
+  createMemoryKeySound,
   createMemoryLifecycle,
   createMemoryLinks,
   createMemoryScreenWake,
@@ -38,6 +41,7 @@ export interface TestPorts {
   readonly errorLog: MemoryErrorLog;
   readonly screen: MemoryScreenWake;
   readonly haptics: MemoryHaptics;
+  readonly keySound: MemoryKeySound;
   readonly lifecycle: MemoryLifecycle;
   readonly links: MemoryLinks;
   readonly sharing: MemorySharing;
@@ -94,6 +98,7 @@ export function createTestApp({
     errorLog: createMemoryErrorLog(),
     screen: createMemoryScreenWake(),
     haptics: createMemoryHaptics(),
+    keySound: createMemoryKeySound(),
     lifecycle: createMemoryLifecycle(),
     links: createMemoryLinks(),
     sharing: createMemorySharing(),
@@ -109,11 +114,14 @@ export function createTestApp({
     transport: createMemoryTelemetry(),
     storage: createMemoryStorage(),
   };
-  if (tourOffered) {
-    ports.storage.set(TOUR_OFFERED.key, 'done');
-    // A screen test never starts the app, which is what loads the stored preferences into the store.
-    store.getState().setPreference(TOUR_OFFERED.key, 'done');
-  }
+  // A screen test never starts the app, which is what loads the stored preferences into the store.
+  const prefer = (key: PreferenceKey, value: string): void => {
+    ports.storage.set(key, value);
+    store.getState().setPreference(key, value);
+  };
+  if (tourOffered) prefer(TOUR_OFFERED.key, 'done');
+  // The sheets' tests type a whole score at once in a text field, which the app's own pad has not.
+  prefer(SCORE_KEYS.key, 'phone');
   const clock = { nowMs };
   const chance = { value: 0.5 };
   const services = createServices({

@@ -1,5 +1,5 @@
 import React from 'react';
-import { screen } from '@testing-library/react-native';
+import { fireEvent, screen } from '@testing-library/react-native';
 import { templateRules } from '@/domain/game/templateRules';
 import { QUICK_RULES } from '@/domain/game/scoring';
 import type { ParticipantId } from '@/domain/game/ids';
@@ -59,6 +59,12 @@ function scoresBySeat(game: Readonly<Game>, scores: readonly number[], roundNumb
 
 /** The score field of the guest called `name` on the round sheet on screen. */
 export const scoreFieldOf = (name: string): HostElement => screen.getByLabelText(`Score de ${name}`);
+
+/** Reaches the score field of `name` by hand, as the phone tells it: with the focus a finger gives it. */
+export async function reachScoreField(name: string): Promise<void> {
+  await fireEvent(scoreFieldOf(name), 'pressIn');
+  await fireEvent(scoreFieldOf(name), 'focus');
+}
 
 /** The store's copy of `game`, as it is after what the screen saved. */
 export const storedGameOf = (game: Pick<Game, 'id'>): Game | undefined =>

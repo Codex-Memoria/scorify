@@ -8,7 +8,8 @@ du geste d'accueil, qui ne sert plus.
 
 **Décision.**
 
-- **Un écran qui a un champ de saisie demande à éviter le clavier** : `Screen avoidKeyboard`. Il fait la même chose sur Android et iOS.
+- **Un écran qui a un champ de saisie demande à éviter le clavier** : `Screen avoidKeyboard`. Il fait la même chose sur Android et iOS ; la
+  [décision 0051](0051-two-ways-to-type-scores.md) dit comment il en mesure la hauteur sur iPhone.
 - **Le pied de page suit** (`useFooterPaddingBottom`) : tant que le clavier est ouvert, il ne laisse plus la place du geste d'accueil,
   et le bas visible du bouton reste à 12 pt du clavier.
 - **Posé sur la barre d'onglets, le pied ne dégage pas le geste d'accueil** : la barre le fait déjà (`useIsOnTabBar`).

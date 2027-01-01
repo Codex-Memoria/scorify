@@ -40,7 +40,7 @@ jobs:
         id: native
         with:
           path: ${{ env.APP }}
-          key: ios-native-${{ hashFiles('package-lock.json', 'app.json', 'assets/images/**', 'assets/splash/**') }}
+          key: ios-native-${{ hashFiles('package-lock.json', 'app.json', 'assets/images/**', 'assets/splash/**', 'modules/**') }}
 
       # Without the update check, the captures show this very code, and Expo does not count the simulator as a phone.
       - name: Prepare the iOS project

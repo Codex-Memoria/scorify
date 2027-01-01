@@ -121,7 +121,7 @@ function PointsField({ team, points, locked, onSet }: Readonly<TeamPointsProps>)
       value={String(points)}
       onChangeText={(text) => onSet(parseScore(text) ?? 0)}
       editable={!locked}
-      keyboardType="number-pad"
+      takes="counts"
       label={tr.belote.teamPoints(team.name)}
       widthPt={FIELD_WIDTH_PT}
       size="headline"

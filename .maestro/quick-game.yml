@@ -24,10 +24,11 @@ appId: fr.codexmemoria.scorify
 - tapOn: 'Start the game'
 - tapOn: 'Round 1'
 - tapOn: 'Ana’s score'
-- inputText: '12'
-- tapOn: 'Ben’s score'
-- inputText: '7'
-- hideKeyboard
+- tapOn: '1'
+- tapOn: '2'
+- tapOn: 'Next'
+- tapOn: '7'
+- tapOn: 'Done'
 - takeScreenshot: round
 - tapOn: 'Confirm round'
 - assertVisible: 'Round 2'

@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import type { ParticipantId } from '@/domain/game/ids';
 import { roundSetup } from '@/domain/game/roundDraft';
 import type { Game } from '@/domain/game/types';
@@ -15,6 +16,13 @@ export interface TypedScores extends TypedState {
   /** The round as typed at the moment of a press, which can come before the last change is drawn. */
   readonly latest: () => TypedState;
   readonly setScore: (participantId: ParticipantId, text: string) => void;
+  /** Puts back the `text` a cancelled key changed, and the seat among those not entered by hand if that key was its first. */
+  readonly takeBackScore: (participantId: ParticipantId, text: string) => void;
+}
+
+interface ScoreChange {
+  readonly from: TypedState;
+  readonly to: TypedState;
 }
 
 /**
@@ -25,14 +33,29 @@ export function useTypedScores(game: Game | undefined, editIndex: number | undef
   const { drawn, latest, set } = useLatestState<TypedState>(() =>
     game ? startingScores(game, editIndex, roundDrafts) : { texts: {}, entered: new Set() }
   );
-  const setScore = (participantId: ParticipantId, text: string) => {
-    const typed = latest();
-    const next = { texts: { ...typed.texts, [participantId]: text }, entered: new Set(typed.entered).add(participantId) };
+  const lastChange = useRef<ScoreChange>(undefined);
+  const keep = (next: TypedState): void => {
     set(next);
     if (game) roundDrafts.save(game.id, { ...draftKeyOf(game, editIndex), values: next.texts, entered: [...next.entered] });
   };
+  const setScore = (participantId: ParticipantId, text: string): void => {
+    const from = latest();
+    const to = { texts: { ...from.texts, [participantId]: text }, entered: new Set(from.entered).add(participantId) };
+    lastChange.current = { from, to };
+    keep(to);
+  };
 
-  return { ...drawn, latest, setScore };
+  return {
+    ...drawn,
+    latest,
+    setScore,
+    takeBackScore: (participantId, text) => {
+      const change = lastChange.current;
+      if (change?.to === latest()) keep(change.from);
+      // Another seat's score has changed since, which must stay.
+      else setScore(participantId, text);
+    },
+  };
 }
 
 /** The scores kept for the round if there are some, else zeros, or the saved scores of a round being corrected. */

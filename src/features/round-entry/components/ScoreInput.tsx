@@ -1,22 +1,20 @@
 import React from 'react';
-import type { KeyboardTypeOptions } from 'react-native';
-import type { TextFieldProps } from '@/ui/forms/TextField';
-import { TextField } from '@/ui/forms/TextField';
+import { SCORE_KEYS } from '@/domain/preferences';
+import { usePreference } from '@/hooks/usePreference';
+import type { ChainedField } from '@/ui/forms/useFieldChain';
 import type { TextSize } from '@/theme/scale';
 import type { Theme } from '@/theme/theme.types';
 import { useTheme } from '@/theme/ThemeProvider';
+import { ScoreField } from './ScoreField';
+import type { ScoreFieldEvents, ScoreKind } from '@/features/round-entry/utils/scoreField';
 
-/** A score field's text, keyboard, look and events; `widthPt` and `size` set its size. */
-export interface ScoreInputProps extends Pick<
-  TextFieldProps,
-  'ref' | 'returnKeyType' | 'submitBehavior' | 'onSubmitEditing' | 'inputAccessoryViewButtonLabel'
-> {
+/** A score field's text, what it takes, its look and events; `widthPt` and `size` set its size. */
+export interface ScoreInputProps extends ScoreFieldEvents {
   readonly value: string;
-  readonly onChangeText: (text: string) => void;
   readonly label: string;
   /** What a screen reader says after the label: what the field takes, as « Nombres entiers, par 100 ». */
   readonly hint?: string;
-  readonly keyboardType: KeyboardTypeOptions;
+  readonly takes: ScoreKind;
   readonly widthPt: number;
   /** Takes the room left by the buttons beside it, `widthPt` being its least width. */
   readonly flexible?: boolean;
@@ -31,9 +29,8 @@ export interface ScoreInputProps extends Pick<
   /** Faded and locked when false, for a field the sheet computes (belote's card points under a capot: all of the deal or none). */
   readonly editable?: boolean;
   readonly placeholder?: string;
-  readonly onFocus?: () => void;
-  readonly onBlur?: () => void;
-  readonly onEndEditing?: () => void;
+  /** The field's place among those typed one after the other; alone when absent. */
+  readonly chained?: ChainedField | undefined;
 }
 
 /** The outline, fill and ink of a score field; `thick` draws the theme's thick outline. */
@@ -44,26 +41,46 @@ export interface ScoreInputFrame {
   readonly thick: boolean;
 }
 
-/** A score typed in a centred box, in the theme's mono face. */
+/** A score typed in a centred box, in the theme's mono face, on the phone's keyboard or on the app's keys as the user chose. */
 export function ScoreInput({
+  value,
+  label,
+  hint,
+  placeholder,
+  size,
+  bold = false,
   widthPt,
   flexible = false,
   heightPt,
   frame,
   italic = false,
   editable = true,
-  ...field
+  takes,
+  chained,
+  ...events
 }: Readonly<ScoreInputProps>): React.JSX.Element {
   const th = useTheme();
+  const [keys] = usePreference(SCORE_KEYS);
   const { border, bg, ink, thick } = frame ?? plainFrame(th);
+
   return (
-    <TextField
-      {...field}
-      variant="score"
-      selectTextOnFocus
-      editable={editable}
-      style={{
-        ...(flexible ? { flex: 1, minWidth: widthPt } : { width: widthPt }),
+    <ScoreField
+      takes={takes}
+      isOnPad={keys === 'app'}
+      chained={chained}
+      events={events}
+      field={{
+        variant: 'score',
+        value,
+        label,
+        size,
+        bold,
+        editable,
+        ...(hint !== undefined && { hint }),
+        ...(placeholder !== undefined && { placeholder }),
+      }}
+      box={flexible ? { flex: 1, minWidth: widthPt } : { width: widthPt }}
+      look={{
         ...(heightPt !== undefined && { minHeight: heightPt }),
         borderWidth: thick ? th.border.thick : 1,
         borderColor: border,

@@ -5,6 +5,8 @@ import { settle } from '@/test/settle';
 jest.mock('expo-haptics', () => ({
   selectionAsync: () => Promise.reject(new Error('no vibrator')),
   notificationAsync: () => Promise.resolve(),
+  impactAsync: () => Promise.reject(new Error('no light tap')),
+  ImpactFeedbackStyle: { Light: 'light' },
   NotificationFeedbackType: { Success: 'success' },
 }));
 
@@ -15,10 +17,12 @@ describe('haptics', () => {
 
     haptics.selection();
     haptics.success();
+    haptics.key();
     await settle();
 
     expect(recorded).toEqual([
       expect.objectContaining({ message: 'Haptic feedback refused', cause: expect.objectContaining({ message: 'no vibrator' }) }),
+      expect.objectContaining({ message: 'Haptic feedback refused', cause: expect.objectContaining({ message: 'no light tap' }) }),
     ]);
   });
 });

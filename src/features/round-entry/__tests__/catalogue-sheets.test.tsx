@@ -1,17 +1,20 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, screen, userEvent, within } from '@testing-library/react-native';
+import { Platform } from 'react-native';
 import FinalScoreSheet from '@/features/round-entry/screens/FinalScoreSheetScreen';
 import { sevenWonders } from '@/catalog/games/7-wonders.game';
 import { cascadia } from '@/catalog/games/cascadia.game';
 import { chateauCombo } from '@/catalog/games/chateau-combo.game';
 import { dominion } from '@/catalog/games/dominion.game';
 import { kingdomino } from '@/catalog/games/kingdomino.game';
+import { SCORE_KEYS } from '@/domain/preferences';
 import type { Game, Rules } from '@/domain/game/types';
 import fr from '@/i18n/fr';
 import { atLargestText } from '@/test/atLargestText';
 import { pressOnFakeClock } from '@/test/pressClock';
 import { renderApp } from '@/test/render';
 import { resetRouter, setParams } from '@/test/router';
+import { numberKey } from '@/test/numberKeys';
 import { resetApp, testApp } from '@/test/testApp';
 
 const started = (rules: Readonly<Rules>): Promise<Game> =>
@@ -72,6 +75,7 @@ describe('the Kingdomino sheet', () => {
   });
 
   it('closes the keyboard on the last box typed in, before the ticks', async () => {
+    jest.replaceProperty(Platform, 'OS', 'android');
     await open(await started(kingdomino.rules));
 
     expect(box(mines, 'Alice')).toHaveProp('returnKeyType', 'done');
@@ -110,12 +114,24 @@ describe('the Dominion sheet', () => {
 });
 
 describe('the 7 Wonders sheet', () => {
-  it('opens the number pad and its « next » button on every line but the military one, the only one with a minus', async () => {
+  it('puts the app’s pad away with the next player, whose scores it would go on typing', async () => {
+    testApp().services.preferences.set(SCORE_KEYS.key, 'app');
+    await open(await started(sevenWonders.rules));
+    await fireEvent(box(fr.sheetLines.treasury, 'Alice'), 'focus');
+    expect(numberKey(fr.numberPad.close)).toBeOnTheScreen();
+
+    await userEvent.press(screen.getByLabelText(/^Bruno/));
+
+    expect(numberKey(fr.numberPad.close)).toBeNull();
+  });
+
+  it('opens the number pad on every line but the military one, the only one with a minus', async () => {
+    jest.replaceProperty(Platform, 'OS', 'android');
     await open(await started(sevenWonders.rules));
     const { civic, military, treasury } = fr.sheetLines;
 
     expect(box(treasury, 'Alice')).toHaveProp('keyboardType', 'number-pad');
-    expect(box(military, 'Alice')).toHaveProp('keyboardType', 'numbers-and-punctuation');
+    expect(box(military, 'Alice')).toHaveProp('keyboardType', 'numeric');
     expect(box(civic, 'Alice')).toHaveProp('keyboardType', 'number-pad');
   });
 });
