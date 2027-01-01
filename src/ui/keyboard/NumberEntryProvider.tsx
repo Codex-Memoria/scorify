@@ -16,8 +16,8 @@ export interface NumberEntry {
   /** Undoes a key, when it is the last one pressed since the field was reached. */
   readonly takeBack: (key: NumberKey) => void;
   readonly submit: () => void;
-  /** Ends the typing where it stands, by the pad's own key or Android's back button. */
-  readonly dismiss: () => void;
+  /** Ends the typing where it stands, by the pad's own key or Android's back button, which sounds like no key. */
+  readonly dismiss: (by: 'key' | 'back') => void;
   /** What the field does once another one, or none, is typed in. */
   readonly leave: () => void;
 }
@@ -79,7 +79,7 @@ export function NumberEntryProvider({ children }: Readonly<NumberEntryProviderPr
       press: (key) => current.current?.press(key),
       takeBack: (key) => current.current?.takeBack(key),
       submit: () => current.current?.submit(),
-      dismiss: () => current.current?.dismiss(),
+      dismiss: (by) => current.current?.dismiss(by),
       isTypedIn: (id) => current.current?.id === id,
       isPadUp: () => current.current?.isOnPad ?? false,
       isPadJustGone: () => Date.now() - padGoneAtMs.current < DOUBLE_TAP_MS,

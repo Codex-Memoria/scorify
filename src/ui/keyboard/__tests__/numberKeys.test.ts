@@ -18,9 +18,9 @@ describe('textAfterKey', () => {
     expect(textAfterKey(text, key, 'nothing')).toBe(expected);
   });
 
-  it('begins another number in a field just reached, and corrects the one it holds with the other keys', () => {
+  it('begins another number in a field just reached, or clears it, and turns the one it holds negative', () => {
     expect(textAfterKey('125', '3', 'number')).toBe('3');
-    expect(textAfterKey('125', 'erase', 'number')).toBe('12');
+    expect(textAfterKey('125', 'erase', 'number')).toBe('');
     expect(textAfterKey('125', 'sign', 'number')).toBe('-125');
   });
 

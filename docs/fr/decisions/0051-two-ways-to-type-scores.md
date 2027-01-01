@@ -9,18 +9,19 @@ la dernière case passe sous le clavier.
 
 **Décision.**
 
-- **Le clavier de Scorify est celui par défaut** (`NumberPad`), le même sur Android et iPhone : les chiffres, « ± » ou la virgule selon
-  le champ, effacer, fermer, puis « Suivant » ou « OK ». Le premier chiffre remplace le score déjà écrit ; « effacer » et « ± » le
-  corrigent.
+- **Le clavier de Scorify est celui par défaut** (`NumberPad`), le même sur Android et iPhone : les chiffres, « ± » ou la virgule selon le
+  champ, effacer, fermer, puis « Suivant » ou « OK ». Dans une case qu'on vient d'ouvrir, le premier chiffre remplace le score déjà écrit,
+  et « effacer » le vide, comme un texte sélectionné ; « ± » en change le signe.
 - **Un réglage rend le clavier du téléphone** (`SCORE_KEYS`). Sur iPhone, le pavé de chiffres sert partout, sous une barre qui fait
   partie de la page (`KeyboardBar`) : « ± » quand le score peut être négatif, puis « Suivant » ou « OK ». Le clavier d'Android a déjà
   ces touches.
 - **Un seul champ se saisit à la fois**, et l'app le connaît (`NumberEntryProvider`) : la barre, le pavé, le pied de page et le défilement
   le suivent. Le pavé compte comme un clavier ouvert (`useKeyboardCover`).
 - **Le clavier de Scorify se dessine d'après la fenêtre** (`numberPadLayoutOf`), pas d'après l'appareil. Ses touches font
-  au moins 48 pt de haut, grandissent avec l'écran et restent groupées au milieu d'une tablette. Dans une fenêtre trop basse (écran partagé,
-  téléphone plié, petite tablette couchée), les dix chiffres tiennent sur deux rangées. Les chiffres suivent la taille de texte du
-  téléphone jusqu'au double, et leurs touches avec eux.
+  au moins 48 pt de haut, grandissent avec l'écran et restent groupées au milieu d'une tablette. Dans une fenêtre trop basse (écran
+  partagé, téléphone plié, petite tablette couchée), les dix chiffres tiennent sur deux rangées ; sur un téléphone étroit, leurs touches
+  descendent à 41 pt de large, car quatre rangées cacheraient le score. Les chiffres suivent la taille de texte du téléphone jusqu'au
+  double, et leurs touches avec eux.
 - **Le pied de page s'efface pendant la saisie** quand il ne reste pas de place pour lui et la case (`useIsPadShortOfRoom`) : dans une
   fenêtre basse, ou au palier de texte `largest`. Il revient dès que le clavier se ferme.
 - **Chaque doigt est suivi à part**, par un geste natif (`useKeyTouch`). React Native n'en suit qu'un, et Android attribue le second de

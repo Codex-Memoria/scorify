@@ -5,7 +5,7 @@ export type NumberKey = '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9
 export type DecimalKey = ',' | '.';
 
 /**
- * What the next digit replaces in a field: the whole number it was reached with, that number but the sign just given it, or nothing once
+ * What the next digit replaces in a field, and erasing clears: the whole number it was reached with, that number but the sign just given it, or nothing once
  * typing has begun.
  */
 export type Replaced = 'number' | 'digits' | 'nothing';
@@ -18,7 +18,7 @@ const LONE_ZERO = /^([-−]?)0$/;
 /** What a number field holds once `key` is pressed, always at its end: these keys move no cursor. */
 export function textAfterKey(text: string, key: NumberKey, replaced: Replaced): string {
   if (key === 'sign') return withOtherSign(text);
-  if (key === 'erase') return text.slice(0, -1);
+  if (key === 'erase') return replaced === 'number' ? '' : text.slice(0, -1);
   const kept = keptOf(text, replaced);
   if (key === ',' || key === '.') return /[,.]/.test(kept) ? kept : `${kept}${key}`;
 

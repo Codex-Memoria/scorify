@@ -60,7 +60,7 @@ export function NumberPad({ entry }: Readonly<NumberPadProps>): React.JSX.Elemen
   // As for the phone's keyboard, Android's back button puts the pad away before it leaves the page.
   useEffect(() => {
     const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
-      dismiss();
+      dismiss('back');
       return true;
     });
     return () => subscription.remove();
@@ -197,7 +197,7 @@ function CloseKey({ style }: Readonly<ToolKeyProps>): React.JSX.Element {
   const line = { color: th.colors.text, strokeWidth: th.stroke.regular };
 
   return (
-    <NumberKeyFace kind="tool" label={tr.numberPad.close} onPress={dismiss} style={style}>
+    <NumberKeyFace kind="tool" label={tr.numberPad.close} onPress={() => dismiss('key')} style={style}>
       <Keyboard {...line} size={th.size.iconLg} />
       <ChevronDown {...line} size={th.size.iconSm} />
     </NumberKeyFace>

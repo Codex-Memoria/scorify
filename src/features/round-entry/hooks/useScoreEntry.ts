@@ -56,12 +56,11 @@ export function useScoreEntry(input: Readonly<ScoreEntryInput>): ScoreEntry {
     press: typed.press,
     takeBack: typed.takeBack,
     submit: () => {
-      const { chained } = latest.current;
       device.keySound.play();
-      leadOn(chained, inputRef.current);
-      if (chained?.returnKeyType !== 'next') giveReaderBack();
+      if (leadOn(latest.current.chained, inputRef.current) === 'done') giveReaderBack();
     },
-    dismiss: () => {
+    dismiss: (by) => {
+      if (by === 'key') device.keySound.play();
       close(id);
       giveReaderBack();
     },
@@ -85,10 +84,15 @@ export function useScoreEntry(input: Readonly<ScoreEntryInput>): ScoreEntry {
   return { id, blockRef, inputRef, enter, leave: () => close(id), onChangeText: typed.byHand };
 }
 
-/** To the next field, or out of a field that stands alone. */
-function leadOn(chained: ScoreEntryInput['chained'], input: TextInputInstance | null): void {
-  if (chained) chained.onSubmitEditing();
-  else input?.blur();
+/** Goes to the next field, or out of the last one; returns which of the two. */
+function leadOn(chained: ScoreEntryInput['chained'], input: TextInputInstance | null): NumberEntry['submitKey'] {
+  if (!chained) {
+    input?.blur();
+    return 'done';
+  }
+  chained.onSubmitEditing();
+
+  return chained.returnKeyType;
 }
 
 function spokenField(tr: Dict, { label, value }: Readonly<Pick<ScoreFieldProps['field'], 'label' | 'value'>>): string {

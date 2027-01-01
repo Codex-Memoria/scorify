@@ -156,7 +156,8 @@ describe('the app’s number pad', () => {
     await pressKey('8');
 
     expect(testApp().haptics.felt).toEqual(['key', 'key']);
-    expect(testApp().keySound.heard()).toBe(3);
+    await pressKey(fr.numberPad.close);
+    expect(testApp().keySound.heard()).toBe(4);
   });
 
   it('takes back the key a system gesture began on', async () => {
