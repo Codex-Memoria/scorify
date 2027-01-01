@@ -551,6 +551,12 @@ const pt: Dict = {
     accessibility: 'Acessibilidade',
     ambiance: 'Ambientes',
   },
+  numberPad: {
+    erase: 'Apagar',
+    empty: 'vazio',
+    close: 'Fechar o teclado',
+    sign: 'Mudar o sinal',
+  },
   settings: {
     title: 'Definições',
     appearance: 'Aspeto',
@@ -565,8 +571,12 @@ const pt: Dict = {
     data: 'Dados',
     roundHighlights: 'Destaques ao vivo',
     roundHighlightsSub: 'Anunciar o que acontece após cada rodada',
+    scorePad: 'Teclado do Scorify',
+    scorePadSub: 'Para escrever os pontos, em vez do teclado do telemóvel',
     haptics: 'Vibração',
     hapticsSub: 'Um toque leve numa escolha ou numa ronda guardada',
+    keyHaptics: 'Vibração das teclas',
+    keyHapticsSub: 'Um toque leve em cada algarismo no teclado do Scorify',
     keepScreenOn: 'Manter o ecrã ligado',
     keepScreenOnSub: 'Impede que o ecrã se apague durante uma partida',
     dataText: 'Partidas e jogadores ficam guardados só neste aparelho. Exporta-os de vez em quando para não perderes nada.',
@@ -1222,7 +1232,7 @@ const pt: Dict = {
     title: 'Privacidade',
     row: 'Política de privacidade',
     rowSub: 'O que o Scorify faz (e não faz) com os teus dados',
-    updated: 'Atualizada a 30 de dezembro de 2026',
+    updated: 'Atualizada a 31 de dezembro de 2026',
     intro:
       'O Scorify é grátis, sem anúncios e não precisa de conta. Os teus jogadores, os teus jogos e os teus pontos ficam no teu telemóvel. Esta página diz o que sai dele, quando e porquê.',
     sections: [
@@ -1237,7 +1247,7 @@ const pt: Dict = {
       },
       {
         title: 'O que podes aceitar enviar',
-        body: 'Nada disto sai sem o teu acordo (é o teu consentimento que nos autoriza), e podes retirá-lo a qualquer momento nas definições. Os erros servem para corrigir a app; as estatísticas, para saber que jogos e que definições melhorar.\n\nOs erros: a mensagem técnica e o sítio do código onde aconteceu, a hora, o ecrã aberto, a versão da app, a sua atualização e o sistema.\n\nAs estatísticas: o teu acordo, a abertura da app e a sua versão, os jogos jogados, terminados, apagados ou retomados, a forma como a partida terminou, as fichas de jogos consultadas, as regras alteradas (quais, e se a partida fica mais curta ou mais longa), a partilha de um resultado, as cópias de segurança. O número de jogadores, de rondas, de minutos e de partidas já jogadas desse jogo, e há quanto tempo tens a app, são enviados por intervalos, como «3 a 4 jogadores».\n\nNunca um nome, uma pontuação ou o nome de um jogo que criaste. Um id aleatório liga as estatísticas de uma mesma abertura da app e muda a cada abertura.',
+        body: 'Nada disto sai sem o teu acordo (é o teu consentimento que nos autoriza), e podes retirá-lo a qualquer momento nas definições. Os erros servem para corrigir a app; as estatísticas, para saber que jogos e que definições melhorar.\n\nOs erros: a mensagem técnica e o sítio do código onde aconteceu, a hora, o ecrã aberto, a versão da app, a sua atualização e o sistema.\n\nAs estatísticas: o teu acordo, a abertura da app e a sua versão, o sistema (iPhone ou Android), os jogos jogados, terminados, apagados ou retomados, a forma como a partida terminou, as fichas de jogos consultadas, as regras alteradas (quais, e se a partida fica mais curta ou mais longa), a partilha de um resultado, as cópias de segurança. O número de jogadores, de rondas, de minutos e de partidas já jogadas desse jogo, e há quanto tempo tens a app, são enviados por intervalos, como «3 a 4 jogadores».\n\nNunca um nome, uma pontuação ou o nome de um jogo que criaste. Um id aleatório liga as estatísticas de uma mesma abertura da app e muda a cada abertura.',
       },
       {
         title: 'Quando nos escreves na app',

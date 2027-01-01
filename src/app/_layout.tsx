@@ -8,6 +8,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { DialogProvider } from '@/ui/feedback/DialogProvider';
 import { LaunchScreen } from '@/ui/feedback/LaunchScreen';
+import { NumberEntryProvider } from '@/ui/keyboard/NumberEntryProvider';
 import { TourTargetsProvider } from '@/ui/tour/TourTargetsProvider';
 import { useStatusBarHeight } from '@/ui/layout/useStatusBarHeight';
 import { useReviewRequest } from '@/features/play/hooks/useReviewRequest';
@@ -53,6 +54,9 @@ const ROUND_ROUTE = 'game/[id]/round';
 
 /** The one sheet that opens on a `Hero`, which keeps clear of the status bar by itself. */
 const PER_POINT_ROUTE = 'game/[id]/per-point';
+
+/** How near the left edge a swipe back begins: iOS 26 takes it from anywhere on a page, and a thumb slipping on a key would leave the round. */
+const BACK_SWIPE_EDGE_PT = 40;
 
 /** The routes shown as sheets, with the heights an iOS sheet stops at (share of the screen). */
 const SHEETS: readonly Sheet[] = [
@@ -121,7 +125,9 @@ function StartupGate(): React.JSX.Element | null {
         <ThemeProvider preference={themePreference} locale={locale}>
           <DialogProvider>
             <TourTargetsProvider>
-              <RootStack />
+              <NumberEntryProvider>
+                <RootStack />
+              </NumberEntryProvider>
             </TourTargetsProvider>
           </DialogProvider>
         </ThemeProvider>
@@ -203,7 +209,11 @@ function sheetOptions(th: Theme, statusBarPt: number, [route, detents]: Sheet): 
  */
 function roundEntryOptions(th: Theme, statusBarPt: number): NativeStackNavigationOptions {
   if (!isRoundEntryAPage()) return androidSheetOptions(th, statusBarPt, ROUND_ROUTE);
-  return { presentation: 'card', contentStyle: { backgroundColor: th.colors.hero, paddingTop: statusBarPt } };
+  return {
+    presentation: 'card',
+    contentStyle: { backgroundColor: th.colors.hero, paddingTop: statusBarPt },
+    gestureResponseDistance: { end: BACK_SWIPE_EDGE_PT },
+  };
 }
 
 /** An Android sheet fills the screen, status bar included: its header is pushed below, and its colour runs on behind the clock. */

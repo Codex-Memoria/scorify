@@ -552,6 +552,12 @@ const en: Dict = {
     accessibility: 'Accessibility',
     ambiance: 'Moods',
   },
+  numberPad: {
+    erase: 'Delete',
+    empty: 'empty',
+    close: 'Close the keypad',
+    sign: 'Change the sign',
+  },
   settings: {
     title: 'Settings',
     appearance: 'Appearance',
@@ -566,8 +572,12 @@ const en: Dict = {
     data: 'Data',
     roundHighlights: 'Live highlights',
     roundHighlightsSub: 'Announce what happens after each round',
+    scorePad: 'Scorify keypad',
+    scorePadSub: 'To type scores, instead of the phone’s keyboard',
     haptics: 'Vibrations',
     hapticsSub: 'A light tick on a choice or a saved round',
+    keyHaptics: 'Key vibration',
+    keyHapticsSub: 'A light tick for each digit typed on the Scorify keypad',
     keepScreenOn: 'Keep the screen on',
     keepScreenOnSub: 'Stops the screen from turning off during a game',
     dataText: 'Games and players are stored on this device only. Export them now and then so you lose nothing.',
@@ -1216,7 +1226,7 @@ const en: Dict = {
     title: 'Privacy',
     row: 'Privacy policy',
     rowSub: 'What Scorify does (and does not do) with your data',
-    updated: 'Updated on 30 December 2026',
+    updated: 'Updated on 31 December 2026',
     intro:
       'Scorify is free, ad-free and needs no account. Your players, games and scores stay on your phone. This page says what leaves it, when and why.',
     sections: [
@@ -1231,7 +1241,7 @@ const en: Dict = {
       },
       {
         title: 'What you can agree to send',
-        body: 'None of this leaves without your agreement (your consent is what allows us to receive it), and you can withdraw it at any time in the settings. Errors help us fix the app, statistics tell us which games and settings to improve.\n\nErrors: the technical message and where it happened in the code, the time, the screen that was open, the app version, its update and the system.\n\nStatistics: your agreement, opening the app and its version, the games played, finished, deleted or resumed, how the game ended, the game guides read, the rules changed (which ones, and whether they make the game shorter or longer), sharing a result, backups. The number of players, rounds, minutes and earlier plays of that game, and how long you have had the app, are sent as ranges, such as “3 to 4 players”.\n\nNever a name, a score, or the name of a game you made. A random id links the statistics of a single opening of the app, and changes each time you open it.',
+        body: 'None of this leaves without your agreement (your consent is what allows us to receive it), and you can withdraw it at any time in the settings. Errors help us fix the app, statistics tell us which games and settings to improve.\n\nErrors: the technical message and where it happened in the code, the time, the screen that was open, the app version, its update and the system.\n\nStatistics: your agreement, opening the app and its version, the system (iPhone or Android), the games played, finished, deleted or resumed, how the game ended, the game guides read, the rules changed (which ones, and whether they make the game shorter or longer), sharing a result, backups. The number of players, rounds, minutes and earlier plays of that game, and how long you have had the app, are sent as ranges, such as “3 to 4 players”.\n\nNever a name, a score, or the name of a game you made. A random id links the statistics of a single opening of the app, and changes each time you open it.',
       },
       {
         title: 'When you write to us from the app',

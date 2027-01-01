@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
 import { act, renderHook } from '@testing-library/react-native';
 import { DeviceEventEmitter } from 'react-native';
+import { NumberEntryProvider } from '@/ui/keyboard/NumberEntryProvider';
 import type { Measurable, RevealScroller } from '@/ui/layout/useRevealFocusedField';
 import { useRevealFocusedField } from '@/ui/layout/useRevealFocusedField';
 
@@ -30,7 +31,7 @@ afterEach(dropKeyboard);
 describe('useRevealFocusedField', () => {
   it('reveals the block again when the page resizes for the keyboard after it showed', async () => {
     const scroller = aScroller();
-    const { result } = await renderHook(() => useRevealFocusedField({ current: scroller }));
+    const { result } = await renderHook(() => useRevealFocusedField({ current: scroller }), { wrapper: NumberEntryProvider });
     const block = aView(380, 100);
     await act(async () => result.current.tracker.focus(block));
     await raiseKeyboard();
@@ -45,7 +46,7 @@ describe('useRevealFocusedField', () => {
 
   it('reveals a block focused while the keyboard is already up', async () => {
     const scroller = aScroller();
-    const { result } = await renderHook(() => useRevealFocusedField({ current: scroller }));
+    const { result } = await renderHook(() => useRevealFocusedField({ current: scroller }), { wrapper: NumberEntryProvider });
     await raiseKeyboard();
 
     await act(async () => result.current.tracker.focus(aView(380, 140)));

@@ -8,6 +8,7 @@ import type { SettingStorage } from '@/lib/settingStorage';
 import { storedThemePreference } from '@/theme/themePreference';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 import { TourTargetsProvider } from '@/ui/tour/TourTargetsProvider';
+import { NumberEntryProvider } from '@/ui/keyboard/NumberEntryProvider';
 import { DialogHost } from '@/ui/feedback/DialogHost';
 import { DialogProvider } from '@/ui/feedback/DialogProvider';
 import { ServicesProvider } from '@/components/ServicesProvider';
@@ -46,7 +47,9 @@ export function TestProviders({ storage: given, children }: Readonly<TestProvide
           <I18nProvider store={localeStore}>
             <LocalizedTheme storage={storage}>
               <DialogProvider>
-                <TourTargetsProvider>{children}</TourTargetsProvider>
+                <TourTargetsProvider>
+                  <NumberEntryProvider>{children}</NumberEntryProvider>
+                </TourTargetsProvider>
                 <DialogHost />
               </DialogProvider>
             </LocalizedTheme>

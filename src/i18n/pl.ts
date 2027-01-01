@@ -564,6 +564,12 @@ const pl: Dict = {
     accessibility: 'Dostępność',
     ambiance: 'Klimaty',
   },
+  numberPad: {
+    erase: 'Usuń',
+    empty: 'puste',
+    close: 'Zamknij klawiaturę',
+    sign: 'Zmień znak',
+  },
   settings: {
     title: 'Ustawienia',
     appearance: 'Wygląd',
@@ -578,8 +584,12 @@ const pl: Dict = {
     data: 'Dane',
     roundHighlights: 'Najlepsze momenty na żywo',
     roundHighlightsSub: 'Ogłaszaj, co się dzieje po każdej rundzie',
+    scorePad: 'Klawiatura Scorify',
+    scorePadSub: 'Do wpisywania wyników, zamiast klawiatury telefonu',
     haptics: 'Wibracje',
     hapticsSub: 'Delikatna wibracja przy wyborze lub zapisanej rundzie',
+    keyHaptics: 'Wibracje klawiszy',
+    keyHapticsSub: 'Delikatna wibracja przy każdej cyfrze na klawiaturze Scorify',
     keepScreenOn: 'Nie wygaszaj ekranu',
     keepScreenOnSub: 'Ekran nie gaśnie podczas partii',
     dataText: 'Partie i gracze są zapisane tylko na tym urządzeniu. Eksportuj je od czasu do czasu, żeby nic nie stracić.',
@@ -1226,7 +1236,7 @@ const pl: Dict = {
     title: 'Prywatność',
     row: 'Polityka prywatności',
     rowSub: 'Co Scorify robi (i czego nie robi) z Twoimi danymi',
-    updated: 'Aktualizacja: 30 grudnia 2026',
+    updated: 'Aktualizacja: 31 grudnia 2026',
     intro:
       'Scorify jest darmowe, bez reklam i nie wymaga konta. Twoi gracze, partie i wyniki zostają na Twoim telefonie. Ta strona mówi, co z niego wychodzi, kiedy i dlaczego.',
     sections: [
@@ -1241,7 +1251,7 @@ const pl: Dict = {
       },
       {
         title: 'Na wysłanie czego możesz się zgodzić',
-        body: 'Nic z tego nie wychodzi bez Twojej zgody (to ona nas do tego upoważnia), a możesz ją wycofać w każdej chwili w ustawieniach. Błędy pomagają nam poprawiać aplikację, a statystyki pokazują, które gry i ustawienia ulepszyć.\n\nBłędy: komunikat techniczny i miejsce w kodzie, którego dotyczy, godzina, otwarty ekran, wersja aplikacji, jej aktualizacja i system.\n\nStatystyki: Twoja zgoda, otwarcie aplikacji i jej wersja, gry rozegrane, zakończone, usunięte lub wznowione, sposób zakończenia partii, przeglądane opisy gier, zmienione zasady (które i czy partia staje się przez to krótsza, czy dłuższa), udostępnienie wyniku, kopie zapasowe. Liczba graczy, rund, minut i wcześniejszych partii tej gry oraz to, od jak dawna masz aplikację, są wysyłane w przedziałach, na przykład „od 3 do 4 graczy”.\n\nNigdy imię, wynik ani nazwa gry utworzonej przez Ciebie. Losowy identyfikator łączy statystyki z jednego otwarcia aplikacji i zmienia się przy każdym otwarciu.',
+        body: 'Nic z tego nie wychodzi bez Twojej zgody (to ona nas do tego upoważnia), a możesz ją wycofać w każdej chwili w ustawieniach. Błędy pomagają nam poprawiać aplikację, a statystyki pokazują, które gry i ustawienia ulepszyć.\n\nBłędy: komunikat techniczny i miejsce w kodzie, którego dotyczy, godzina, otwarty ekran, wersja aplikacji, jej aktualizacja i system.\n\nStatystyki: Twoja zgoda, otwarcie aplikacji i jej wersja, system (iPhone lub Android), gry rozegrane, zakończone, usunięte lub wznowione, sposób zakończenia partii, przeglądane opisy gier, zmienione zasady (które i czy partia staje się przez to krótsza, czy dłuższa), udostępnienie wyniku, kopie zapasowe. Liczba graczy, rund, minut i wcześniejszych partii tej gry oraz to, od jak dawna masz aplikację, są wysyłane w przedziałach, na przykład „od 3 do 4 graczy”.\n\nNigdy imię, wynik ani nazwa gry utworzonej przez Ciebie. Losowy identyfikator łączy statystyki z jednego otwarcia aplikacji i zmienia się przy każdym otwarciu.',
       },
       {
         title: 'Gdy piszesz do nas z aplikacji',

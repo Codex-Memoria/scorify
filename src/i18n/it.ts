@@ -549,6 +549,12 @@ const it: Dict = {
     accessibility: 'Accessibilità',
     ambiance: 'Atmosfere',
   },
+  numberPad: {
+    erase: 'Cancella',
+    empty: 'vuoto',
+    close: 'Chiudi la tastiera',
+    sign: 'Cambia il segno',
+  },
   settings: {
     title: 'Impostazioni',
     appearance: 'Aspetto',
@@ -563,8 +569,12 @@ const it: Dict = {
     data: 'Dati',
     roundHighlights: 'Momenti clou in diretta',
     roundHighlightsSub: 'Annunciare cosa succede dopo ogni turno',
+    scorePad: 'Tastiera di Scorify',
+    scorePadSub: 'Per inserire i punti, al posto della tastiera del telefono',
     haptics: 'Vibrazione',
     hapticsSub: 'Un leggero tocco per una scelta o un turno salvato',
+    keyHaptics: 'Vibrazione dei tasti',
+    keyHapticsSub: 'Un leggero tocco a ogni cifra sulla tastiera di Scorify',
     keepScreenOn: 'Tieni lo schermo acceso',
     keepScreenOnSub: 'Impedisce allo schermo di spegnersi durante una partita',
     dataText: 'Partite e giocatori sono salvati solo su questo dispositivo. Esportali ogni tanto per non perdere nulla.',
@@ -1217,7 +1227,7 @@ const it: Dict = {
     title: 'Privacy',
     row: 'Informativa sulla privacy',
     rowSub: 'Cosa fa (e non fa) Scorify con i tuoi dati',
-    updated: 'Aggiornata il 30 dicembre 2026',
+    updated: 'Aggiornata il 31 dicembre 2026',
     intro:
       'Scorify è gratuita, senza pubblicità e non richiede alcun account. I tuoi giocatori, le tue partite e i tuoi punteggi restano sul tuo telefono. Questa pagina dice cosa ne esce, quando e perché.',
     sections: [
@@ -1235,7 +1245,7 @@ const it: Dict = {
       },
       {
         title: 'Cosa puoi accettare di inviare',
-        body: 'Niente di tutto questo parte senza il tuo consenso, che è ciò che ci autorizza a riceverlo, e puoi revocarlo in qualsiasi momento nelle impostazioni. Gli errori servono a correggere l’app, le statistiche a sapere quali giochi e quali impostazioni migliorare.\n\nGli errori: il messaggio tecnico e il punto del codice in cui è avvenuto, l’ora, la schermata aperta, la versione dell’app, il suo aggiornamento e il sistema.\n\nLe statistiche: il tuo consenso, l’apertura dell’app e la sua versione, i giochi giocati, finiti, eliminati o ripresi, il modo in cui la partita è finita, le schede dei giochi consultate, le regole cambiate (quali, e se la partita diventa più corta o più lunga), la condivisione di un risultato, i backup. Il numero di giocatori, di turni, di minuti e di partite già giocate a quel gioco, e da quanto tempo hai l’app, partono per fasce, come «da 3 a 4 giocatori».\n\nMai un nome, un punteggio o il nome di un gioco creato da te. Un id casuale collega le statistiche di una stessa apertura dell’app e cambia a ogni apertura.',
+        body: 'Niente di tutto questo parte senza il tuo consenso, che è ciò che ci autorizza a riceverlo, e puoi revocarlo in qualsiasi momento nelle impostazioni. Gli errori servono a correggere l’app, le statistiche a sapere quali giochi e quali impostazioni migliorare.\n\nGli errori: il messaggio tecnico e il punto del codice in cui è avvenuto, l’ora, la schermata aperta, la versione dell’app, il suo aggiornamento e il sistema.\n\nLe statistiche: il tuo consenso, l’apertura dell’app e la sua versione, il sistema (iPhone o Android), i giochi giocati, finiti, eliminati o ripresi, il modo in cui la partita è finita, le schede dei giochi consultate, le regole cambiate (quali, e se la partita diventa più corta o più lunga), la condivisione di un risultato, i backup. Il numero di giocatori, di turni, di minuti e di partite già giocate a quel gioco, e da quanto tempo hai l’app, partono per fasce, come «da 3 a 4 giocatori».\n\nMai un nome, un punteggio o il nome di un gioco creato da te. Un id casuale collega le statistiche di una stessa apertura dell’app e cambia a ogni apertura.',
       },
       {
         title: 'Quando ci scrivi dall’app',

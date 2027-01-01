@@ -27,7 +27,7 @@ export interface UsageReporter {
 
 /** What the usage reporter is built from. */
 export interface UsageReporterDeps {
-  readonly telemetrySetup: Pick<TelemetrySetup, 'url' | 'siteId'>;
+  readonly telemetrySetup: Pick<TelemetrySetup, 'url' | 'siteId' | 'platform'>;
   readonly ledger: Pick<TrialLedgerStore, 'read'>;
   readonly store: AppStore;
   readonly transport: TelemetryTransport;
@@ -42,10 +42,10 @@ export function createUsageReporter({ telemetrySetup, ledger, store, transport, 
   const isAllowed = (): boolean => preferenceValue(SEND_USAGE, store.getState().preferences[SEND_USAGE.key]) === 'on';
 
   const report = (event: UsageEvent): void => {
-    const { url, siteId } = telemetrySetup;
+    const { url, siteId, platform } = telemetrySetup;
     if (url === null || !isAllowed()) return;
     launchId ??= newId();
-    void transport.post(`${url}/usage`, usagePayloadOf(event, { siteId, launchId }));
+    void transport.post(`${url}/usage`, usagePayloadOf(event, { siteId, platform, launchId }));
   };
 
   /** Whether nothing is to be told of `game`: read before the event is made, which goes through every game. */

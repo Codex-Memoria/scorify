@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, screen, userEvent, waitFor, within } from '@testing-library/react-native';
 import SettingsScreen from '@/features/settings/screens/SettingsScreen';
+import { HAPTICS, SCORE_KEYS } from '@/domain/preferences';
 import en from '@/i18n/en';
 import fr from '@/i18n/fr';
 import { heardAnnouncements, openDialogs } from '@/test/a11y';
@@ -31,6 +32,22 @@ describe('settings', () => {
   it('shows the round highlights switch once', async () => {
     await renderApp(<SettingsScreen />);
     expect(screen.getAllByLabelText('Temps forts en direct')).toHaveLength(1);
+  });
+
+  it('offers to silence the keys only while the app’s own pad is on and the phone vibrates', async () => {
+    testApp().services.preferences.set(SCORE_KEYS.key, 'app');
+    await renderApp(<SettingsScreen />);
+    const keySwitch = () => screen.queryByRole('switch', { name: new RegExp(`^${fr.settings.keyHaptics}`) });
+    expect(keySwitch()).toBeChecked();
+
+    await act(async () => testApp().services.preferences.set(HAPTICS.key, 'off'));
+    expect(keySwitch()).not.toBeOnTheScreen();
+
+    await act(async () => {
+      testApp().services.preferences.set(HAPTICS.key, 'on');
+      testApp().services.preferences.set(SCORE_KEYS.key, 'phone');
+    });
+    expect(keySwitch()).not.toBeOnTheScreen();
   });
 
   it('shows only the language chosen, by its own name', async () => {

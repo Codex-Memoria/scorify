@@ -552,6 +552,12 @@ const nl: Dict = {
     accessibility: 'Toegankelijkheid',
     ambiance: 'Sferen',
   },
+  numberPad: {
+    erase: 'Wissen',
+    empty: 'leeg',
+    close: 'Toetsenbord sluiten',
+    sign: 'Teken wisselen',
+  },
   settings: {
     title: 'Instellingen',
     appearance: 'Weergave',
@@ -566,8 +572,12 @@ const nl: Dict = {
     data: 'Gegevens',
     roundHighlights: 'Live hoogtepunten',
     roundHighlightsSub: 'Na elke ronde melden wat er gebeurt',
+    scorePad: 'Scorify-toetsenbord',
+    scorePadSub: 'Om scores in te voeren, in plaats van het toetsenbord van de telefoon',
     haptics: 'Trillingen',
     hapticsSub: 'Een lichte trilling bij een keuze of een opgeslagen ronde',
+    keyHaptics: 'Trilling van de toetsen',
+    keyHapticsSub: 'Een lichte trilling bij elk cijfer op het Scorify-toetsenbord',
     keepScreenOn: 'Scherm aan houden',
     keepScreenOnSub: 'Voorkomt dat het scherm tijdens een partij uitgaat',
     dataText: 'Potjes en spelers staan alleen op dit apparaat. Exporteer ze af en toe, dan raak je niets kwijt.',
@@ -1227,7 +1237,7 @@ const nl: Dict = {
     title: 'Privacy',
     row: 'Privacybeleid',
     rowSub: 'Wat Scorify wel (en niet) doet met je gegevens',
-    updated: 'Bijgewerkt op 30 december 2026',
+    updated: 'Bijgewerkt op 31 december 2026',
     intro:
       'Scorify is gratis, zonder reclame en zonder account. Je spelers, je potjes en je scores blijven op je telefoon. Hier staat wat je telefoon verlaat, wanneer en waarom.',
     sections: [
@@ -1242,7 +1252,7 @@ const nl: Dict = {
       },
       {
         title: 'Wat je kunt versturen als je akkoord gaat',
-        body: 'Niets hiervan gaat weg zonder jouw akkoord (jouw toestemming geeft ons het recht het te ontvangen), en je kunt die op elk moment intrekken in de instellingen. Met de fouten verbeteren we de app, met de statistieken zien we welke spellen en instellingen beter kunnen.\n\nFouten: de technische melding en de plek in de code waar het gebeurde, het tijdstip, het geopende scherm, de versie van de app, de update ervan en het systeem.\n\nStatistieken: je akkoord, het openen van de app en de versie ervan, de gespeelde, afgeronde, verwijderde of hervatte spellen, hoe het potje is geëindigd, de bekeken speluitleg, de gewijzigde regels (welke, en of het potje daardoor korter of langer wordt), het delen van een uitslag, de back-ups. Het aantal spelers, rondes, minuten en eerdere potjes van dat spel, en hoe lang je de app al hebt, worden in groepen verstuurd, zoals ‘3 tot 4 spelers’.\n\nNooit een naam, een score of de naam van een spel dat je zelf hebt gemaakt. Een willekeurige id verbindt de statistieken van één keer openen van de app en verandert bij elke keer openen.',
+        body: 'Niets hiervan gaat weg zonder jouw akkoord (jouw toestemming geeft ons het recht het te ontvangen), en je kunt die op elk moment intrekken in de instellingen. Met de fouten verbeteren we de app, met de statistieken zien we welke spellen en instellingen beter kunnen.\n\nFouten: de technische melding en de plek in de code waar het gebeurde, het tijdstip, het geopende scherm, de versie van de app, de update ervan en het systeem.\n\nStatistieken: je akkoord, het openen van de app en de versie ervan, het systeem (iPhone of Android), de gespeelde, afgeronde, verwijderde of hervatte spellen, hoe het potje is geëindigd, de bekeken speluitleg, de gewijzigde regels (welke, en of het potje daardoor korter of langer wordt), het delen van een uitslag, de back-ups. Het aantal spelers, rondes, minuten en eerdere potjes van dat spel, en hoe lang je de app al hebt, worden in groepen verstuurd, zoals ‘3 tot 4 spelers’.\n\nNooit een naam, een score of de naam van een spel dat je zelf hebt gemaakt. Een willekeurige id verbindt de statistieken van één keer openen van de app en verandert bij elke keer openen.',
       },
       {
         title: 'Als je ons vanuit de app schrijft',

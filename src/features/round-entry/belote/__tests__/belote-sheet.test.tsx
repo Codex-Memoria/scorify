@@ -1,12 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, screen, userEvent, within } from '@testing-library/react-native';
 import BeloteSheet from '@/features/round-entry/belote/screens/BeloteSheetScreen';
+import { SCORE_KEYS } from '@/domain/preferences';
 import { MOST_ANNOUNCEMENTS } from '@/domain/rulesets/belote/belote';
 import fr from '@/i18n/fr';
+import { itemAt } from '@/lib/list';
 import { endConfirmation } from '@/test/endConfirmation';
 import { renderApp } from '@/test/render';
 import { resetRouter, setParams } from '@/test/router';
 import { roundAddedBy } from '@/test/roundAddedBy';
+import { numberKey } from '@/test/numberKeys';
 import { resetApp, testApp } from '@/test/testApp';
 import { seatIdsOf } from '@/test/seats';
 import { startTeamGame } from '@/test/startTeamGame';
@@ -52,6 +55,17 @@ describe('Belote deal sheet', () => {
       .filter((text) => header.includes(text));
 
     expect(readingOrder).toEqual(header);
+  });
+
+  it('puts the app’s pad away once a capot locks the points it was typing', async () => {
+    testApp().services.preferences.set(SCORE_KEYS.key, 'app');
+    await openSheet('belote');
+    await fireEvent(itemAt(screen.getAllByLabelText(/^Points de cartes · /), 0, 'points'), 'focus');
+    expect(numberKey(fr.numberPad.close)).toBeOnTheScreen();
+
+    await userEvent.press(itemAt(screen.getAllByLabelText(/^Capot /), 0, 'capot'));
+
+    expect(numberKey(fr.numberPad.close)).toBeNull();
   });
 
   it('announces the teams as one radio group asking who takes, the taker checked', async () => {

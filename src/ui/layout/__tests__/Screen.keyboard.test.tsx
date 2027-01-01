@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
 import { screen } from '@testing-library/react-native';
 import { Platform, Text } from 'react-native';
+import { barPaddingBottom } from '@/test/barPaddingBottom';
+import { hideKeyboard, KEYBOARD_HEIGHT_PT, showKeyboard } from '@/test/keyboard';
 import { bottomPaddingUnderKeyboard } from '@/test/keyboardPadding';
 import { renderApp } from '@/test/render';
 import { Screen } from '@/ui/layout/Screen';
@@ -19,5 +21,18 @@ describe('Screen with a footer and the keyboard up', () => {
     );
 
     expect(await bottomPaddingUnderKeyboard(screen.getByText('Lecture'))).toBeUndefined();
+  });
+
+  it('lifts an iPhone’s page by the whole keyboard, wherever a sheet puts it in the window', async () => {
+    await renderApp(
+      <Screen avoidKeyboard header={<Text>Saisie</Text>}>
+        <Text>Texte</Text>
+      </Screen>
+    );
+
+    await showKeyboard();
+
+    expect(barPaddingBottom('Saisie')).toBe(KEYBOARD_HEIGHT_PT);
+    await hideKeyboard();
   });
 });

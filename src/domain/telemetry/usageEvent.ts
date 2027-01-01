@@ -32,9 +32,13 @@ export type UsageEvent =
   | { readonly name: 'backup_exported' }
   | { readonly name: 'backup_restored'; readonly mode: ImportMode };
 
-/** What an event is sent under: the site of the build's environment, and the id of the launch. */
+/** The kind of phone, without its model nor the version of its system, which help to tell people apart. */
+export type PhonePlatform = 'ios' | 'android';
+
+/** What an event is sent under: the site of the build's environment, the kind of phone, and the id of the launch. */
 export interface UsageOrigin {
   readonly siteId: RybbitSiteId;
+  readonly platform: PhonePlatform;
   readonly launchId: string;
 }
 
@@ -52,8 +56,8 @@ const DAYS: Bands<Seniority> = {
 };
 
 /** The body that tells Rybbit of `event`, linked to the others of the launch. */
-export function usagePayloadOf({ name, ...properties }: UsageEvent, { siteId, launchId }: UsageOrigin): string {
-  return rybbitBodyOf({ type: 'custom_event', siteId, name, senderId: launchId, properties });
+export function usagePayloadOf({ name, ...properties }: UsageEvent, { siteId, platform, launchId }: UsageOrigin): string {
+  return rybbitBodyOf({ type: 'custom_event', siteId, name, senderId: launchId, properties: { ...properties, platform } });
 }
 
 /** How long the user has had Scorify: since their oldest player or game, or since today without any. */

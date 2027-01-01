@@ -21,6 +21,8 @@ secret.
   téléphone, le nombre de joueurs, de tours et de minutes, toujours par tranches, et quelles règles diffèrent du catalogue, sans leur
   valeur. C'est assez pour voir quel jeu on rejoue, lequel on abandonne et quel réglage corriger, sans suivre personne
   (`domain/telemetry/usageEvent.ts`).
+- **Une statistique dit iPhone ou Android**, pour comparer les deux, sans la version du système ni le modèle du téléphone, qui aident à
+  reconnaître quelqu'un.
 - **Une erreur part sous un identifiant à elle**, tiré pour elle seule : rien ne relie deux erreurs, ni une erreur aux statistiques.
   Les identifiants des parties et des joueurs sont retirés de son texte, car ils ne changent jamais.
 - **Une erreur est gardée sur le téléphone avant de partir**, car une erreur fatale arrête l'app avant la réponse. Celle que le
