@@ -60,6 +60,8 @@ describe('the bar above an iPhone’s keyboard', () => {
     await showKeyboard();
 
     expect(scoreFieldOf('Ana')).toHaveProp('keyboardType', 'numeric');
+    // Android would select the text again over what is being typed.
+    expect(scoreFieldOf('Ana')).toHaveProp('selectTextOnFocus', false);
     expect(numberKey(fr.numberPad.sign)).toBeNull();
   });
 });
