@@ -1,5 +1,6 @@
 import { jest } from '@jest/globals';
-import { act } from '@testing-library/react-native';
+import { act, screen } from '@testing-library/react-native';
+import type { HostElement } from './hostElements';
 import { createGestureController } from 'react-native-gesture-handler/jest-utils';
 import { keyTouchId } from '@/ui/keyboard/useKeyTouch';
 
@@ -11,6 +12,9 @@ export interface KeyTouch {
 
 /** Longer than two touches the screen reads of one finger, for tests on the fake clock. */
 const BETWEEN_TOUCHES_MS = 200;
+
+/** The key called `name`, if it is on screen. */
+export const numberKey = (name: string): HostElement | null => screen.queryByRole('keyboardkey', { name });
 
 /** Puts a finger down on the key called `name`, as the device tells it; to be run in an `act`. */
 export function landOnKey(name: string): KeyTouch {

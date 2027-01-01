@@ -1,5 +1,7 @@
 import React, { useEffect, useRef } from 'react';
+import type { RefObject } from 'react';
 import type { GestureResponderEvent, HostInstance, ViewStyle } from 'react-native';
+import { Platform } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 import { withAlpha } from '@/theme/color';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -22,6 +24,8 @@ export interface NumberKeyFaceProps extends Omit<KeyTouchOptions, 'reachPt'> {
 
 type KeyLook = ViewStyle & { readonly shadow: string | undefined; readonly pressDepth: number };
 
+/** VoiceOver types on a key as the finger lifts, if the user set it so; Android's key role names a class that only keyboards use. */
+const KEY_ROLE = Platform.OS === 'ios' ? 'keyboardkey' : 'button';
 /** How much of the text's colour greys a tool key: one step off the pad in every theme, the darkest included. */
 const TOOL_TINT = 0.13;
 
@@ -39,10 +43,7 @@ export function NumberKeyFace({
   const th = useTheme();
   const reachPt = th.space.xs;
   const { gesture, pressed, onLayout } = useKeyTouch({ label, onPress, onTakeBack, isRepeating, reachPt });
-  const key = useRef<HostInstance>(null);
-  useEffect(() => {
-    if (readFor !== undefined) moveScreenReaderFocusTo(key.current);
-  }, [readFor]);
+  const key = useReaderCall(readFor);
   const { shadow, pressDepth, ...look } = keyLook(th, kind);
 
   return (
@@ -56,7 +57,9 @@ export function NumberKeyFace({
         }}
         // VoiceOver would otherwise act a finger's touch out, for the gesture to notice.
         onAccessibilityTap={onPress}
-        accessibilityRole="button"
+        accessibilityRole={KEY_ROLE}
+        // The key's own sound comes as the finger lands.
+        android_disableSound
         accessibilityLabel={label}
         style={{
           minHeight: th.size.touch,
@@ -75,6 +78,16 @@ export function NumberKeyFace({
       </Pressable>
     </GestureDetector>
   );
+}
+
+/** The key the screen reader comes to, each time a field calls it there. */
+function useReaderCall(readFor: string | undefined): RefObject<HostInstance | null> {
+  const key = useRef<HostInstance>(null);
+  useEffect(() => {
+    if (readFor !== undefined) moveScreenReaderFocusTo(key.current);
+  }, [readFor]);
+
+  return key;
 }
 
 /** Whether TalkBack made the press: it carries no time, and no finger landed on the key. */

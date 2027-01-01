@@ -6,7 +6,7 @@ import { QUICK_RULES } from '@/domain/game/scoring';
 import fr from '@/i18n/fr';
 import { installBackButton } from '@/test/backButton';
 import { hideKeyboard, showKeyboard } from '@/test/keyboard';
-import { landOnKey, pressKey } from '@/test/numberKeys';
+import { landOnKey, numberKey, pressKey } from '@/test/numberKeys';
 import { pressOnFakeClock } from '@/test/pressClock';
 import { resetRouter, setFocused } from '@/test/router';
 import { MILLE_SABORDS_RULES, openRoundSheet, reachScoreField, scoreFieldOf } from '@/test/roundSheet';
@@ -27,7 +27,7 @@ afterEach(async () => {
 });
 
 const key = (name: string) => screen.getByRole('button', { name });
-const isPadUp = (): boolean => screen.queryByRole('button', { name: fr.numberPad.close }) !== null;
+const isPadUp = (): boolean => numberKey(fr.numberPad.close) !== null;
 
 describe('the bar above an iPhone’s keyboard', () => {
   it('changes the sign of the score typed in', async () => {
@@ -39,7 +39,7 @@ describe('the bar above an iPhone’s keyboard', () => {
     await pressKey(fr.numberPad.sign);
 
     expect(scoreFieldOf('Ana')).toHaveProp('value', '-300');
-    expect(key(fr.common.next)).toBeOnTheScreen();
+    expect(numberKey(fr.common.next)).toBeOnTheScreen();
   });
 
   it('has no sign where a score cannot be negative, and « OK » on the last field', async () => {
@@ -48,8 +48,8 @@ describe('the bar above an iPhone’s keyboard', () => {
     await fireEvent(scoreFieldOf('Cléo'), 'focus');
     await showKeyboard();
 
-    expect(key(fr.common.ok)).toBeOnTheScreen();
-    expect(screen.queryByRole('button', { name: fr.numberPad.sign })).toBeNull();
+    expect(numberKey(fr.common.ok)).toBeOnTheScreen();
+    expect(numberKey(fr.numberPad.sign)).toBeNull();
   });
 
   it('leaves Android its own keyboard, which has both keys', async () => {
@@ -60,7 +60,7 @@ describe('the bar above an iPhone’s keyboard', () => {
     await showKeyboard();
 
     expect(scoreFieldOf('Ana')).toHaveProp('keyboardType', 'numeric');
-    expect(screen.queryByRole('button', { name: fr.numberPad.sign })).toBeNull();
+    expect(numberKey(fr.numberPad.sign)).toBeNull();
   });
 });
 
@@ -146,7 +146,7 @@ describe('the app’s number pad', () => {
     expect(valueOf('Ben')).toBe('89');
   });
 
-  it('makes what it types felt under the finger, until the setting is turned off', async () => {
+  it('makes what it types heard, and felt under the finger until the setting is turned off', async () => {
     await openRoundSheet();
     await reachScoreField('Ana');
 
@@ -156,6 +156,7 @@ describe('the app’s number pad', () => {
     await pressKey('8');
 
     expect(testApp().haptics.felt).toEqual(['key', 'key']);
+    expect(testApp().keySound.heard()).toBe(3);
   });
 
   it('takes back the key a system gesture began on', async () => {
@@ -185,8 +186,8 @@ describe('the app’s number pad', () => {
     await openRoundSheet();
     await reachScoreField('Ana');
 
-    await fireEvent(key('4'), 'click', { nativeEvent: {} });
-    await fireEvent(key('2'), 'accessibilityTap');
+    await fireEvent(screen.getByRole('keyboardkey', { name: '4' }), 'click', { nativeEvent: {} });
+    await fireEvent(screen.getByRole('keyboardkey', { name: '2' }), 'accessibilityTap');
 
     expect(valueOf('Ana')).toBe('42');
   });

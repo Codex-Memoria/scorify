@@ -9,6 +9,7 @@ import { endConfirmation } from '@/test/endConfirmation';
 import { renderApp } from '@/test/render';
 import { resetRouter, setParams } from '@/test/router';
 import { roundAddedBy } from '@/test/roundAddedBy';
+import { numberKey } from '@/test/numberKeys';
 import { resetApp, testApp } from '@/test/testApp';
 import { seatIdsOf } from '@/test/seats';
 import { startTeamGame } from '@/test/startTeamGame';
@@ -60,11 +61,11 @@ describe('Belote deal sheet', () => {
     testApp().services.preferences.set(SCORE_KEYS.key, 'app');
     await openSheet('belote');
     await fireEvent(itemAt(screen.getAllByLabelText(/^Points de cartes · /), 0, 'points'), 'focus');
-    expect(screen.getByRole('button', { name: fr.numberPad.close })).toBeOnTheScreen();
+    expect(numberKey(fr.numberPad.close)).toBeOnTheScreen();
 
     await userEvent.press(itemAt(screen.getAllByLabelText(/^Capot /), 0, 'capot'));
 
-    expect(screen.queryByRole('button', { name: fr.numberPad.close })).toBeNull();
+    expect(numberKey(fr.numberPad.close)).toBeNull();
   });
 
   it('announces the teams as one radio group asking who takes, the taker checked', async () => {

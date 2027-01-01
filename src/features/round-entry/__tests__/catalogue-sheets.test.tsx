@@ -14,6 +14,7 @@ import { atLargestText } from '@/test/atLargestText';
 import { pressOnFakeClock } from '@/test/pressClock';
 import { renderApp } from '@/test/render';
 import { resetRouter, setParams } from '@/test/router';
+import { numberKey } from '@/test/numberKeys';
 import { resetApp, testApp } from '@/test/testApp';
 
 const started = (rules: Readonly<Rules>): Promise<Game> =>
@@ -117,11 +118,11 @@ describe('the 7 Wonders sheet', () => {
     testApp().services.preferences.set(SCORE_KEYS.key, 'app');
     await open(await started(sevenWonders.rules));
     await fireEvent(box(fr.sheetLines.treasury, 'Alice'), 'focus');
-    expect(screen.getByRole('button', { name: fr.numberPad.close })).toBeOnTheScreen();
+    expect(numberKey(fr.numberPad.close)).toBeOnTheScreen();
 
     await userEvent.press(screen.getByLabelText(/^Bruno/));
 
-    expect(screen.queryByRole('button', { name: fr.numberPad.close })).toBeNull();
+    expect(numberKey(fr.numberPad.close)).toBeNull();
   });
 
   it('opens the number pad on every line but the military one, the only one with a minus', async () => {
