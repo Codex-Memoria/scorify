@@ -30,9 +30,11 @@ export interface KeyTouch {
   readonly onLayout: (event: LayoutChangeEvent) => void;
 }
 
+type KeySize = Readonly<Pick<LayoutRectangle, 'width' | 'height'>>;
+
 /** A finger may rest on a key as long as it likes: a tap gesture would give it up after half a second. */
 const LONGEST_PRESS_MS = 60_000;
-/** How far past the key's edge a finger may roll and still press it: Android's keyboards take from 8 to 17. */
+/** How far past the key's edge a finger may roll and still press it: AOSP's keyboard allows 8, FlorisBoard a third of the key's height. */
 const MAX_ROLL_PT = 16;
 /** How long a finger holds a repeating key before it presses again: the time a phone takes for a long press. */
 const REPEAT_AFTER_MS = 500;
@@ -43,10 +45,7 @@ export function keyTouchId(label: string): string {
 }
 
 /** Whether a finger at `x` and `y`, from the key's top left corner, is still on a key of that size or has barely rolled off it. */
-export function isHeldOn(
-  { width, height }: Readonly<Pick<LayoutRectangle, 'width' | 'height'>>,
-  { x, y }: Readonly<{ x: number; y: number }>
-): boolean {
+export function isHeldOn({ width, height }: KeySize, { x, y }: Readonly<{ x: number; y: number }>): boolean {
   'worklet';
 
   return x >= -MAX_ROLL_PT && y >= -MAX_ROLL_PT && x <= width + MAX_ROLL_PT && y <= height + MAX_ROLL_PT;
@@ -60,7 +59,7 @@ export function useKeyTouch({ label, onPress, onTakeBack, isRepeating = false, r
   const isGhost = useGhostPress();
   const [pressed, setPressed] = useState(false);
   const isCounted = useRef(false);
-  const size = useSharedValue({ width: 0, height: 0 });
+  const size = useSharedValue<KeySize | undefined>(undefined);
   useRepeatWhileHeld(pressed && isRepeating, () => {
     // What a held key has done stays done, wherever the finger lifts.
     isCounted.current = false;
@@ -87,7 +86,9 @@ export function useKeyTouch({ label, onPress, onTakeBack, isRepeating = false, r
       scheduleOnRN(land, Date.now());
     },
     onTouchesMove: ({ handlerTag, changedTouches }) => {
-      if (!changedTouches.every((finger) => isHeldOn(size.get(), finger))) GestureStateManager.fail(handlerTag);
+      const key = size.get();
+      // A thumb can land on a key drawn so lately that it is not measured yet.
+      if (key && !changedTouches.every((finger) => isHeldOn(key, finger))) GestureStateManager.fail(handlerTag);
     },
     onFinalize: ({ canceled }) => {
       scheduleOnRN(leave, canceled);
