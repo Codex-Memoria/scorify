@@ -1,4 +1,4 @@
-import type { AppLifecycle, ExternalLinks, Haptics, ImageSharing, ScreenWake } from './ports';
+import type { AppLifecycle, ExternalLinks, Haptics, ImageSharing, KeySound, ScreenWake } from './ports';
 
 /**
  * What the phone offers the views as is, with no business rule to apply (decision 0008): passed beside
@@ -11,6 +11,8 @@ export interface Device {
   random(): number;
   /** The vibrations that answer a tap or mark something done. */
   readonly haptics: Haptics;
+  /** What the keys of the app's number pad sound like. */
+  readonly keySound: KeySound;
   /** Keeps the screen on while a game is played. */
   readonly screen: ScreenWake;
   /** The app's returns to the foreground, when the time may have moved a lot. */

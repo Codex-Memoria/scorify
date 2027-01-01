@@ -1,0 +1,5 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": { "modules": ["KeySoundModule"] },
+  "android": { "modules": ["fr.codexmemoria.keysound.KeySoundModule"] }
+}

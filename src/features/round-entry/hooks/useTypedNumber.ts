@@ -54,9 +54,10 @@ export function useTypedNumber(text: Readonly<TypedText>): TypedNumber {
       const after = textAfterKey(before, key, replaced.current);
       last.current = { key, before, replaced: replaced.current };
       replaced.current = replacedAfterKey(key, replaced.current);
-      // An erase key held on an empty field has nothing to feel or to say.
+      // An erase key held on an empty field has nothing to feel, to hear or to say.
       if (after === before) return;
       device.haptics.key();
+      device.keySound.play();
       write(after);
       say(after);
     },

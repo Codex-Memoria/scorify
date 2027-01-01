@@ -109,6 +109,12 @@ export interface Haptics {
   key(): void;
 }
 
+/** The sound of the phone's keyboard (src/platform/keySound.ts); one the phone refuses is logged, never thrown. */
+export interface KeySound {
+  /** One key pressed, unless the phone's own settings keep its keyboard quiet. */
+  play(): void;
+}
+
 /** The drafts kept for a game, whichever its entry sheet, which go with it (src/services/createServices.ts). */
 export interface GameDrafts {
   /** Forgets every draft kept for the game. */

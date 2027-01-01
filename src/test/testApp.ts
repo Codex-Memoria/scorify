@@ -11,6 +11,7 @@ import type {
   MemoryErrorLog,
   MemoryFeedback,
   MemoryHaptics,
+  MemoryKeySound,
   MemoryLifecycle,
   MemoryLinks,
   MemoryScreenWake,
@@ -23,6 +24,7 @@ import {
   createMemoryErrorLog,
   createMemoryFeedback,
   createMemoryHaptics,
+  createMemoryKeySound,
   createMemoryLifecycle,
   createMemoryLinks,
   createMemoryScreenWake,
@@ -39,6 +41,7 @@ export interface TestPorts {
   readonly errorLog: MemoryErrorLog;
   readonly screen: MemoryScreenWake;
   readonly haptics: MemoryHaptics;
+  readonly keySound: MemoryKeySound;
   readonly lifecycle: MemoryLifecycle;
   readonly links: MemoryLinks;
   readonly sharing: MemorySharing;
@@ -95,6 +98,7 @@ export function createTestApp({
     errorLog: createMemoryErrorLog(),
     screen: createMemoryScreenWake(),
     haptics: createMemoryHaptics(),
+    keySound: createMemoryKeySound(),
     lifecycle: createMemoryLifecycle(),
     links: createMemoryLinks(),
     sharing: createMemorySharing(),

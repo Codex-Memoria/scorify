@@ -9,6 +9,7 @@ import { displayVersion } from '@/platform/appVersion';
 import { createErrorLog } from '@/platform/errorLog';
 import { externalLinks } from '@/platform/externalLinks';
 import { createHaptics } from '@/platform/haptics';
+import { createKeySound } from '@/platform/keySound';
 import { createFeedbackChannels } from '@/platform/feedback';
 import { createKvStorage } from '@/platform/kvStorage';
 import { installedBuild, updateChannel } from '@/platform/buildInfo';
@@ -55,6 +56,7 @@ export const services: Services = createServices({
   demoData: __DEV__ ? (require('@/services/app/seedData') as typeof import('@/services/app/seedData')).seedData : null,
   screen: createScreenWake(errorLog),
   haptics: createHaptics(errorLog),
+  keySound: createKeySound(errorLog),
   lifecycle: { onForeground },
   links: externalLinks,
   sharing: createResultSharing(),

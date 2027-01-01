@@ -4,6 +4,7 @@ import type { TextInputInstance } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import type { ScoreFieldProps, ScoreKind } from '@/features/round-entry/utils/scoreField';
 import { useTypedNumber } from '@/features/round-entry/hooks/useTypedNumber';
+import { useServices } from '@/hooks/useServices';
 import { useLatest } from '@/hooks/useLatest';
 import type { Dict } from '@/i18n';
 import { useT } from '@/i18n';
@@ -33,10 +34,10 @@ export interface ScoreEntry {
 /** Tells the page's keys which score field is typed in and what it takes, and keeps its row in sight above them. */
 export function useScoreEntry(input: Readonly<ScoreEntryInput>): ScoreEntry {
   const tr = useT();
+  const { device } = useServices();
   const id = useId();
   const { open, close, isPadUp, isTypedIn } = useNumberEntryControl();
-  const th = useTheme();
-  const { blockRef, onFocus, onBlur } = useRevealWhenFocused(th.space.md);
+  const { blockRef, onFocus, onBlur } = useRevealWhenFocused(useTheme().space.md);
   const inputRef = useRef<TextInputInstance>(null);
   const typed = useTypedNumber({ value: input.field.value, onChangeText: input.events.onChangeText, onTakeBack: input.events.onTakeBack });
   // The provider keeps the entry given when the field was reached, and its keys must act on the field as it is at the press.
@@ -56,8 +57,8 @@ export function useScoreEntry(input: Readonly<ScoreEntryInput>): ScoreEntry {
     takeBack: typed.takeBack,
     submit: () => {
       const { chained } = latest.current;
-      if (chained) chained.onSubmitEditing();
-      else inputRef.current?.blur();
+      device.keySound.play();
+      leadOn(chained, inputRef.current);
       if (chained?.returnKeyType !== 'next') giveReaderBack();
     },
     dismiss: () => {
@@ -82,6 +83,12 @@ export function useScoreEntry(input: Readonly<ScoreEntryInput>): ScoreEntry {
   };
 
   return { id, blockRef, inputRef, enter, leave: () => close(id), onChangeText: typed.byHand };
+}
+
+/** To the next field, or out of a field that stands alone. */
+function leadOn(chained: ScoreEntryInput['chained'], input: TextInputInstance | null): void {
+  if (chained) chained.onSubmitEditing();
+  else input?.blur();
 }
 
 function spokenField(tr: Dict, { label, value }: Readonly<Pick<ScoreFieldProps['field'], 'label' | 'value'>>): string {

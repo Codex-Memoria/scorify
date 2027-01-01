@@ -70,7 +70,7 @@ src/
 ├── services/        cas d'usage, un service par ensemble métier ; ports.ts
 ├── store/           l'état de l'app (Zustand) : tranches et sélecteurs
 ├── domain/          règles pures : parties, calculateurs, titres, statistiques, sauvegardes
-├── platform/        accès au téléphone : SQLite, fichiers, partage, vibrations, journal
+├── platform/        accès au téléphone : SQLite, fichiers, partage, vibrations, son des touches, journal
 ├── catalog/         les jeux du catalogue et leurs fiches traduites
 ├── ui/              design system, sans métier
 ├── theme/           thèmes, échelles et polices

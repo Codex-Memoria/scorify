@@ -32,6 +32,7 @@ import type {
   FeedbackChannels,
   GameDrafts,
   Haptics,
+  KeySound,
   ImageSharing,
   AppLifecycle,
   KeyValueStorage,
@@ -95,6 +96,7 @@ export interface ServicesDeps {
   readonly demoData: DemoDataSource;
   readonly screen: ScreenWake;
   readonly haptics: Haptics;
+  readonly keySound: KeySound;
   readonly lifecycle: AppLifecycle;
   readonly links: ExternalLinks;
   readonly sharing: ImageSharing;
@@ -136,12 +138,12 @@ export function createServices(deps: ServicesDeps): Services {
   };
   const games = createGamesService({ ...deps, drafts, players, templates, usage });
   const tour = createTourService({ ...deps, players, games, errors, ledger });
-  const { nowMs, random, screen, lifecycle, links, sharing, version } = deps;
+  const { nowMs, random, keySound, screen, lifecycle, links, sharing, version } = deps;
   const isOn = (preference: Preference<'on' | 'off'>): boolean =>
     preferenceValue(preference, deps.store.getState().preferences[preference.key]) === 'on';
   const haptics = gatedHaptics(deps.haptics, (kind) => isOn(HAPTICS) && (kind !== 'key' || isOn(KEY_HAPTICS)));
   return {
-    device: { nowMs, random, haptics, screen, lifecycle, links, sharing, version },
+    device: { nowMs, random, haptics, keySound, screen, lifecycle, links, sharing, version },
     app: createAppService({ ...deps, preferences, errorReporter, telemetry, tour }),
     players,
     templates,
