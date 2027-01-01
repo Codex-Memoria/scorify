@@ -27,6 +27,8 @@ la dernière case passe sous le clavier.
 - **Une touche écrit dès que le doigt se pose, et se reprend** s'il glisse loin d'elle ou commence un geste du système, comme le retour
   d'Android. Un pouce qui roule un peu hors de la touche garde son chiffre, et un appui entre deux touches va à l'une d'elles.
   « Suivant », « OK » et fermer n'agissent qu'au lever du doigt. Effacer se répète tant qu'on le tient.
+- **Sur iPhone, on ne quitte la saisie en glissant que depuis le bord gauche** : iOS 26 accepte ce geste partout dans une page, et un
+  pouce qui dérape sur une touche fermerait le tour.
 - **Ce qu'on tape se sent sous le doigt** : la vibration qu'Android réserve aux claviers, un choc léger sur iPhone. Un réglage à part la
   coupe (`KEY_HAPTICS`), visible quand le clavier de Scorify est activé et que l'app peut vibrer.
 - **Une touche écrit dans le champ du moment**, même dessinée pour le précédent : après « Suivant », un pouce rapide se pose avant que
