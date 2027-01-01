@@ -3,7 +3,6 @@ import { ChevronDown, Delete, Keyboard } from 'lucide-react-native';
 import type { ViewStyle } from 'react-native';
 import { BackHandler, useWindowDimensions, View } from 'react-native';
 import { useT } from '@/i18n';
-import { BOXED_TEXT_SCALE } from '@/theme/scale';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Row } from '@/ui/layout/Row';
 import { useBottomInset } from '@/ui/layout/useBottomInset';
@@ -45,13 +44,17 @@ const PHONE_ROWS: readonly (readonly Digit[])[] = [
 ];
 /** Every key's width before it takes its share of the row: wider than its borders, below which the layout would widen it on its own. */
 const KEY_BASIS_PT = 8;
+/** The digits grow with the phone's text up to the double Apple asks for, and their keys with them. */
+const MAX_DIGIT_SCALE = 2;
 const LOW_ROWS = { top: ['1', '2', '3', '4', '5'], bottom: ['6', '7', '8', '9'] } as const;
 
 /** The app's own number keys, in the theme's look: the digits, the sign or the decimal the field takes, then erasing, closing and leading on. */
 export function NumberPad({ entry }: Readonly<NumberPadProps>): React.JSX.Element {
   const th = useTheme();
   const bottomInsetPt = useBottomInset();
-  const { isLow, keyHeightPt, maxWidthPt } = numberPadLayoutOf(useWindowDimensions(), th.size.touch);
+  const window = useWindowDimensions();
+  const digitPt = th.type.headline * Math.min(window.fontScale, MAX_DIGIT_SCALE);
+  const { isLow, keyHeightPt, maxWidthPt } = numberPadLayoutOf(window, { touchPt: th.size.touch, digitPt });
   const Keys = isLow ? LowKeys : PhoneKeys;
   const { dismiss } = useNumberEntryControl();
   // As for the phone's keyboard, Android's back button puts the pad away before it leaves the page.
@@ -161,7 +164,7 @@ function CharacterKey({ value, entry, style }: Readonly<CharacterKeyProps>): Rea
       readFor={value === '1' && entry.isReaderCalled ? entry.id : undefined}
       style={style}
     >
-      <Score size="headline" maxFontSizeMultiplier={BOXED_TEXT_SCALE}>
+      <Score size="headline" maxFontSizeMultiplier={MAX_DIGIT_SCALE}>
         {isSign ? '±' : value}
       </Score>
     </NumberKeyFace>

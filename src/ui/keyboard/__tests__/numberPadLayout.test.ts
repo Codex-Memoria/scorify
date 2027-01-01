@@ -2,7 +2,7 @@ import { describe, expect, it } from '@jest/globals';
 import { SIZE } from '@/theme/scale';
 import { numberPadLayoutOf } from '@/ui/keyboard/numberPadLayout';
 
-const layoutOf = (width: number, height: number) => numberPadLayoutOf({ width, height }, SIZE.touch);
+const layoutOf = (width: number, height: number, digitPt = 24) => numberPadLayoutOf({ width, height }, { touchPt: SIZE.touch, digitPt });
 
 describe('numberPadLayoutOf', () => {
   it.each([
@@ -20,5 +20,12 @@ describe('numberPadLayoutOf', () => {
     ['a small tablet on its side', 960, 600],
   ])('gives %s two rows of the smallest keys', (_, width, height) => {
     expect(layoutOf(width, height)).toMatchObject({ isLow: true, keyHeightPt: SIZE.touch });
+  });
+
+  it.each([
+    ['four rows', 320, 640],
+    ['two rows', 411, 420],
+  ])('makes the keys of %s taller for the digits of a text twice as large', (_, width, height) => {
+    expect(layoutOf(width, height, 48)).toMatchObject({ keyHeightPt: 60 });
   });
 });
