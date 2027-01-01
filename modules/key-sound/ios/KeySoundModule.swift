@@ -14,8 +14,18 @@ public final class KeySoundModule: Module {
 }
 
 /// Stands where the phone's keyboard would be, which UIKit asks of a field before it lets it click.
+/// UIKit leaves out a view of no height, and lays this one out as 0 points: it clicks, and takes no room.
 private final class ClickingInputView: UIView, UIInputViewAudioFeedback {
   let enableInputClicksWhenVisible = true
+
+  init() {
+    super.init(frame: CGRect(x: 0, y: 0, width: 0, height: 0.01))
+  }
+
+  @available(*, unavailable)
+  required init?(coder: NSCoder) {
+    fatalError("made in code only")
+  }
 }
 
 extension UITextField {
