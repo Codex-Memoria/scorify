@@ -588,6 +588,8 @@ const pl: Dict = {
     scorePadSub: 'Do wpisywania wyników, zamiast klawiatury telefonu',
     haptics: 'Wibracje',
     hapticsSub: 'Delikatna wibracja przy wyborze lub zapisanej rundzie',
+    keyHaptics: 'Wibracje klawiszy',
+    keyHapticsSub: 'Delikatna wibracja przy każdej cyfrze na klawiaturze Scorify',
     keepScreenOn: 'Nie wygaszaj ekranu',
     keepScreenOnSub: 'Ekran nie gaśnie podczas partii',
     dataText: 'Partie i gracze są zapisane tylko na tym urządzeniu. Eksportuj je od czasu do czasu, żeby nic nie stracić.',

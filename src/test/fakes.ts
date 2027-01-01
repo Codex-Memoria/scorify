@@ -74,7 +74,7 @@ export function createMemoryScreenWake(): MemoryScreenWake {
 
 /** Vibrations that only remember which ones were felt. */
 export interface MemoryHaptics extends Haptics {
-  readonly felt: ('selection' | 'success')[];
+  readonly felt: (keyof Haptics)[];
 }
 
 /** Vibrations with none felt. */
@@ -87,6 +87,9 @@ export function createMemoryHaptics(): MemoryHaptics {
     },
     success: () => {
       felt.push('success');
+    },
+    key: () => {
+      felt.push('key');
     },
   };
 }

@@ -105,6 +105,8 @@ export interface Haptics {
   selection(): void;
   /** Something done: a round saved, a starter drawn. */
   success(): void;
+  /** A key that types on the app's number pad, as a phone's own keyboard makes it felt. */
+  key(): void;
 }
 
 /** The drafts kept for a game, whichever its entry sheet, which go with it (src/services/createServices.ts). */

@@ -10,6 +10,7 @@ export type SettingKey =
   | 'keepScreenOn'
   | 'haptics'
   | 'scoreKeys'
+  | 'keyHaptics'
   | 'consentQuestion'
   | 'sendErrors'
   | 'sendUsage'

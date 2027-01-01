@@ -588,6 +588,8 @@ const fr = {
     scorePadSub: 'Pour saisir les scores, à la place du clavier du téléphone',
     haptics: 'Vibrations',
     hapticsSub: 'Un léger retour au toucher pour un choix ou un tour enregistré',
+    keyHaptics: 'Vibration des touches',
+    keyHapticsSub: 'Un léger retour à chaque chiffre tapé sur le clavier Scorify',
     keepScreenOn: 'Garder l’écran allumé',
     keepScreenOnSub: 'Empêche l’écran de s’éteindre pendant une partie',
     dataText: 'Parties et joueurs sont stockés uniquement sur cet appareil. Exporte-les de temps en temps pour ne rien perdre.',

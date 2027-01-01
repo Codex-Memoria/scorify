@@ -84,6 +84,14 @@ function AppearanceSection({ settings }: Readonly<SectionProps>): React.JSX.Elem
       />
       <ToggleCard title={tr.settings.scorePad} sub={tr.settings.scorePadSub} value={settings.scorePadOn} onChange={settings.setScorePadOn} />
       <ToggleCard title={tr.settings.haptics} sub={tr.settings.hapticsSub} value={settings.hapticsOn} onChange={settings.setHapticsOn} />
+      {settings.setKeyHapticsOn ? (
+        <ToggleCard
+          title={tr.settings.keyHaptics}
+          sub={tr.settings.keyHapticsSub}
+          value={settings.keyHapticsOn}
+          onChange={settings.setKeyHapticsOn}
+        />
+      ) : null}
       <ToggleCard
         title={tr.settings.keepScreenOn}
         sub={tr.settings.keepScreenOnSub}

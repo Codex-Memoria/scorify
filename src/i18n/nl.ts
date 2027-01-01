@@ -576,6 +576,8 @@ const nl: Dict = {
     scorePadSub: 'Om scores in te voeren, in plaats van het toetsenbord van de telefoon',
     haptics: 'Trillingen',
     hapticsSub: 'Een lichte trilling bij een keuze of een opgeslagen ronde',
+    keyHaptics: 'Trilling van de toetsen',
+    keyHapticsSub: 'Een lichte trilling bij elk cijfer op het Scorify-toetsenbord',
     keepScreenOn: 'Scherm aan houden',
     keepScreenOnSub: 'Voorkomt dat het scherm tijdens een partij uitgaat',
     dataText: 'Potjes en spelers staan alleen op dit apparaat. Exporteer ze af en toe, dan raak je niets kwijt.',

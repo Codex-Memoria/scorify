@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import { BookOpen, Scale, ShieldCheck } from 'lucide-react-native';
 import { LANGUAGE_NAMES, useI18n } from '@/i18n';
 import { useServices } from '@/hooks/useServices';
-import { HAPTICS, KEEP_SCREEN_ON, ROUND_HIGHLIGHTS, SCORE_KEYS } from '@/domain/preferences';
+import { HAPTICS, KEEP_SCREEN_ON, KEY_HAPTICS, ROUND_HIGHLIGHTS, SCORE_KEYS } from '@/domain/preferences';
 import { usePreference } from '@/hooks/usePreference';
 import { useTheme } from '@/theme/ThemeProvider';
 import type { NoticeContent } from '@/ui/feedback/NoticeBanner';
@@ -26,6 +26,10 @@ export interface SettingsOverview {
   /** Whether the app's own number pad types the scores, rather than the phone's keyboard. */
   readonly scorePadOn: boolean;
   readonly setScorePadOn: (on: boolean) => void;
+  /** Whether what the pad types is felt under the finger. */
+  readonly keyHapticsOn: boolean;
+  /** Undefined while nothing can be felt: the pad or the vibrations are off. */
+  readonly setKeyHapticsOn: ((on: boolean) => void) | undefined;
   readonly highlightsOn: boolean;
   readonly setHighlightsOn: (on: boolean) => void;
   /** The language chosen, by its own name, or that the app follows the phone's. */
@@ -58,6 +62,7 @@ export function useSettingsScreen(): SettingsOverview {
   const [keepScreenOn, setKeepScreenOn] = usePreference(KEEP_SCREEN_ON);
   const [haptics, setHaptics] = usePreference(HAPTICS);
   const [scoreKeys, setScoreKeys] = usePreference(SCORE_KEYS);
+  const [keyHaptics, setKeyHaptics] = usePreference(KEY_HAPTICS);
   const [dataNotice, setDataNotice] = useState<NoticeContent | undefined>();
   const [helpNotice, setHelpNotice] = useState<NoticeContent | undefined>();
   const backupActions = useBackupActions(setDataNotice);
@@ -72,6 +77,8 @@ export function useSettingsScreen(): SettingsOverview {
     setKeepScreenOn: (on) => setKeepScreenOn(on ? 'on' : 'off'),
     scorePadOn: scoreKeys === 'app',
     setScorePadOn: (on) => setScoreKeys(on ? 'app' : 'phone'),
+    keyHapticsOn: keyHaptics === 'on',
+    setKeyHapticsOn: scoreKeys === 'app' && haptics === 'on' ? (on) => setKeyHaptics(on ? 'on' : 'off') : undefined,
     highlightsOn: highlights === 'on',
     setHighlightsOn: (on) => setHighlights(on ? 'on' : 'off'),
     languageName: setting === 'system' ? tr.settings.languageSystem : LANGUAGE_NAMES[setting],

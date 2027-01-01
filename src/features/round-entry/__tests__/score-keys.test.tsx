@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, screen, userEvent } from '@testing-library/react-native';
 import { AccessibilityInfo, Dimensions, Platform } from 'react-native';
-import { SCORE_KEYS } from '@/domain/preferences';
+import { KEY_HAPTICS, SCORE_KEYS } from '@/domain/preferences';
 import fr from '@/i18n/fr';
 import { installBackButton } from '@/test/backButton';
 import { hideKeyboard, showKeyboard } from '@/test/keyboard';
@@ -120,6 +120,18 @@ describe('the app’s number pad', () => {
     });
 
     expect(valueOf('Ana')).toBe('25');
+  });
+
+  it('makes what it types felt under the finger, until the setting is turned off', async () => {
+    await openRoundSheet();
+    await userEvent.press(scoreFieldOf('Ana'));
+
+    await pressKey('7');
+    await pressKey(fr.numberPad.erase);
+    testApp().services.preferences.set(KEY_HAPTICS.key, 'off');
+    await pressKey('8');
+
+    expect(testApp().haptics.felt).toEqual(['key', 'key']);
   });
 
   it('takes back the key a system gesture began on', async () => {

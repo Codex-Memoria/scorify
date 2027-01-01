@@ -576,6 +576,8 @@ const de: Dict = {
     scorePadSub: 'Zum Eingeben der Punkte, statt der Handytastatur',
     haptics: 'Vibration',
     hapticsSub: 'Ein leichtes Feedback bei einer Auswahl oder einer gespeicherten Runde',
+    keyHaptics: 'Tastenvibration',
+    keyHapticsSub: 'Ein leichtes Feedback bei jeder Ziffer auf der Scorify-Tastatur',
     keepScreenOn: 'Bildschirm anlassen',
     keepScreenOnSub: 'Verhindert, dass sich der Bildschirm während einer Partie ausschaltet',
     dataText: 'Partien und Spieler werden nur auf diesem Gerät gespeichert. Exportiere sie ab und zu, damit nichts verloren geht.',

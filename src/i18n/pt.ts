@@ -575,6 +575,8 @@ const pt: Dict = {
     scorePadSub: 'Para escrever os pontos, em vez do teclado do telemóvel',
     haptics: 'Vibração',
     hapticsSub: 'Um toque leve numa escolha ou numa ronda guardada',
+    keyHaptics: 'Vibração das teclas',
+    keyHapticsSub: 'Um toque leve em cada algarismo no teclado do Scorify',
     keepScreenOn: 'Manter o ecrã ligado',
     keepScreenOnSub: 'Impede que o ecrã se apague durante uma partida',
     dataText: 'Partidas e jogadores ficam guardados só neste aparelho. Exporta-os de vez em quando para não perderes nada.',

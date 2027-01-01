@@ -576,6 +576,8 @@ const en: Dict = {
     scorePadSub: 'To type scores, instead of the phone’s keyboard',
     haptics: 'Vibrations',
     hapticsSub: 'A light tick on a choice or a saved round',
+    keyHaptics: 'Key vibration',
+    keyHapticsSub: 'A light tick for each digit typed on the Scorify keypad',
     keepScreenOn: 'Keep the screen on',
     keepScreenOnSub: 'Stops the screen from turning off during a game',
     dataText: 'Games and players are stored on this device only. Export them now and then so you lose nothing.',

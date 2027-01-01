@@ -25,6 +25,9 @@ export const HAPTICS: Preference<'on' | 'off'> = { key: 'haptics', values: ['on'
 /** What types the scores of a round: the app's own number pad (by default) or the phone's keyboard (decision 0051). */
 export const SCORE_KEYS: Preference<'phone' | 'app'> = { key: 'scoreKeys', values: ['app', 'phone'], fallback: 'app' };
 
+/** Whether what the app's own number pad types is felt under the finger, among the phone's vibrations (on by default). */
+export const KEY_HAPTICS: Preference<'on' | 'off'> = { key: 'keyHaptics', values: ['on', 'off'], fallback: 'on' };
+
 /** Whether the guided tour was offered yet: `pending` until the answer, whichever it is (decision 0029). */
 export const TOUR_OFFERED: Preference<'pending' | 'done'> = { key: 'tourOffered', values: ['pending', 'done'], fallback: 'pending' };
 
@@ -47,6 +50,7 @@ const PREFERENCES = {
   keepScreenOn: KEEP_SCREEN_ON,
   haptics: HAPTICS,
   scoreKeys: SCORE_KEYS,
+  keyHaptics: KEY_HAPTICS,
   tourOffered: TOUR_OFFERED,
   reviewRequest: REVIEW_REQUEST,
   consentQuestion: CONSENT_QUESTION,
