@@ -38,7 +38,7 @@ export function NumberKeyFace({
 }: Readonly<NumberKeyFaceProps>): React.JSX.Element {
   const th = useTheme();
   const reachPt = th.space.xs;
-  const { gesture, pressed } = useKeyTouch({ label, onPress, onTakeBack, isRepeating, reachPt });
+  const { gesture, pressed, onLayout } = useKeyTouch({ label, onPress, onTakeBack, isRepeating, reachPt });
   const key = useRef<HostInstance>(null);
   useEffect(() => {
     if (readFor !== undefined) moveScreenReaderFocusTo(key.current);
@@ -50,6 +50,7 @@ export function NumberKeyFace({
       <Pressable
         ref={key}
         hitSlop={reachPt}
+        onLayout={onLayout}
         onPress={(event) => {
           if (isWithoutTouch(event)) onPress();
         }}

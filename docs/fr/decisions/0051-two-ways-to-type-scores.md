@@ -24,7 +24,7 @@ la dernière case passe sous le clavier.
   fenêtre basse, ou au palier de texte `largest`. Il revient dès que le clavier se ferme.
 - **Chaque doigt est suivi à part**, par un geste natif (`useKeyTouch`). React Native n'en suit qu'un, et Android attribue le second de
   deux pouces à la touche du premier : « 25 » s'écrirait « 22 ».
-- **Une touche écrit dès que le doigt se pose, et se reprend** s'il glisse loin de là ou commence un geste du système, comme le retour
+- **Une touche écrit dès que le doigt se pose, et se reprend** s'il glisse loin d'elle ou commence un geste du système, comme le retour
   d'Android. Un pouce qui roule un peu hors de la touche garde son chiffre, et un appui entre deux touches va à l'une d'elles.
   « Suivant », « OK » et fermer n'agissent qu'au lever du doigt. Effacer se répète tant qu'on le tient.
 - **Ce qu'on tape se sent sous le doigt** : la vibration qu'Android réserve aux claviers, un choc léger sur iPhone. Un réglage à part la

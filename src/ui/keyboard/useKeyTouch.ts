@@ -1,6 +1,8 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
+import type { LayoutChangeEvent, LayoutRectangle } from 'react-native';
 import type { TapGesture } from 'react-native-gesture-handler';
-import { useTapGesture } from 'react-native-gesture-handler';
+import { GestureStateManager, useTapGesture } from 'react-native-gesture-handler';
+import { useSharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import { useGhostPress } from '@/ui/buttons/useGhostPress';
 import { useHeldStep } from '@/ui/buttons/useHeldStep';
@@ -24,18 +26,30 @@ export interface KeyTouchOptions {
 export interface KeyTouch {
   readonly gesture: TapGesture;
   readonly pressed: boolean;
+  /** Gives the gesture the key's size, to tell when the finger has left it. */
+  readonly onLayout: (event: LayoutChangeEvent) => void;
 }
 
 /** A finger may rest on a key as long as it likes: a tap gesture would give it up after half a second. */
 const LONGEST_PRESS_MS = 60_000;
-/** How far a finger may roll from where it landed and still press the key, which it can leave by a hair when it lands on its edge. */
-const MAX_ROLL_PT = 24;
+/** How far past the key's edge a finger may roll and still press it: Android's keyboards take from 8 to 17. */
+const MAX_ROLL_PT = 16;
 /** How long a finger holds a repeating key before it presses again: the time a phone takes for a long press. */
 const REPEAT_AFTER_MS = 500;
 
 /** The testID of a key's gesture, which Gesture Handler's Jest controller finds it by. */
 export function keyTouchId(label: string): string {
   return `key-${label}`;
+}
+
+/** Whether a finger at `x` and `y`, from the key's top left corner, is still on a key of that size or has barely rolled off it. */
+export function isHeldOn(
+  { width, height }: Readonly<Pick<LayoutRectangle, 'width' | 'height'>>,
+  { x, y }: Readonly<{ x: number; y: number }>
+): boolean {
+  'worklet';
+
+  return x >= -MAX_ROLL_PT && y >= -MAX_ROLL_PT && x <= width + MAX_ROLL_PT && y <= height + MAX_ROLL_PT;
 }
 
 /**
@@ -46,6 +60,7 @@ export function useKeyTouch({ label, onPress, onTakeBack, isRepeating = false, r
   const isGhost = useGhostPress();
   const [pressed, setPressed] = useState(false);
   const isCounted = useRef(false);
+  const size = useSharedValue({ width: 0, height: 0 });
   useRepeatWhileHeld(pressed && isRepeating, () => {
     // What a held key has done stays done, wherever the finger lifts.
     isCounted.current = false;
@@ -67,17 +82,19 @@ export function useKeyTouch({ label, onPress, onTakeBack, isRepeating = false, r
     maxDuration: LONGEST_PRESS_MS,
     hitSlop: reachPt,
     shouldCancelWhenOutside: false,
-    maxDistance: MAX_ROLL_PT,
     // Timed on the UI thread, as the touch begins: a busy JavaScript thread hands over at once two presses made well apart.
     onBegin: () => {
       scheduleOnRN(land, Date.now());
+    },
+    onTouchesMove: ({ handlerTag, changedTouches }) => {
+      if (!changedTouches.every((finger) => isHeldOn(size.get(), finger))) GestureStateManager.fail(handlerTag);
     },
     onFinalize: ({ canceled }) => {
       scheduleOnRN(leave, canceled);
     },
   });
 
-  return { gesture, pressed };
+  return { gesture, pressed, onLayout: ({ nativeEvent }) => size.set(nativeEvent.layout) };
 }
 
 /** Steps as the app's −/+ buttons do, once a finger has stayed on the key for the time of a long press. */
