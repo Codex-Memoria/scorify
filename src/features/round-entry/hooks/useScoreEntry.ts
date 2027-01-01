@@ -38,7 +38,7 @@ export function useScoreEntry(input: Readonly<ScoreEntryInput>): ScoreEntry {
   const th = useTheme();
   const { blockRef, onFocus, onBlur } = useRevealWhenFocused(th.space.md);
   const inputRef = useRef<TextInputInstance>(null);
-  const typed = useTypedNumber({ value: input.field.value, onChangeText: input.events.onChangeText });
+  const typed = useTypedNumber({ value: input.field.value, onChangeText: input.events.onChangeText, onTakeBack: input.events.onTakeBack });
   // The provider keeps the entry given when the field was reached, and its keys must act on the field as it is at the press.
   const latest = useLatest(input);
   useEntryEnd(id, input.isOnPad);

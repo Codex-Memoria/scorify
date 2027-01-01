@@ -131,6 +131,7 @@ function SeatEntry({ seat, step, quickButtons, allowNegative, actions, field }: 
           chained={field}
           value={seat.text}
           onChangeText={(text) => actions.type(id, text)}
+          onTakeBack={(text) => actions.takeBack(id, text)}
           onFocus={() => actions.focus(id)}
           onBlur={() => actions.blur(id)}
           takes={allowNegative ? 'signed' : 'counts'}

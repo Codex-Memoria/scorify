@@ -5,6 +5,8 @@ import type { ChainedField } from '@/ui/forms/useFieldChain';
 /** What typing in a score field does. */
 export interface ScoreFieldEvents {
   readonly onChangeText: (text: string) => void;
+  /** Puts back the text a cancelled key changed, for a field that tells it from a text typed. */
+  readonly onTakeBack?: (text: string) => void;
   readonly onFocus?: () => void;
   readonly onBlur?: () => void;
   readonly onEndEditing?: () => void;

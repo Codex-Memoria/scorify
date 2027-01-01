@@ -9,6 +9,7 @@ import { replacedAfterKey, textAfterKey } from '@/ui/keyboard/numberKeys';
 export interface TypedText {
   readonly value: string;
   readonly onChangeText: (text: string) => void;
+  readonly onTakeBack?: ((text: string) => void) | undefined;
 }
 
 /** What the app's keys do to the number of a field. */
@@ -40,9 +41,9 @@ export function useTypedNumber(text: Readonly<TypedText>): TypedNumber {
     latest.current = text;
   });
 
-  const write = (value: string): void => {
+  const write = (value: string, change = latest.current.onChangeText): void => {
     latest.current = { ...latest.current, value };
-    latest.current.onChangeText(value);
+    change(value);
   };
   /** A screen reader stays on the key, and hears the number as a keyboard would echo it. */
   const say = (value: string): void => announce(value === '' ? tr.numberPad.empty : value);
@@ -65,7 +66,7 @@ export function useTypedNumber(text: Readonly<TypedText>): TypedNumber {
       last.current = undefined;
       replaced.current = typed.replaced;
       if (typed.before === latest.current.value) return;
-      write(typed.before);
+      write(typed.before, latest.current.onTakeBack);
       say(typed.before);
     },
     startOver: () => {

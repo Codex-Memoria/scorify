@@ -61,6 +61,7 @@ export interface ScoringHelpState {
 /** What a seat's field, steppers and order buttons do. */
 export interface RoundSeatActions {
   readonly type: (participantId: ParticipantId, text: string) => void;
+  readonly takeBack: (participantId: ParticipantId, text: string) => void;
   readonly bump: (participantId: ParticipantId, delta: number) => void;
   readonly focus: (participantId: ParticipantId) => void;
   readonly blur: (participantId: ParticipantId) => void;
@@ -185,6 +186,7 @@ function seatActions({ tr, haptics, game, setup, typed, draftOf, name, setFocuse
   };
   return {
     type: typed.setScore,
+    takeBack: typed.takeBackScore,
     bump: (participantId, delta) => {
       const { parsed } = draftOf(typed.latest());
       setByButton(participantId, clampScore((parsed[participantId] ?? 0) + delta, game.rulesSnapshot));

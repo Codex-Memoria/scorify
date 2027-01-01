@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import { act, fireEvent, screen } from '@testing-library/react-native';
 import { AccessibilityInfo, Dimensions, Platform } from 'react-native';
 import { KEY_HAPTICS, SCORE_KEYS } from '@/domain/preferences';
+import { QUICK_RULES } from '@/domain/game/scoring';
 import fr from '@/i18n/fr';
 import { installBackButton } from '@/test/backButton';
 import { hideKeyboard, showKeyboard } from '@/test/keyboard';
@@ -167,6 +168,17 @@ describe('the app’s number pad', () => {
 
     expect(valueOf('Ana')).toBe('7');
     expect(isPadUp()).toBe(true);
+  });
+
+  it('leaves the score deduced from the round total deduced, once the key pressed on it is taken back', async () => {
+    await openRoundSheet({ names: ['Ana', 'Ben'], rules: { ...QUICK_RULES, roundTotal: 100 } });
+    await reachScoreField('Ben');
+
+    await act(async () => landOnKey('4').cancel());
+    await reachScoreField('Ana');
+    for (const name of ['3', '0']) await pressKey(name);
+
+    expect(valueOf('Ben')).toBe('70');
   });
 
   it('types the key TalkBack or VoiceOver presses, which no finger lands on', async () => {
