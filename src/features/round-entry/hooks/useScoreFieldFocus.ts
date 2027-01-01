@@ -21,11 +21,11 @@ export function useScoreFieldFocus(
   const isLedTo = useRef(false);
   useImperativeHandle(chained?.ref, () => ({
     focus: () => {
-      isLedTo.current = isOnPad;
+      isLedTo.current = isOnPad && !inputRef.current?.isFocused();
       inputRef.current?.focus();
       if (isOnPad) enter('key');
     },
-    blur: () => (isOnPad ? leave() : inputRef.current?.blur()),
+    blur: leave,
   }));
   const isLocked = !field.editable;
   // Locking a field takes the phone's keyboard away from it; the pad must be told.
@@ -44,6 +44,7 @@ export function useScoreFieldFocus(
     },
     // Going from one field to another by hand, the pad would close and open again: it closes by its own keys.
     onBlur: () => {
+      isLedTo.current = false;
       if (!isOnPad) leave();
     },
   };

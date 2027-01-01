@@ -8,7 +8,7 @@ public final class KeySoundModule: Module {
 
     AsyncFunction("play") {
       // Without a target, UIKit hands the action to the field being typed in, if there is one.
-      UIApplication.shared.sendAction(#selector(UITextField.playKeySound), to: nil, from: nil, for: nil)
+      UIApplication.shared.sendAction(#selector(UITextField.scorifyPlayKeySound), to: nil, from: nil, for: nil)
     }.runOnQueue(.main)
   }
 }
@@ -19,7 +19,7 @@ private final class ClickingInputView: UIView, UIInputViewAudioFeedback {
 }
 
 extension UITextField {
-  @objc fileprivate func playKeySound() {
+  @objc fileprivate func scorifyPlayKeySound() {
     // React Native keeps the phone's keyboard down with an empty view of its own, which cannot click. Without one, that keyboard is up.
     if let inputView, !(inputView is ClickingInputView) {
       self.inputView = ClickingInputView()

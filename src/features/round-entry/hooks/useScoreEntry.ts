@@ -44,28 +44,29 @@ export function useScoreEntry(input: Readonly<ScoreEntryInput>): ScoreEntry {
   const latest = useLatest(input);
   useEntryEnd(id, input.isOnPad);
 
-  /** The pad goes with the key the screen reader was on, which the field takes back; the phone sees to it for its own keyboard. */
-  const giveReaderBack = (): void => {
-    if (input.isOnPad) moveScreenReaderFocusTo(inputRef.current);
-  };
+  const leave = (): void => close(id);
   const entry: Omit<NumberEntry, 'isReaderCalled'> = {
     id,
     isOnPad: input.isOnPad,
     extraKey: extraKeyOf(tr, input.takes),
     submitKey: input.chained?.returnKeyType ?? 'done',
-    press: typed.press,
+    press: (key) => {
+      if (input.isOnPad) holdFocus(inputRef.current);
+      typed.press(key);
+    },
     takeBack: typed.takeBack,
+    // The pad goes with the key the screen reader was on, which the field takes back; the phone sees to it for its own keyboard.
     submit: () => {
       device.keySound.play();
-      if (leadOn(latest.current.chained, inputRef.current) === 'done') giveReaderBack();
+      if (leadOn(latest.current.chained, leave) === 'done' && input.isOnPad) moveScreenReaderFocusTo(inputRef.current);
     },
     dismiss: (by) => {
       if (by === 'key') device.keySound.play();
-      close(id);
-      giveReaderBack();
+      leave();
+      if (input.isOnPad) moveScreenReaderFocusTo(inputRef.current);
     },
     leave: () => {
-      if (input.isOnPad) inputRef.current?.blur();
+      inputRef.current?.blur();
       onBlur();
       latest.current.events.onBlur?.();
       latest.current.events.onEndEditing?.();
@@ -81,13 +82,18 @@ export function useScoreEntry(input: Readonly<ScoreEntryInput>): ScoreEntry {
     input.events.onFocus?.();
   };
 
-  return { id, blockRef, inputRef, enter, leave: () => close(id), onChangeText: typed.byHand };
+  return { id, blockRef, inputRef, enter, leave, onChangeText: typed.byHand };
+}
+
+/** Takes back the focus the phone gave up, as for a tap beside the fields: another keyboard and the key's sound need it. */
+function holdFocus(input: TextInputInstance | null): void {
+  if (!input?.isFocused()) input?.focus();
 }
 
 /** Goes to the next field, or out of the last one; returns which of the two. */
-function leadOn(chained: ScoreEntryInput['chained'], input: TextInputInstance | null): NumberEntry['submitKey'] {
+function leadOn(chained: ScoreEntryInput['chained'], leave: () => void): NumberEntry['submitKey'] {
   if (!chained) {
-    input?.blur();
+    leave();
     return 'done';
   }
   chained.onSubmitEditing();

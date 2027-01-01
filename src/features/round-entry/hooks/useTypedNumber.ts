@@ -41,7 +41,7 @@ export function useTypedNumber(text: Readonly<TypedText>): TypedNumber {
     latest.current = text;
   });
 
-  const write = (value: string, change = latest.current.onChangeText): void => {
+  const write = (value: string, change: TypedText['onChangeText']): void => {
     latest.current = { ...latest.current, value };
     change(value);
   };
@@ -58,7 +58,7 @@ export function useTypedNumber(text: Readonly<TypedText>): TypedNumber {
       if (after === before) return;
       device.haptics.key();
       device.keySound.play();
-      write(after);
+      write(after, latest.current.onChangeText);
       say(after);
     },
     takeBack: (key) => {
@@ -67,7 +67,7 @@ export function useTypedNumber(text: Readonly<TypedText>): TypedNumber {
       last.current = undefined;
       replaced.current = typed.replaced;
       if (typed.before === latest.current.value) return;
-      write(typed.before, latest.current.onTakeBack);
+      write(typed.before, latest.current.onTakeBack ?? latest.current.onChangeText);
       say(typed.before);
     },
     startOver: () => {
@@ -77,7 +77,7 @@ export function useTypedNumber(text: Readonly<TypedText>): TypedNumber {
     byHand: (value) => {
       last.current = undefined;
       replaced.current = 'nothing';
-      write(value);
+      write(value, latest.current.onChangeText);
     },
   };
 }

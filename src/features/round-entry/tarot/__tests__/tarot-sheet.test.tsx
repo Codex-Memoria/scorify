@@ -6,7 +6,7 @@ import { SCORE_KEYS } from '@/domain/preferences';
 import type { Rules } from '@/domain/game/types';
 import fr from '@/i18n/fr';
 import { endConfirmation } from '@/test/endConfirmation';
-import { pressKey } from '@/test/numberKeys';
+import { numberKey, pressKey } from '@/test/numberKeys';
 import { renderApp } from '@/test/render';
 import { resetRouter, router, setParams } from '@/test/router';
 import { roundAddedBy } from '@/test/roundAddedBy';
@@ -223,9 +223,10 @@ describe('Tarot deal sheet', () => {
     await fireEvent(points(), 'focus');
     for (const name of ['9', '9', '9', ',', '5']) await pressKey(name);
     expect(points()).toHaveProp('value', '999,5');
-    await pressKey(fr.numberPad.close);
+    await pressKey(fr.common.ok);
 
     expect(points()).toHaveProp('value', '91');
+    expect(numberKey(fr.numberPad.close)).toBeNull();
   });
 
   it('keeps the confirmed slam with its side when the points change', async () => {
