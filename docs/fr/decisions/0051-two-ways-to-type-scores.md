@@ -51,5 +51,8 @@ demandent un module natif.
 
 - Un champ de score dit ce qu'il accepte (`takes`), et non quel clavier ouvrir.
 - Le module du son est du code natif : il arrive avec une version construite, pas avec une mise à jour à distance.
+- Un iPhone ne joue ce son que pour un clavier visible : une vue sans hauteur à l'écran en tient lieu. Apple ne documente pas ce détail ;
+  les touches se réécoutent à chaque version majeure d'iOS. Au pire, elles se taisent.
+- Un clavier physique s'ajoute au score, sans le remplacer, si le doigt a d'abord glissé hors d'une touche du pavé.
 - Sur iPhone, VoiceOver tient les touches pour celles d'un clavier. Android n'a pas ce rôle pour une touche dessinée par une app.
 - Les réglages d'une partie (`NumberField`) gardent le clavier du téléphone.
