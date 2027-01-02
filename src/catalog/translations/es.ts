@@ -246,7 +246,7 @@ const es: GuideTranslations = {
     summary:
       'El primo neerlandés de la belote, con 32 cartas y dos equipos de dos: quien elige el triunfo debe hacer más de la mitad de los puntos. Se juegan 16 manos; gana el total más alto.',
     scoringHelp:
-      'Una mano vale 162 puntos, 10 de ellos por la última baza, más los anuncios (roem): escalera de tres 20, de cuatro 50, rey y dama de triunfo 20, cuatro cartas iguales 100 (jotas 200) y 100 por hacer todas las bazas. Si el equipo que eligió el triunfo no hace más que el otro, se anota 0 y sus rivales se lo llevan todo, anuncios incluidos.',
+      'Una mano vale 162 puntos, 10 de ellos por la última baza, más los anuncios (roem): escalera de tres 20, de cuatro 50, rey y dama de triunfo 20, cuatro cartas iguales 100 (jotas 200 en muchas mesas) y 100 si el equipo que eligió el triunfo hace todas las bazas. Si no hace más que el otro, se anota 0 y sus rivales se lo llevan todo, anuncios incluidos.',
     variants:
       'Algunas mesas juegan a 1.500 puntos en lugar de 16 manos: fija el objetivo y quita el número de rondas. Cuando un equipo dobla (kraken), quien gana se lleva todos los puntos de la mano, doblados.',
   },

@@ -56,7 +56,7 @@ describe('Klaverjas deal sheet', () => {
     expect(await saved()).toEqual({ [us]: 60, [them]: 152 });
   });
 
-  it('gives a kraakt pit whole to the team that made it', async () => {
+  it('gives a kraakt deal whole to the defence that took every trick', async () => {
     const [us, them] = await openSheet();
     await press('radio', 'Eux');
     await press('togglebutton', 'Capot Eux');
@@ -64,8 +64,8 @@ describe('Klaverjas deal sheet', () => {
     await press('togglebutton', 'Capot Nous');
     await press('radio', 'Contré ×2');
 
-    expect(screen.getByText('Tous les points : Nous, 524.')).toBeOnTheScreen();
-    expect(await saved()).toEqual({ [us]: 524, [them]: 0 });
+    expect(screen.getByText('Tous les points : Nous, 324.')).toBeOnTheScreen();
+    expect(await saved()).toEqual({ [us]: 324, [them]: 0 });
   });
 
   it('says that the game is gone', async () => {
