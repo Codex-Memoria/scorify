@@ -581,7 +581,7 @@ const it: GuideTranslations = {
     summary:
       'Lancia cinque dadi fino a tre volte per fare combinazioni, poi scrivi il risultato in una casella del tuo foglio. Dopo 13 turni, vince il totale più alto.',
     scoringHelp:
-      'Sezione superiore: dagli uno ai sei, conta i dadi di quel valore; 63 o più dà un bonus di 35 punti. Sezione inferiore: tris e poker (somma dei cinque dadi), full 25, scala piccola 30, scala grande 40, Yahtzee 50, chance (somma dei dadi). A ogni turno riempi una casella a scelta, con zero se manca la combinazione; ogni casella si usa una sola volta.',
+      'Sezione superiore: dagli uno ai sei, conta i dadi di quel valore; 63 o più dà un bonus di 35 punti. Sezione inferiore: tris e poker (somma dei cinque dadi), full 25, scala piccola 30, scala grande 40, Yahtzee 50, chance (somma dei dadi). A ogni turno riempi una casella a scelta, con zero se manca la combinazione; ogni casella si usa una sola volta. Ogni Yahtzee in più dà 100, se la casella Yahtzee vale già 50.',
     variants:
       'I valori della sezione inferiore, il bonus della superiore e il bonus per uno Yahtzee in più variano da famiglia a famiglia; alcuni fogli aggiungono caselle (minimo, massimo…).',
   },

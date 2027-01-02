@@ -11,6 +11,7 @@ import {
   oneOf,
   optional,
   read,
+  readBoolean,
   readKey,
   readList,
   readMoment,
@@ -134,7 +135,11 @@ function yamsOf(v: unknown): Record<ParticipantId, YamsEntry> {
   const entries = Object.entries(readObject(v)).map(([id, e]): [string, YamsEntry] =>
     at(id, () => [
       id,
-      recordOf(e, (entry) => ({ box: field(entry, 'box', read(isYamsBox, 'not a Yams box')), points: field(entry, 'points', readNumber) })),
+      recordOf(e, (entry) => ({
+        box: field(entry, 'box', read(isYamsBox, 'not a Yams box')),
+        points: field(entry, 'points', readNumber),
+        ...optional(entry, 'isExtraYams', readBoolean),
+      })),
     ])
   );
   return Object.fromEntries(entries);

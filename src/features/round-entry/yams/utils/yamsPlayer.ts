@@ -1,6 +1,6 @@
 import type { ParticipantId } from '@/domain/game/ids';
 import type { YamsBox, YamsEntry } from '@/domain/game/types';
-import { sheetTotalWith, turnScore, YAMS_BOXES } from '@/domain/rulesets/yams/yams';
+import { canHaveExtraYams, reachesUpperBonus, sheetTotalWith, turnScore, YAMS_BOXES } from '@/domain/rulesets/yams/yams';
 import type { TabbedSeat } from '@/features/round-entry/components/SeatTabs';
 import { seatAfter } from '@/features/round-entry/utils/seatOrder';
 import type { Dict } from '@/i18n';
@@ -9,11 +9,27 @@ import type { SheetColumn } from './sheetCells';
 /** A player of the turn: their column of the sheet, and whether it has no box left. */
 export interface YamsPlayer extends SheetColumn {
   readonly isFull: boolean;
+  /** Whether the sheet asks if the dice made one more Yams: once a box is picked, over a Yams box at 50. */
+  readonly asksExtraYams: boolean;
+}
+
+/** A player's sheet so far, and this turn's entry. */
+export interface YamsPlayerInput extends Omit<SheetColumn, 'totals'> {
+  /** What their Yams after the first earned in earlier turns. */
+  readonly extraYams: number;
 }
 
 /** A player as the turn shows them. */
-export function playerOf({ seat, name, filled, entry }: Readonly<Omit<YamsPlayer, 'totals' | 'isFull'>>): YamsPlayer {
-  return { seat, name, filled, entry, totals: sheetTotalWith(filled, entry), isFull: filled.size === YAMS_BOXES.length };
+export function playerOf({ seat, name, filled, entry, extraYams }: YamsPlayerInput): YamsPlayer {
+  return {
+    seat,
+    name,
+    filled,
+    entry,
+    totals: sheetTotalWith(filled, entry, extraYams),
+    isFull: filled.size === YAMS_BOXES.length,
+    asksExtraYams: entry !== undefined && canHaveExtraYams(filled),
+  };
 }
 
 /** The player's tab: their total, closed once their sheet is full, and where their turn stands for a screen reader. */
@@ -46,14 +62,14 @@ export function isTurnEntered(players: readonly YamsPlayer[]): boolean {
   return playing.length > 0 && playing.every((player) => player.entry !== undefined);
 }
 
-/** What the player scores this turn, the upper bonus included, 0 without an entry. */
+/** What the player scores this turn, its bonuses included, 0 without an entry. */
 export function turnPoints({ filled, entry }: Pick<YamsPlayer, 'filled' | 'entry'>): number {
   return entry ? turnScore(filled, entry) : 0;
 }
 
 /** Whether this turn's entry brings the upper section's bonus. */
-export function bringsBonus(player: Pick<YamsPlayer, 'filled' | 'entry'>): boolean {
-  return player.entry !== undefined && turnPoints(player) > player.entry.points;
+export function bringsBonus({ filled, entry }: Pick<YamsPlayer, 'filled' | 'entry'>): boolean {
+  return entry !== undefined && reachesUpperBonus(filled, entry);
 }
 
 /** What a screen reader is told once a player's entry changes: the points or the cross, and the bonus it brings. */

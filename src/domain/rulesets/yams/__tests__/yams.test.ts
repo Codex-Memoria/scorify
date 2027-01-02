@@ -1,6 +1,18 @@
 import { describe, expect, it } from '@jest/globals';
-import { assertWritable, boxValues, dieFaceOf, isUpperBonusLost, LOWER_BOXES, sheetTotal, turnScore, UPPER_BOXES } from '@/domain/rulesets/yams/yams';
-import type { YamsBox } from '@/domain/game/types';
+import {
+  assertWritable,
+  boxValues,
+  dieFaceOf,
+  extraYamsTotal,
+  isUpperBonusLost,
+  LOWER_BOXES,
+  replayYamsRounds,
+  sheetTotal,
+  turnScore,
+  UPPER_BOXES,
+} from '@/domain/rulesets/yams/yams';
+import type { GameRound, YamsBox } from '@/domain/game/types';
+import { toParticipantId } from '@/domain/game/ids';
 import { bySeat } from '@/test/seats';
 
 const sheet = (entries: [YamsBox, number][]) => new Map<YamsBox, number>(entries);
@@ -41,6 +53,21 @@ describe('Yams sheet', () => {
   });
 });
 
+describe('one more Yams', () => {
+  const ana = toParticipantId('ana');
+  const extra = { box: 'chance', points: 25, isExtraYams: true } as const;
+  const roundsWith = (yamsPoints: number): GameRound[] =>
+    [{ box: 'yams', points: yamsPoints } as const, extra].map((entry, i) => ({ index: i + 1, scores: {}, yams: { [ana]: entry } }));
+
+  it.each([
+    ['earns 100 over a Yams box at 50', 50, 125, 100],
+    ['earns nothing over a Yams box crossed out', 0, 25, 0],
+  ])('%s', (_rule, yamsPoints, score, bonus) => {
+    expect(replayYamsRounds(roundsWith(yamsPoints))[1]?.scores).toEqual({ [ana]: score });
+    expect(extraYamsTotal(roundsWith(yamsPoints), ana)).toBe(bonus);
+  });
+});
+
 describe('sheetTotal', () => {
   it('adds the upper bonus once the upper section reaches 63', () => {
     const filled = new Map<YamsBox, number>([
@@ -52,9 +79,9 @@ describe('sheetTotal', () => {
       ['sixes', 18],
       ['chance', 22],
     ]);
-    expect(sheetTotal(filled)).toEqual({ upper: 63, bonus: 35, total: 120 });
+    expect(sheetTotal(filled)).toEqual({ upper: 63, bonus: 35, extraYams: 0, total: 120 });
     filled.set('sixes', 12);
-    expect(sheetTotal(filled)).toEqual({ upper: 57, bonus: 0, total: 79 });
+    expect(sheetTotal(filled)).toEqual({ upper: 57, bonus: 0, extraYams: 0, total: 79 });
   });
 });
 

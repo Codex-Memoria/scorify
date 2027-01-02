@@ -314,6 +314,8 @@ export type YamsBox =
 export interface YamsEntry {
   readonly box: YamsBox;
   readonly points: number;
+  /** The dice made one more Yams, the Yams box already holding 50: 100 points on top of the box's. */
+  readonly isExtraYams?: boolean;
 }
 
 /** One round of a game: each seat's points by participant id, plus what its calculator recorded. */
