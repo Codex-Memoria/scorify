@@ -17,7 +17,7 @@ export const manille = defineGame({
     en: 'Ten 5, ace 4, king 3, queen 2, jack 1, plus 1 point per trick: 68 per deal. The winning team scores its points above 34 (42 to 26: 8 points), doubled without trumps. At 34-34 the deal does not count.',
   },
   variants: {
-    fr: 'Il n’y a pas d’objectif officiel : fixez-en un avant la partie dans les réglages du jeu. La manille se joue muette, parlée ou coinchée ; les contrats de la coinchée ne sont pas gérés par le calculateur.',
-    en: 'There is no official target: set one before the game in the game settings. Manille is played silent, talking or coinchée; the coinchée contracts are not handled by the calculator.',
+    fr: 'Il n’y a pas d’objectif officiel : fixez-en un avant la partie dans les réglages du jeu. La manille se joue muette, parlée ou coinchée ; les contrats de la coinchée ne sont pas gérés par le calculateur. Le contre et le surcontre s’activent dans les variantes du jeu.',
+    en: 'There is no official target: set one before the game in the game settings. Manille is played silent, talking or coinchée; the coinchée contracts are not handled by the calculator. Doubling and redoubling can be turned on in the game variants.',
   },
 });

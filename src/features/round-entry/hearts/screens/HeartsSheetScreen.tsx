@@ -32,6 +32,7 @@ export default function HeartsSheetScreen(): React.JSX.Element {
             seat={seat}
             onStep={(delta) => sheet.stepHearts(seat.participant.id, delta)}
             onQueen={() => sheet.takeQueen(seat.participant.id)}
+            onJack={() => sheet.takeJack(seat.participant.id)}
           />
         ))}
       </Column>

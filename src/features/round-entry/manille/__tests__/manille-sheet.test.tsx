@@ -49,6 +49,14 @@ describe('Manille deal sheet', () => {
     expect(await saved()).toEqual({ [us]: 8, [them]: 0 });
   });
 
+  it('doubles the score under a contre where the table plays it', async () => {
+    const [us, them] = await openSheet({ manille: { contre: true } });
+    await userEvent.press(required(screen.getAllByRole('radio', { name: 'Compter les cartes' })[1], 'count of Eux'));
+    await userEvent.press(screen.getByRole('radio', { name: 'Contré ×2' }));
+
+    expect(await saved()).toEqual({ [us]: 68, [them]: 0 });
+  });
+
   it('offers no card to take back from a team’s count that has none', async () => {
     await openSheet();
 

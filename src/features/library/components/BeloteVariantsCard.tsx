@@ -13,7 +13,7 @@ export interface BeloteVariantsCardProps {
   readonly update: UpdateDraft;
 }
 
-/** Belote variants: where a failed taker's announcements and belote go, and rounding. */
+/** Belote variants: where a failed taker's announcements and belote go, who takes them on a capot, and rounding. */
 export function BeloteVariantsCard({ draft, update }: Readonly<BeloteVariantsCardProps>): React.JSX.Element {
   const tr = useT();
   const variants = draft.belote ?? {};
@@ -24,6 +24,11 @@ export function BeloteVariantsCard({ draft, update }: Readonly<BeloteVariantsCar
         label={tr.coincheVariants.roundToTen}
         value={resolveVariants(variants).roundToTen}
         onChange={(roundToTen) => update((d) => ({ belote: { ...d.belote, roundToTen } }))}
+      />
+      <VariantToggle
+        label={tr.coincheVariants.capotTakesAnnouncements}
+        value={resolveVariants(variants).winnerTakesAnnouncements}
+        onChange={(winnerTakesAnnouncements) => update((d) => ({ belote: { ...d.belote, winnerTakesAnnouncements } }))}
       />
     </VariantsCard>
   );

@@ -1540,6 +1540,11 @@ const pl: Dict = {
     failedBelote: 'Kontrakt przegrany, belote grających',
     failedBeloteHolder: 'Dla grających',
     failedBeloteDefense: 'Dla obrony',
+    coinched: 'Kontrakt z coinche ugrany, drużyna dostaje',
+    coinchedMade: 'Jak bez coinche',
+    mustBeatDefense: 'Drużyna musi też zdobyć więcej niż obrona',
+    winnerTakesAnnouncements: 'Coinche lub capot: zwycięzca bierze też meldunki rywali',
+    capotTakesAnnouncements: 'Capot: drużyna, która go ugra, bierze też meldunki rywali',
   },
   milleBornes: {
     title: (r: number) => `Runda ${r}`,
@@ -1646,6 +1651,10 @@ const pl: Dict = {
     moon: 'Strzał w księżyc',
     moonOthers: '+26 dla pozostałych',
     moonShooter: '−26 dla strzelającego',
+    jackAsk: 'Walet karo?',
+    jackTaken: 'Ma waleta (−10)',
+    jack: 'Kto wziął waleta karo?',
+    jackVariant: 'Walet karo: −10',
   },
   manille: {
     title: (r: number) => `Rozdanie ${r}`,
@@ -1664,6 +1673,8 @@ const pl: Dict = {
     noTrumpSub: 'Zdobyte punkty są podwajane.',
     drawn: 'Remis 34-34: rozdanie się nie liczy.',
     validate: 'Zapisz rozdanie',
+    contre: 'Kontra',
+    contres: { none: 'Bez kontry', contre: 'Kontra ×2', surcontre: 'Rekontra ×4' },
   },
   cardVariants: {
     klaverjas: 'Warianty Klaverjas',
@@ -1675,6 +1686,7 @@ const pl: Dict = {
     kontra: 'Kontra i rekontra',
     tournament: 'Punkty turniejowe: +50 za wygraną grę, −50 za przegraną',
     bock: 'Rozdania Bock, liczone podwójnie',
+    manille: 'Warianty Manille',
   },
   klaverjas: {
     maker: 'Kto wybrał atut?',

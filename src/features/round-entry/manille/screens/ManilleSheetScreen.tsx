@@ -1,7 +1,9 @@
 import React from 'react';
+import { MANILLE_CONTRES } from '@/domain/rulesets/manille/manille';
 import { DealSheet } from '@/features/round-entry/components/DealSheet';
 import { DealVerdict } from '@/features/round-entry/components/DealVerdict';
 import { OptionSwitch } from '@/features/round-entry/components/OptionSwitch';
+import { RowChoices } from '@/features/round-entry/components/RowChoices';
 import { UnavailableSheet } from '@/features/round-entry/components/UnavailableSheet';
 import { ManilleTeamCard } from '@/features/round-entry/manille/components/ManilleTeamCard';
 import { useManilleSheetScreen } from '@/features/round-entry/manille/hooks/useManilleSheetScreen';
@@ -23,6 +25,14 @@ export default function ManilleSheetScreen(): React.JSX.Element {
       onValidate={sheet.validate}
     >
       <OptionSwitch label={tr.manille.noTrump} sub={tr.manille.noTrumpSub} isOn={sheet.noTrump} onPress={sheet.toggleNoTrump} />
+      {sheet.contre === undefined ? null : (
+        <RowChoices
+          label={tr.manille.contre}
+          choices={MANILLE_CONTRES.map((contre) => ({ value: contre, label: tr.manille.contres[contre] }))}
+          value={sheet.contre}
+          onChange={sheet.pickContre}
+        />
+      )}
       {sheet.teams.map((team) => (
         <ManilleTeamCard
           key={team.participant.id}

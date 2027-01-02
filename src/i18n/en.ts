@@ -1528,6 +1528,11 @@ const en: Dict = {
     failedBelote: 'Contract failed, the taker’s belote',
     failedBeloteHolder: 'To the taker',
     failedBeloteDefense: 'To the defence',
+    coinched: 'Coinched contract made, the team scores',
+    coinchedMade: 'As without a coinche',
+    mustBeatDefense: 'The taker must also make more than the defence',
+    winnerTakesAnnouncements: 'Coinche or capot: the winner also takes the other side’s announcements',
+    capotTakesAnnouncements: 'Capot: the team that makes it also takes the other side’s announcements',
   },
   milleBornes: {
     title: (r: number) => `Hand ${r}`,
@@ -1634,6 +1639,10 @@ const en: Dict = {
     moon: 'Shooting the moon',
     moonOthers: '+26 to the others',
     moonShooter: '−26 for the shooter',
+    jackAsk: 'Jack of diamonds?',
+    jackTaken: 'Took the jack (−10)',
+    jack: 'Who took the jack of diamonds?',
+    jackVariant: 'Jack of diamonds: −10',
   },
   manille: {
     title: (r: number) => `Deal ${r}`,
@@ -1652,6 +1661,8 @@ const en: Dict = {
     noTrumpSub: 'The points scored are doubled.',
     drawn: '34-34 tie: the deal does not count.',
     validate: 'Save the deal',
+    contre: 'Doubling',
+    contres: { none: 'No doubling', contre: 'Doubled ×2', surcontre: 'Redoubled ×4' },
   },
   cardVariants: {
     klaverjas: 'Klaverjas variants',
@@ -1663,6 +1674,7 @@ const en: Dict = {
     kontra: 'Doubling and redoubling',
     tournament: 'Tournament points: +50 for a game won, −50 for one lost',
     bock: 'Bock deals, counted twice',
+    manille: 'Manille variants',
   },
   klaverjas: {
     maker: 'Who chose trumps?',

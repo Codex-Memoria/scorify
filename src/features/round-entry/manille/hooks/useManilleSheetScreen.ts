@@ -4,7 +4,7 @@ import type { SeatPair, TeamIndex } from '@/domain/game/seats';
 import { seatPair, TEAM_INDEXES } from '@/domain/game/seats';
 import { isTeam } from '@/domain/game/teams';
 import type { Participant } from '@/domain/game/types';
-import type { MANILLE_COUNTS, ManilleCard } from '@/domain/rulesets/manille/manille';
+import type { MANILLE_COUNTS, ManilleCard, ManilleContre } from '@/domain/rulesets/manille/manille';
 import { countedPoints, DEAL_POINTS, dealWinner, HALF_POINTS, manilleScores, shiftedPoints } from '@/domain/rulesets/manille/manille';
 import { useLatestState } from '@/hooks/useLatestState';
 import { useParticipantName } from '@/hooks/useParticipantName';
@@ -23,6 +23,9 @@ export interface ManilleSheetView {
   readonly validate: () => void;
   readonly noTrump: boolean;
   readonly toggleNoTrump: () => void;
+  /** How the deal was doubled; undefined at a table that does not play it. */
+  readonly contre: ManilleContre | undefined;
+  readonly pickContre: (contre: ManilleContre) => void;
   readonly teams: readonly ManilleTeam[];
   /** The steps of the quick bar, from the game's score step; it always shows, being the entry of a team's total (canChooseQuickButtons). */
   readonly steps: readonly number[];
@@ -89,6 +92,8 @@ export function useManilleSheetScreen(): ManilleSheetView | UnavailableSheetView
     },
     noTrump,
     toggleNoTrump: () => change((now) => ({ ...now, noTrump: !now.noTrump })),
+    contre: game.rulesSnapshot.manille?.contre ? entry.contre : undefined,
+    pickContre: (contre) => change((now) => ({ ...now, contre })),
     teams: teamsOf({ teams, name, points, scores, counting: entry.counting, counts: entry.counts }),
     steps: quickSteps(scoreStepOf(game.rulesSnapshot)),
     shiftPoints: (team, delta) =>
@@ -110,12 +115,13 @@ interface PointsEntry {
   readonly counts: Readonly<Record<TeamIndex, Counts>>;
 }
 
-/** The deal as entered: its points, and whether it was played without trumps. */
+/** The deal as entered: its points, whether it was played without trumps, and doubled. */
 interface DealEntry extends PointsEntry {
   readonly noTrump: boolean;
+  readonly contre: ManilleContre;
 }
 
-const INITIAL_DEAL: DealEntry = { first: HALF_POINTS, counting: undefined, counts: { 0: {}, 1: {} }, noTrump: false };
+const INITIAL_DEAL: DealEntry = { first: HALF_POINTS, counting: undefined, counts: { 0: {}, 1: {} }, noTrump: false, contre: 'none' };
 
 /** Both teams, their points and how they are entered. */
 interface TeamsInput extends Pick<PointsEntry, 'counting' | 'counts'> {
@@ -141,7 +147,7 @@ function teamsOf({ teams, name, points, scores, counting, counts }: Readonly<Tea
 
 /** Both teams' scores for the deal. */
 function scoresOf(entry: DealEntry): ReturnType<typeof manilleScores> {
-  return manilleScores({ points: firstPoints(entry), noTrump: entry.noTrump });
+  return manilleScores({ points: firstPoints(entry), noTrump: entry.noTrump, contre: entry.contre });
 }
 
 /** The first team's points: as set, or from whichever team counts its cards. */

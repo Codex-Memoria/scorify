@@ -6,6 +6,7 @@ import { CoincheVariantsCard } from '@/features/library/components/CoincheVarian
 import { DoppelkopfVariantsCard } from '@/features/library/components/DoppelkopfVariantsCard';
 import { HeartsVariantsCard } from '@/features/library/components/HeartsVariantsCard';
 import { KlaverjasVariantsCard } from '@/features/library/components/KlaverjasVariantsCard';
+import { ManilleVariantsCard } from '@/features/library/components/ManilleVariantsCard';
 import { MolkkyVariantsCard } from '@/features/library/components/MolkkyVariantsCard';
 import { SkatVariantsCard } from '@/features/library/components/SkatVariantsCard';
 import type { UpdateDraft } from '@/features/library/hooks/useTemplateEditorScreen';
@@ -26,6 +27,7 @@ const VARIANTS_CARDS: Partial<Record<Calculator, VariantsCardComponent>> = {
   doppelkopf: DoppelkopfVariantsCard,
   hearts: HeartsVariantsCard,
   klaverjas: KlaverjasVariantsCard,
+  manille: ManilleVariantsCard,
   molkky: MolkkyVariantsCard,
   skat: SkatVariantsCard,
 };

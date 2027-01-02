@@ -143,7 +143,7 @@ const pt: GuideTranslations = {
     scoringHelp:
       'Contrato cumprido: a equipa marca o valor do contrato mais os pontos feitos; a defesa marca os seus pontos. Um capot feito, anunciado ou não, vale por defeito só 250; as regras do jogo permitem juntar os pontos feitos. Contrato falhado: a defesa marca 160 mais o valor do contrato. Com coinche, os pontos são dobrados; com surcoinche, quadruplicados. Os anúncios (terça 20, quarta 50, quinta 100, quadras de 100 a 200) ajudam a fazer o contrato, e a equipa também tem de superar a defesa; por defeito, não são dobrados.',
     variants:
-      'O objetivo varia conforme as mesas: 1 000, 1 500 ou 2 000 pontos. A contagem também: algumas mesas marcam só o anúncio (sem os pontos feitos), ou contam a coinche de outra forma. Algumas mesas juntam os contratos Sem Trunfo e Tudo Trunfo.',
+      'O objetivo varia conforme as mesas: 1 000, 1 500 ou 2 000 pontos. A contagem também: algumas mesas marcam só o anúncio (sem os pontos feitos), ou contam a coinche de outra forma. Algumas mesas juntam os contratos Sem Trunfo e Tudo Trunfo. Para contar como a federação francesa de belote: contrato com coinche a 160, anúncios multiplicados e para quem ganha, capot a 250 mais o contrato, pontos arredondados à dezena.',
   },
   'crack-list': {
     name: 'Crack List',
@@ -159,7 +159,7 @@ const pt: GuideTranslations = {
     scoringHelp:
       'Cada copa apanhada vale 1 ponto, a dama de espadas 13. Se um jogador apanhar todas as copas e a dama («tirar a lua»), marca 0 e cada um dos outros 26 ou, conforme a mesa, tira 26 ao seu total.',
     variants:
-      'Escolhe nas variantes do jogo como conta a lua: +26 para cada um dos outros ou −26 para quem a faz. O sentido da passagem e quando se pode sair a copas variam de mesa para mesa sem mudar a contagem. A 3 ou 5 jogadores tiram-se algumas cartas baixas para dividir o baralho.',
+      'Escolhe nas variantes do jogo como conta a lua: +26 para cada um dos outros ou −26 para quem a faz. O sentido da passagem e quando se pode sair a copas variam de mesa para mesa sem mudar a contagem. A 3 ou 5 jogadores tiram-se algumas cartas baixas para dividir o baralho. Algumas mesas tiram 10 pontos a quem apanha o valete de ouros.',
   },
   darts: {
     name: 'Dardos',
@@ -364,7 +364,7 @@ const pt: GuideTranslations = {
     scoringHelp:
       'Dez 5, ás 4, rei 3, dama 2, valete 1, mais 1 ponto por vaza: 68 por mão. A equipa vencedora marca os pontos acima de 34 (42 contra 26: 8 pontos), dobrados sem trunfo. Com 34-34 a mão não conta.',
     variants:
-      'Não há objetivo oficial: definam um antes do jogo nas definições do jogo. A manille joga-se muda, falada ou coinchée; os contratos da coinchée não são tratados pela calculadora.',
+      'Não há objetivo oficial: definam um antes do jogo nas definições do jogo. A manille joga-se muda, falada ou coinchée; os contratos da coinchée não são tratados pela calculadora. O contra e o recontra ativam-se nas variantes do jogo.',
   },
   'mille-bornes': {
     name: 'Mille Bornes',

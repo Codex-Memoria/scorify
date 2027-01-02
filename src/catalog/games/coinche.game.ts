@@ -25,7 +25,7 @@ export const coinche = defineGame({
     en: 'Contract made: the team scores the contract value plus the points it made; the defence scores its points. A made capot, bid or not, scores 250 alone by default; the game rules can add the points made. Contract failed: the defence scores 160 plus the contract value. Coinched, points are doubled; surcoinched, quadrupled. Announcements (tierce 20, fifty 50, hundred 100, four of a kind 100 to 200) help make the contract, and the taker must also beat the defence; by default, they are not doubled.',
   },
   variants: {
-    fr: 'L’objectif varie selon les tables : 1 000, 1 500 ou 2 000 points. Le décompte aussi : certaines tables ne marquent que le contrat (sans les points faits), ou comptent la coinche autrement. Certaines tables ajoutent les contrats Sans Atout et Tout Atout.',
-    en: 'The target varies between tables: 1,000, 1,500 or 2,000 points. So does the scoring: some tables score only the bid (not the points made), or count the coinche differently. Some tables also play No Trumps and All Trumps contracts.',
+    fr: 'L’objectif varie selon les tables : 1 000, 1 500 ou 2 000 points. Le décompte aussi : certaines tables ne marquent que le contrat (sans les points faits), ou comptent la coinche autrement. Certaines tables ajoutent les contrats Sans Atout et Tout Atout. Pour compter comme la Fédération Française de Belote : contrat coinché à 160, annonces multipliées et prises par le gagnant, capot à 250 plus le contrat, scores arrondis à la dizaine.',
+    en: 'The target varies between tables: 1,000, 1,500 or 2,000 points. So does the scoring: some tables score only the bid (not the points made), or count the coinche differently. Some tables also play No Trumps and All Trumps contracts. To count like the French Belote federation: coinched contract at 160, announcements multiplied and taken by the winner, capot at 250 plus the bid, scores rounded to ten.',
   },
 });

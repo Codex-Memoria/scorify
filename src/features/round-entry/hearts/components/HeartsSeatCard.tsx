@@ -10,25 +10,28 @@ import { Row } from '@/ui/layout/Row';
 import { Body } from '@/ui/typography/Body';
 import { Score } from '@/ui/typography/Score';
 
-/** A player's hearts and queen, and what the buttons do. */
+/** A player's hearts, queen and jack, and what the buttons do. */
 export interface HeartsSeatCardProps {
   readonly seat: HeartsSeat;
   /** Gives the player `delta` more hearts, or takes them back when negative. */
   readonly onStep: (delta: number) => void;
   readonly onQueen: () => void;
+  readonly onJack: () => void;
 }
 
-interface QueenButtonProps {
+interface CardButtonProps {
+  readonly suit: '♠' | '♦';
   readonly name: string;
-  readonly hasQueen: boolean;
+  readonly label: string;
+  readonly isTaken: boolean;
   readonly onPress: () => void;
 }
 
 /** Keeps the steppers still from « 0 ♥ » to « 13 ♥ ». */
 const COUNT_MIN_WIDTH_PT = 70;
 
-/** A player's card on the Dame de pique sheet: their hearts stepped, the queen taken, and their penalty. */
-export function HeartsSeatCard({ seat, onStep, onQueen }: Readonly<HeartsSeatCardProps>): React.JSX.Element {
+/** A player's card on the Dame de pique sheet: their hearts stepped, the queen and the jack taken, and their penalty. */
+export function HeartsSeatCard({ seat, onStep, onQueen, onJack }: Readonly<HeartsSeatCardProps>): React.JSX.Element {
   const th = useTheme();
   const tr = useT();
   return (
@@ -48,23 +51,36 @@ export function HeartsSeatCard({ seat, onStep, onQueen }: Readonly<HeartsSeatCar
         </Score>
         <StepButton symbol="+" label={tr.hearts.moreLabel(seat.name)} onPress={() => onStep(1)} disabled={!seat.canAdd} />
       </Row>
-      <QueenButton name={seat.name} hasQueen={seat.hasQueen} onPress={onQueen} />
+      <CardButton
+        suit="♠"
+        name={seat.name}
+        label={seat.hasQueen ? tr.hearts.queenTaken : tr.hearts.queenAsk}
+        isTaken={seat.hasQueen}
+        onPress={onQueen}
+      />
+      {seat.hasJack === undefined ? null : (
+        <CardButton
+          suit="♦"
+          name={seat.name}
+          label={seat.hasJack ? tr.hearts.jackTaken : tr.hearts.jackAsk}
+          isTaken={seat.hasJack}
+          onPress={onJack}
+        />
+      )}
     </SeatCard>
   );
 }
 
-/** « Dame de pique ? » on each player, dashed on those who have not taken the queen: the one question every deal must answer. */
-function QueenButton({ name, hasQueen, onPress }: Readonly<QueenButtonProps>): React.JSX.Element {
+/** « Dame de pique ? » on each player, dashed on those who have not taken the card: a question every deal must answer. */
+function CardButton({ suit, name, label, isTaken, onPress }: Readonly<CardButtonProps>): React.JSX.Element {
   const th = useTheme();
-  const tr = useT();
-  const label = hasQueen ? tr.hearts.queenTaken : tr.hearts.queenAsk;
-  const look = optionFrame(th, hasQueen);
+  const look = optionFrame(th, isTaken);
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="radio"
       accessibilityLabel={`${name}, ${label}`}
-      accessibilityState={{ checked: hasQueen }}
+      accessibilityState={{ checked: isTaken }}
       style={{
         minHeight: th.size.touch,
         flexDirection: 'row',
@@ -73,11 +89,11 @@ function QueenButton({ name, hasQueen, onPress }: Readonly<QueenButtonProps>): R
         gap: th.space.sm,
         borderRadius: th.radius.control,
         ...look.frame,
-        ...(hasQueen ? null : { borderStyle: 'dashed', borderColor: th.colors.textMuted }),
+        ...(isTaken ? null : { borderStyle: 'dashed', borderColor: th.colors.textMuted }),
       }}
     >
       <Body size="title" color={look.ink}>
-        ♠
+        {suit}
       </Body>
       <Body size="body" weight="bold" color={look.ink}>
         {label}

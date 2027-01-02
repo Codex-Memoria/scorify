@@ -30,12 +30,22 @@ export interface BeloteVariants {
   readonly failedBelote?: 'holder' | 'defense';
   /** Round each team's score to the nearest ten, halves up (default false). */
   readonly roundToTen?: boolean;
+  /** The side that makes a capot, or wins a coinched deal, takes the other side's announcements too (default false). */
+  readonly winnerTakesAnnouncements?: boolean;
 }
 
 /** Dame de pique variants. */
 export interface HeartsVariants {
   /** Shooting the moon gives 26 to every other player (default) or takes 26 off the shooter. */
   readonly moon?: 'others' | 'shooter';
+  /** The jack of diamonds takes 10 off whoever takes it (default false). */
+  readonly jackOfDiamonds?: boolean;
+}
+
+/** Manille variants. */
+export interface ManilleVariants {
+  /** The sheet offers contre and surcontre, for the tables that bid (default false). */
+  readonly contre?: boolean;
 }
 
 /** Mölkky variants. */
@@ -109,8 +119,12 @@ export interface Dart {
 export interface CoincheVariants extends BeloteVariants {
   /** A made contract scores the bid plus the points made (default), or the bid alone; a capot, bid or not, follows `capotScore`. */
   readonly madeScore?: 'bidPlusPoints' | 'bidOnly';
-  /** A made capot, bid or not, scores the 250 alone (default) or 250 plus the points made; it ignores `madeScore`. */
-  readonly capotScore?: 'bidPlusPoints' | 'bidOnly';
+  /** A made capot, bid or not, scores the 250 alone (default), 250 plus the points made, or 250 plus the bid; it ignores `madeScore`. */
+  readonly capotScore?: 'bidPlusPoints' | 'bidOnly' | 'capotPlusBid';
+  /** A coinched contract that is made scores as if left alone (default), or the base of a failed one plus the bid. */
+  readonly coinchedScore?: 'made' | 'failedBase';
+  /** The taker must also make more than the defence (default true), or only reach its bid. */
+  readonly mustBeatDefense?: boolean;
   /** A failed contract gives the defence 160 + bid (default) or 162 + bid. */
   readonly failedBase?: 160 | 162;
   /** Coinche multiplies the whole score (default) or only the bid. */
@@ -196,6 +210,7 @@ export interface Rules {
   readonly coinche?: CoincheVariants;
   /** Scoring variants for the Dame de pique calculator. */
   readonly hearts?: HeartsVariants;
+  readonly manille?: ManilleVariants;
   /** Scoring variants for the Klaverjas calculator. */
   readonly klaverjas?: KlaverjasVariants;
   /** Scoring variants for the Skat calculator. */

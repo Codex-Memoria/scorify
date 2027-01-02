@@ -142,7 +142,7 @@ const es: GuideTranslations = {
     scoringHelp:
       'Contrato cumplido: el equipo se anota el valor del contrato más los puntos hechos; la defensa se anota sus puntos. Un capot cumplido, anunciado o no, vale por defecto solo 250; las reglas del juego permiten añadir los puntos hechos. Contrato fallido: la defensa se anota 160 más el valor del contrato. Con coinche, los puntos se doblan; con surcoinche, se cuadruplican. Los anuncios (tercera 20, cuarta 50, quinta 100, póqueres de 100 a 200) ayudan a cumplir el contrato, y el equipo también debe superar a la defensa; por defecto, no se doblan.',
     variants:
-      'El objetivo varía según la mesa: 1.000, 1.500 o 2.000 puntos. El recuento también: algunas mesas solo anotan el contrato (sin los puntos hechos) o cuentan la coinche de otra forma. Algunas mesas añaden los contratos Sin Triunfo y Todo Triunfo.',
+      'El objetivo varía según la mesa: 1.000, 1.500 o 2.000 puntos. El recuento también: algunas mesas solo anotan el contrato (sin los puntos hechos) o cuentan la coinche de otra forma. Algunas mesas añaden los contratos Sin Triunfo y Todo Triunfo. Para contar como la federación francesa de belote: contrato con coinche a 160, anuncios multiplicados y para el ganador, capot a 250 más la apuesta, puntos redondeados a la decena.',
   },
   'crack-list': {
     name: 'Crack List',
@@ -158,7 +158,7 @@ const es: GuideTranslations = {
     scoringHelp:
       'Cada corazón recogido vale 1 punto y la dama de picas 13. Si un jugador recoge todos los corazones y la dama («dispara a la luna»), se anota 0 y cada uno de los demás 26 o, según la mesa, se resta 26 de su total.',
     variants:
-      'Elige cómo cuenta la luna en las variantes del juego: +26 a cada uno de los demás o −26 para quien la logra. El sentido del pase y cuándo se pueden salir corazones cambian según la mesa sin cambiar el recuento. A 3 o 5 jugadores se quitan algunas cartas bajas para repartir el mazo.',
+      'Elige cómo cuenta la luna en las variantes del juego: +26 a cada uno de los demás o −26 para quien la logra. El sentido del pase y cuándo se pueden salir corazones cambian según la mesa sin cambiar el recuento. A 3 o 5 jugadores se quitan algunas cartas bajas para repartir el mazo. Algunas mesas quitan 10 puntos a quien se lleva la jota de diamantes.',
   },
   darts: {
     name: 'Dardos',
@@ -368,7 +368,7 @@ const es: GuideTranslations = {
     scoringHelp:
       'Diez 5, as 4, rey 3, dama 2, sota 1, más 1 punto por baza: 68 por mano. El equipo ganador se anota sus puntos por encima de 34 (42 a 26: 8 puntos), doblados sin triunfo. Con 34-34 la mano no cuenta.',
     variants:
-      'No hay objetivo oficial: fijad uno antes de la partida en los ajustes del juego. La manille se juega muda, hablada o coinchée; los contratos de la coinchée no los gestiona la calculadora.',
+      'No hay objetivo oficial: fijad uno antes de la partida en los ajustes del juego. La manille se juega muda, hablada o coinchée; los contratos de la coinchée no los gestiona la calculadora. El contra y el recontra se activan en las variantes del juego.',
   },
   'mille-bornes': {
     name: 'Mille Bornes',

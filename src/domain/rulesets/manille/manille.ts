@@ -1,3 +1,5 @@
+import { keysOf } from '@/lib/records';
+
 /**
  * Manille scoring for two teams, per the Ducale rules. Pure function: one team's card points in,
  * both teams' scores out.
@@ -8,12 +10,22 @@ export const DEAL_POINTS = 68;
 /** Half the deal's points: a team scores only what it makes above 34. */
 export const HALF_POINTS = DEAL_POINTS / 2;
 
+const CONTRE_FACTOR = { none: 1, contre: 2, surcontre: 4 } as const;
+
+/** Whether a team doubled the deal, and the other doubled it again. */
+export type ManilleContre = keyof typeof CONTRE_FACTOR;
+
+/** The ways to double a deal, lowest first. */
+export const MANILLE_CONTRES: readonly ManilleContre[] = keysOf(CONTRE_FACTOR);
+
 /** One deal as entered: the first team's points and whether it was played without trumps. */
 export interface ManilleDeal {
   /** Points made by the first team, 0 to 68; the other team made the rest. */
   readonly points: number;
   /** Played without trumps: the points scored are doubled. */
   readonly noTrump: boolean;
+  /** A contre doubles the points scored, a surcontre doubles them again. */
+  readonly contre: ManilleContre;
 }
 
 /** The deal's winner, 0 for the first team and 1 for the second, from the first team's points; none on a tie at 34. */
@@ -33,10 +45,10 @@ export interface ManilleScores {
   readonly second: number;
 }
 
-/** Only the team over 34 scores, its points above 34, doubled without trumps; a 34-34 deal scores nothing. */
+/** Only the team over 34 scores, its points above 34, doubled without trumps and by each contre; a 34-34 deal scores nothing. */
 export function manilleScores(deal: ManilleDeal): ManilleScores {
   const points = Math.max(0, Math.min(DEAL_POINTS, deal.points));
-  const gain = Math.abs(points - HALF_POINTS) * (deal.noTrump ? 2 : 1);
+  const gain = Math.abs(points - HALF_POINTS) * (deal.noTrump ? 2 : 1) * CONTRE_FACTOR[deal.contre];
   return points > HALF_POINTS ? { first: gain, second: 0 } : { first: 0, second: gain };
 }
 

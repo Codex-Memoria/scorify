@@ -24,6 +24,7 @@ const KEEPS: Readonly<Record<keyof Rules, Keeps>> = {
   belote: (_rules, { variants }) => variants === 'belote',
   coinche: (_rules, { variants }) => variants === 'coinche',
   hearts: (_rules, { variants }) => variants === 'hearts',
+  manille: (_rules, { variants }) => variants === 'manille',
   klaverjas: (_rules, { variants }) => variants === 'klaverjas',
   skat: (_rules, { variants }) => variants === 'skat',
   doppelkopf: (_rules, { variants }) => variants === 'doppelkopf',
