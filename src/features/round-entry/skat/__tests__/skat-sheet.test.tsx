@@ -40,7 +40,7 @@ describe('Skat deal sheet', () => {
 
     await press('radio', 'Ben');
     await press('radio', /^Pique/);
-    await press('button', 'Un matador de plus');
+    await press('button', 'Un honneur de plus');
     await press('switch', 'De la main');
     await userEvent.press(required(screen.getAllByRole('radio', { name: 'Schneider' })[1], 'the announced Schneider'));
     await press('radio', 'Gagné');
@@ -84,14 +84,14 @@ describe('Skat deal sheet', () => {
 
   it('holds the matadors to the four jacks of a grand', async () => {
     await openSheet();
-    for (let step = 0; step < 5; step++) await press('button', 'Un matador de plus');
+    for (let step = 0; step < 5; step++) await press('button', 'Un honneur de plus');
     await press('radio', 'Cléo');
     await press('radio', /^Grand/);
     await press('radio', 'Gagné');
 
     expect(screen.getByText(/\(24 × 5\)/)).toBeOnTheScreen();
 
-    await press('button', 'Un matador de moins');
+    await press('button', 'Un honneur de moins');
 
     expect(screen.getByText(/\(24 × 4\)/)).toBeOnTheScreen();
   });

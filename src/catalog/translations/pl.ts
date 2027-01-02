@@ -307,7 +307,7 @@ const pl: GuideTranslations = {
     summary:
       'Wielka niemiecka gra w lewy talią 32 kart: po licytacji jeden gracz sam rozgrywa kontrakt przeciwko dwóm pozostałym. Gra się ustaloną liczbę rozdań; wygrywa najwyższy wynik.',
     scoringHelp:
-      'Punkty dostaje tylko rozgrywający. Wartość kontraktu: karo 9, kier 10, pik 11, trefl 12 lub grand 24, razy liczba matadorów (najwyższych kolejnych atutów, posiadanych lub brakujących) plus 1, i jeszcze po 1 za każde z tych: z ręki, sznajder (najwyżej 30 punktów dla przegranych), szwarc (ani jednej lewy) i ich zapowiedzi. Null (bez żadnej lewy): 23, z ręki 35, otwarta 46, otwarta z ręki 59. Kontrakt przegrany: odejmuje się podwójną wartość.',
+      'Punkty dostaje tylko rozgrywający. Wartość kontraktu: karo 9, kier 10, pik 11, trefl 12 lub grand 24, razy liczba szczytów (najwyższych kolejnych atutów, posiadanych lub brakujących) plus 1, i jeszcze po 1 za każde z tych: z ręki, sznajder (najwyżej 30 punktów dla przegranych), szwarc (ani jednej lewy) i ich zapowiedzi. Null (bez żadnej lewy): 23, z ręki 35, otwarta 46, otwarta z ręki 59. Kontrakt przegrany: odejmuje się podwójną wartość.',
     variants:
       'We czworo rozdający pauzuje i dostaje 0. Na turniejach gra się 48 rozdań we czworo i 36 we troje. Nie ma celu punktowego: ustal liczbę rund przed grą albo skończ, kiedy chcesz.',
   },
