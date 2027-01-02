@@ -1681,7 +1681,7 @@ const fr = {
     roem: (points: number) => `Annonces ${points}`,
     pitOf: (team: string) => `Capot ${team}`,
     kraak: 'Contre',
-    kraaks: { none: 'Aucun', kraak: 'Contré ×2', herkraak: 'Surcontré ×4' },
+    kraaks: { none: 'Aucun', kraak: 'Contré ×2', herkraak: 'Surcontré ×4', superkraak: 'Supercontré ×8' },
     takesAll: (team: string, points: number) => `Tous les points : ${team}, ${fmt.score(points)}.`,
   },
   finalScore: {

@@ -11,14 +11,14 @@ const PIT_BONUS = 100;
 /** A team by its part in the deal: the one that made trumps, or the other. */
 export type KlaverjasSide = 'maker' | 'defense';
 
-/** How far the deal was doubled: by the defence (kraak), then by the trump makers in return (herkraak). */
+/** How far the deal was doubled: by the defence (kraak), the trump makers in return (herkraak), then the defence again (superkraak). */
 export type Kraak = (typeof KRAAKS)[number];
 
 /** The doublings, in the order they are called. */
-export const KRAAKS = ['none', 'kraak', 'herkraak'] as const;
+export const KRAAKS = ['none', 'kraak', 'herkraak', 'superkraak'] as const;
 
 /** What each doubling multiplies the deal by. */
-const KRAAK_FACTOR: Readonly<Record<Kraak, number>> = { none: 1, kraak: 2, herkraak: 4 };
+const KRAAK_FACTOR: Readonly<Record<Kraak, number>> = { none: 1, kraak: 2, herkraak: 4, superkraak: 8 };
 
 /** One deal as entered. */
 export interface KlaverjasDeal {
@@ -51,7 +51,9 @@ export function klaverjasScore(deal: KlaverjasDeal): KlaverjasResult {
 
 /** On a tie the side that doubled last loses; without a kraak, the trump makers do. */
 function makersWin(maker: number, defense: number, kraak: Kraak): boolean {
-  return maker === defense ? kraak === 'kraak' : maker > defense;
+  if (maker !== defense) return maker > defense;
+
+  return kraak === 'kraak' || kraak === 'superkraak';
 }
 
 /** A side's card points and roem; a pit leaves the other side nothing, since roem goes with the trick that holds it. */

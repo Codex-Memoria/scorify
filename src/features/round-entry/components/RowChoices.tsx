@@ -2,6 +2,8 @@ import React from 'react';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Pressable } from '@/ui/buttons/Pressable';
 import { optionFrame } from '@/ui/forms/optionFrame';
+import { Column } from '@/ui/layout/Column';
+import { GridRows } from '@/ui/layout/GridRows';
 import { StackingRow } from '@/ui/layout/StackingRow';
 import { useTextScale } from '@/ui/layout/useTextScale';
 import { Body } from '@/ui/typography/Body';
@@ -14,6 +16,8 @@ export interface RowChoicesProps<T extends string | number> {
   /** None until one is picked. */
   readonly value: T | undefined;
   readonly onChange: (value: T) => void;
+  /** Splits the choices into rows of this many, when one row would cut their labels. */
+  readonly perRow?: number;
 }
 
 /** One choice of a row, and its label. */
@@ -31,12 +35,21 @@ interface RowChoiceButtonProps<T extends string | number> {
 }
 
 /** One choice among a few that share a row: who took the petit au bout, the handful shown. */
-export function RowChoices<T extends string | number>({ label, choices, value, onChange }: Readonly<RowChoicesProps<T>>): React.JSX.Element {
+export function RowChoices<T extends string | number>({ label, choices, value, onChange, perRow }: Readonly<RowChoicesProps<T>>): React.JSX.Element {
+  const button = (c: RowChoice<T>) => <RowChoiceButton key={c.value} choice={c} isOn={value === c.value} onChange={onChange} />;
+  const isStacked = useTextScale() === 'largest';
+  if (perRow !== undefined && !isStacked) {
+    return (
+      <Column accessibilityRole="radiogroup" accessibilityLabel={label} gap="sm">
+        <GridRows items={choices} perRow={perRow} gap="sm">
+          {button}
+        </GridRows>
+      </Column>
+    );
+  }
   return (
     <StackingRow accessibilityRole="radiogroup" accessibilityLabel={label} gap="sm">
-      {choices.map((c) => (
-        <RowChoiceButton key={c.value} choice={c} isOn={value === c.value} onChange={onChange} />
-      ))}
+      {choices.map(button)}
     </StackingRow>
   );
 }

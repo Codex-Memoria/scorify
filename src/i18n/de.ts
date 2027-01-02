@@ -1670,7 +1670,7 @@ const de: Dict = {
     roem: (points) => `Meldungen ${points}`,
     pitOf: (team) => `Capot ${team}`,
     kraak: 'Kontra',
-    kraaks: { none: 'Keins', kraak: 'Kontra ×2', herkraak: 'Rekontra ×4' },
+    kraaks: { none: 'Keins', kraak: 'Kontra ×2', herkraak: 'Rekontra ×4', superkraak: 'Subkontra ×8' },
     takesAll: (team, points) => `Alle Punkte: ${team}, ${fmt.score(points)}.`,
   },
   finalScore: {

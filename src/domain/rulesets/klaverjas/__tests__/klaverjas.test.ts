@@ -22,6 +22,7 @@ describe('klaverjasScore', () => {
     ['gives the defence everything, four times, on a herkraak lost', { makerPoints: 60, kraak: 'herkraak' }, [0, 648, false]],
     ['lets a tie go against the defence that doubled last', { makerPoints: 81, kraak: 'kraak' }, [324, 0, true]],
     ['lets a tie go against the trump makers who doubled last', { makerPoints: 81, kraak: 'herkraak' }, [0, 648, false]],
+    ['lets a tie go against the defence on a superkraak, eight times', { makerPoints: 81, kraak: 'superkraak' }, [1296, 0, true]],
   ] as const)('%s', (_rule, over, [maker, defense, made]) => {
     expect(klaverjasScore(deal(over))).toEqual({ maker, defense, made });
   });

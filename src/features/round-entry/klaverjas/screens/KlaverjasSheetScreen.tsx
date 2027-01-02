@@ -50,6 +50,7 @@ export default function KlaverjasSheetScreen(): React.JSX.Element {
           choices={KRAAKS.map((kraak) => ({ value: kraak, label: tr.klaverjas.kraaks[kraak] }))}
           value={sheet.kraak}
           onChange={sheet.setKraak}
+          perRow={2}
         />
       </FormCard>
       <DealVerdict text={sheet.verdict.text} tone={sheet.verdict.tone} />
