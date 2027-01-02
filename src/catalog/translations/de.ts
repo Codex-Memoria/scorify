@@ -96,7 +96,7 @@ const de: GuideTranslations = {
   codenames: {
     name: 'Codenames',
     summary: 'Zwei Teams: Der Geheimdienstchef jedes Teams lässt seine Wörter mit jeweils nur einem Hinweis erraten, ohne den Attentäter zu treffen.',
-    scoringHelp: 'Das Spiel zählt keine Punkte: Tragt 1 Punkt für das Team ein, das die Runde gewinnt, und spielt so viele Runden, wie ihr wollt.',
+    scoringHelp: 'Das Spiel zählt keine Punkte: Tippt auf das Team, das die Runde gewinnt, und spielt so viele Runden, wie ihr wollt.',
   },
   coinche: {
     name: 'Coinche',

@@ -95,7 +95,7 @@ const it: GuideTranslations = {
   codenames: {
     name: 'Codenames',
     summary: 'Due squadre: il capo spia di ogni squadra fa indovinare le proprie parole con un indizio alla volta, senza toccare l’assassino.',
-    scoringHelp: 'Il gioco non ha punti: inserisci 1 punto alla squadra che vince la mano e gioca quante mani vuoi.',
+    scoringHelp: 'Il gioco non ha punti: tocca la squadra che vince la mano e gioca quante mani vuoi.',
   },
   coinche: {
     name: 'Coinche',

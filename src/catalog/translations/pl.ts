@@ -94,7 +94,7 @@ const pl: GuideTranslations = {
   codenames: {
     name: 'Tajniacy',
     summary: 'Dwie drużyny: szef wywiadu każdej drużyny naprowadza na swoje słowa jedną wskazówką naraz, unikając zabójcy.',
-    scoringHelp: 'Gra nie ma punktów: wpisz 1 punkt drużynie, która wygrała rundę, i graj tyle rund, ile chcesz.',
+    scoringHelp: 'Gra nie ma punktów: dotknij drużyny, która wygrała rundę, i graj tyle rund, ile chcesz.',
   },
   coinche: {
     name: 'Coinche',

@@ -1,6 +1,6 @@
 Scorify zählt die Punkte eurer Brett- und Kartenspiele, von der ersten Runde bis zum Podium.
 
-• 45 Spiele mit erklärter Wertung, davon 18, bei denen die App für euch rechnet: Belote, Coinche, Französisches Tarot, Manille, Hearts, Skyjo, Uno, Mille Bornes, Kniffel, Mölkky, Boule, Darts, Tischfußball, Tischtennis…
+• 45 Spiele mit erklärter Wertung, davon 19, bei denen die App für euch rechnet: Belote, Coinche, Französisches Tarot, Manille, Hearts, Skyjo, Uno, Mille Bornes, Kniffel, Mölkky, Boule, Darts, Tischfußball, Tischtennis…
 • Eine schnelle Partie für jedes andere Spiel, oder ein Spiel, das ihr selbst anlegt.
 • Korrigiert eine frühere Runde, nehmt mitten in der Partie jemanden dazu oder heraus.
 • Die Tabelle der Runden, das Diagramm der Partie, die Endrangliste und ein Titel für alle, die ihn verdient haben.

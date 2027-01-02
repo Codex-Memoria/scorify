@@ -97,7 +97,7 @@ const nl: GuideTranslations = {
   codenames: {
     name: 'Codenames',
     summary: 'Twee teams: de spymaster van elk team laat zijn woorden raden met telkens één enkele hint, zonder op de sluipmoordenaar uit te komen.',
-    scoringHelp: 'Het spel telt geen punten: voer 1 punt in voor het team dat de ronde wint, en speel het gewenste aantal rondes.',
+    scoringHelp: 'Het spel telt geen punten: tik op het team dat de ronde wint, en speel het gewenste aantal rondes.',
   },
   coinche: {
     name: 'Coinche',

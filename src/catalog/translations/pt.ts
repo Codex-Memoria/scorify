@@ -97,7 +97,7 @@ const pt: GuideTranslations = {
   codenames: {
     name: 'Código Secreto',
     summary: 'Duas equipas: o espião-mestre de cada equipa faz adivinhar as suas palavras com uma só pista de cada vez, sem cair no assassino.',
-    scoringHelp: 'O jogo não conta pontos: introduza 1 ponto para a equipa que ganha a ronda e jogue as rondas que quiser.',
+    scoringHelp: 'O jogo não conta pontos: toque na equipa que ganha a ronda e jogue as rondas que quiser.',
   },
   coinche: {
     name: 'Coinche',

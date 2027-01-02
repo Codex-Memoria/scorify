@@ -96,7 +96,7 @@ const es: GuideTranslations = {
   codenames: {
     name: 'Código Secreto',
     summary: 'Dos equipos: el jefe de espías de cada equipo hace adivinar sus palabras con una sola pista cada vez, sin dar con el asesino.',
-    scoringHelp: 'El juego no cuenta puntos: introduce 1 punto para el equipo que gana la ronda y jugad las rondas que queráis.',
+    scoringHelp: 'El juego no cuenta puntos: tocad el equipo que gana la ronda y jugad las rondas que queráis.',
   },
   coinche: {
     name: 'Coinche',
