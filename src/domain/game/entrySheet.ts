@@ -25,15 +25,25 @@ export type EntrySheet =
   | 'mene'
   | 'manille'
   | 'klaverjas'
+  | 'skat'
   | 'belote'
   | 'final'
   | 'round';
 
-const TWO_SIDED: ReadonlySet<EntrySheet> = new Set<EntrySheet>(['babyfoot', 'pingPong', 'mene', 'manille', 'klaverjas', 'belote']);
+/** How many seats a sheet needs, for those that do not take every table. */
+const SEATS: Partial<Readonly<Record<EntrySheet, readonly number[]>>> = {
+  babyfoot: [2],
+  pingPong: [2],
+  mene: [2],
+  manille: [2],
+  klaverjas: [2],
+  belote: [2],
+  skat: [3, 4],
+};
 
 /** Whether a game with `seats` seats can be entered on `sheet`. */
 export function canEnterOnSheet(sheet: EntrySheet, seats: number): boolean {
-  return !TWO_SIDED.has(sheet) || seats === 2;
+  return SEATS[sheet]?.includes(seats) ?? true;
 }
 
 /** The sheet for the game's next round: its calculator when the seats fit, else final or free entry. */

@@ -309,7 +309,7 @@ const pt: GuideTranslations = {
     summary:
       'O grande jogo de vazas alemão, com 32 cartas: depois do leilão, um jogador sozinho anuncia o seu contrato contra os outros dois. Joga-se o número de mãos combinado; ganha o total mais alto.',
     scoringHelp:
-      'Só o declarante marca. Valor do contrato: ouros 9, copas 10, espadas 11, paus 12 ou grand 24, a multiplicar pelo número de matadores (trunfos mais altos seguidos, presentes ou ausentes) mais 1, e outro 1 por cada um: mão, Schneider, Schwarz e os seus anúncios. Null: 23, mão 35, ouvert 46, ouvert mão 59. Contrato perdido: introduz o dobro em negativo.',
+      'Só o declarante marca. Valor do contrato: ouros 9, copas 10, espadas 11, paus 12 ou grand 24, a multiplicar pelo número de matadores (trunfos mais altos seguidos, presentes ou ausentes) mais 1, e outro 1 por cada um: mão, Schneider, Schwarz e os seus anúncios. Null: 23, mão 35, ouvert 46, ouvert mão 59. Contrato perdido: retira-se o dobro.',
     variants:
       'A 4, quem dá as cartas não joga essa mão e marca 0. Em torneio jogam-se 48 mãos a 4 e 36 a 3. Não há objetivo: fixa o número de rondas antes do jogo ou para quando quiseres.',
   },

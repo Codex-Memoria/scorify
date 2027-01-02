@@ -25,6 +25,11 @@ export function dealerSeatFor(game: Dealing, round: number): DealerSeat | undefi
   return seats[wrapped(firstSeat(game, seats) + round - 1, seats.length)];
 }
 
+/** Who deals the next round and holds no card in it, at a table with more players than the `playing` the game seats; undefined otherwise. */
+export function restingDealer(game: Dealing & Pick<Game, 'rounds'>, playing: number): Participant | undefined {
+  return game.participants.length > playing ? dealerSeatFor(game, game.rounds.length + 1)?.participant : undefined;
+}
+
 /** `place` counted round a table of `size` seats. */
 function wrapped(place: number, size: number): number {
   return ((place % size) + size) % size;

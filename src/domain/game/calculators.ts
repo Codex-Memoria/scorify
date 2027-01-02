@@ -98,6 +98,7 @@ export const CALCULATORS: Readonly<Record<Calculator, Traits>> = {
   hearts: { ...SCORING_SHEET, sheet: 'hearts', variants: 'hearts' },
   manille: { ...SCORING_SHEET, sheet: 'manille', choosesQuickButtons: false },
   klaverjas: { ...SCORING_SHEET, sheet: 'klaverjas', choosesQuickButtons: false },
+  skat: { ...SCORING_SHEET, sheet: 'skat' },
   yams: { ...SCORING_SHEET, sheet: 'yams', recorded: true },
   wins: { ...SCORING_SHEET, sheet: 'wins', openTable: true, choosesCounting: true },
   finishOrder: { ...SCORING_SHEET, sheet: 'finishOrder', choosesCounting: true, roundLimit: false },
