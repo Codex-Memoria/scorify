@@ -58,7 +58,8 @@ const es: GuideTranslations = {
       'Juego de bazas con 32 cartas, a menudo en dos equipos de dos. Quien elige el triunfo debe hacer más puntos que sus rivales. Gana el primer equipo que llega a 1.000 puntos.',
     scoringHelp:
       'Una mano vale 162 puntos (dix de der incluido), más 20 por belote-rebelote. Si quien tomó hace menos que la defensa, queda «dedans»: la defensa se anota los 162 puntos. Capot (todas las bazas): 252 puntos. En caso de empate 81-81 (litige), la defensa se anota sus puntos y los de quien tomó van al equipo que gane la mano siguiente. Los anuncios (tercera 20, cuarta 50, quinta 100, póqueres de 100 a 200) cuentan para superar a la defensa.',
-    variants: 'Muchos juegan a 501 puntos en lugar de 1.000. No todas las mesas juegan con anuncios; los póqueres de sietes y de ochos no cuentan.',
+    variants:
+      'Muchos juegan a 501 puntos en lugar de 1.000. No todas las mesas juegan con anuncios; los póqueres de sietes y de ochos no cuentan. La federación francesa de belote juega la belote clásica sin anuncios.',
   },
   briscola: {
     name: 'Briscola',
@@ -74,8 +75,9 @@ const es: GuideTranslations = {
     summary:
       'Primo italiano de la canasta: por equipos, se bajan cartas del mismo valor y escaleras, y una combinación de al menos siete cartas es un burraco. Quien se queda sin cartas toma un pozzetto, una segunda mano de once cartas. La partida termina cuando un equipo pasa de 2.000 puntos; gana el total más alto.',
     scoringHelp:
-      'Suma las cartas bajadas y resta las que quedan en la mano: comodín 30, dos 20, as 15, del 8 al rey 10, del 3 al 7 5. Después, +200 por burraco limpio, +100 por burraco en el que un comodín o un dos sustituye a una carta, +100 para el equipo que cierra, −100 para el que no ha tomado su pozzetto. Una ronda puede ser negativa.',
-    variants: 'Algunas mesas dan 150 puntos por un burraco semilimpio, es decir, siete cartas naturales y además un comodín. A 2, se cuenta igual.',
+      'Suma las cartas bajadas y resta las que quedan en la mano: comodín 30, dos 20, as 15, del 8 al rey 10, del 3 al 7 5. Después, +200 por burraco limpio, +150 por burraco semilimpio, +100 por burraco en el que un comodín o un dos sustituye a una carta, +100 para el equipo que cierra, −100 para el que no ha tomado su pozzetto (0 si no lo ha tomado ninguno). Una ronda puede ser negativa.',
+    variants:
+      'Un burraco es semilimpio con siete cartas naturales seguidas y un comodín o un dos en un extremo, o con siete cartas del mismo valor y un comodín o un dos. En torneo se juega un número fijo de rondas, sin objetivo de puntos. A 2, se cuenta igual.',
   },
   cabanga: {
     name: 'Cabanga',
@@ -91,7 +93,7 @@ const es: GuideTranslations = {
     scoringHelp:
       'Suma las cartas bajadas y resta las que quedan en la mano: comodín 50, as y dos 20, del 8 al rey 10, las demás 5. Después, +500 por canasta limpia, +300 por canasta con comodín o dos, +100 por cerrar (+200 si se baja toda la mano de una vez) y +100 por tres rojo (800 por los cuatro). Un equipo que no ha bajado nada resta sus treses rojos.',
     variants:
-      'A 2 o 3, cada uno juega para sí: desactiva «Juego por equipos» en los ajustes del juego. La primera bajada debe valer al menos 50 puntos, 90 a partir de 1.500 puntos en total y 120 a partir de 3.000. Algunas mesas juegan a 7.000 puntos.',
+      'A 2 o 3, cada uno juega para sí: desactiva «Juego por equipos» en los ajustes del juego. La primera bajada debe valer al menos 50 puntos, 90 a partir de 1.500 puntos en total y 120 a partir de 3.000. Un equipo con total negativo puede bajar desde 15 puntos. La canasta moderna americana cuenta de otra forma y se juega a 8.500 puntos.',
   },
   carcassonne: {
     name: 'Carcassonne',
@@ -124,7 +126,7 @@ const es: GuideTranslations = {
     summary:
       'Se cambian las siete cartas una a una para formar tríos, cuartetos y escaleras, y se cierra cuando quedan pocos puntos en la mano. La partida termina cuando alguien pasa de 100 puntos; gana el total más bajo.',
     scoringHelp:
-      'Cada uno se anota el valor de las cartas que no ha ligado; con la baraja de 40 cartas, la sota vale 8, el caballo 9 y el rey 10. Quien cierra con las siete cartas ligadas resta 10 puntos: anota −10.',
+      'Cada uno se anota el valor de las cartas que no ha ligado; con la baraja de 40 cartas, la sota vale 8, el caballo 9 y el rey 10. Quien cierra con las siete cartas ligadas resta 10 puntos: anota −10. Salvo en ese caso, los demás pueden colocar sus cartas sobrantes en las combinaciones de quien cierra antes de contar.',
     variants:
       'En muchas mesas, un chinchón, siete cartas seguidas del mismo palo, gana la partida al momento, sea cual sea el total. También es habitual que quien pasa de 100 quede eliminado y los demás sigan: quita entonces el objetivo y termina la partida tú mismo.',
   },
@@ -138,7 +140,7 @@ const es: GuideTranslations = {
     summary:
       'Belote con subasta, en dos equipos de dos. Los equipos anuncian un contrato (de 80 a 180, o capot); el equipo que lo gana debe cumplirlo. Gana el primer equipo que llega al total fijado.',
     scoringHelp:
-      'Contrato cumplido: el equipo se anota el valor del contrato más los puntos hechos; la defensa se anota sus puntos. Un capot cumplido, anunciado o no, vale por defecto solo 250; las reglas del juego permiten añadir los puntos hechos. Contrato fallido: la defensa se anota 160 más el valor del contrato. Con coinche, los puntos se doblan; con surcoinche, se cuadruplican. Los anuncios (tercera 20, cuarta 50, quinta 100, póqueres de 100 a 200) ayudan a cumplir el contrato, y el equipo también debe superar a la defensa; nunca se doblan.',
+      'Contrato cumplido: el equipo se anota el valor del contrato más los puntos hechos; la defensa se anota sus puntos. Un capot cumplido, anunciado o no, vale por defecto solo 250; las reglas del juego permiten añadir los puntos hechos. Contrato fallido: la defensa se anota 160 más el valor del contrato. Con coinche, los puntos se doblan; con surcoinche, se cuadruplican. Los anuncios (tercera 20, cuarta 50, quinta 100, póqueres de 100 a 200) ayudan a cumplir el contrato, y el equipo también debe superar a la defensa; por defecto, no se doblan.',
     variants:
       'El objetivo varía según la mesa: 1.000, 1.500 o 2.000 puntos. El recuento también: algunas mesas solo anotan el contrato (sin los puntos hechos) o cuentan la coinche de otra forma. Algunas mesas añaden los contratos Sin Triunfo y Todo Triunfo.',
   },
@@ -303,7 +305,7 @@ const es: GuideTranslations = {
     summary:
       'Juego de cartas italiano, pariente de la escoba: con una carta de la mano se recoge de la mesa una del mismo valor, o varias que sumen lo mismo. Vaciar la mesa de una vez es una scopa. La partida termina cuando alguien llega a 11 puntos; gana el total más alto.',
     scoringHelp:
-      'En cada ronda: 1 punto por scopa, 1 por tener más cartas, 1 por tener más oros (o diamantes), 1 por el 7 de oros y 1 por la mejor primiera. En caso de empate, nadie se anota el punto. Primiera: suma tu mejor carta de cada palo (7: 21, 6: 18, as: 16, 5: 15, 4: 14, 3: 13, 2: 12, figura: 10).',
+      'En cada ronda: 1 punto por scopa, 1 por tener más cartas, 1 por tener más oros (o diamantes), 1 por el 7 de oros y 1 por la mejor primiera. En caso de empate, nadie se anota el punto. Primiera: suma tu mejor carta de cada palo (7: 21, 6: 18, as: 16, 5: 15, 4: 14, 3: 13, 2: 12, figura: 10). Para optar a la primiera hace falta una carta de cada palo. Llevarse las últimas cartas de la ronda no es una scopa.',
     variants:
       'A 4 o 6 se juega en dos equipos: activa «Juego por equipos» en los ajustes del juego. Algunas mesas juegan a 16 o 21 puntos. Si hay empate al final, se juega una ronda más.',
   },
@@ -357,7 +359,7 @@ const es: GuideTranslations = {
     scoringHelp:
       'Un Kems o un Contra-Kems acertado da 1 punto al equipo que lo canta, un doble Kems (los dos compañeros tienen un póquer) 2 puntos. Un canto equivocado da 1 punto a los rivales.',
     variants:
-      'No hay objetivo oficial: 5 puntos van bien para una primera partida. A 6 u 8 se juega en 3 o 4 equipos. Variante KEMPS: el equipo que pierde una ronda recibe una letra y el primero en escribir KEMPS pierde (elige «Gana la puntuación más baja» con el objetivo 5).',
+      'No hay objetivo oficial: 5 puntos van bien para una primera partida. A 6 u 8 se juega en 3 o 4 equipos. Variante KEMPS: el equipo que pierde una ronda recibe una letra y el primero en escribir KEMPS pierde (elige «Gana la puntuación más baja» con el objetivo 5). Algunas mesas dan 2 puntos por un Kems y 4 por un doble Kems.',
   },
   manille: {
     name: 'Manille',
@@ -441,7 +443,7 @@ const es: GuideTranslations = {
     summary:
       'Dos lados, solos o en pareja, mueven sus barras de jugadores para meter la bola en la portería contraria. Los partidos se encadenan; la clasificación cuenta los partidos ganados.',
     scoringHelp:
-      'Cada gol vale 1. Gana el partido el primer lado que llega a los goles elegidos: 5 según la federación internacional, a menudo 10 u 11 en los bares. En los bares a veces se juega con reglas de la casa, que se eligen en las reglas de la partida: el demi (gol marcado desde la barra de medios) puede quedar en suspenso hasta el siguiente gol o penalizarse, y la gamelle (balón que entra en la portería y vuelve a salir) quita un punto al equipo que la sufre.',
+      'Cada gol vale 1. Gana el partido el primer lado que llega a los goles elegidos: 5 en las competiciones internacionales, donde a menudo hay que ganar tres mangas, a menudo 10 u 11 en los bares. En los bares a veces se juega con reglas de la casa, que se eligen en las reglas de la partida: el demi (gol marcado desde la barra de medios) puede quedar en suspenso hasta el siguiente gol o penalizarse, y la gamelle (balón que entra en la portería y vuelve a salir) quita un punto al equipo que la sufre.',
   },
   'ping-pong': {
     name: 'Ping-pong',
@@ -453,7 +455,8 @@ const es: GuideTranslations = {
     name: 'Petanca',
     summary:
       'Dos equipos lanzan sus bolas lo más cerca posible del boliche: uno contra uno, en parejas o en tríos. Gana el primer equipo que llega a 13 puntos.',
-    scoringHelp: 'En cada mano solo puntúa un equipo: 1 punto por bola más cerca del boliche que la mejor bola contraria, 6 como máximo.',
+    scoringHelp:
+      'En cada mano solo puntúa un equipo: 1 punto por bola más cerca del boliche que la mejor bola contraria, 6 como máximo, 3 en individual. Si el boliche sale del juego y solo un equipo tiene bolas, se anota 1 punto por bola sin jugar; si no, la mano es nula.',
     variants: 'Algunos concursos se juegan a 11 puntos; el objetivo se ajusta en el editor del juego.',
   },
   molkky: {
@@ -467,8 +470,9 @@ const es: GuideTranslations = {
     name: 'Palet bretón',
     summary:
       'Se lanzan discos de hierro sobre una tabla, lo más cerca posible del maestro, el disco pequeño lanzado primero. Gana el primer equipo que llega a 12 puntos.',
-    scoringHelp: 'En cada mano solo puntúa un equipo: 1 punto por disco más cerca del maestro que el mejor disco contrario.',
-    variants: 'La partida decisiva, cuando cada equipo ha ganado una, se juega a 15 puntos.',
+    scoringHelp:
+      'En cada mano solo puntúa un equipo: 1 punto por disco más cerca del maestro que el mejor disco contrario. Un disco sobre el maestro gana a todos los demás. A igual distancia, nadie puntúa.',
+    variants: 'En competición, las finales se juegan a 15 puntos; el objetivo se ajusta en el editor del juego.',
   },
   qwirkle: {
     name: 'Qwirkle',
@@ -539,7 +543,7 @@ const es: GuideTranslations = {
     scoringHelp:
       'Puntos necesarios según los bouts: 56 (ninguno), 51 (1), 41 (2), 36 (3). Puntuación del contrato = (25 + diferencia) × multiplicador: petite ×1, garde ×2, garde sans ×4, garde contre ×6. Añade el petit au bout (10 × multiplicador) y las poignées (20, 30 o 40). Cada defensor paga esa puntuación a quien tomó, o la recibe si el contrato falla: la suma de las puntuaciones de una mano siempre es 0. Chelem: +400 anunciado y logrado, +200 sin anunciar, −200 anunciado y fallado; si la defensa hace todas las bazas, cada defensor recibe 200 más. Medio punto va siempre al bando ganador.',
     variants:
-      'A 5 jugadores, quien toma llama a un rey y juega con su compañero secreto, que recibe un tercio de su parte (quien toma, dos tercios).',
+      'A 5 jugadores, quien toma llama a un rey y juega con su compañero secreto, que recibe un tercio de su parte (quien toma, dos tercios). Si el rey llamado está en el perro, el tomador juega solo.',
   },
   'time-s-up': {
     name: 'Time’s Up!',
@@ -551,7 +555,8 @@ const es: GuideTranslations = {
     name: 'Tren mexicano',
     summary:
       'Dominó: cada uno alarga su tren o el tren mexicano común. Una ronda termina cuando un jugador ha colocado todas sus fichas; con un juego doble 12, se juegan 13 rondas.',
-    scoringHelp: 'Al final de la ronda, cada uno cuenta los puntos de sus fichas restantes. Gana el total más bajo al final de las 13 rondas.',
+    scoringHelp:
+      'Al final de la ronda, cada uno cuenta los puntos de sus fichas restantes. Gana el total más bajo al final de las 13 rondas. La ronda termina también cuando nadie puede jugar.',
     variants: 'Muchos cuentan el doble blanco como 50 puntos en lugar de 0.',
   },
   uno: {

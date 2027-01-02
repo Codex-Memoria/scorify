@@ -59,7 +59,8 @@ const de: GuideTranslations = {
       'Stichspiel mit 32 Karten, meist in zwei Teams zu zweit. Wer Trumpf wählt, muss mehr Punkte machen als die Gegner. Das erste Team mit 1.000 Punkten gewinnt.',
     scoringHelp:
       'Ein Spiel zählt 162 Punkte (dix de der inklusive), plus 20 für belote-rebelote. Macht der Spielnehmer weniger als die Verteidigung, ist er „dedans“: Die Verteidigung bekommt die 162 Punkte. Capot (alle Stiche): 252 Punkte. Bei Gleichstand 81-81 (litige) bekommt die Verteidigung ihre Punkte, die des Spielnehmers gehen an das Team, das das nächste Spiel gewinnt. Meldungen (Terz 20, Quarte 50, Quinte 100, Vierlinge 100 bis 200) zählen, um die Verteidigung zu schlagen.',
-    variants: 'Viele spielen auf 501 Punkte statt 1.000. Nicht jede Runde spielt mit Meldungen; vier Siebenen oder vier Achten zählen nichts.',
+    variants:
+      'Viele spielen auf 501 Punkte statt 1.000. Nicht jede Runde spielt mit Meldungen; vier Siebenen oder vier Achten zählen nichts. Der französische Belote-Verband spielt die klassische Belote ohne Meldungen.',
   },
   briscola: {
     name: 'Briscola',
@@ -75,9 +76,9 @@ const de: GuideTranslations = {
     summary:
       'Italienischer Verwandter von Canasta: In Teams legt ihr Karten gleichen Werts und Folgen aus; eine Kombination aus mindestens sieben Karten ist ein Burraco. Wer seine Hand leert, nimmt ein Pozzetto, eine zweite Hand mit elf Karten. Das Spiel endet, wenn ein Team über 2.000 Punkte kommt; die höchste Summe gewinnt.',
     scoringHelp:
-      'Zählt die ausgelegten Karten zusammen und zieht die auf der Hand ab: Joker 30, Zwei 20, Ass 15, Acht bis König 10, Drei bis Sieben 5. Dazu +200 je reinem Burraco, +100 je Burraco, in dem ein Joker oder eine Zwei eine Karte ersetzt, +100 für das Team, das ausmacht, −100 für ein Team, das sein Pozzetto nicht genommen hat. Eine Runde kann also negativ sein.',
+      'Zählt die ausgelegten Karten zusammen und zieht die auf der Hand ab: Joker 30, Zwei 20, Ass 15, Acht bis König 10, Drei bis Sieben 5. Dazu +200 je reinem Burraco, +150 je halbreinem Burraco, +100 je Burraco, in dem ein Joker oder eine Zwei eine Karte ersetzt, +100 für das Team, das ausmacht, −100 für ein Team, das sein Pozzetto nicht genommen hat (0, wenn beide es nicht genommen haben). Eine Runde kann also negativ sein.',
     variants:
-      'Manche Runden geben 150 Punkte für ein halbreines Burraco, also sieben natürliche Karten und dazu ein Joker. Zu zweit wird genauso gezählt.',
+      'Halbrein ist ein Burraco mit sieben natürlichen Karten in Folge und einem Joker oder einer Zwei am Ende, oder mit sieben Karten gleichen Werts und einem Joker oder einer Zwei. Im Turnier spielt man eine feste Zahl von Runden ohne Punkteziel. Zu zweit wird genauso gezählt.',
   },
   cabanga: {
     name: 'Cabanga!',
@@ -93,7 +94,7 @@ const de: GuideTranslations = {
     scoringHelp:
       'Zählt die ausgelegten Karten zusammen und zieht die auf der Hand ab: Joker 50, Ass und Zwei 20, Acht bis König 10, die übrigen 5. Dazu +500 je reinem Canasta, +300 je Canasta mit Joker oder Zwei, +100 fürs Ausmachen (+200, wenn die ganze Hand auf einmal liegt) und +100 je roter Drei (800 für alle vier). Ein Team, das nichts ausgelegt hat, zieht seine roten Dreien ab.',
     variants:
-      'Zu zweit oder zu dritt spielt jeder für sich: Schaltet in den Spieleinstellungen „Teamspiel“ aus. Die erste Auslage muss mindestens 50 Punkte wert sein, 90 ab insgesamt 1.500 Punkten und 120 ab 3.000. Manche Runden spielen bis 7.000 Punkte.',
+      'Zu zweit oder zu dritt spielt jeder für sich: Schaltet in den Spieleinstellungen „Teamspiel“ aus. Die erste Auslage muss mindestens 50 Punkte wert sein, 90 ab insgesamt 1.500 Punkten und 120 ab 3.000. Ein Team mit negativer Summe darf schon ab 15 Punkten auslegen. Das moderne amerikanische Canasta zählt anders und geht bis 8.500 Punkte.',
   },
   carcassonne: {
     name: 'Carcassonne',
@@ -125,7 +126,7 @@ const de: GuideTranslations = {
     summary:
       'Spanisches Kartenspiel: Ihr tauscht eure sieben Karten einzeln aus, um Sätze und Folgen zu bilden, und schließt, sobald nur noch wenige Punkte auf der Hand sind. Das Spiel endet, wenn jemand über 100 Punkte kommt; die niedrigste Summe gewinnt.',
     scoringHelp:
-      'Jeder bekommt den Wert seiner nicht kombinierten Karten; im spanischen Blatt mit 40 Karten zählt der Bube 8, der Reiter 9 und der König 10. Wer mit sieben kombinierten Karten schließt, zieht 10 Punkte ab: Gebt −10 ein.',
+      'Jeder bekommt den Wert seiner nicht kombinierten Karten; im spanischen Blatt mit 40 Karten zählt der Bube 8, der Reiter 9 und der König 10. Wer mit sieben kombinierten Karten schließt, zieht 10 Punkte ab: Gebt −10 ein. Außer in diesem Fall dürfen die anderen ihre Restkarten vor dem Zählen an die Kombinationen des Schließenden anlegen.',
     variants:
       'In vielen Runden gewinnt ein Chinchón, sieben aufeinanderfolgende Karten einer Farbe, das Spiel sofort, egal wie es steht. Oft scheidet auch aus, wer über 100 kommt, und die anderen spielen weiter: Entfernt dann das Ziel und beendet das Spiel selbst.',
   },
@@ -139,7 +140,7 @@ const de: GuideTranslations = {
     summary:
       'Belote mit Reizen, in zwei Teams zu zweit. Die Teams sagen einen Kontrakt an (von 80 bis 180 oder capot); das Team, das den Zuschlag bekommt, muss ihn erfüllen. Das erste Team, das die vereinbarte Summe erreicht, gewinnt.',
     scoringHelp:
-      'Kontrakt erfüllt: Das Team bekommt den Wert des Kontrakts plus seine gemachten Punkte; die Verteidigung bekommt ihre Punkte. Ein erfüllter Capot, angesagt oder nicht, zählt standardmäßig nur 250; die Spielregeln können die gemachten Punkte hinzufügen. Kontrakt verloren: Die Verteidigung bekommt 160 plus den Wert des Kontrakts. Coinché werden die Punkte verdoppelt, surcoinché vervierfacht. Meldungen (Terz 20, Quarte 50, Quinte 100, Vierlinge 100 bis 200) zählen für den Kontrakt, und das Team muss außerdem mehr als die Verteidigung machen; sie werden nie verdoppelt.',
+      'Kontrakt erfüllt: Das Team bekommt den Wert des Kontrakts plus seine gemachten Punkte; die Verteidigung bekommt ihre Punkte. Ein erfüllter Capot, angesagt oder nicht, zählt standardmäßig nur 250; die Spielregeln können die gemachten Punkte hinzufügen. Kontrakt verloren: Die Verteidigung bekommt 160 plus den Wert des Kontrakts. Coinché werden die Punkte verdoppelt, surcoinché vervierfacht. Meldungen (Terz 20, Quarte 50, Quinte 100, Vierlinge 100 bis 200) zählen für den Kontrakt, und das Team muss außerdem mehr als die Verteidigung machen; standardmäßig werden sie nicht verdoppelt.',
     variants:
       'Das Ziel variiert je nach Runde: 1.000, 1.500 oder 2.000 Punkte. Auch die Abrechnung: Manche zählen nur die Ansage (ohne die gemachten Punkte) oder werten die Coinche anders. Manche Runden spielen auch Ohne Trumpf und Alles Trumpf.',
   },
@@ -306,7 +307,7 @@ const de: GuideTranslations = {
     summary:
       'Italienisches Kartenspiel: Mit einer Handkarte nehmt ihr eine Karte gleichen Werts vom Tisch oder mehrere, die zusammen so viel zählen. Wer den Tisch auf einmal leert, macht eine Scopa. Das Spiel endet, wenn jemand 11 Punkte erreicht; die höchste Summe gewinnt.',
     scoringHelp:
-      'In jeder Runde: 1 Punkt je Scopa, 1 für die meisten Karten, 1 für die meisten Münzen (oder Karos), 1 für die Münz-Sieben und 1 für die beste Primiera. Bei Gleichstand bekommt niemand den Punkt. Primiera: Zählt eure beste Karte jeder Farbe zusammen (7: 21, 6: 18, Ass: 16, 5: 15, 4: 14, 3: 13, 2: 12, Bildkarte: 10).',
+      'In jeder Runde: 1 Punkt je Scopa, 1 für die meisten Karten, 1 für die meisten Münzen (oder Karos), 1 für die Münz-Sieben und 1 für die beste Primiera. Bei Gleichstand bekommt niemand den Punkt. Primiera: Zählt eure beste Karte jeder Farbe zusammen (7: 21, 6: 18, Ass: 16, 5: 15, 4: 14, 3: 13, 2: 12, Bildkarte: 10). Für die Primiera braucht ihr eine Karte jeder Farbe. Die letzten Karten der Runde zu nehmen, ist keine Scopa.',
     variants:
       'Zu viert oder zu sechst spielt man in zwei Teams: Schaltet in den Spieleinstellungen „Teamspiel“ ein. Manche Runden spielen bis 16 oder 21 Punkte. Steht es am Ende gleich, spielt ihr eine weitere Runde.',
   },
@@ -360,7 +361,7 @@ const de: GuideTranslations = {
     scoringHelp:
       'Ein richtiges Kems oder Contre-Kems bringt dem Team, das es ruft, 1 Punkt, ein doppeltes Kems (beide Partner haben einen Vierling) 2 Punkte. Ein falscher Ruf gibt den Gegnern 1 Punkt.',
     variants:
-      'Es gibt kein offizielles Ziel: 5 Punkte passen für eine erste Partie. Zu sechst oder zu acht spielt man in 3 oder 4 Teams. Variante KEMPS: Das Team, das eine Runde verliert, bekommt einen Buchstaben, und wer zuerst KEMPS geschrieben hat, verliert (stellt „Niedrigste Punktzahl gewinnt“ mit dem Ziel 5 ein).',
+      'Es gibt kein offizielles Ziel: 5 Punkte passen für eine erste Partie. Zu sechst oder zu acht spielt man in 3 oder 4 Teams. Variante KEMPS: Das Team, das eine Runde verliert, bekommt einen Buchstaben, und wer zuerst KEMPS geschrieben hat, verliert (stellt „Niedrigste Punktzahl gewinnt“ mit dem Ziel 5 ein). Manche Runden geben 2 Punkte für ein Kems und 4 für ein doppeltes Kems.',
   },
   manille: {
     name: 'Manille',
@@ -444,7 +445,7 @@ const de: GuideTranslations = {
     summary:
       'Zwei Seiten, allein oder zu zweit, bewegen ihre Spielerstangen, um den Ball ins gegnerische Tor zu bringen. Ein Match folgt dem anderen; die Rangliste zählt die gewonnenen Matches.',
     scoringHelp:
-      'Jedes Tor zählt 1. Das Match gewinnt die Seite, die zuerst die gewählte Zahl an Toren erreicht: 5 nach den Regeln des Weltverbands, in Kneipen oft 10 oder 11. In Kneipen gelten manchmal Hausregeln, die in den Spielregeln gewählt werden: Das Demi (ein Tor von der Mittelfeldstange) kann bis zum nächsten Tor offen bleiben oder bestraft werden, und die Gamelle (ein Ball, der ins Tor geht und wieder herauskommt) nimmt der Seite, die sie erleidet, einen Punkt.',
+      'Jedes Tor zählt 1. Das Match gewinnt die Seite, die zuerst die gewählte Zahl an Toren erreicht: 5 bei internationalen Wettkämpfen, wo man oft drei Sätze gewinnen muss, in Kneipen oft 10 oder 11. In Kneipen gelten manchmal Hausregeln, die in den Spielregeln gewählt werden: Das Demi (ein Tor von der Mittelfeldstange) kann bis zum nächsten Tor offen bleiben oder bestraft werden, und die Gamelle (ein Ball, der ins Tor geht und wieder herauskommt) nimmt der Seite, die sie erleidet, einen Punkt.',
   },
   'ping-pong': {
     name: 'Tischtennis',
@@ -456,7 +457,8 @@ const de: GuideTranslations = {
     name: 'Boule',
     summary:
       'Zwei Teams werfen ihre Kugeln so nah wie möglich an die Zielkugel: einer gegen einen, zu zweit oder zu dritt. Das erste Team mit 13 Punkten gewinnt.',
-    scoringHelp: 'In jeder Aufnahme punktet nur ein Team: 1 Punkt je Kugel, die näher an der Zielkugel liegt als die beste gegnerische, höchstens 6.',
+    scoringHelp:
+      'In jeder Aufnahme punktet nur ein Team: 1 Punkt je Kugel, die näher an der Zielkugel liegt als die beste gegnerische, höchstens 6, im Einzel 3. Geht die Zielkugel ins Aus und hat nur ein Team noch Kugeln, bekommt es 1 Punkt je noch nicht gespielter Kugel; sonst zählt die Aufnahme nicht.',
     variants: 'Manche Turniere werden bis 11 Punkte gespielt; das Ziel wird im Spieleditor eingestellt.',
   },
   molkky: {
@@ -470,8 +472,9 @@ const de: GuideTranslations = {
     name: 'Bretonisches Palet',
     summary:
       'Gusseiserne Scheiben werden auf ein Brett geworfen, so nah wie möglich an den Meister, die kleine Scheibe, die zuerst geworfen wird. Das erste Team mit 12 Punkten gewinnt.',
-    scoringHelp: 'In jeder Runde punktet nur ein Team: 1 Punkt je Scheibe, die näher am Meister liegt als die beste gegnerische.',
-    variants: 'Das Entscheidungsspiel, wenn jedes Team ein Spiel gewonnen hat, geht bis 15 Punkte.',
+    scoringHelp:
+      'In jeder Runde punktet nur ein Team: 1 Punkt je Scheibe, die näher am Meister liegt als die beste gegnerische. Eine Scheibe auf dem Meister schlägt alle anderen. Bei gleichem Abstand punktet niemand.',
+    variants: 'Bei Wettkämpfen gehen Finalspiele bis 15 Punkte; das Ziel wird im Spieleditor eingestellt.',
   },
   qwirkle: {
     name: 'Qwirkle',
@@ -543,7 +546,7 @@ const de: GuideTranslations = {
     scoringHelp:
       'Nötige Punkte je nach bouts: 56 (keiner), 51 (1), 41 (2), 36 (3). Kontraktwert = (25 + Differenz) × Multiplikator: petite ×1, garde ×2, garde sans ×4, garde contre ×6. Addiert petit au bout (10 × Multiplikator) und die poignées (20, 30 oder 40). Jeder Verteidiger zahlt diesen Wert an den Spielnehmer oder bekommt ihn, wenn der Kontrakt verloren geht: Die Summe der Ergebnisse eines Spiels ist immer 0. Schlemm: +400 angesagt und erfüllt, +200 nicht angesagt, −200 angesagt und verfehlt; macht die Verteidigung alle Stiche, bekommt jeder Verteidiger 200 mehr. Ein halber Punkt geht immer an die Gewinnerseite.',
     variants:
-      'Zu fünft ruft der Spielnehmer einen König und spielt mit seinem geheimen Partner, der ein Drittel seines Anteils bekommt (der Spielnehmer zwei Drittel).',
+      'Zu fünft ruft der Spielnehmer einen König und spielt mit seinem geheimen Partner, der ein Drittel seines Anteils bekommt (der Spielnehmer zwei Drittel). Liegt der gerufene König im Hund, spielt der Spielnehmer allein.',
   },
   'time-s-up': {
     name: 'Time’s Up!',
@@ -555,7 +558,8 @@ const de: GuideTranslations = {
     name: 'Mexican Train',
     summary:
       'Domino: Jeder verlängert seinen Zug oder den gemeinsamen mexikanischen Zug. Eine Runde endet, wenn jemand alle seine Steine gelegt hat; mit einem Doppel-12-Spiel spielt ihr 13 Runden.',
-    scoringHelp: 'Am Ende der Runde zählt jeder die Augen seiner restlichen Steine. Die niedrigste Summe nach den 13 Runden gewinnt.',
+    scoringHelp:
+      'Am Ende der Runde zählt jeder die Augen seiner restlichen Steine. Die niedrigste Summe nach den 13 Runden gewinnt. Die Runde endet auch, wenn niemand mehr anlegen kann.',
     variants: 'Viele zählen die Doppel-Null 50 Punkte statt 0.',
   },
   uno: {

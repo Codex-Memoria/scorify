@@ -59,7 +59,8 @@ const it: GuideTranslations = {
       'Gioco di prese con 32 carte, di solito in due squadre da due. Chi prende la briscola deve fare più punti degli avversari. Vince la prima squadra che arriva a 1.000 punti.',
     scoringHelp:
       'Una smazzata vale 162 punti (compreso il dix de der), più 20 per belote-rebelote. Se chi ha preso fa meno della difesa, è « dedans »: la difesa segna tutti i 162. Capot (tutte le prese): 252 punti. In caso di parità 81-81 (litige), la difesa segna i suoi punti e quelli di chi ha preso vanno alla squadra che vince la smazzata successiva. Gli annunci (terza 20, quarta 50, quinta 100, poker da 100 a 200) contano per battere la difesa.',
-    variants: 'Molti giocano a 501 punti invece di 1.000. Non tutti i tavoli giocano con gli annunci; i poker di sette e di otto non contano.',
+    variants:
+      'Molti giocano a 501 punti invece di 1.000. Non tutti i tavoli giocano con gli annunci; i poker di sette e di otto non contano. La federazione francese di belote gioca la belote classica senza annunci.',
   },
   briscola: {
     name: 'Briscola',
@@ -75,8 +76,9 @@ const it: GuideTranslations = {
     summary:
       'Parente della canasta: a squadre si calano carte dello stesso valore e sequenze, e una combinazione di almeno sette carte è un burraco. Chi resta senza carte prende il pozzetto, una seconda mano di undici carte. La partita finisce quando una squadra supera i 2.000 punti; vince il totale più alto.',
     scoringHelp:
-      'Somma le carte calate e togli quelle rimaste in mano: jolly 30, due (pinella) 20, asso 15, dall’8 al re 10, dal 3 al 7 5. Poi +200 per ogni burraco pulito, +100 per ogni burraco sporco, +100 per la squadra che chiude, −100 per quella che non ha preso il pozzetto. Una mano può quindi essere negativa.',
-    variants: 'Alcuni tavoli danno 150 punti al burraco semipulito: sette carte naturali più una matta. In 2 il conteggio è lo stesso.',
+      'Somma le carte calate e togli quelle rimaste in mano: jolly 30, due (pinella) 20, asso 15, dall’8 al re 10, dal 3 al 7 5. Poi +200 per ogni burraco pulito, +150 per ogni burraco semipulito, +100 per ogni burraco sporco, +100 per la squadra che chiude, −100 per quella che non ha preso il pozzetto (0 se non l’ha preso nessuna). Una mano può quindi essere negativa.',
+    variants:
+      'Il burraco è semipulito con sette carte naturali in sequenza e una matta a un’estremità, oppure con sette carte dello stesso valore e una matta. Nei tornei si gioca un numero fisso di mani, senza obiettivo di punti. In 2 il conteggio è lo stesso.',
   },
   cabanga: {
     name: 'Cabanga',
@@ -91,7 +93,7 @@ const it: GuideTranslations = {
     scoringHelp:
       'Somma le carte calate e togli quelle rimaste in mano: jolly 50, asso e due 20, dall’8 al re 10, le altre 5. Poi +500 per ogni canasta pura, +300 per ogni canasta con un jolly o un due, +100 per chi chiude (+200 se cala tutta la mano in una volta) e +100 per ogni tre rosso (800 per tutti e quattro). Una squadra che non ha calato nulla toglie i suoi tre rossi.',
     variants:
-      'In 2 o 3 ognuno gioca per sé: disattiva «Gioco a squadre» nelle impostazioni del gioco. La prima calata deve valere almeno 50 punti, 90 da un totale di 1.500 e 120 da 3.000. Alcuni tavoli giocano a 7.000 punti.',
+      'In 2 o 3 ognuno gioca per sé: disattiva «Gioco a squadre» nelle impostazioni del gioco. La prima calata deve valere almeno 50 punti, 90 da un totale di 1.500 e 120 da 3.000. A una squadra con il totale negativo bastano 15 punti. La canasta moderna americana conta in modo diverso e si gioca a 8.500 punti.',
   },
   carcassonne: {
     name: 'Carcassonne',
@@ -123,7 +125,7 @@ const it: GuideTranslations = {
     summary:
       'Gioco di carte spagnolo: si scambiano le sette carte una alla volta per formare tris, poker e scale, poi si chiude quando restano pochi punti in mano. La partita finisce quando qualcuno supera i 100 punti; vince il totale più basso.',
     scoringHelp:
-      'Ognuno segna il valore delle carte che non ha combinato; nel mazzo spagnolo da 40 carte il fante vale 8, il cavallo 9 e il re 10. Chi chiude con tutte e sette le carte combinate toglie 10 punti: inserisci −10.',
+      'Ognuno segna il valore delle carte che non ha combinato; nel mazzo spagnolo da 40 carte il fante vale 8, il cavallo 9 e il re 10. Chi chiude con tutte e sette le carte combinate toglie 10 punti: inserisci −10. Tranne in quel caso, gli altri possono attaccare le carte rimaste alle combinazioni di chi chiude prima di contare.',
     variants:
       'A molti tavoli un chinchón, sette carte in fila dello stesso seme, vince subito la partita, qualunque sia il totale. Spesso, inoltre, chi supera 100 è eliminato e gli altri continuano: in quel caso togli l’obiettivo e chiudi tu la partita.',
   },
@@ -137,7 +139,7 @@ const it: GuideTranslations = {
     summary:
       'Belote con dichiarazioni, in due squadre da due. Le squadre dichiarano un contratto (da 80 a 180, o capot); la squadra che vince l’asta deve realizzarlo. Vince la prima squadra che arriva al totale concordato.',
     scoringHelp:
-      'Contratto realizzato: la squadra segna il valore del contratto più i punti fatti; la difesa segna i suoi punti. Un capot fatto, dichiarato o no, vale per impostazione predefinita solo 250; le regole del gioco permettono di aggiungere i punti fatti. Contratto fallito: la difesa segna 160 più il valore del contratto. Con coinche i punti sono raddoppiati; con surcoinche, quadruplicati. Gli annunci (terza 20, quarta 50, quinta 100, poker da 100 a 200) aiutano a fare il contratto, e la squadra deve anche superare la difesa; non vengono mai raddoppiati.',
+      'Contratto realizzato: la squadra segna il valore del contratto più i punti fatti; la difesa segna i suoi punti. Un capot fatto, dichiarato o no, vale per impostazione predefinita solo 250; le regole del gioco permettono di aggiungere i punti fatti. Contratto fallito: la difesa segna 160 più il valore del contratto. Con coinche i punti sono raddoppiati; con surcoinche, quadruplicati. Gli annunci (terza 20, quarta 50, quinta 100, poker da 100 a 200) aiutano a fare il contratto, e la squadra deve anche superare la difesa; per impostazione predefinita non vengono raddoppiati.',
     variants:
       'Il traguardo varia da tavolo a tavolo: 1.000, 1.500 o 2.000 punti. Anche il conteggio: alcuni tavoli segnano solo il contratto (non i punti fatti), o contano la coinche in modo diverso. Alcuni tavoli aggiungono i contratti Senza Atout e Tutto Atout.',
   },
@@ -300,7 +302,7 @@ const it: GuideTranslations = {
     summary:
       'Con una carta della mano si prende dal tavolo una carta dello stesso valore, o più carte che insieme lo formano. Chi libera il tavolo in un colpo fa scopa. La partita finisce quando qualcuno arriva a 11 punti; vince il totale più alto.',
     scoringHelp:
-      'A ogni mano: 1 punto per scopa, 1 per le carte, 1 per i denari (o i quadri), 1 per il settebello e 1 per la primiera. In caso di parità nessuno segna il punto. Primiera: somma la tua carta migliore di ogni seme (7: 21, 6: 18, asso: 16, 5: 15, 4: 14, 3: 13, 2: 12, figura: 10).',
+      'A ogni mano: 1 punto per scopa, 1 per le carte, 1 per i denari (o i quadri), 1 per il settebello e 1 per la primiera. In caso di parità nessuno segna il punto. Primiera: somma la tua carta migliore di ogni seme (7: 21, 6: 18, asso: 16, 5: 15, 4: 14, 3: 13, 2: 12, figura: 10). Per la primiera serve almeno una carta di ogni seme. Prendere le ultime carte della mano non vale come scopa.',
     variants:
       'In 4 o 6 si gioca in due squadre: attiva «Gioco a squadre» nelle impostazioni del gioco. Alcuni tavoli giocano a 16 o 21 punti. In caso di parità alla fine, si gioca un’altra mano.',
   },
@@ -354,7 +356,7 @@ const it: GuideTranslations = {
     scoringHelp:
       'Un Kems o un Contro-Kems giusto dà 1 punto alla squadra che lo chiama, un doppio Kems (i due partner hanno ciascuno un poker) 2 punti. Una chiamata sbagliata dà 1 punto agli avversari.',
     variants:
-      'Non c’è un obiettivo ufficiale: 5 punti vanno bene per una prima partita. In 6 o 8 si gioca in 3 o 4 squadre. Variante KEMPS: la squadra che perde una mano prende una lettera, e la prima a scrivere KEMPS perde (scegli «Vince il punteggio più basso» con l’obiettivo 5).',
+      'Non c’è un obiettivo ufficiale: 5 punti vanno bene per una prima partita. In 6 o 8 si gioca in 3 o 4 squadre. Variante KEMPS: la squadra che perde una mano prende una lettera, e la prima a scrivere KEMPS perde (scegli «Vince il punteggio più basso» con l’obiettivo 5). Alcuni tavoli danno 2 punti per un Kems e 4 per un doppio Kems.',
   },
   manille: {
     name: 'Manille',
@@ -439,7 +441,7 @@ const it: GuideTranslations = {
     summary:
       'Due squadre, da sole o in coppia, manovrano le stecche dei giocatori per mandare la palla nella porta avversaria. Le partite si susseguono; la classifica conta le partite vinte.',
     scoringHelp:
-      'Ogni gol vale 1. Vince la partita la squadra che arriva per prima al numero di gol scelto: 5 secondo la federazione internazionale, spesso 10 o 11 nei bar. Nei bar a volte si gioca con regole della casa, da scegliere nelle regole della partita: il demi (gol segnato dall’asta dei mediani) può restare in sospeso fino al gol successivo o essere penalizzato, e la gamelle (palla che entra in porta e ne esce) toglie un punto alla squadra che la subisce.',
+      'Ogni gol vale 1. Vince la partita la squadra che arriva per prima al numero di gol scelto: 5 nelle gare internazionali, dove spesso bisogna vincere tre set, spesso 10 o 11 nei bar. Nei bar a volte si gioca con regole della casa, da scegliere nelle regole della partita: il demi (gol segnato dall’asta dei mediani) può restare in sospeso fino al gol successivo o essere penalizzato, e la gamelle (palla che entra in porta e ne esce) toglie un punto alla squadra che la subisce.',
   },
   'ping-pong': {
     name: 'Ping-pong',
@@ -451,7 +453,8 @@ const it: GuideTranslations = {
     name: 'Pétanque',
     summary:
       'Due squadre lanciano le bocce il più vicino possibile al pallino: uno contro uno, in coppia o in terna. Vince la prima squadra a 13 punti.',
-    scoringHelp: 'A ogni mano segna una sola squadra: 1 punto per boccia più vicina al pallino della migliore boccia avversaria, al massimo 6.',
+    scoringHelp:
+      'A ogni mano segna una sola squadra: 1 punto per boccia più vicina al pallino della migliore boccia avversaria, al massimo 6, 3 nell’individuale. Se il pallino esce dal gioco e una sola squadra ha ancora bocce, segna 1 punto per boccia da giocare; altrimenti la mano è nulla.',
     variants: 'Alcune gare si giocano a 11 punti; l’obiettivo si imposta nell’editor del gioco.',
   },
   molkky: {
@@ -465,8 +468,9 @@ const it: GuideTranslations = {
     name: 'Palet bretone',
     summary:
       'Si lanciano dischi di ghisa su una tavola, il più vicino possibile al maestro, il dischetto lanciato per primo. Vince la prima squadra a 12 punti.',
-    scoringHelp: 'A ogni mano segna una sola squadra: 1 punto per disco più vicino al maestro del miglior disco avversario.',
-    variants: 'La bella, quando ogni squadra ha vinto una partita, si gioca a 15 punti.',
+    scoringHelp:
+      'A ogni mano segna una sola squadra: 1 punto per disco più vicino al maestro del miglior disco avversario. Un disco sopra il maestro batte tutti gli altri. A parità di distanza nessuno segna.',
+    variants: 'In gara le finali si giocano a 15 punti; l’obiettivo si imposta nell’editor del gioco.',
   },
   qwirkle: {
     name: 'Qwirkle',
@@ -534,7 +538,8 @@ const it: GuideTranslations = {
       'Gioco di prese con 78 carte. A ogni smazzata, un giocatore (il preneur) dichiara un contratto e gioca contro gli altri; gli serve un numero di punti che dipende da quanti bouts (oudlers) possiede. Si gioca un numero concordato di smazzate.',
     scoringHelp:
       'Punti necessari in base ai bouts: 56 (nessuno), 51 (1), 41 (2), 36 (3). Punteggio del contratto = (25 + differenza) × moltiplicatore: petite ×1, garde ×2, garde sans ×4, garde contre ×6. Aggiungi il petit au bout (10 × moltiplicatore) e le poignées (20, 30 o 40). Ogni difensore paga questo punteggio al preneur, o lo riceve se il contratto fallisce: i punteggi di una smazzata sommano sempre a 0. Chelem: +400 annunciato e fatto, +200 non annunciato, −200 annunciato e fallito; se la difesa fa tutte le prese, ogni difensore riceve 200 in più. Un mezzo punto va sempre alla parte vincente.',
-    variants: 'In 5 giocatori, il preneur chiama un re e gioca con un compagno segreto, che riceve un terzo della quota (il preneur due terzi).',
+    variants:
+      'In 5 giocatori, il preneur chiama un re e gioca con un compagno segreto, che riceve un terzo della quota (il preneur due terzi). Se il re chiamato è nel cane, chi prende gioca da solo.',
   },
   'time-s-up': {
     name: 'Time’s Up!',
@@ -546,7 +551,8 @@ const it: GuideTranslations = {
     name: 'Treno messicano',
     summary:
       'Domino: allunga il tuo treno o il treno messicano comune. Una mano si ferma quando un giocatore ha posato tutte le sue tessere; con un set doppio 12, si giocano 13 mani.',
-    scoringHelp: 'A fine mano, ognuno somma i punti delle tessere rimaste. Vince il totale più basso dopo 13 mani.',
+    scoringHelp:
+      'A fine mano, ognuno somma i punti delle tessere rimaste. Vince il totale più basso dopo 13 mani. La mano finisce anche quando nessuno può più giocare.',
     variants: 'Molti contano il doppio bianco 50 punti invece di 0.',
   },
   uno: {

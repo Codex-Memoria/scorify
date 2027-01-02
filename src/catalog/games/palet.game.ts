@@ -12,11 +12,11 @@ export const palet = defineGame({
     en: 'Cast-iron discs are thrown onto a board, as close as possible to the master, the small disc thrown first. The first team to 12 points wins.',
   },
   scoringHelp: {
-    fr: 'À chaque mène, une seule équipe marque : 1 point par palet plus près du maître que le meilleur palet adverse.',
-    en: 'In each round only one team scores: 1 point per disc closer to the master than the other team’s best.',
+    fr: 'À chaque mène, une seule équipe marque : 1 point par palet plus près du maître que le meilleur palet adverse. Un palet posé sur le maître bat tous les autres. À égalité de distance, personne ne marque.',
+    en: 'In each round only one team scores: 1 point per disc closer to the master than the other team’s best. A disc lying on the master beats all the others. At equal distance, nobody scores.',
   },
   variants: {
-    fr: 'La belle, quand chaque équipe a gagné une partie, se joue en 15 points.',
-    en: 'The decider, when each team has won a game, is played to 15 points.',
+    fr: 'En compétition, les finales se jouent en 15 points ; l’objectif se règle dans l’éditeur du jeu.',
+    en: 'In competitions, finals are played to 15 points; the target is set in the game editor.',
   },
 });

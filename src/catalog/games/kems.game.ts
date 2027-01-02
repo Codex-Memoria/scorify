@@ -15,7 +15,7 @@ export const kems = defineGame({
     en: 'A right Kems or Counter-Kems gives 1 point to the team that calls it, a double Kems (both partners hold four of a kind) 2 points. A wrong call gives 1 point to the opponents.',
   },
   variants: {
-    fr: 'Il n’y a pas d’objectif officiel : 5 points conviennent pour une première partie. À 6 ou 8, on joue en 3 ou 4 équipes. Variante KEMPS : l’équipe qui perd une manche prend une lettre, et la première à écrire KEMPS a perdu (réglez « Plus petit score gagne » avec l’objectif 5).',
-    en: 'There is no official target: 5 points suit a first game. With 6 or 8 players, play in 3 or 4 teams. KEMPS variant: the team that loses a round takes a letter, and the first to spell KEMPS loses (set “Lowest score wins” with a target of 5).',
+    fr: 'Il n’y a pas d’objectif officiel : 5 points conviennent pour une première partie. À 6 ou 8, on joue en 3 ou 4 équipes. Variante KEMPS : l’équipe qui perd une manche prend une lettre, et la première à écrire KEMPS a perdu (réglez « Plus petit score gagne » avec l’objectif 5). Certaines tables comptent 2 points pour un Kems et 4 pour un double Kems.',
+    en: 'There is no official target: 5 points suit a first game. With 6 or 8 players, play in 3 or 4 teams. KEMPS variant: the team that loses a round takes a letter, and the first to spell KEMPS loses (set “Lowest score wins” with a target of 5). Some tables count 2 points for a Kems and 4 for a double Kems.',
   },
 });

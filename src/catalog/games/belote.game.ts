@@ -26,7 +26,7 @@ export const belote = defineGame({
     en: 'A deal is worth 162 points (including the last-trick bonus), plus 20 for belote-rebelote. If the taker scores less than the defence, they are “dedans”: the defence scores all 162. Capot (every trick): 252 points. On an 81-81 tie (litige), the defence scores its points and the taker’s go to the team that wins the next deal. Announcements (tierce 20, fifty 50, hundred 100, four of a kind 100 to 200) count towards beating the defence.',
   },
   variants: {
-    fr: 'Beaucoup jouent en 501 points au lieu de 1 000. Toutes les tables ne jouent pas les annonces ; les carrés de 7 et de 8 ne comptent pas.',
-    en: 'Many play to 501 points instead of 1,000. Not every table plays announcements; four sevens or four eights score nothing.',
+    fr: 'Beaucoup jouent en 501 points au lieu de 1 000. Toutes les tables ne jouent pas les annonces ; les carrés de 7 et de 8 ne comptent pas. La Fédération Française de Belote joue la belote classique sans annonces.',
+    en: 'Many play to 501 points instead of 1,000. Not every table plays announcements; four sevens or four eights score nothing. The French Belote federation plays classic Belote without announcements.',
   },
 });
