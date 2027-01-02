@@ -3,6 +3,7 @@ import { defineGame } from '@/catalog/types';
 export const unoNoMercy = defineGame({
   id: 'uno-no-mercy',
   name: { fr: 'Uno No Mercy', en: 'Uno No Mercy' },
+  aliases: ['Uno sans pitié', 'Uno Show ’em No Mercy'],
   category: 'cards',
   box: { publisher: 'Mattel', year: 2023, playMinutes: { min: 15, max: 15 }, minAge: 7 },
   rules: { maxPlayers: 8, rotatingDealer: true, calculator: 'wins' },

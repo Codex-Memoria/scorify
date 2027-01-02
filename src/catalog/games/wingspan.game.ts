@@ -4,6 +4,7 @@ import { defineGame } from '@/catalog/types';
 export const wingspan = defineGame({
   id: 'wingspan',
   name: { fr: 'Wingspan', en: 'Wingspan' },
+  aliases: ['À tire-d’aile'],
   category: 'board',
   unconfirmed: true,
   box: { publisher: 'Matagot', designers: ['Elizabeth Hargrave'], year: 2019, playMinutes: { min: 40, max: 70 }, minAge: 10 },

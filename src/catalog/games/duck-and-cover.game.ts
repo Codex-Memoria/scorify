@@ -3,6 +3,7 @@ import { defineGame } from '@/catalog/types';
 export const duckAndCover = defineGame({
   id: 'duck-and-cover',
   name: { fr: 'Duck & Cover', en: 'Duck & Cover' },
+  aliases: ['Duck and Cover'],
   category: 'cards',
   box: { publisher: 'Captain Games', designers: ['Oussama Khelifati'], year: 2024, playMinutes: { min: 20, max: 20 }, minAge: 8 },
   rules: { winCondition: 'lowest', maxRounds: 3, allowNegative: true, maxPlayers: 7 },

@@ -3,6 +3,7 @@ import { defineGame } from '@/catalog/types';
 export const coinche = defineGame({
   id: 'coinche',
   name: { fr: 'Coinche', en: 'Coinche' },
+  aliases: ['Belote contrée', 'Belote coinchée', 'La contrée'],
   category: 'cards',
   box: { traditional: true },
   rules: {

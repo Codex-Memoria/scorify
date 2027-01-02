@@ -3,6 +3,7 @@ import { defineGame } from '@/catalog/types';
 export const qwirkle = defineGame({
   id: 'qwirkle',
   name: { fr: 'Qwirkle', en: 'Qwirkle' },
+  aliases: ['Quirkle'],
   category: 'board',
   box: { publisher: 'Iello', designers: ['Susan McKinley Ross'], year: 2006, playMinutes: { min: 45, max: 45 }, minAge: 6 },
   rules: { maxPlayers: 4 },

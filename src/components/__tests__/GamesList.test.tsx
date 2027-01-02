@@ -42,11 +42,11 @@ describe('GamesList', () => {
   it('offers to ask the team for the game searched, named as it was typed', async () => {
     testApp().telemetrySetup.url = 'https://telemetry.test';
     await renderApp(<Harness onOpen={() => {}} />);
-    await search(' Quilles finlandaises ');
+    await search(' Quilles de neuf ');
 
-    await userEvent.press(screen.getByRole('button', { name: fr.message.propose('Quilles finlandaises') }));
+    await userEvent.press(screen.getByRole('button', { name: fr.message.propose('Quilles de neuf') }));
 
-    expect(router.push).toHaveBeenCalledWith({ pathname: '/message', params: { kind: 'missingGame', text: 'Quilles finlandaises' } });
+    expect(router.push).toHaveBeenCalledWith({ pathname: '/message', params: { kind: 'missingGame', text: 'Quilles de neuf' } });
   });
 
   it('offers nothing to ask for while there is no server to take it', async () => {

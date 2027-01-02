@@ -3,6 +3,7 @@ import { defineGame } from '@/catalog/types';
 export const tenThousand = defineGame({
   id: '10000',
   name: { fr: '10 000', en: 'Farkle' },
+  aliases: ['Dix mille', 'Ten Thousand', 'Diez mil', 'Diecimila', 'Dez mil', 'Tienduizend', 'Zilch'],
   category: 'dice',
   box: { traditional: true },
   rules: { targetScore: 10000, scoreStep: 50, quickButtons: true, maxPlayers: 8 },

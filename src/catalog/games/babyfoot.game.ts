@@ -3,6 +3,7 @@ import { defineGame } from '@/catalog/types';
 export const babyfoot = defineGame({
   id: 'babyfoot',
   name: { fr: 'Baby-foot', en: 'Table football' },
+  aliases: ['Foosball', 'Kicker'],
   category: 'outdoor',
   box: { traditional: true },
   rules: { minPlayers: 2, maxPlayers: 4, teamPlay: true, calculator: 'babyfoot' },

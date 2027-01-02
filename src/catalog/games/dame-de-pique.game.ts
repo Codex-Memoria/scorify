@@ -3,6 +3,7 @@ import { defineGame } from '@/catalog/types';
 export const dameDePique = defineGame({
   id: 'dame-de-pique',
   name: { fr: 'Dame de pique', en: 'Hearts' },
+  aliases: ['Chasse-coeur', 'Black Lady'],
   category: 'cards',
   box: { traditional: true },
   // Negative scores: the « −26 for the shooter » variant takes 26 off.

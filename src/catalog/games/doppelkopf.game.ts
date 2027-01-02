@@ -3,6 +3,7 @@ import { defineGame } from '@/catalog/types';
 export const doppelkopf = defineGame({
   id: 'doppelkopf',
   name: { fr: 'Doppelkopf', en: 'Doppelkopf' },
+  aliases: ['Doko'],
   category: 'cards',
   box: { traditional: true },
   unconfirmed: true,

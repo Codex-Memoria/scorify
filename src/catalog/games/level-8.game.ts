@@ -3,6 +3,7 @@ import { defineGame } from '@/catalog/types';
 export const levelEight = defineGame({
   id: 'level-8',
   name: { fr: 'Level 8', en: 'Level 8' },
+  aliases: ['Niveau 8', 'Level Eight'],
   category: 'cards',
   box: { publisher: 'Ravensburger', minAge: 8 },
   rules: { targetScore: 8, maxPlayers: 6 },

@@ -80,6 +80,16 @@ describe('catalogue search', () => {
     expect(searchCatalog('ticket').map((g) => g.id)).toEqual(['aventuriers-du-rail']);
     expect(searchCatalog('aventuriers').map((g) => g.id)).toEqual(['aventuriers-du-rail']);
   });
+
+  it.each([
+    ['1000 sabords', 'mille-sabords'],
+    ['mille sabords', 'mille-sabords'],
+    ['10000', '10000'],
+    ['babyfoot', 'babyfoot'],
+    ['belote contree', 'coinche'],
+  ])('finds « %s » however it is written', (query, id) => {
+    expect(searchCatalog(query).map((g) => g.id)).toEqual([id]);
+  });
 });
 
 describe('isFiltering', () => {

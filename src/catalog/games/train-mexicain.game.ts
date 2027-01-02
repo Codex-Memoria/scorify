@@ -3,6 +3,7 @@ import { defineGame } from '@/catalog/types';
 export const mexicanTrain = defineGame({
   id: 'train-mexicain',
   name: { fr: 'Train Mexicain', en: 'Mexican Train' },
+  aliases: ['Domino mexicain'],
   category: 'board',
   box: { playMinutes: { min: 30, max: 60 }, minAge: 6, traditional: true },
   rules: { winCondition: 'lowest', maxRounds: 13, maxPlayers: 8 },

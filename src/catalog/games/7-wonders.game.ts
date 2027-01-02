@@ -4,6 +4,7 @@ import { defineGame } from '@/catalog/types';
 export const sevenWonders = defineGame({
   id: '7-wonders',
   name: { fr: '7 Wonders', en: '7 Wonders' },
+  aliases: ['Sept merveilles', 'Seven Wonders'],
   category: 'board',
   box: { publisher: 'Repos Production', designers: ['Antoine Bauza'], year: 2010, playMinutes: { min: 30, max: 30 }, minAge: 10 },
   rules: {

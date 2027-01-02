@@ -3,6 +3,7 @@ import { defineGame } from '@/catalog/types';
 export const speedBac = defineGame({
   id: 'speed-bac',
   name: { fr: 'Speed Bac', en: 'Speed Bac' },
+  aliases: ['Petit bac'],
   category: 'party',
   box: { publisher: 'ATM Gaming', year: 2022, playMinutes: { min: 15, max: 15 }, minAge: 10 },
   rules: { winCondition: 'lowest', targetScore: 40, maxPlayers: 7 },
