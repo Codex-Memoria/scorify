@@ -111,6 +111,7 @@ export type Calculator =
   | 'manille'
   | 'klaverjas'
   | 'skat'
+  | 'doppelkopf'
   | 'unoFlip'
   | 'yams'
   | 'wins'

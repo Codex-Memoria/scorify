@@ -98,6 +98,7 @@ const OWN_ENDS: Readonly<Record<Calculator, OwnEnd>> = {
   manille: none,
   klaverjas: none,
   skat: none,
+  doppelkopf: none,
   yams: none,
   wins: none,
   finishOrder: none,

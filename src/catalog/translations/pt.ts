@@ -194,7 +194,7 @@ const pt: GuideTranslations = {
     summary:
       'Jogo de vazas alemão com 48 cartas: os dois jogadores com uma dama de paus jogam juntos, e os outros só o descobrem durante o jogo. Joga-se o número de mãos combinado; ganha o total mais alto.',
     scoringHelp:
-      'Os vencedores marcam o valor da mão e os vencidos o mesmo em negativo: a soma dá sempre 0. Conta 1 pelo jogo, mais 1 se ganhar a equipa sem damas de paus, 2 por cada anúncio Re ou Kontra, 1 por cada patamar que os vencidos falham (90, 60, 30, nenhuma vaza) e 1 por cada patamar anunciado. Os bónus (raposa, Charlie, Doppelkopf) valem 1 cada. Sozinho contra três, o solista ganha ou perde o triplo.',
+      'Os vencedores marcam o valor da mão e os vencidos o mesmo em negativo: a soma dá sempre 0. Conta 1 pelo jogo, mais 1 se ganhar a equipa sem damas de paus, 2 por cada anúncio Re ou Kontra, 1 por cada patamar que os vencidos falham (90, 60, 30, nenhuma vaza) e 1 por cada patamar anunciado. Os bónus (raposa, Charlie, Doppelkopf) valem 1 cada, exceto num solo. Sozinho contra três, o solista ganha ou perde o triplo.',
     variants:
       'A 5, quem dá as cartas não joga essa mão e marca 0. Em torneio jogam-se 24 mãos, com um solo obrigatório por jogador. Muitas mesas têm regras próprias: combinem-nas antes de começar.',
   },

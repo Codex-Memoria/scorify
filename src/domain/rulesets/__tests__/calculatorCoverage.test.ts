@@ -24,6 +24,7 @@ const RULESET_OF: Readonly<Record<Exclude<EntrySheet, 'final' | 'round' | 'wins'
   manille: 'manille',
   klaverjas: 'klaverjas',
   skat: 'skat',
+  doppelkopf: 'doppelkopf',
   belote: 'belote',
 };
 
