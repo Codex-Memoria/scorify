@@ -82,6 +82,13 @@ describe('the Harmonies pad', () => {
     const openFromCatalog = async (lines: readonly SheetLine[]) =>
       open(lines, (await testApp().services.templates.ensureCatalogGame(harmonies, 'fr')).id);
 
+    it('starts with which total wins', async () => {
+      await openFromCatalog(BASE);
+      await userEvent.press(toggle());
+
+      expect(screen.getByText(fr.rules.highestWins)).toBeOnTheScreen();
+    });
+
     it('folds again when touched again', async () => {
       await openFromCatalog(BASE);
       await userEvent.press(toggle());

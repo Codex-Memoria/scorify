@@ -42,7 +42,13 @@ export default function RoundSheetScreen(): React.JSX.Element {
       gap="md"
     >
       {sheet.reordering || sheet.isCompact ? null : (
-        <ScoringHelp catalogId={sheet.catalogId} open={sheet.scoringHelp.open} onToggle={sheet.scoringHelp.toggle} onOpenGuide={sheet.openGuide} />
+        <ScoringHelp
+          catalogId={sheet.catalogId}
+          winText={sheet.winText}
+          open={sheet.scoringHelp.open}
+          onToggle={sheet.scoringHelp.toggle}
+          onOpenGuide={sheet.openGuide}
+        />
       )}
       <RoundSeats sheet={sheet} />
       {sheet.end ? <RoundEndBanner end={sheet.end} /> : null}
