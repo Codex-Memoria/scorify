@@ -316,7 +316,7 @@ const nl: GuideTranslations = {
     summary:
       'Het grote Duitse slagenspel, met 32 kaarten: na het bieden speelt één speler alleen een contract tegen de andere twee. Je speelt het afgesproken aantal rondes; het hoogste totaal wint.',
     scoringHelp:
-      'Alleen de alleenspeler scoort. Waarde van het contract: ruiten 9, harten 10, schoppen 11, klaveren 12 of grand 24, maal het aantal matadors (hoogste troeven op rij, in bezit of afwezig) plus 1, en nog 1 voor elk van deze: hand, Schneider, Schwarz en de aankondiging ervan. Null: 23, hand 35, ouvert 46, ouvert hand 59. Contract verloren: het dubbele gaat eraf.',
+      'Alleen de alleenspeler scoort. Waarde van het contract: ruiten 9, harten 10, schoppen 11, klaveren 12 of grand 24, maal het aantal matadors (hoogste troeven op rij, in bezit of afwezig) plus 1, en nog 1 voor elk van deze: hand, Schneider, capot (Schwarz) en de aankondiging ervan. Null: 23, hand 35, ouvert 46, ouvert hand 59. Contract verloren: het dubbele gaat eraf.',
     variants:
       'Met 4 spelers slaat de gever de ronde over en scoort hij 0. In toernooien speel je 48 rondes met 4 en 36 met 3. Er is geen doel: spreek het aantal rondes vooraf af, of stop wanneer je wilt.',
   },

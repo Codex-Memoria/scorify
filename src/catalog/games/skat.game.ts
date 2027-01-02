@@ -12,8 +12,8 @@ export const skat = defineGame({
     en: 'Germany’s great trick-taking game, with 32 cards: after the bidding, one player alone names a contract against the other two. Play the agreed number of deals; the highest total wins.',
   },
   scoringHelp: {
-    fr: 'Seul le preneur marque. Valeur du contrat : carreau 9, cœur 10, pique 11, trèfle 12 ou grand 24, multiplié par le nombre de matadors (valets et atouts maîtres qui se suivent, présents ou absents) plus 1, et encore 1 pour chacun : main, Schneider, Schwarz et leurs annonces. Null : 23, main 35, ouvert 46, ouvert main 59. Contrat perdu : retirez le double.',
-    en: 'Only the declarer scores. Contract value: diamonds 9, hearts 10, spades 11, clubs 12 or grand 24, times the number of matadors (top trumps in a row, held or missing) plus 1, and 1 more for each of hand, Schneider, Schwarz and their announcements. Null: 23, hand 35, ouvert 46, ouvert hand 59. Contract lost: twice the value is taken off.',
+    fr: 'Seul le preneur marque. Valeur du contrat : carreau 9, cœur 10, pique 11, trèfle 12 ou grand 24, multiplié par le nombre de matadors (valets et atouts maîtres qui se suivent, présents ou absents) plus 1, et encore 1 pour chacun : main, Schneider, capot (Schwarz) et leurs annonces. Null : 23, main 35, ouvert 46, ouvert main 59. Contrat perdu : retirez le double.',
+    en: 'Only the declarer scores. Contract value: diamonds 9, hearts 10, spades 11, clubs 12 or grand 24, times the number of matadors (top trumps in a row, held or missing) plus 1, and 1 more for each of hand, Schneider, capot (Schwarz) and their announcements. Null: 23, hand 35, ouvert 46, ouvert hand 59. Contract lost: twice the value is taken off.',
   },
   variants: {
     fr: 'À 4, le donneur ne joue pas la donne et marque 0. En tournoi, on joue 48 donnes à 4 et 36 à 3. Il n’y a pas d’objectif : fixez le nombre de donnes avant la partie, ou arrêtez quand vous voulez.',
