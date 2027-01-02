@@ -2,7 +2,6 @@ import React from 'react';
 import { View } from 'react-native';
 import type { TeamIndex } from '@/domain/game/seats';
 import { TEAM_INDEXES } from '@/domain/game/seats';
-import { clampedCardPoints, DEAL_POINTS } from '@/domain/rulesets/belote/belote';
 import { FormCard } from '@/features/round-entry/components/FormCard';
 import { ScoreInput } from '@/features/round-entry/components/ScoreInput';
 import { useT } from '@/i18n';
@@ -22,6 +21,10 @@ import { SplitSlider } from '@/features/round-entry/components/SplitSlider';
 /** Both teams, the left team's card points, and which team, if any, took every trick. */
 export interface CardPointsCardProps {
   readonly teams: readonly [SplitTeam, SplitTeam];
+  /** The card points of a deal, which the teams share. */
+  readonly total: number;
+  /** What the total takes in, next to the title. */
+  readonly note?: string | undefined;
   /** The left team's card points. */
   readonly left: number;
   readonly onChange: (left: number) => void;
@@ -39,6 +42,8 @@ export interface SplitTeam {
   readonly name: string;
   readonly color: number;
 }
+
+type CapotRowProps = Pick<CardPointsCardProps, 'teams' | 'capot' | 'onToggleCapot' | 'capotOf'>;
 
 interface CapotButtonProps {
   readonly label: string;
@@ -61,37 +66,41 @@ interface TeamSteppersProps extends Pick<TeamPointsProps, 'team' | 'locked'> {
 const FIELD_WIDTH_PT = 76;
 
 /**
- * The 162 card points between the two teams, dix de der included: typed, stepped a point at a time
+ * A deal's card points between the two teams: typed, stepped a point at a time
  * or slid along the bar. A capot gives one team all of them and locks the rest.
  */
-export function CardPointsCard({ teams, left, onChange, onStep, capot, onToggleCapot, capotOf }: Readonly<CardPointsCardProps>): React.JSX.Element {
+export function CardPointsCard({
+  teams,
+  total,
+  note,
+  left,
+  onChange,
+  onStep,
+  capot,
+  onToggleCapot,
+  capotOf,
+}: Readonly<CardPointsCardProps>): React.JSX.Element {
   const th = useTheme();
   const tr = useT();
-  const shown = shownPoints(left, capot);
-  const points = [shown, DEAL_POINTS - shown] as const;
+  const shown = shownPoints({ left, total, capot });
+  const points = [shown, total - shown] as const;
   const locked = capot !== undefined;
+  const clamped = (v: number) => Math.min(total, Math.max(0, v));
   /** Sets one team's points; the other team has the rest. */
-  const set = (team: TeamIndex, v: number) => onChange(team === 0 ? clampedCardPoints(v) : DEAL_POINTS - clampedCardPoints(v));
+  const set = (team: TeamIndex, v: number) => onChange(team === 0 ? clamped(v) : total - clamped(v));
   return (
     <FormCard>
-      <View>
-        <Title size="titleMedium" accessibilityRole="header">
-          {tr.belote.cardPoints}
-        </Title>
-        <Body size="small" muted>
-          {tr.belote.cardPointsNote}
-        </Body>
-      </View>
+      <SplitTitle note={note} />
       <Row align="center" justify="space-between">
         <PointsField team={teams[0]} points={points[0]} locked={locked} onSet={(v) => set(0, v)} />
         <Body size="small" muted>
-          {tr.belote.outOf(DEAL_POINTS)}
+          {tr.belote.outOf(total)}
         </Body>
         <PointsField team={teams[1]} points={points[1]} locked={locked} onSet={(v) => set(1, v)} />
       </Row>
       <SplitSlider
         value={shown}
-        total={DEAL_POINTS}
+        total={total}
         onChange={onChange}
         leftColor={playerColor(th, teams[0].color).bg}
         rightColor={playerColor(th, teams[1].color).bg}
@@ -104,19 +113,31 @@ export function CardPointsCard({ teams, left, onChange, onStep, capot, onToggleC
           <TeamSteppers key={i} team={teams[i]} locked={locked} onStep={(delta) => onStep(i === 0 ? delta : -delta)} />
         ))}
       </Row>
-      <StackingRow gap="sm">
-        {TEAM_INDEXES.map((i) => (
-          <CapotButton key={i} label={capotOf(teams[i].name)} isOn={capot === i} onPress={() => onToggleCapot(i)} />
-        ))}
-      </StackingRow>
+      <CapotRow teams={teams} capot={capot} onToggleCapot={onToggleCapot} capotOf={capotOf} />
     </FormCard>
   );
 }
 
+function SplitTitle({ note }: Readonly<Pick<CardPointsCardProps, 'note'>>): React.JSX.Element {
+  const tr = useT();
+  return (
+    <View>
+      <Title size="titleMedium" accessibilityRole="header">
+        {tr.belote.cardPoints}
+      </Title>
+      {note === undefined ? null : (
+        <Body size="small" muted>
+          {note}
+        </Body>
+      )}
+    </View>
+  );
+}
+
 /** The left team's points as shown: all or none of them under a capot. */
-function shownPoints(left: number, capot: TeamIndex | undefined): number {
+function shownPoints({ left, total, capot }: Readonly<Pick<CardPointsCardProps, 'left' | 'total' | 'capot'>>): number {
   if (capot === undefined) return left;
-  return capot === 0 ? DEAL_POINTS : 0;
+  return capot === 0 ? total : 0;
 }
 
 function PointsField({ team, points, locked, onSet }: Readonly<TeamPointsProps>): React.JSX.Element {
@@ -141,6 +162,16 @@ function TeamSteppers({ team, locked, onStep }: Readonly<TeamSteppersProps>): Re
       <StepButton symbol="−" label={tr.belote.pointLess(team.name)} onPress={() => onStep(-1)} disabled={locked} />
       <StepButton symbol="+" label={tr.belote.pointMore(team.name)} onPress={() => onStep(1)} disabled={locked} />
     </Row>
+  );
+}
+
+function CapotRow({ teams, capot, onToggleCapot, capotOf }: Readonly<CapotRowProps>): React.JSX.Element {
+  return (
+    <StackingRow gap="sm">
+      {TEAM_INDEXES.map((i) => (
+        <CapotButton key={i} label={capotOf(teams[i].name)} isOn={capot === i} onPress={() => onToggleCapot(i)} />
+      ))}
+    </StackingRow>
   );
 }
 
