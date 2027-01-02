@@ -1709,7 +1709,7 @@ const pl: Dict = {
     announcements: { none: 'Brak', no90: '< 90', no60: '< 60', no30: '< 30', schwarz: 'Capot' },
     sweepOf: (side) => `Capot · ${side}`,
     extrasOf: (side) => `Premie · ${side}`,
-    extrasHint: 'Po 1 za złapanego lisa, Charliego lub Doppelkopf.',
+    extrasHint: 'Po 1 za lisa (złapany as karo przeciwnika), Charliego (ostatnia lewa waletem trefl) lub Doppelkopf (lewa za 40 punktów lub więcej).',
     extraLess: (side) => `Jedna premia mniej · ${side}`,
     extraMore: (side) => `Jedna premia więcej · ${side}`,
     wins: (side) => `Zwycięstwo: ${side}.`,

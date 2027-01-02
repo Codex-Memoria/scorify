@@ -1709,7 +1709,8 @@ const nl: Dict = {
     announcements: { none: 'Geen', no90: '< 90', no60: '< 60', no30: '< 30', schwarz: 'Capot' },
     sweepOf: (side) => `Capot · ${side}`,
     extrasOf: (side) => `Bonussen · ${side}`,
-    extrasHint: '1 per gevangen vos, Charlie of Doppelkopf.',
+    extrasHint:
+      '1 per vos (ruitenaas van de tegenpartij gevangen), Charlie (laatste slag met een klaverboer) of Doppelkopf (slag van 40 punten of meer).',
     extraLess: (side) => `Een bonus minder · ${side}`,
     extraMore: (side) => `Een bonus meer · ${side}`,
     wins: (side) => `Winst: ${side}.`,

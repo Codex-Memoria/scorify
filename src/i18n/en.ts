@@ -1697,7 +1697,8 @@ const en: Dict = {
     announcements: { none: 'None', no90: '< 90', no60: '< 60', no30: '< 30', schwarz: 'Capot' },
     sweepOf: (side) => `Capot · ${side}`,
     extrasOf: (side) => `Extras · ${side}`,
-    extrasHint: '1 for each fox caught, Charlie or Doppelkopf.',
+    extrasHint:
+      '1 for each fox (opposing ace of diamonds taken), Charlie (last trick won with a jack of clubs) or Doppelkopf (trick of 40 points or more).',
     extraLess: (side) => `One extra fewer · ${side}`,
     extraMore: (side) => `One extra more · ${side}`,
     wins: (side) => `Winner: ${side}.`,

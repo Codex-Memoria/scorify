@@ -1702,7 +1702,8 @@ const it: Dict = {
     announcements: { none: 'Nessuno', no90: '< 90', no60: '< 60', no30: '< 30', schwarz: 'Capot' },
     sweepOf: (side) => `Capot · ${side}`,
     extrasOf: (side) => `Bonus · ${side}`,
-    extrasHint: '1 per ogni volpe presa, Charlie o Doppelkopf.',
+    extrasHint:
+      '1 per ogni volpe (asso di quadri avversario preso), Charlie (ultima presa con un fante di fiori) o Doppelkopf (presa da 40 punti o più).',
     extraLess: (side) => `Un bonus in meno · ${side}`,
     extraMore: (side) => `Un bonus in più · ${side}`,
     wins: (side) => `Vittoria: ${side}.`,

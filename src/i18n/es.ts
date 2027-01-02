@@ -1702,7 +1702,8 @@ const es: Dict = {
     announcements: { none: 'Ninguno', no90: '< 90', no60: '< 60', no30: '< 30', schwarz: 'Capot' },
     sweepOf: (side) => `Capot · ${side}`,
     extrasOf: (side) => `Extras · ${side}`,
-    extrasHint: '1 por cada zorro capturado, Charlie o Doppelkopf.',
+    extrasHint:
+      '1 por cada zorro (as de diamantes rival capturado), Charlie (última baza con una jota de tréboles) o Doppelkopf (baza de 40 puntos o más).',
     extraLess: (side) => `Un extra menos · ${side}`,
     extraMore: (side) => `Un extra más · ${side}`,
     wins: (side) => `Victoria: ${side}.`,

@@ -1704,7 +1704,8 @@ const pt: Dict = {
     announcements: { none: 'Nenhum', no90: '< 90', no60: '< 60', no30: '< 30', schwarz: 'Capot' },
     sweepOf: (side) => `Capot · ${side}`,
     extrasOf: (side) => `Bónus · ${side}`,
-    extrasHint: '1 por cada raposa apanhada, Charlie ou Doppelkopf.',
+    extrasHint:
+      '1 por cada raposa (ás de ouros adversário apanhado), Charlie (última vaza com um valete de paus) ou Doppelkopf (vaza de 40 pontos ou mais).',
     extraLess: (side) => `Menos um bónus · ${side}`,
     extraMore: (side) => `Mais um bónus · ${side}`,
     wins: (side) => `Vitória: ${side}.`,

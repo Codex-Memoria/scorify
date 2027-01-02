@@ -1721,7 +1721,7 @@ const fr = {
     announcements: { none: 'Aucune', no90: '< 90', no60: '< 60', no30: '< 30', schwarz: 'Capot' },
     sweepOf: (side: string) => `Capot · ${side}`,
     extrasOf: (side: string) => `Bonus · ${side}`,
-    extrasHint: '1 par renard pris, Charlie ou Doppelkopf.',
+    extrasHint: '1 par renard (as de carreau adverse pris), Charlie (dernier pli au valet de trèfle) ou Doppelkopf (pli de 40 points ou plus).',
     extraLess: (side: string) => `Un bonus de moins · ${side}`,
     extraMore: (side: string) => `Un bonus de plus · ${side}`,
     wins: (side: string) => `Victoire : ${side}.`,
