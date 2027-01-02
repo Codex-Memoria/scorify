@@ -587,7 +587,7 @@ const nl: GuideTranslations = {
     summary:
       'Je gooit vijf dobbelstenen tot drie keer om combinaties te maken, en noteert het resultaat in een vakje op je blad. Na 13 beurten wint het hoogste totaal.',
     scoringHelp:
-      'Bovenste deel: enen tot zessen, je telt de dobbelstenen van de gekozen waarde; 63 punten of meer geven een bonus van 35. Onderste deel: three of a kind en carré (som van alle vijf dobbelstenen), full house 25, kleine straat 30, grote straat 40, Yahtzee 50, kans (som van de dobbelstenen). Elke beurt vul je een vakje naar keuze in, met nul als de combinatie ontbreekt; elk vakje wordt één keer gebruikt.',
+      'Bovenste deel: enen tot zessen, je telt de dobbelstenen van de gekozen waarde; 63 punten of meer geven een bonus van 35. Onderste deel: three of a kind en carré (som van alle vijf dobbelstenen), full house 25, kleine straat 30, grote straat 40, Yahtzee 50, kans (som van de dobbelstenen). Elke beurt vul je een vakje naar keuze in, met nul als de combinatie ontbreekt; elk vakje wordt één keer gebruikt. Elke extra Yahtzee geeft 100, als het Yahtzee-vakje al op 50 staat.',
     variants:
       'De waarden van het onderste deel, de bonus van het bovenste deel en de bonus voor een extra Yahtzee verschillen per familie; sommige bladen hebben extra vakjes (minimum, maximum…).',
   },

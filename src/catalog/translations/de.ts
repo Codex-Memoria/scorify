@@ -588,7 +588,7 @@ const de: GuideTranslations = {
     summary:
       'Ihr würfelt mit fünf Würfeln bis zu dreimal, um Kombinationen zu erzielen, und tragt das Ergebnis dann in ein Feld eures Blocks ein. Nach 13 Runden gewinnt die höchste Summe.',
     scoringHelp:
-      'Oberer Teil: Einser bis Sechser, ihr zählt die Würfel des gewählten Werts; 63 Punkte oder mehr bringen einen Bonus von 35. Unterer Teil: Dreierpasch und Viererpasch (Summe aller fünf Würfel), Full House 25, kleine Straße 30, große Straße 40, Kniffel 50, Chance (Summe der Würfel). In jeder Runde füllt ihr ein Feld eurer Wahl, mit null, wenn die Kombination fehlt; jedes Feld wird nur einmal benutzt.',
+      'Oberer Teil: Einser bis Sechser, ihr zählt die Würfel des gewählten Werts; 63 Punkte oder mehr bringen einen Bonus von 35. Unterer Teil: Dreierpasch und Viererpasch (Summe aller fünf Würfel), Full House 25, kleine Straße 30, große Straße 40, Kniffel 50, Chance (Summe der Würfel). In jeder Runde füllt ihr ein Feld eurer Wahl, mit null, wenn die Kombination fehlt; jedes Feld wird nur einmal benutzt. Jeder weitere Kniffel bringt 100, wenn das Kniffel-Feld schon auf 50 steht.',
     variants:
       'Die Werte des unteren Teils, der Bonus des oberen Teils und der Bonus für einen weiteren Kniffel variieren je nach Familie; manche Blöcke haben zusätzliche Felder (Minimum, Maximum…).',
   },

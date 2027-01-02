@@ -1,7 +1,7 @@
 import type { ParticipantId } from '@/domain/game/ids';
 import type { Game, YamsEntry } from '@/domain/game/types';
 import type { NameOf } from '@/domain/game/participants';
-import { filledBoxes, YAMS_BOXES } from '@/domain/rulesets/yams/yams';
+import { extraYamsTotal, filledBoxes, YAMS_BOXES } from '@/domain/rulesets/yams/yams';
 import { useLatestState } from '@/hooks/useLatestState';
 import { useParticipantName } from '@/hooks/useParticipantName';
 import type { TabbedSeat } from '@/features/round-entry/components/SeatTabs';
@@ -44,6 +44,8 @@ export interface YamsSheet extends Omit<YamsPages, 'shownId' | 'closeBox'> {
   readonly pickPoints: (points: number) => void;
   /** Crosses the open box out, or takes the cross back. */
   readonly toggleCross: () => void;
+  /** Says that the dice made one more Yams, or takes it back. */
+  readonly toggleExtraYams: () => void;
   readonly validate: () => void;
 }
 
@@ -78,13 +80,17 @@ export function useYamsSheetScreen(): YamsSheet | UnavailableSheetView {
     validateLabel: isReady ? tr.yams.validate : tr.yams.validateCount(entered.size, playing.length),
     canValidate: isReady,
     pickPoints: (points) => {
-      if (current && pages.openBox) write(current, { box: pages.openBox, points });
+      if (current && pages.openBox) write(current, { ...latest()[current.seat.id], box: pages.openBox, points });
     },
     toggleCross: () => {
       if (!current || !pages.openBox) return;
       const entry = latest()[current.seat.id];
       const isCrossed = entry?.box === pages.openBox && entry.points === 0;
-      write(current, isCrossed ? undefined : { box: pages.openBox, points: 0 });
+      write(current, isCrossed ? undefined : { ...entry, box: pages.openBox, points: 0 });
+    },
+    toggleExtraYams: () => {
+      const entry = current && latest()[current.seat.id];
+      if (entry) set({ ...latest(), [current.seat.id]: { ...entry, isExtraYams: !entry.isExtraYams } });
     },
     validate: () => {
       // The turn as it stands at the press, which can come before the last points are drawn.
@@ -96,5 +102,13 @@ export function useYamsSheetScreen(): YamsSheet | UnavailableSheetView {
 }
 
 function playersOf(game: Game, name: NameOf, entries: Entries): YamsPlayer[] {
-  return game.participants.map((seat) => playerOf({ seat, name: name(seat), filled: filledBoxes(game.rounds, seat.id), entry: entries[seat.id] }));
+  return game.participants.map((seat) =>
+    playerOf({
+      seat,
+      name: name(seat),
+      filled: filledBoxes(game.rounds, seat.id),
+      entry: entries[seat.id],
+      extraYams: extraYamsTotal(game.rounds, seat.id),
+    })
+  );
 }

@@ -580,7 +580,7 @@ const pt: GuideTranslations = {
     summary:
       'Lançam-se cinco dados até três vezes para fazer combinações e depois regista-se o resultado numa casa da folha. Após 13 vezes, ganha o total mais alto.',
     scoringHelp:
-      'Secção superior: de uns a seis, contam-se os dados do valor escolhido; 63 pontos ou mais dão um bónus de 35. Secção inferior: trio e quadra (soma dos cinco dados), full house 25, sequência pequena 30, sequência grande 40, Yahtzee 50, sorte (soma dos dados). Em cada vez preenche-se uma casa à escolha, com zero se faltar a combinação; cada casa só se usa uma vez.',
+      'Secção superior: de uns a seis, contam-se os dados do valor escolhido; 63 pontos ou mais dão um bónus de 35. Secção inferior: trio e quadra (soma dos cinco dados), full house 25, sequência pequena 30, sequência grande 40, Yahtzee 50, sorte (soma dos dados). Em cada vez preenche-se uma casa à escolha, com zero se faltar a combinação; cada casa só se usa uma vez. Cada Yahtzee extra dá 100, se a casa Yahtzee já valer 50.',
     variants:
       'Os valores da secção inferior, o bónus da superior e o bónus por um Yahtzee extra variam de família para família; algumas folhas acrescentam casas (mínimo, máximo…).',
   },

@@ -1,6 +1,7 @@
 import React from 'react';
 import { DealSheet } from '@/features/round-entry/components/DealSheet';
 import type { DealSheetProps } from '@/features/round-entry/components/DealSheet';
+import { OptionSwitch } from '@/features/round-entry/components/OptionSwitch';
 import { SeatSwitch } from '@/features/round-entry/components/SeatSwitch';
 import { UnavailableSheet } from '@/features/round-entry/components/UnavailableSheet';
 import { YamsScoreSheet } from '@/features/round-entry/yams/components/YamsScoreSheet';
@@ -68,6 +69,7 @@ function footerOf(tr: Dict, sheet: YamsSheet, player: YamsPlayer | undefined): F
 }
 
 function PlayerPage({ sheet, player }: Readonly<PlayerPageProps>): React.JSX.Element {
+  const tr = useT();
   return (
     <>
       <SeatSwitch seats={sheet.seats} current={player.seat.id} onSelect={sheet.show} />
@@ -79,6 +81,14 @@ function PlayerPage({ sheet, player }: Readonly<PlayerPageProps>): React.JSX.Ele
         onPoints={sheet.pickPoints}
         onToggleCross={sheet.toggleCross}
       />
+      {player.asksExtraYams ? (
+        <OptionSwitch
+          label={tr.yams.extraYams}
+          sub={tr.yams.extraYamsHint}
+          isOn={player.entry?.isExtraYams === true}
+          onPress={sheet.toggleExtraYams}
+        />
+      ) : null}
     </>
   );
 }

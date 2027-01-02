@@ -575,7 +575,7 @@ const pl: GuideTranslations = {
     summary:
       'Rzucaj pięcioma kośćmi do trzech razy, by tworzyć układy, a potem wpisz wynik w jedną rubrykę arkusza. Po 13 turach wygrywa najwyższy wynik.',
     scoringHelp:
-      'Górna część: od jedynek do szóstek, policz kości o tej wartości; 63 lub więcej daje premię 35 punktów. Dolna część: trójka i kareta (suma wszystkich pięciu kości), full 25, mały strit 30, duży strit 40, Yahtzee 50, szansa (suma kości). W każdej turze wypełnia się jedną wybraną rubrykę, zerem, jeśli brakuje układu; każda rubryka służy tylko raz.',
+      'Górna część: od jedynek do szóstek, policz kości o tej wartości; 63 lub więcej daje premię 35 punktów. Dolna część: trójka i kareta (suma wszystkich pięciu kości), full 25, mały strit 30, duży strit 40, Yahtzee 50, szansa (suma kości). W każdej turze wypełnia się jedną wybraną rubrykę, zerem, jeśli brakuje układu; każda rubryka służy tylko raz. Każde kolejne Yahtzee daje 100, jeśli rubryka Yahtzee ma już 50.',
     variants:
       'Wartości w dolnej części, premia górnej części i premia za kolejne Yahtzee różnią się w zależności od rodziny; niektóre arkusze mają dodatkowe rubryki (minimum, maksimum…).',
   },

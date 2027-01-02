@@ -5,6 +5,8 @@ import YamsSheet from '@/features/round-entry/yams/screens/YamsSheetScreen';
 import { QUICK_RULES } from '@/domain/game/scoring';
 import type { GameRound, YamsBox } from '@/domain/game/types';
 import { YAMS_BOXES } from '@/domain/rulesets/yams/yams';
+import fr from '@/i18n/fr';
+import { required } from '@/test/required';
 import { atTextSize } from '@/test/atTextSize';
 import { measureViewsAt, stopMeasuringViews } from '@/test/measuredViews';
 import { endConfirmation } from '@/test/endConfirmation';
@@ -104,6 +106,21 @@ describe('Yams turn', () => {
     expect(screen.getByText('+35 : la partie haute atteint 63.')).toBeOnTheScreen();
     expect(said.map(plain)).toContain('9 points pour Trois. +35 : la partie haute atteint 63.');
     expect(screen.getByLabelText('Ana\u00A0: 100')).toBeOnTheScreen();
+  });
+
+  it('adds 100 for one more Yams, asked once the Yams box holds 50', async () => {
+    const { ana } = await openSheet([['yams', 50]], 13, ['threeKind']);
+    const extra = () => screen.queryByRole('switch', { name: fr.yams.extraYams });
+    expect(extra()).toBeNull();
+
+    await enter('Ana', 'Full', 25);
+    await userEvent.press(required(extra(), 'extra Yams switch'));
+    await press('Suivant · Ben');
+    await enter('Ben', 'Chance', 23);
+    await press('Voir la feuille');
+
+    expect(screen.getByLabelText(`Ana, ${fr.yams.extraYamsRow} : 100`)).toBeOnTheScreen();
+    expect((await saved()).scores[ana]).toBe(125);
   });
 
   it('crosses a box out, and takes the cross back', async () => {

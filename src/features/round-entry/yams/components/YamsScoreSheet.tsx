@@ -101,6 +101,9 @@ export function YamsScoreSheet({ columns, table, onPick }: Readonly<YamsScoreShe
             {LOWER_BOXES.map((box) => (
               <BoxRow key={box} box={box} columns={columns} layout={layout} onPick={onPick} />
             ))}
+            {totals.some((t) => t.extraYams > 0) ? (
+              <SumRow label={tr.yams.extraYamsRow} texts={totals.map((t) => String(t.extraYams))} columns={columns} layout={layout} />
+            ) : null}
             <SumRow label={tr.yams.total} texts={totals.map((t) => String(t.total))} columns={columns} layout={layout} isStrong />
           </Column>
         </SidewaysScroll>

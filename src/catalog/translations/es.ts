@@ -585,7 +585,7 @@ const es: GuideTranslations = {
     summary:
       'Se lanzan cinco dados hasta tres veces para lograr combinaciones y luego se anota el resultado en una casilla de la hoja. Tras 13 turnos, gana el total más alto.',
     scoringHelp:
-      'Sección superior: de unos a seises, se cuentan los dados del valor elegido; 63 puntos o más dan un bonus de 35. Sección inferior: trío y póker (suma de los cinco dados), full 25, escalera pequeña 30, escalera grande 40, Yahtzee 50, chance (suma de los dados). Cada turno se rellena una casilla a elección, con cero si falta la combinación; cada casilla se usa una sola vez.',
+      'Sección superior: de unos a seises, se cuentan los dados del valor elegido; 63 puntos o más dan un bonus de 35. Sección inferior: trío y póker (suma de los cinco dados), full 25, escalera pequeña 30, escalera grande 40, Yahtzee 50, chance (suma de los dados). Cada turno se rellena una casilla a elección, con cero si falta la combinación; cada casilla se usa una sola vez. Cada Yahtzee adicional da 100, si la casilla Yahtzee ya vale 50.',
     variants:
       'Los valores de la sección inferior, el bonus de la superior y el bonus por un Yahtzee adicional varían según las familias; algunas hojas añaden casillas (mínimo, máximo…).',
   },
