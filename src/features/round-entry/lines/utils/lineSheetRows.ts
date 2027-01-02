@@ -3,10 +3,12 @@ import type { NameOf } from '@/domain/game/participants';
 import { sheetBoxes } from '@/domain/game/sheetLines';
 import type { Participant, SheetLine } from '@/domain/game/types';
 import { fixedPointsOf } from '@/features/round-entry/lines/utils/fixedPoints';
+import { linePiece } from '@/features/round-entry/lines/utils/linePieces';
 import type { RefusedBox, SheetTexts } from '@/features/round-entry/lines/utils/lineSheet';
 import type { FinalTotals } from '@/features/round-entry/utils/finalScore';
 import type { Dict } from '@/i18n';
 import { isPresent } from '@/lib/list';
+import type { PieceArt } from '@/ui/icons/pieces/piece';
 import { countNote, sheetBoxName, sheetLineName } from '@/utils/sheetLineName';
 
 /** A seat on the sheet by lines. */
@@ -25,10 +27,11 @@ export interface SeatBox {
   readonly isRefused: boolean;
 }
 
-/** A line as one seat fills it: its name, what its points are, and its boxes. */
+/** A line as one seat fills it: its name, its piece, what its points are, and its boxes. */
 export interface SeatLine {
   readonly line: SheetLine;
   readonly name: string;
+  readonly piece: PieceArt;
   /** What one of its things is worth or what its count is multiplied by, and that its points come off the total. */
   readonly note: string | undefined;
   readonly boxes: readonly SeatBox[];
@@ -53,11 +56,22 @@ export function seatLines(
   tr: Dict,
   lines: readonly SheetLine[],
   participantId: ParticipantId,
-  { texts, refused, rates }: Readonly<{ texts: SheetTexts; refused: RefusedBox | undefined; rates: ReadonlyMap<string, string> }>
+  {
+    catalogId,
+    texts,
+    refused,
+    rates,
+  }: Readonly<{
+    catalogId: string | undefined;
+    texts: SheetTexts;
+    refused: RefusedBox | undefined;
+    rates: ReadonlyMap<string, string>;
+  }>
 ): SeatLine[] {
   return lines.map((line) => ({
     line,
     name: sheetLineName(tr, line),
+    piece: linePiece(line.id, catalogId),
     note: lineNote(tr, line, rates),
     boxes: sheetBoxes([line]).map((box) => ({
       id: box.id,

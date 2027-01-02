@@ -21,7 +21,7 @@ export function ZoneTitle({ line, note, isNarrow, isBeside }: Readonly<ZoneTitle
   const isSmall = useTextScale() === 'largest' || isNarrow;
   return (
     <Row align="center" gap="sm" style={{ flex: isBeside ? 1 : undefined }}>
-      <LineIcon id={line.line.id} />
+      <LineIcon piece={line.piece} />
       <View style={{ flex: 1 }}>
         <Body size={isSmall ? 'small' : 'body'}>{line.name}</Body>
         {note === undefined ? null : <Body size="small">{note}</Body>}

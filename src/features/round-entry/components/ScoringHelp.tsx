@@ -95,7 +95,7 @@ function ScoringHelpText({ game, winText, sheet, onOpenGuide }: Readonly<Scoring
         </Body>
       ) : null}
       {reminder.length > 0 ? (
-        <ScoringReminder rows={reminder} />
+        <ScoringReminder rows={reminder} catalogId={game.id} />
       ) : (
         <Body size="body" leading="relaxed">
           {guideText(game, locale).scoringHelp}

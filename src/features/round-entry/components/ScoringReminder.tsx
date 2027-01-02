@@ -1,6 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import { LineIcon } from '@/features/round-entry/lines/components/LineIcon';
+import { linePiece } from '@/features/round-entry/lines/utils/linePieces';
 import type { ReminderRow, ReminderRowFact } from '@/features/round-entry/utils/scoringReminder';
 import { scaleFacts } from '@/features/round-entry/utils/scoringReminder';
 import { useT } from '@/i18n';
@@ -14,6 +15,8 @@ import { Score } from '@/ui/typography/Score';
 /** The rows to show, one per line of the sheet and side of the board. */
 export interface ScoringReminderProps {
   readonly rows: readonly ReminderRow[];
+  /** The game they are from, which its pieces come with. */
+  readonly catalogId: string;
 }
 
 /** The least width of a scale's step, which keeps two digits apart from the next. */
@@ -23,17 +26,17 @@ const STEP_WIDTH_PT = 24;
 const STEPS_PER_ROW = 6;
 
 /** What each line of the sheet is worth, in figures. */
-export function ScoringReminder({ rows }: Readonly<ScoringReminderProps>): React.JSX.Element {
+export function ScoringReminder({ rows, catalogId }: Readonly<ScoringReminderProps>): React.JSX.Element {
   return (
     <Column gap="md">
       {rows.map((row) => (
-        <ReminderLine key={row.key} row={row} />
+        <ReminderLine key={row.key} row={row} catalogId={catalogId} />
       ))}
     </Column>
   );
 }
 
-function ReminderLine({ row }: Readonly<{ row: ReminderRow }>): React.JSX.Element {
+function ReminderLine({ row, catalogId }: Readonly<{ row: ReminderRow; catalogId: string }>): React.JSX.Element {
   const tr = useT();
   // The steps of a scale only fit side by side below the largest text.
   const isLargest = useTextScale() === 'largest';
@@ -41,7 +44,7 @@ function ReminderLine({ row }: Readonly<{ row: ReminderRow }>): React.JSX.Elemen
   const said = [...steps, ...row.facts].map(({ when, points }) => tr.common.labelled(when, points));
   const facts = isLargest ? [...steps, ...row.facts] : row.facts;
   const notes = [...(row.subtracts ? [tr.finalScore.subtracted] : []), ...(row.note ? [row.note] : [])];
-  const icons = row.lines.map((line) => <LineIcon key={line} id={line} />);
+  const icons = row.lines.map((line) => <LineIcon key={line} piece={linePiece(line, catalogId)} />);
   const isGroup = icons.length > 1;
   // Several pictograms, or one under the largest text, would take the words' column.
   const isIconAside = !isGroup && !isLargest;

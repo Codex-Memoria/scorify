@@ -24,13 +24,13 @@ afterEach(() => {
 
 describe('the scoring reminder on screen', () => {
   it('says which line comes off the total', async () => {
-    await renderApp(<ScoringReminder rows={rowsOf(qwixx)} />);
+    await renderApp(<ScoringReminder rows={rowsOf(qwixx)} catalogId={qwixx.id} />);
 
     expect(screen.getByLabelText(new RegExp(`^${fr.sheetLines.penalties}\\..*${fr.finalScore.subtracted}`))).toBeOnTheScreen();
   });
 
   it('lays the steps of a scale side by side, under its unit written once', async () => {
-    await renderApp(<ScoringReminder rows={TREES} />);
+    await renderApp(<ScoringReminder rows={TREES} catalogId={harmonies.id} />);
 
     expect(screen.getAllByText('Hauteur')).toHaveLength(1);
     expect(screen.queryByText('Hauteur 1')).not.toBeOnTheScreen();
@@ -38,7 +38,7 @@ describe('the scoring reminder on screen', () => {
 
   it('gives each step of a scale its own line at the largest text size', async () => {
     atLargestText();
-    await renderApp(<ScoringReminder rows={TREES} />);
+    await renderApp(<ScoringReminder rows={TREES} catalogId={harmonies.id} />);
 
     for (const step of ['Hauteur 1', 'Hauteur 2', 'Hauteur 3']) expect(screen.getByText(step)).toBeOnTheScreen();
   });

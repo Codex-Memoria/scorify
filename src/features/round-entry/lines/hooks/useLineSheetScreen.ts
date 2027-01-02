@@ -76,7 +76,7 @@ export function useLineSheetScreen(game: Readonly<Game>): LineSheetView | Unavai
     sheetLines,
     allowNegative,
     seats,
-    linesOf: (participantId) => seatLines(tr, sheetLines, participantId, { texts, refused: reading.refused, rates }),
+    linesOf: (participantId) => seatLines(tr, sheetLines, participantId, { catalogId: game.catalogId, texts, refused: reading.refused, rates }),
     valuesOf: (participantId) => reading.entries[participantId] ?? {},
     refusedSeat: reading.refused?.participant.id,
     verdict: lineSheetVerdict(tr, name, totals, reading.refused),

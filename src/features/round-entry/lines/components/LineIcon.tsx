@@ -1,25 +1,32 @@
 import React from 'react';
-import { PictogramTile } from '@/features/round-entry/components/PictogramTile';
-import { TokenIcon } from '@/features/round-entry/lines/components/TokenIcon';
-import { lineLookOf } from '@/features/round-entry/lines/utils/lineIcons';
+import { View } from 'react-native';
+import { G, Path, Svg } from 'react-native-svg';
 import { useTheme } from '@/theme/ThemeProvider';
-import { playerColor } from '@/theme/themes';
+import type { PieceArt } from '@/ui/icons/pieces/piece';
 
-/** The line whose pictogram to draw, by its id. */
+/** The piece to draw. */
 export interface LineIconProps {
-  readonly id: string;
+  readonly piece: PieceArt;
 }
 
-/** A line's pictogram on its colour, or the piece of the game it stands for. */
-export function LineIcon({ id }: Readonly<LineIconProps>): React.JSX.Element {
-  const th = useTheme();
-  const look = lineLookOf(id);
-  if ('token' in look) return <TokenIcon art={look.token} />;
-  const { icon: Icon, color } = look;
-  const swatch = playerColor(th, color);
+/** The piece of the game a line stands for, in its own colours in every theme; hidden from screen readers, as the line's name beside it says the same. */
+export function LineIcon({ piece }: Readonly<LineIconProps>): React.JSX.Element {
+  const sizePt = useTheme().size.avatarSm;
   return (
-    <PictogramTile fill={swatch.bg}>
-      <Icon size={th.size.iconMd} color={swatch.fg} strokeWidth={th.stroke.bold} />
-    </PictogramTile>
+    <View aria-hidden>
+      <Svg width={sizePt} height={sizePt} viewBox="0 0 32 32">
+        <G strokeLinecap="round" strokeLinejoin="round">
+          {piece.shapes.map(({ color, d, lineWidth }) => {
+            // An outline comes twice where it is edged: once in each colour.
+            const key = `${color}${d}`;
+            return lineWidth === undefined ? (
+              <Path key={key} d={d} fill={color} />
+            ) : (
+              <Path key={key} d={d} fill="none" stroke={color} strokeWidth={lineWidth} />
+            );
+          })}
+        </G>
+      </Svg>
+    </View>
   );
 }
