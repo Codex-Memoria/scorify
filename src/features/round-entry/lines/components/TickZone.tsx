@@ -35,7 +35,7 @@ export function TickZone({ entry, line, box, points }: Readonly<TickZoneProps>):
       accessibilityRole="checkbox"
       accessibilityState={{ checked: isTicked }}
       accessibilityLabel={tr.common.labelled(tr.finalScore.boxA11y(box.name, seat.name), worth)}
-      style={({ pressed }) => [zoneStyle(th, line.line.id, !isStacked), pressed && { opacity: th.opacity.pressed }]}
+      style={({ pressed }) => [zoneStyle(th, line.piece, !isStacked), pressed && { opacity: th.opacity.pressed }]}
     >
       <ZoneTitle line={line} note={isStacked ? undefined : worth} isNarrow={false} isBeside={!isStacked} />
       <Row align="center" justify={isStacked ? 'flex-start' : 'center'} gap="sm" style={{ width: isStacked ? undefined : BESIDE_BOX_WIDTH_PT }}>

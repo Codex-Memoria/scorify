@@ -9,10 +9,10 @@ const ROOT = join(__dirname, '../../..');
 const SCANNED = ['src/app', 'src/features', 'src/components', 'src/ui'];
 /** A hex colour or an `rgb`, `rgba`, `hsl` or `hsla` call; named colours are not searched. */
 const COLOR = /#[0-9a-f]{3,8}\b|\b(?:rgb|hsl)a?\(/i;
-/** Drawings with their own fixed palette (backdrop scenes): files or folders. */
-const FIXED_PALETTE_PATHS = ['src/ui/scenes/'];
-/** Drawings laid out in their own coordinates (backdrop scenes, the logo's « i »): files or folders. */
-const OWN_COORDINATE_PATHS = ['src/ui/scenes/', 'src/ui/brand/LetterI.tsx'];
+/** Drawings with their own fixed palette (backdrop scenes, pieces of the games): files or folders. */
+const FIXED_PALETTE_PATHS = ['src/ui/scenes/', 'src/ui/icons/pieces/'];
+/** Drawings laid out in their own coordinates (backdrop scenes, pieces of the games, the logo's « i »): files or folders. */
+const OWN_COORDINATE_PATHS = ['src/ui/scenes/', 'src/ui/icons/pieces/', 'src/ui/brand/LetterI.tsx'];
 /** Drawings of real objects that keep their own corners, strokes and shades whatever the theme: playing cards, theme miniatures, dice, the dartboard. */
 const OBJECT_DRAWINGS = [
   'src/features/round-entry/uno/components/CardButton.tsx',

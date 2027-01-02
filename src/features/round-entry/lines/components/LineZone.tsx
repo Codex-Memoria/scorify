@@ -26,7 +26,7 @@ export function LineZone({ entry, line, isNarrow }: Readonly<LineZoneProps>): Re
   const isBeside = isBesideName(line.boxes.length, room);
   const rows = isBeside ? [line.boxes] : boxRows(line.boxes, room);
   return (
-    <View style={[zoneStyle(th, line.line.id, isBeside), isNarrow && { flexGrow: 1 }]}>
+    <View style={[zoneStyle(th, line.piece, isBeside), isNarrow && { flexGrow: 1 }]}>
       <ZoneTitle line={line} note={line.note} isNarrow={isNarrow} isBeside={isBeside} />
       {rows.map((boxes) => (
         <Row key={boxes[0]?.id} gap="sm">

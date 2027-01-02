@@ -2,6 +2,7 @@ import React from 'react';
 import { View } from 'react-native';
 import { LineIcon } from '@/features/round-entry/lines/components/LineIcon';
 import type { SeatLine } from '@/features/round-entry/lines/utils/lineSheetRows';
+import { useTheme } from '@/theme/ThemeProvider';
 import { Row } from '@/ui/layout/Row';
 import { useTextScale } from '@/ui/layout/useTextScale';
 import { Body } from '@/ui/typography/Body';
@@ -15,17 +16,20 @@ export interface ZoneTitleProps {
   readonly isBeside: boolean;
 }
 
-/** A zone's pictogram, name and note. */
+/** A zone's pictogram beside its name, and its note under both. */
 export function ZoneTitle({ line, note, isNarrow, isBeside }: Readonly<ZoneTitleProps>): React.JSX.Element {
+  const th = useTheme();
   // The longest names only fit whole in the smaller size, in half a sheet or under the largest text.
   const isSmall = useTextScale() === 'largest' || isNarrow;
   return (
-    <Row align="center" gap="sm" style={{ flex: isBeside ? 1 : undefined }}>
-      <LineIcon id={line.line.id} />
-      <View style={{ flex: 1 }}>
-        <Body size={isSmall ? 'small' : 'body'}>{line.name}</Body>
-        {note === undefined ? null : <Body size="small">{note}</Body>}
-      </View>
-    </Row>
+    <View style={{ flex: isBeside ? 1 : undefined, gap: th.space.xs }}>
+      <Row align="center" gap="sm">
+        <LineIcon piece={line.piece} />
+        <Body size={isSmall ? 'small' : 'body'} style={{ flex: 1 }}>
+          {line.name}
+        </Body>
+      </Row>
+      {note === undefined ? null : <Body size="caption">{note}</Body>}
+    </View>
   );
 }
