@@ -463,7 +463,7 @@ const es: GuideTranslations = {
     name: 'Mölkky',
     summary: 'Por turnos, se lanza un palo de madera contra doce bolos numerados. Gana el primero que llega exactamente a 50 puntos.',
     scoringHelp:
-      'Un solo bolo caído vale su número; varios valen cuántos han caído. Pasarse de 50 hace volver a 25. Tres tiros fallidos seguidos eliminan al jugador, que vuelve a 0.',
+      'Un solo bolo caído vale su número; varios valen cuántos han caído. Pasarse de 50 hace volver a 25. Tres tiros fallidos seguidos eliminan al jugador, que vuelve a 0. Si solo queda un jugador, gana con 50 puntos.',
     variants: 'Algunas mesas mantienen en juego al jugador con tres fallos: solo vuelve a 0. Se elige en el editor del juego.',
   },
   palet: {

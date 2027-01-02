@@ -456,7 +456,7 @@ const pl: GuideTranslations = {
     name: 'Mölkky',
     summary: 'Po kolei rzuca się drewnianym kijem w dwanaście numerowanych kręgli. Wygrywa ten, kto pierwszy zdobędzie dokładnie 50 punktów.',
     scoringHelp:
-      'Jeden przewrócony kręgiel daje swój numer; kilka daje ich liczbę. Przekroczenie 50 cofa do 25. Trzy pudła z rzędu eliminują gracza, który wraca do 0.',
+      'Jeden przewrócony kręgiel daje swój numer; kilka daje ich liczbę. Przekroczenie 50 cofa do 25. Trzy pudła z rzędu eliminują gracza, który wraca do 0. Gdy zostaje tylko jeden gracz, wygrywa z wynikiem 50 punktów.',
     variants: 'Przy niektórych stołach gracz po trzech pudłach zostaje w grze i tylko wraca do 0. Wybiera się to w edytorze gry.',
   },
   palet: {

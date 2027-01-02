@@ -466,7 +466,7 @@ const nl: GuideTranslations = {
     name: 'Mölkky',
     summary: 'Om de beurt gooi je een houten stok naar twaalf genummerde kegels. Wie als eerste precies 50 punten haalt, wint.',
     scoringHelp:
-      'Valt er één kegel, dan telt zijn nummer; vallen er meer, dan telt hun aantal. Boven 50 val je terug naar 25. Drie misworpen op rij: de speler ligt eruit en valt terug naar 0.',
+      'Valt er één kegel, dan telt zijn nummer; vallen er meer, dan telt hun aantal. Boven 50 val je terug naar 25. Drie misworpen op rij: de speler ligt eruit en valt terug naar 0. Blijft er maar één speler over, dan wint die met 50 punten.',
     variants: 'Sommige tafels houden de speler met drie misworpen in het spel, alleen terug naar 0. Dat kies je in de spel-editor.',
   },
   palet: {

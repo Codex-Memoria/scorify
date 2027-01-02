@@ -461,7 +461,7 @@ const it: GuideTranslations = {
     name: 'Mölkky',
     summary: 'A turno si lancia un bastone di legno contro dodici birilli numerati. Vince chi arriva per primo a 50 punti esatti.',
     scoringHelp:
-      'Un solo birillo caduto vale il suo numero; più birilli valgono quanti ne sono caduti. Superare 50 fa tornare a 25. Tre lanci mancati di fila eliminano il giocatore, che torna a 0.',
+      'Un solo birillo caduto vale il suo numero; più birilli valgono quanti ne sono caduti. Superare 50 fa tornare a 25. Tre lanci mancati di fila eliminano il giocatore, che torna a 0. Se resta un solo giocatore, vince con 50 punti.',
     variants: 'Alcuni tavoli tengono in gioco chi manca tre lanci: torna solo a 0. Si sceglie nell’editor del gioco.',
   },
   palet: {

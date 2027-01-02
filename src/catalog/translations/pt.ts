@@ -459,7 +459,7 @@ const pt: GuideTranslations = {
     name: 'Mölkky',
     summary: 'À vez, lança-se um pau de madeira contra doze pinos numerados. Ganha o primeiro a chegar exatamente aos 50 pontos.',
     scoringHelp:
-      'Um só pino caído vale o seu número; vários valem quantos caíram. Passar de 50 faz voltar a 25. Três lançamentos falhados seguidos eliminam o jogador, que volta a 0.',
+      'Um só pino caído vale o seu número; vários valem quantos caíram. Passar de 50 faz voltar a 25. Três lançamentos falhados seguidos eliminam o jogador, que volta a 0. Se só restar um jogador, ganha com 50 pontos.',
     variants: 'Algumas mesas mantêm em jogo quem falha três vezes: só volta a 0. Escolhe-se no editor do jogo.',
   },
   palet: {

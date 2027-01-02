@@ -104,14 +104,14 @@ describe('rounds typed by hand', () => {
 });
 
 describe('a throw deleted', () => {
-  it('leaves the last player still in the winner, whatever they threw after', () => {
+  it('leaves the last player still in the winner at 50, whatever they threw after', () => {
     const throws = [t('a'), t('b', 5), t('a'), t('b'), t('a', 5), t('b'), t('a'), t('b')];
     const game = aMolkkyGame(throws, ['a', 'b']);
     const cut = withRounds(game, removeRound(game.rounds, 5), 1);
 
     expect(cut).toMatchObject({ status: 'finished', endReason: 'lastStanding' });
     expect(molkkyStateOf(cut)).toMatchObject({ out: [a], winnerId: b, wonBy: 'lastStanding' });
-    expect(totals(cut)).toEqual({ a: 0, b: 5 });
+    expect(totals(cut)).toEqual({ a: 0, b: 50 });
   });
 });
 
@@ -137,7 +137,7 @@ describe('replayMolkkyRounds', () => {
     const replayed = replayMolkkyRounds([a, b], saved);
     expect(replayed.map((r) => r.index)).toEqual([1, 2, 3, 4]);
     expect(replayed[3]?.scores).toEqual({ a: 0, b: 0 });
-    expect(molkkyState([a, b], saved)).toMatchObject({ scores: { a: 0, b: 0 }, out: ['a'], winnerId: 'b', wonBy: 'lastStanding' });
+    expect(molkkyState([a, b], saved)).toMatchObject({ scores: { a: 0, b: 50 }, out: ['a'], winnerId: 'b', wonBy: 'lastStanding' });
   });
 });
 

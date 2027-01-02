@@ -465,7 +465,7 @@ const de: GuideTranslations = {
     name: 'Mölkky',
     summary: 'Reihum wird ein Holzstab auf zwölf nummerierte Kegel geworfen. Wer zuerst genau 50 Punkte erreicht, gewinnt.',
     scoringHelp:
-      'Fällt nur ein Kegel, zählt seine Zahl; fallen mehrere, zählt ihre Anzahl. Wer über 50 kommt, fällt auf 25 zurück. Drei Fehlwürfe in Folge: Der Spieler scheidet aus und fällt auf 0.',
+      'Fällt nur ein Kegel, zählt seine Zahl; fallen mehrere, zählt ihre Anzahl. Wer über 50 kommt, fällt auf 25 zurück. Drei Fehlwürfe in Folge: Der Spieler scheidet aus und fällt auf 0. Bleibt nur ein Spieler übrig, gewinnt er mit 50 Punkten.',
     variants: 'Manche Runden lassen den Spieler nach drei Fehlwürfen im Spiel, nur zurück auf 0. Das wird im Spieleditor gewählt.',
   },
   palet: {
