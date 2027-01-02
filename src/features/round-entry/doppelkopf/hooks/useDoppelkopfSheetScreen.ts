@@ -33,6 +33,9 @@ export interface DoppelkopfSheetView {
   readonly extras: DealEntry['extras'] | undefined;
   /** Gives a side one extra more (1) or fewer (−1). */
   readonly stepExtra: (side: DoppelkopfSide, delta: 1 | -1) => void;
+  /** Whether the deal counts twice; undefined at a table without Bock rounds. */
+  readonly bock: boolean | undefined;
+  readonly toggleBock: () => void;
   readonly verdict: DealVerdictView;
 }
 
@@ -50,6 +53,7 @@ interface DealEntry {
   readonly sweep: DoppelkopfSide | 'none';
   readonly announced: Readonly<Record<DoppelkopfSide, DoppelkopfAnnounced>>;
   readonly extras: Readonly<Record<DoppelkopfSide, number>>;
+  readonly bock: boolean;
 }
 
 /** Changes part of the deal, from the deal as it stands at the press. */
@@ -68,6 +72,7 @@ const INITIAL_DEAL: DealEntry = {
   sweep: 'none',
   announced: { re: 'none', kontra: 'none' },
   extras: { re: 0, kontra: 0 },
+  bock: false,
 };
 
 /** The Doppelkopf sheet of the route's game: the Re side, the card points, the announcements and the extras in; each player's score out. */
@@ -105,6 +110,8 @@ export function useDoppelkopfSheetScreen(): DoppelkopfSheetView | UnavailableShe
     announce: (side, announced) => change((now) => ({ announced: { ...now.announced, [side]: announced } })),
     extras: isSolo(entry) ? undefined : entry.extras,
     stepExtra: (side, delta) => change(({ extras }) => ({ extras: { ...extras, [side]: Math.max(0, extras[side] + delta) } })),
+    bock: game.rulesSnapshot.doppelkopf?.bock ? entry.bock : undefined,
+    toggleBock: () => change(({ bock }) => ({ bock: !bock })),
     verdict: verdictOf(tr, result),
   };
 }

@@ -1665,6 +1665,17 @@ const nl: Dict = {
     drawn: 'Gelijkspel 34-34: het spel telt niet.',
     validate: 'Spel opslaan',
   },
+  cardVariants: {
+    klaverjas: 'Varianten van Klaverjassen',
+    skat: 'Varianten van Skat',
+    doppelkopf: 'Varianten van Doppelkopf',
+    fourJacks: 'Vier boeren tellen voor',
+    kraakMultipliesRoem: 'Kraken vermenigvuldigt ook de roem',
+    defensePit: 'Tegenpit: +100',
+    kontra: 'Contra en recontra',
+    tournament: 'Toernooipunten: +50 per gewonnen spel, −50 per verloren spel',
+    bock: 'Bockrondes, tellen dubbel',
+  },
   klaverjas: {
     maker: 'Wie maakte troef?',
     pickMaker: 'Kies het team dat troef maakte om de scores te zien.',
@@ -1699,6 +1710,9 @@ const nl: Dict = {
     nullBelowBid: (bid) => `Deze Null is minder waard dan het bod van ${bid}: hij mag niet worden aangekondigd.`,
     overbid: (bid) => `Het spel is minder waard dan het bod van ${bid}: verloren.`,
     scored: (name, score, factors) => `${name}: ${score} (${factors})`,
+    kontra: 'Contra',
+    kontras: { none: 'Zonder contra', kontra: 'Contra ×2', rekontra: 'Recontra ×4' },
+    othersScore: (score) => `De anderen: elk ${score}.`,
   },
   doppelkopf: {
     sides: { re: 'Re', kontra: 'Contra' },
@@ -1716,6 +1730,8 @@ const nl: Dict = {
     wins: (side) => `Winst: ${side}.`,
     nobodyWins: 'Niemand wint: beide partijen misten hun aankondiging.',
     scored: (re, kontra) => `Re ${re}, Contra ${kontra} (elk)`,
+    bock: 'Bock',
+    bockHint: 'Dit spel telt dubbel.',
   },
   finalScore: {
     title: 'Einde van het spel',

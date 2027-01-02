@@ -16,7 +16,7 @@ export const skat = defineGame({
     en: 'Only the declarer scores. Contract value: diamonds 9, hearts 10, spades 11, clubs 12 or grand 24, times the number of tops, or matadors (the best trumps in a row, held or missing) plus 1, and 1 more for each of hand, Schneider (30 points or fewer for the losers), Schwarz (no trick for them) and their announcements. Null (taking no trick): 23, hand 35, open 46, open hand 59. Contract lost: twice the value is taken off.',
   },
   variants: {
-    fr: 'À 4, le donneur ne joue pas la donne et marque 0. En tournoi, on joue 48 donnes à 4 et 36 à 3. Il n’y a pas d’objectif : fixez le nombre de donnes avant la partie, ou arrêtez quand vous voulez.',
-    en: 'With 4 players, the dealer sits the deal out and scores 0. Tournaments play 48 deals with 4 and 36 with 3. There is no target: set the number of deals before the game, or stop whenever you like.',
+    fr: 'À 4, le donneur ne joue pas la donne et marque 0. En tournoi, on joue 48 donnes à 4 et 36 à 3. Il n’y a pas d’objectif : fixez le nombre de donnes avant la partie, ou arrêtez quand vous voulez. Les variantes du jeu ajoutent le contre et les points de tournoi. Un Ramsch se saisit à la main.',
+    en: 'With 4 players, the dealer sits the deal out and scores 0. Tournaments play 48 deals with 4 and 36 with 3. There is no target: set the number of deals before the game, or stop whenever you like. The game variants add doubling and the tournament points. Enter a Ramsch by hand.',
   },
 });

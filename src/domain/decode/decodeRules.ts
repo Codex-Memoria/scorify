@@ -26,10 +26,13 @@ import type {
   BeloteVariants,
   CoincheVariants,
   DartsVariants,
+  DoppelkopfVariants,
   HeartsVariants,
+  KlaverjasVariants,
   MolkkyVariants,
   Rules,
   SheetLine,
+  SkatVariants,
 } from '@/domain/game/types';
 
 /** Reads back the rules quick games start from (QuickRulesService), or the refusal. */
@@ -58,6 +61,9 @@ export function rulesIn(r: Fields): Rules {
     ...optional(r, 'belote', beloteVariantsOf),
     ...optional(r, 'coinche', coincheVariantsOf),
     ...optional(r, 'hearts', heartsVariantsOf),
+    ...optional(r, 'klaverjas', klaverjasVariantsOf),
+    ...optional(r, 'skat', skatVariantsOf),
+    ...optional(r, 'doppelkopf', doppelkopfVariantsOf),
     ...optional(r, 'molkky', molkkyVariantsOf),
     ...optional(r, 'darts', dartsVariantsOf),
     ...optional(r, 'babyfoot', babyfootVariantsOf),
@@ -100,7 +106,18 @@ function coincheVariantsOf(v: unknown): CoincheVariants {
 }
 
 const heartsVariantsOf = (v: unknown): HeartsVariants => recordOf(v, (h) => optional(h, 'moon', oneOf('others', 'shooter')));
+const doppelkopfVariantsOf = (v: unknown): DoppelkopfVariants => recordOf(v, (d) => optional(d, 'bock', readBoolean));
 const molkkyVariantsOf = (v: unknown): MolkkyVariants => recordOf(v, (m) => optional(m, 'misses', oneOf('out', 'reset')));
+
+const klaverjasVariantsOf = (v: unknown): KlaverjasVariants =>
+  recordOf(v, (k) => ({
+    ...optional(k, 'fourJacks', oneOf(100, 200)),
+    ...optional(k, 'kraakMultipliesRoem', readBoolean),
+    ...optional(k, 'defensePit', readBoolean),
+  }));
+
+const skatVariantsOf = (v: unknown): SkatVariants =>
+  recordOf(v, (s) => ({ ...optional(s, 'kontra', readBoolean), ...optional(s, 'tournament', readBoolean) }));
 
 const babyfootVariantsOf = (v: unknown): BabyfootVariants =>
   recordOf(v, (b) => ({

@@ -16,6 +16,9 @@ export interface QuickBarProps {
   readonly onAdd: (delta: number) => void;
 }
 
+/** Beyond three steps, both ways in one row leave less than three digits' width to each. */
+const MOST_STEPS_IN_A_ROW = 3;
+
 interface QuickStepProps {
   readonly delta: number;
   readonly name: string;
@@ -26,10 +29,11 @@ interface QuickStepProps {
 
 /**
  * Shortcuts under a score field: the steps as subtractions, largest first, then as additions (−10 −5 | +5 +10);
- * a row each from the large text tier on (decision 0014).
+ * a row each from the large text tier on (decision 0014), or when there are too many steps for one.
  */
 export function QuickBar({ steps, name, onAdd }: Readonly<QuickBarProps>): React.JSX.Element {
-  const stacked = useTextScale() !== 'regular';
+  const isLarge = useTextScale() !== 'regular';
+  const stacked = isLarge || steps.length > MOST_STEPS_IN_A_ROW;
   const subtractions = [...steps].reverse().map((s) => -s);
   const rows = stacked ? [subtractions, [...steps]] : [[...subtractions, ...steps]];
   return (

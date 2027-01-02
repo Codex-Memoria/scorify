@@ -26,7 +26,7 @@ export default function SkatSheetScreen(): React.JSX.Element {
     >
       <DeclarerCard players={sheet.players} sitsOut={sheet.sitsOut} deal={deal} change={change} />
       <SkatGameCard deal={deal} change={change} stepMatadors={sheet.stepMatadors} />
-      <OutcomeCard deal={deal} change={change} stepBid={sheet.stepBid} />
+      <OutcomeCard deal={deal} change={change} stepBid={sheet.stepBid} offersKontra={sheet.offersKontra} />
       <DealVerdict text={sheet.verdict.text} tone={sheet.verdict.tone} />
     </DealSheet>
   );

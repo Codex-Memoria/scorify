@@ -195,7 +195,7 @@ const it: GuideTranslations = {
     scoringHelp:
       'I vincitori segnano il valore della mano, i perdenti lo stesso in negativo: la somma fa sempre 0. Conta 1 per la partita, 1 in più se vince la squadra senza donne di fiori, 2 per ogni annuncio Re o Contro (Kontra), 1 per ogni soglia mancata dai perdenti (90, 60, 30, nessuna presa) e 1 per ogni soglia annunciata. I bonus (volpe, Charlie, Doppelkopf) valgono 1 ciascuno, tranne in un solo. Da solo contro tre, il solista vince o perde il triplo.',
     variants:
-      'In 5 chi dà le carte salta la mano e segna 0. Nei tornei si giocano 24 mani, con un solo obbligatorio a testa. Molti tavoli hanno regole proprie: mettetevi d’accordo prima di iniziare.',
+      'In 5 chi dà le carte salta la mano e segna 0. Nei tornei si giocano 24 mani, con un solo obbligatorio a testa. Molti tavoli hanno regole proprie: mettetevi d’accordo prima di iniziare. Le varianti del gioco aggiungono le mani Bock, contate doppie.',
   },
   'duck-and-cover': {
     name: 'Duck & Cover',
@@ -247,7 +247,7 @@ const it: GuideTranslations = {
     scoringHelp:
       'Una mano vale 162 punti, di cui 10 per l’ultima presa, più gli annunci (roem): scala di tre 20, di quattro 50, re e donna di briscola 20, quattro carte uguali 100 (fanti 200 a molti tavoli) e 100 se la squadra che ha scelto la briscola fa tutte le prese. Se non fa più dell’altra, segna 0 e gli avversari prendono tutto, annunci compresi.',
     variants:
-      'Alcuni tavoli giocano a 1.500 punti invece di 16 mani: imposta l’obiettivo e togli il numero di mani. Quando una squadra contra (kraken), chi vince prende tutti i punti della mano, raddoppiati.',
+      'Alcuni tavoli giocano a 1.500 punti invece di 16 mani: imposta l’obiettivo e togli il numero di mani. Quando una squadra contra (kraken), chi vince prende tutti i punti della mano, raddoppiati. Nelle varianti del gioco scegli se quattro fanti valgono 100 o 200, se il contro moltiplica anche gli annunci e se un capot della difesa vale 100.',
   },
   'le-baron': {
     name: 'Le Baron',
@@ -311,7 +311,7 @@ const it: GuideTranslations = {
     scoringHelp:
       'Segna solo il dichiarante. Valore del contratto: quadri 9, cuori 10, picche 11, fiori 12 o grand 24, moltiplicato per il numero di matadores (le briscole più alte in fila, presenti o assenti) più 1, e un altro 1 per ciascuno: mano, Schneider (30 punti o meno per chi perde), capot (Schwarz) e i loro annunci. Null (non fare prese): 23, mano 35, scoperto 46, scoperto mano 59. Contratto perso: si toglie il doppio.',
     variants:
-      'In 4 chi dà le carte salta la mano e segna 0. Nei tornei si giocano 48 mani in 4 e 36 in 3. Non c’è un obiettivo: fissa il numero di mani prima della partita, oppure fermati quando vuoi.',
+      'In 4 chi dà le carte salta la mano e segna 0. Nei tornei si giocano 48 mani in 4 e 36 in 3. Non c’è un obiettivo: fissa il numero di mani prima della partita, oppure fermati quando vuoi. Le varianti del gioco aggiungono il contro e i punti da torneo. Un Ramsch si inserisce a mano.',
   },
   sueca: {
     name: 'Sueca',

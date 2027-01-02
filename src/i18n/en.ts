@@ -1653,6 +1653,17 @@ const en: Dict = {
     drawn: '34-34 tie: the deal does not count.',
     validate: 'Save the deal',
   },
+  cardVariants: {
+    klaverjas: 'Klaverjas variants',
+    skat: 'Skat variants',
+    doppelkopf: 'Doppelkopf variants',
+    fourJacks: 'Four jacks are worth',
+    kraakMultipliesRoem: 'Doubling also multiplies the announcements',
+    defensePit: 'Capot by the defence: +100',
+    kontra: 'Doubling and redoubling',
+    tournament: 'Tournament points: +50 for a game won, −50 for one lost',
+    bock: 'Bock deals, counted twice',
+  },
   klaverjas: {
     maker: 'Who chose trumps?',
     pickMaker: 'Pick the team that chose trumps to see the scores.',
@@ -1687,6 +1698,9 @@ const en: Dict = {
     nullBelowBid: (bid) => `This Null is worth less than the bid of ${bid}: it cannot be announced.`,
     overbid: (bid) => `The game is worth less than the bid of ${bid}: lost.`,
     scored: (name, score, factors) => `${name}: ${score} (${factors})`,
+    kontra: 'Doubling',
+    kontras: { none: 'No doubling', kontra: 'Doubled ×2', rekontra: 'Redoubled ×4' },
+    othersScore: (score) => `The others: ${score} each.`,
   },
   doppelkopf: {
     sides: { re: 'Re', kontra: 'Contra' },
@@ -1704,6 +1718,8 @@ const en: Dict = {
     wins: (side) => `Winner: ${side}.`,
     nobodyWins: 'Nobody wins: each side missed what it announced.',
     scored: (re, kontra) => `Re ${re}, Contra ${kontra} (each)`,
+    bock: 'Bock',
+    bockHint: 'This deal counts twice.',
   },
   finalScore: {
     title: 'End of game',

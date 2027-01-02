@@ -1658,6 +1658,17 @@ const it: Dict = {
     drawn: 'Pareggio 34-34: la mano non conta.',
     validate: 'Salva la mano',
   },
+  cardVariants: {
+    klaverjas: 'Varianti del Klaverjas',
+    skat: 'Varianti dello Skat',
+    doppelkopf: 'Varianti del Doppelkopf',
+    fourJacks: 'Quattro fanti valgono',
+    kraakMultipliesRoem: 'Il contro moltiplica anche gli annunci',
+    defensePit: 'Capot della difesa: +100',
+    kontra: 'Contro e surcontro',
+    tournament: 'Punti da torneo: +50 per gioco vinto, −50 per gioco perso',
+    bock: 'Mani Bock, contate doppie',
+  },
   klaverjas: {
     maker: 'Chi ha scelto la briscola?',
     pickMaker: 'Scegli la squadra che ha fatto la briscola per vedere i punti.',
@@ -1692,6 +1703,9 @@ const it: Dict = {
     nullBelowBid: (bid) => `Questo Null vale meno della dichiarazione di ${bid}: non si può annunciare.`,
     overbid: (bid) => `Il gioco vale meno della dichiarazione di ${bid}: perso.`,
     scored: (name, score, factors) => `${name}: ${score} (${factors})`,
+    kontra: 'Contro',
+    kontras: { none: 'Senza contro', kontra: 'Contro ×2', rekontra: 'Surcontro ×4' },
+    othersScore: (score) => `Gli altri: ${score} ciascuno.`,
   },
   doppelkopf: {
     sides: { re: 'Re', kontra: 'Contro' },
@@ -1709,6 +1723,8 @@ const it: Dict = {
     wins: (side) => `Vittoria: ${side}.`,
     nobodyWins: 'Nessuno vince: ogni squadra ha mancato il suo annuncio.',
     scored: (re, kontra) => `Re ${re}, Contro ${kontra} (ciascuno)`,
+    bock: 'Bock',
+    bockHint: 'Questa mano conta doppio.',
   },
   finalScore: {
     title: 'Fine partita',

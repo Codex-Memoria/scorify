@@ -16,7 +16,7 @@ export const klaverjas = defineGame({
     en: 'A deal is worth 162 points, 10 of them for the last trick, plus announcements (roem): run of three 20, run of four 50, king and queen of trumps 20, four of a kind 100 (jacks 200 at many tables), and 100 if the team that chose trumps takes every trick. If it does not take more than the other, it scores 0 and its opponents take everything, announcements included.',
   },
   variants: {
-    fr: 'Certaines tables jouent jusqu’à 1 500 points au lieu de 16 donnes : réglez l’objectif et retirez le nombre de tours. Quand une équipe contre (kraken), la gagnante prend tous les points de la donne, doublés.',
-    en: 'Some tables play to 1,500 points instead of 16 deals: set the target and remove the number of rounds. When a team doubles (kraken), the winners take all the points of the deal, doubled.',
+    fr: 'Certaines tables jouent jusqu’à 1 500 points au lieu de 16 donnes : réglez l’objectif et retirez le nombre de tours. Quand une équipe contre (kraken), la gagnante prend tous les points de la donne, doublés. Dans les variantes du jeu, choisissez si quatre valets valent 100 ou 200, si le contre multiplie aussi les annonces et si un capot de la défense rapporte 100.',
+    en: 'Some tables play to 1,500 points instead of 16 deals: set the target and remove the number of rounds. When a team doubles (kraken), the winners take all the points of the deal, doubled. In the game variants, choose whether four jacks are worth 100 or 200, whether doubling also multiplies the announcements, and whether a capot by the defence earns 100.',
   },
 });

@@ -39,7 +39,7 @@ export default function KlaverjasSheetScreen(): React.JSX.Element {
       </FormCard>
       <CardPointsCard {...sheet.split} />
       {sheet.teams.map((team) => (
-        <RoemCard key={team.participant.id} team={team} onRoem={(delta) => sheet.addRoem(team.index, delta)} />
+        <RoemCard key={team.participant.id} team={team} steps={sheet.roemSteps} onRoem={(delta) => sheet.addRoem(team.index, delta)} />
       ))}
       <FormCard>
         <Title size="titleMedium" accessibilityRole="header">

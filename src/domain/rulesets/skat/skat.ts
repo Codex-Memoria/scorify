@@ -3,6 +3,8 @@
  * value of the game won, or twice that value lost. Pure functions: a deal in, a score out.
  */
 
+import type { ParticipantId } from '@/domain/game/ids';
+
 /** The games a declarer can play, in the order of their value. */
 export const SKAT_GAMES = ['diamonds', 'hearts', 'spades', 'clubs', 'grand', 'null'] as const;
 
@@ -21,9 +23,19 @@ export type SkatAnnounced = (typeof SKAT_ANNOUNCED)[number];
 /** Each announcement holds those before it: an open game is a Schwarz announced, played face up. */
 export const SKAT_ANNOUNCED = [...SKAT_TRICKS, 'open'] as const;
 
+/** Whether the opponents doubled the game, and the declarer doubled it again. */
+export type SkatKontra = (typeof SKAT_KONTRAS)[number];
+
+/** The doublings, in the order they are called; tournaments play without them. */
+export const SKAT_KONTRAS = ['none', 'kontra', 'rekontra'] as const;
+
 /** What a game is worth before it is multiplied. */
 export const SKAT_BASE: Readonly<Record<Exclude<SkatGame, 'null'>, number>> = { diamonds: 9, hearts: 10, spades: 11, clubs: 12, grand: 24 };
 
+/** Tournament points (ISkO 6.3.1): the declarer's for each game, and each other player's when it is lost, fewer at a table of four. */
+const DECLARER_BONUS = 50;
+const OPPONENT_BONUS = 40;
+const OPPONENT_BONUS_AT_FOUR = 30;
 const NULL_VALUE = 23;
 const NULL_HAND_VALUE = 35;
 const NULL_OPEN_VALUE = 46;
@@ -48,6 +60,8 @@ export interface SkatDeal {
   readonly announced: SkatAnnounced;
   readonly bid: number;
   readonly won: boolean;
+  /** Multiplies the score, never the value that must cover the bid. */
+  readonly kontra: SkatKontra;
 }
 
 /** The declarer's score and the numbers it multiplies, or why the game could not be played. */
@@ -62,20 +76,36 @@ export function mostMatadors(game: SkatGame): number {
 
 /** The declarer's score: a game worth less than its bid is lost, at the first multiple of its base that covers the bid. */
 export function skatScore(deal: SkatDeal): SkatResult {
-  const { game, bid, won } = deal;
+  const { game, bid, won, kontra } = deal;
   if (game === 'null') {
     const value = nullValue(deal);
-    return value < bid ? { ok: false, error: 'nullBelowBid' } : scored([value], won);
+    return value < bid ? { ok: false, error: 'nullBelowBid' } : scored([value], won, kontra);
   }
   const base = SKAT_BASE[game];
   const times = gameTimes(deal);
-  if (base * times < bid) return { ...scored([base, Math.ceil(bid / base)], false), overbid: true };
+  if (base * times < bid) return { ...scored([base, Math.ceil(bid / base)], false, kontra), overbid: true };
 
-  return scored([base, times], won);
+  return scored([base, times], won, kontra);
 }
 
-function scored(value: readonly number[], won: boolean): Extract<SkatResult, { ok: true }> {
-  const factors = won ? value : [...value, 2];
+/** What the tournament count adds to a deal: for the declarer, and for each other player at the table, a resting dealer included. */
+export function tournamentPoints(won: boolean, seatCount: number): { readonly declarer: number; readonly others: number } {
+  if (won) return { declarer: DECLARER_BONUS, others: 0 };
+
+  return { declarer: -DECLARER_BONUS, others: seatCount === 4 ? OPPONENT_BONUS_AT_FOUR : OPPONENT_BONUS };
+}
+
+/** Each seat's score for a deal: the declarer's own, and what the others earn when the tournament count gives them any. */
+export function skatSeatScores(
+  seatIds: readonly ParticipantId[],
+  declarerId: ParticipantId,
+  { declarer, others }: Readonly<{ declarer: number; others: number }>
+): Record<ParticipantId, number> {
+  return Object.fromEntries(seatIds.map((id) => [id, id === declarerId ? declarer : others]));
+}
+
+function scored(value: readonly number[], won: boolean, kontra: SkatKontra): Extract<SkatResult, { ok: true }> {
+  const factors = [...value, ...(won ? [] : [2]), ...(kontra === 'none' ? [] : [2 ** SKAT_KONTRAS.indexOf(kontra)])];
   const points = factors.reduce((product, factor) => product * factor, 1);
 
   return { ok: true, score: won ? points : -points, factors, overbid: false };

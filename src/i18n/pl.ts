@@ -1665,6 +1665,17 @@ const pl: Dict = {
     drawn: 'Remis 34-34: rozdanie się nie liczy.',
     validate: 'Zapisz rozdanie',
   },
+  cardVariants: {
+    klaverjas: 'Warianty Klaverjas',
+    skat: 'Warianty skata',
+    doppelkopf: 'Warianty Doppelkopfa',
+    fourJacks: 'Cztery walety są warte',
+    kraakMultipliesRoem: 'Kontra mnoży także meldunki',
+    defensePit: 'Capot obrony: +100',
+    kontra: 'Kontra i rekontra',
+    tournament: 'Punkty turniejowe: +50 za wygraną grę, −50 za przegraną',
+    bock: 'Rozdania Bock, liczone podwójnie',
+  },
   klaverjas: {
     maker: 'Kto wybrał atut?',
     pickMaker: 'Wybierz drużynę, która wybrała atut, żeby zobaczyć wyniki.',
@@ -1699,6 +1710,9 @@ const pl: Dict = {
     nullBelowBid: (bid) => `To Null jest warte mniej niż licytacja ${bid}: nie można go zapowiedzieć.`,
     overbid: (bid) => `Gra jest warta mniej niż licytacja ${bid}: przegrana.`,
     scored: (name, score, factors) => `${name}: ${score} (${factors})`,
+    kontra: 'Kontra',
+    kontras: { none: 'Bez kontry', kontra: 'Kontra ×2', rekontra: 'Rekontra ×4' },
+    othersScore: (score) => `Pozostali: po ${score}.`,
   },
   doppelkopf: {
     sides: { re: 'Re', kontra: 'Kontra' },
@@ -1715,6 +1729,8 @@ const pl: Dict = {
     wins: (side) => `Zwycięstwo: ${side}.`,
     nobodyWins: 'Nikt nie wygrywa: żadna strona nie spełniła zapowiedzi.',
     scored: (re, kontra) => `Re ${re}, Kontra ${kontra} (każdy)`,
+    bock: 'Bock',
+    bockHint: 'To rozdanie liczy się podwójnie.',
   },
   finalScore: {
     title: 'Koniec gry',

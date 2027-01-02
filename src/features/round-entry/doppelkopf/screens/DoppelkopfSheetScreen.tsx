@@ -3,6 +3,7 @@ import type { DoppelkopfSide } from '@/domain/rulesets/doppelkopf/doppelkopf';
 import { CardPointsCard } from '@/features/round-entry/components/CardPointsCard';
 import { DealSheet } from '@/features/round-entry/components/DealSheet';
 import { DealVerdict } from '@/features/round-entry/components/DealVerdict';
+import { OptionSwitch } from '@/features/round-entry/components/OptionSwitch';
 import { UnavailableSheet } from '@/features/round-entry/components/UnavailableSheet';
 import { ReSideCard } from '@/features/round-entry/doppelkopf/components/ReSideCard';
 import { SideCard } from '@/features/round-entry/doppelkopf/components/SideCard';
@@ -38,6 +39,9 @@ export default function DoppelkopfSheetScreen(): React.JSX.Element {
           onStepExtra={(delta) => sheet.stepExtra(side, delta)}
         />
       ))}
+      {sheet.bock === undefined ? null : (
+        <OptionSwitch label={tr.doppelkopf.bock} sub={tr.doppelkopf.bockHint} isOn={sheet.bock} onPress={sheet.toggleBock} />
+      )}
       <DealVerdict text={sheet.verdict.text} tone={sheet.verdict.tone} />
     </DealSheet>
   );

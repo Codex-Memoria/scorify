@@ -1,4 +1,5 @@
 import React from 'react';
+import { SKAT_KONTRAS } from '@/domain/rulesets/skat/skat';
 import { FormCard } from '@/features/round-entry/components/FormCard';
 import { RowChoices } from '@/features/round-entry/components/RowChoices';
 import { ValueStepper } from '@/features/round-entry/components/ValueStepper';
@@ -7,12 +8,12 @@ import { useT } from '@/i18n';
 import { Title } from '@/ui/typography/Title';
 
 /** The deal, and what its bid and its end change. */
-export type OutcomeCardProps = Pick<SkatSheetView, 'deal' | 'change' | 'stepBid'>;
+export type OutcomeCardProps = Pick<SkatSheetView, 'deal' | 'change' | 'stepBid' | 'offersKontra'>;
 
 const OUTCOMES = ['won', 'lost'] as const;
 
-/** What the declarer bid, and whether the game was won. */
-export function OutcomeCard({ deal, change, stepBid }: Readonly<OutcomeCardProps>): React.JSX.Element {
+/** What the declarer bid, whether the game was doubled, and whether it was won. */
+export function OutcomeCard({ deal, change, stepBid, offersKontra }: Readonly<OutcomeCardProps>): React.JSX.Element {
   const tr = useT();
   return (
     <FormCard>
@@ -26,6 +27,14 @@ export function OutcomeCard({ deal, change, stepBid }: Readonly<OutcomeCardProps
         onDown={() => stepBid(-1)}
         onUp={() => stepBid(1)}
       />
+      {offersKontra ? (
+        <RowChoices
+          label={tr.skat.kontra}
+          choices={SKAT_KONTRAS.map((kontra) => ({ value: kontra, label: tr.skat.kontras[kontra] }))}
+          value={deal.kontra}
+          onChange={(kontra) => change({ kontra })}
+        />
+      ) : null}
       <RowChoices
         label={tr.skat.outcome}
         choices={OUTCOMES.map((outcome) => ({ value: outcome, label: tr.skat.outcomes[outcome] }))}

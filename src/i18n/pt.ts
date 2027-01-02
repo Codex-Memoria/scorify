@@ -1660,6 +1660,17 @@ const pt: Dict = {
     drawn: 'Empate 34-34: a mão não conta.',
     validate: 'Guardar a mão',
   },
+  cardVariants: {
+    klaverjas: 'Variantes do Klaverjas',
+    skat: 'Variantes do Skat',
+    doppelkopf: 'Variantes do Doppelkopf',
+    fourJacks: 'Quatro valetes valem',
+    kraakMultipliesRoem: 'O contra também multiplica os anúncios',
+    defensePit: 'Capot da defesa: +100',
+    kontra: 'Contra e recontra',
+    tournament: 'Pontos de torneio: +50 por jogo ganho, −50 por jogo perdido',
+    bock: 'Mãos Bock, contam a dobrar',
+  },
   klaverjas: {
     maker: 'Quem escolheu o trunfo?',
     pickMaker: 'Escolhe a equipa que fez o trunfo para ver os pontos.',
@@ -1694,6 +1705,9 @@ const pt: Dict = {
     nullBelowBid: (bid) => `Este Null vale menos do que o leilão de ${bid}: não pode ser anunciado.`,
     overbid: (bid) => `O jogo vale menos do que o leilão de ${bid}: perdido.`,
     scored: (name, score, factors) => `${name}: ${score} (${factors})`,
+    kontra: 'Contra',
+    kontras: { none: 'Sem contra', kontra: 'Contra ×2', rekontra: 'Recontra ×4' },
+    othersScore: (score) => `Os outros: ${score} cada.`,
   },
   doppelkopf: {
     sides: { re: 'Re', kontra: 'Contra' },
@@ -1711,6 +1725,8 @@ const pt: Dict = {
     wins: (side) => `Vitória: ${side}.`,
     nobodyWins: 'Ninguém ganha: cada lado falhou o seu anúncio.',
     scored: (re, kontra) => `Re ${re}, Contra ${kontra} (cada um)`,
+    bock: 'Bock',
+    bockHint: 'Esta mão conta a dobrar.',
   },
   finalScore: {
     title: 'Fim do jogo',

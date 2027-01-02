@@ -35,6 +35,8 @@ export interface DoppelkopfDeal {
   readonly extras: Readonly<Record<DoppelkopfSide, number>>;
   /** One player against three. */
   readonly solo: boolean;
+  /** A deal of a Bock round, a house rule that counts it twice. */
+  readonly bock: boolean;
 }
 
 /** What each player of a side scores, and the side that won, none when both failed what they announced. */
@@ -47,7 +49,7 @@ export interface DoppelkopfResult {
 /** A deal's score for each player of both sides, whose sum over the table is always 0: a soloist scores for three. */
 export function doppelkopfScore(deal: DoppelkopfDeal): DoppelkopfResult {
   const winner = winnerOf(deal);
-  const value = dealValue(deal, winner) + extrasOf(deal, winner);
+  const value = (dealValue(deal, winner) + extrasOf(deal, winner)) * (deal.bock ? 2 : 1);
 
   return { re: deal.solo ? 3 * value : value, kontra: value === 0 ? 0 : -value, winner };
 }

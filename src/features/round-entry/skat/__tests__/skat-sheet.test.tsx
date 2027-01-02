@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from '@jest/globals';
 import { screen, userEvent } from '@testing-library/react-native';
 import SkatSheet from '@/features/round-entry/skat/screens/SkatSheetScreen';
 import { QUICK_RULES } from '@/domain/game/scoring';
+import type { SkatVariants } from '@/domain/game/types';
 import { pressOnFakeClock } from '@/test/pressClock';
 import { renderApp } from '@/test/render';
 import { required } from '@/test/required';
@@ -17,11 +18,11 @@ beforeEach(() => {
   resetRouter();
 });
 
-async function openSheet(names: readonly string[] = ['Ana', 'Ben', 'Cléo']) {
+async function openSheet(names: readonly string[] = ['Ana', 'Ben', 'Cléo'], skat: SkatVariants = {}) {
   const game = await testApp().services.games.start({
     templateId: null,
     name: 'Skat',
-    rules: { ...QUICK_RULES, allowNegative: true, rotatingDealer: true, calculator: 'skat' },
+    rules: { ...QUICK_RULES, allowNegative: true, rotatingDealer: true, calculator: 'skat', skat },
     participants: names.map((guestName, color) => ({ color, guestName })),
   });
   setParams({ id: game.id });
@@ -58,6 +59,17 @@ describe('Skat deal sheet', () => {
 
     expect(screen.getByText(/Le jeu vaut moins que l’enchère de 20/)).toBeOnTheScreen();
     expect(await saved()).toEqual({ [ana]: -54, [ben]: 0, [cleo]: 0 });
+  });
+
+  it('doubles a game and adds the tournament points where the table plays them', async () => {
+    const [ana, ben, cleo] = await openSheet(undefined, { kontra: true, tournament: true });
+    await press('radio', 'Ana');
+    await press('radio', /^Trèfle/);
+    await press('radio', 'Contré ×2');
+    await press('radio', 'Perdu');
+
+    expect(screen.getByText('Ana\u00a0: −146 (12 × 2 × 2 × 2 + 50) Les autres\u00a0: +40 chacun.')).toBeOnTheScreen();
+    expect(await saved()).toEqual({ [ana]: -146, [ben]: 40, [cleo]: 40 });
   });
 
   it('plays a null open or not, never under its bid', async () => {
