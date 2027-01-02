@@ -1,6 +1,6 @@
 Scorify segna i punti dei tuoi giochi da tavolo e di carte, dal primo turno al podio.
 
-• 55 giochi con il punteggio spiegato, di cui 20 dove il calcolo lo fa l’app: Belote, Coinche, Tarocchi francesi, Manille, Cuori, Skyjo, Uno, Mille Bornes, Yahtzee, Mölkky, Pétanque, Freccette, Calcio balilla, Ping-pong…
+• 55 giochi con il punteggio spiegato, di cui 21 dove il calcolo lo fa l’app: Belote, Coinche, Tarocchi francesi, Manille, Cuori, Skyjo, Uno, Mille Bornes, Yahtzee, Mölkky, Pétanque, Freccette, Calcio balilla, Ping-pong…
 • Una partita veloce per qualsiasi altro gioco, o un gioco creato da te.
 • Correggi un turno passato, aggiungi o togli un giocatore a partita in corso.
 • La tabella dei turni, il grafico della partita, la classifica finale e un titolo per chi se l’è meritato.

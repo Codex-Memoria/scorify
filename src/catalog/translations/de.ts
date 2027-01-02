@@ -315,7 +315,7 @@ const de: GuideTranslations = {
     summary:
       'Stichspiel mit 32 Karten: Nach dem Reizen spielt einer allein gegen die beiden anderen. Gespielt wird die vereinbarte Zahl von Spielen; die höchste Summe gewinnt.',
     scoringHelp:
-      'Nur der Alleinspieler bekommt Punkte. Spielwert: Karo 9, Herz 10, Pik 11, Kreuz 12 oder Grand 24, mal die Zahl der Spitzen (mit oder ohne) plus 1, und je 1 mehr für Hand, Schneider, Schwarz und deren Ansagen. Null: 23, Hand 35, Ouvert 46, Ouvert Hand 59. Verloren: Gebt den doppelten Wert als Minuspunkte ein.',
+      'Nur der Alleinspieler bekommt Punkte. Spielwert: Karo 9, Herz 10, Pik 11, Kreuz 12 oder Grand 24, mal die Zahl der Spitzen (mit oder ohne) plus 1, und je 1 mehr für Hand, Schneider, Schwarz und deren Ansagen. Null: 23, Hand 35, Ouvert 46, Ouvert Hand 59. Verloren: Der doppelte Wert wird abgezogen.',
     variants:
       'Zu viert setzt der Geber aus und bekommt 0. Im Turnier spielt man 48 Spiele zu viert und 36 zu dritt. Es gibt kein Punkteziel: Legt die Zahl der Runden vor dem Spiel fest oder hört auf, wann ihr wollt.',
   },

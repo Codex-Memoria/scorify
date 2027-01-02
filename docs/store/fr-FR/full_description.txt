@@ -1,6 +1,6 @@
 Scorify compte les points de vos jeux de société et de cartes, du premier tour jusqu’au podium.
 
-• 55 jeux avec leurs règles de score expliquées, dont 20 où l’app fait le calcul pour vous : Belote, Coinche, Tarot, Manille, Dame de pique, Skyjo, Uno, 1000 Bornes, Yams, Mölkky, Pétanque, Fléchettes, Baby-foot, Ping-pong…
+• 55 jeux avec leurs règles de score expliquées, dont 21 où l’app fait le calcul pour vous : Belote, Coinche, Tarot, Manille, Dame de pique, Skyjo, Uno, 1000 Bornes, Yams, Mölkky, Pétanque, Fléchettes, Baby-foot, Ping-pong…
 • Une partie rapide pour tout autre jeu, ou une fiche que vous créez.
 • Corrigez un tour passé, ajoutez ou retirez un joueur en cours de partie.
 • Le tableau des tours, la courbe de la partie, le classement final et un titre pour ceux qui l’ont mérité.

@@ -172,6 +172,7 @@ const REPLAYS: Readonly<Record<Calculator, Replay>> = {
   hearts: unchanged,
   manille: unchanged,
   klaverjas: unchanged,
+  skat: unchanged,
   yams: (_game, played) => replayYamsRounds(played),
   wins: unchanged,
   finishOrder: unchanged,

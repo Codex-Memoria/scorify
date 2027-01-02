@@ -309,7 +309,7 @@ const it: GuideTranslations = {
     summary:
       'Il grande gioco di prese tedesco, con 32 carte: dopo la dichiarazione, un giocatore da solo annuncia il contratto contro gli altri due. Si gioca il numero di mani stabilito; vince il totale più alto.',
     scoringHelp:
-      'Segna solo il dichiarante. Valore del contratto: quadri 9, cuori 10, picche 11, fiori 12 o grand 24, moltiplicato per il numero di matadores (le briscole più alte in fila, presenti o assenti) più 1, e un altro 1 per ciascuno: mano, Schneider, Schwarz e i loro annunci. Null: 23, mano 35, ouvert 46, ouvert mano 59. Contratto perso: inserisci il doppio in negativo.',
+      'Segna solo il dichiarante. Valore del contratto: quadri 9, cuori 10, picche 11, fiori 12 o grand 24, moltiplicato per il numero di matadores (le briscole più alte in fila, presenti o assenti) più 1, e un altro 1 per ciascuno: mano, Schneider (30 punti o meno per chi perde), capot (Schwarz) e i loro annunci. Null (non fare prese): 23, mano 35, scoperto 46, scoperto mano 59. Contratto perso: si toglie il doppio.',
     variants:
       'In 4 chi dà le carte salta la mano e segna 0. Nei tornei si giocano 48 mani in 4 e 36 in 3. Non c’è un obiettivo: fissa il numero di mani prima della partita, oppure fermati quando vuoi.',
   },

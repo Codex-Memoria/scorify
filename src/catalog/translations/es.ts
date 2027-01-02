@@ -312,7 +312,7 @@ const es: GuideTranslations = {
     summary:
       'El gran juego de bazas alemán, con 32 cartas: tras la subasta, un jugador solo anuncia su contrato contra los otros dos. Se juega el número de manos acordado; gana el total más alto.',
     scoringHelp:
-      'Solo puntúa el declarante. Valor del contrato: diamantes 9, corazones 10, picas 11, tréboles 12 o grand 24, multiplicado por el número de matadores (triunfos más altos seguidos, en mano o ausentes) más 1, y otro 1 por cada uno: mano, Schneider, Schwarz y sus anuncios. Null: 23, mano 35, ouvert 46, ouvert mano 59. Contrato perdido: anota el doble en negativo.',
+      'Solo puntúa el declarante. Valor del contrato: diamantes 9, corazones 10, picas 11, tréboles 12 o grand 24, multiplicado por el número de matadores (triunfos más altos seguidos, en mano o ausentes) más 1, y otro 1 por cada uno: mano, Schneider (30 puntos o menos para quien pierde), capot (Schwarz) y sus anuncios. Null (no hacer ninguna baza): 23, mano 35, abierto 46, abierto mano 59. Contrato perdido: se resta el doble.',
     variants:
       'A 4, quien reparte no juega esa mano y se anota 0. En torneo se juegan 48 manos a 4 y 36 a 3. No hay objetivo: fija el número de rondas antes de la partida o para cuando quieras.',
   },

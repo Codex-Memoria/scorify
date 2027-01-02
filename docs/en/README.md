@@ -33,7 +33,7 @@ Free, no ads, no account, works offline.
     <td width="50%" valign="top">
       <img src="../images/en/scores.webp" alt="A game of Skyjo: Léa leads with 46 points, Tom is 18 points from the target.">
       <h3>2. Play, the app counts</h3>
-      Belote, French Tarot, Skyjo, Yahtzee, Darts… In 20 games, it even works out the score. A mistake, a latecomer? Fix it mid-game.
+      Belote, French Tarot, Skyjo, Yahtzee, Darts… In 21 games, it even works out the score. A mistake, a latecomer? Fix it mid-game.
     </td>
   </tr>
   <tr>

@@ -110,6 +110,7 @@ export type Calculator =
   | 'hearts'
   | 'manille'
   | 'klaverjas'
+  | 'skat'
   | 'unoFlip'
   | 'yams'
   | 'wins'
