@@ -60,6 +60,15 @@ const nl: GuideTranslations = {
       'Een spel is 162 punten waard (dix de der inbegrepen), plus 20 voor belote-rebelote. Haalt de nemer minder dan de verdediging, dan is hij „dedans”: de verdediging scoort de 162 punten. Capot (alle slagen): 252 punten. Bij een gelijkspel 81-81 (litige) krijgt de verdediging haar punten en gaan die van de nemer naar het team dat het volgende spel wint. Roem (drie op rij 20, vier op rij 50, vijf op rij 100, vier gelijke 100 tot 200) telt mee om de verdediging te verslaan.',
     variants: 'Velen spelen tot 501 punten in plaats van 1.000. Niet elke tafel speelt met roem; vier zevens of vier achten tellen niet.',
   },
+  briscola: {
+    name: 'Briscola',
+    summary:
+      'Italiaans slagenspel met 40 kaarten en een troefkleur, de briscola, zonder plicht om te bekennen. Er zitten 120 punten in het spel: wie er minstens 61 haalt, wint de ronde. Wie als eerste 3 rondes wint, wint het spel.',
+    scoringHelp:
+      'Tel aan het einde van de ronde je slagen: aas 11, drie 10, heer 4, ruiter 3, boer 2, de andere 0. Voer 1 in voor de winnaar en 0 voor de anderen; bij 60 gelijk scoort niemand.',
+    variants:
+      'Met 4 of 6 speel je in twee teams: zet „Teamspel” aan in de spelinstellingen. Voor een kort spel zet je het doel op 2. Met Franse kaarten vervangt de vrouw de ruiter.',
+  },
   burraco: {
     name: 'Burraco',
     summary:
@@ -181,6 +190,15 @@ const nl: GuideTranslations = {
     scoringHelp:
       'Tel de overwinningskaarten in je deck: landgoed 1, hertogdom 3, provincie 6. Elke vloek is −1. Sommige koninkrijkkaarten leveren ook punten op (tuinen…).',
   },
+  doppelkopf: {
+    name: 'Doppelkopf',
+    summary:
+      'Duits slagenspel met 48 kaarten: de twee spelers met een klaverenvrouw spelen samen, en de anderen ontdekken dat pas tijdens het spel. Je speelt het afgesproken aantal rondes; het hoogste totaal wint.',
+    scoringHelp:
+      'De winnaars scoren de waarde van de ronde, de verliezers hetzelfde als negatieve score: samen is het altijd 0. Tel 1 voor het spel, 1 extra als het team zonder klaverenvrouwen wint, 2 per aankondiging Re of Kontra, 1 voor elke grens die de verliezers niet halen (90, 60, 30, geen slag) en 1 per aangekondigde grens. Bonussen (vos, Charlie, Doppelkopf) zijn elk 1 waard. Alleen tegen drie wint of verliest de solist het drievoudige.',
+    variants:
+      'Met 5 spelers slaat de gever de ronde over en scoort hij 0. In toernooien speel je 24 rondes, met één verplichte solo per speler. Veel tafels hebben eigen regels: spreek ze af voor je begint.',
+  },
   'duck-and-cover': {
     name: 'Duck & Cover',
     summary: 'Je verplaatst de omgeroepen eenden om een kaart te bedekken of ernaast te duiken. Drie rondes.',
@@ -225,6 +243,15 @@ const nl: GuideTranslations = {
     scoringHelp:
       'Vermenigvuldig voor elk gebied (verbonden vakken van hetzelfde terrein) het aantal vakken met het aantal kronen; een gebied zonder kroon is 0 waard. Tel al je gebieden op.',
     variants: 'Gevorderde regels: +10 als het kasteel in het midden staat, +5 als het koninkrijk volledig is.',
+  },
+  klaverjas: {
+    name: 'Klaverjassen',
+    summary:
+      'Slagenspel met 32 kaarten in twee teams van twee: wie troef maakt, moet meer dan de helft van de punten halen. Je speelt 16 rondes; het hoogste totaal wint.',
+    scoringHelp:
+      'Een ronde is 162 punten waard, waarvan 10 voor de laatste slag, plus roem: driekaart 20, vierkaart 50, stuk 20, vier gelijke kaarten 100 (boeren 200), en 100 voor een pit. Haalt het team dat troef maakte niet meer dan het andere, dan is het nat: het scoort 0 en de tegenstanders krijgen alles, ook de roem.',
+    variants:
+      'Sommige tafels spelen tot 1.500 punten in plaats van 16 rondes: stel het doel in en haal het aantal rondes weg. Wordt er gekraakt, dan tellen de punten van de ronde dubbel.',
   },
   'le-baron': {
     name: 'Le Baron',
@@ -283,6 +310,22 @@ const nl: GuideTranslations = {
       'Elke ronde: 1 punt per scopa, 1 voor de meeste kaarten, 1 voor de meeste munten (of ruiten), 1 voor de munten 7 en 1 voor de beste primiera. Bij een gelijke stand krijgt niemand het punt. Primiera: tel je beste kaart van elke kleur op (7: 21, 6: 18, aas: 16, 5: 15, 4: 14, 3: 13, 2: 12, plaatje: 10).',
     variants:
       'Met 4 of 6 speel je in twee teams: zet „Teamspel” aan in de spelinstellingen. Sommige tafels spelen tot 16 of 21 punten. Staat het op het einde gelijk, dan speel je nog een ronde.',
+  },
+  skat: {
+    name: 'Skat',
+    summary:
+      'Het grote Duitse slagenspel, met 32 kaarten: na het bieden speelt één speler alleen een contract tegen de andere twee. Je speelt het afgesproken aantal rondes; het hoogste totaal wint.',
+    scoringHelp:
+      'Alleen de alleenspeler scoort. Waarde van het contract: ruiten 9, harten 10, schoppen 11, klaveren 12 of grand 24, maal het aantal matadors (hoogste troeven op rij, in bezit of afwezig) plus 1, en nog 1 voor elk van deze: hand, Schneider, Schwarz en de aankondiging ervan. Null: 23, hand 35, ouvert 46, ouvert hand 59. Contract verloren: voer het dubbele in als negatieve score.',
+    variants:
+      'Met 4 spelers slaat de gever de ronde over en scoort hij 0. In toernooien speel je 48 rondes met 4 en 36 met 3. Er is geen doel: spreek het aantal rondes vooraf af, of stop wanneer je wilt.',
+  },
+  sueca: {
+    name: 'Sueca',
+    summary:
+      'Het meest gespeelde kaartspel van Portugal, met 40 kaarten en twee teams van twee: haal meer dan 60 van de 120 punten in het spel. Het eerste team met 4 winstpunten wint.',
+    scoringHelp:
+      'Tel je slagen: aas 11, zeven 10, heer 4, boer 3, vrouw 2, de andere 0. Het team boven 60 krijgt 1 winstpunt, 2 vanaf 91 punten, 4 als het alle slagen haalt. Bij 60 gelijk scoort niemand, en is de volgende ronde 1 winstpunt meer waard.',
   },
   triominos: {
     name: 'Triominos',

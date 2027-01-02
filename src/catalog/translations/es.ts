@@ -60,6 +60,15 @@ const es: GuideTranslations = {
       'Una mano vale 162 puntos (dix de der incluido), más 20 por belote-rebelote. Si quien tomó hace menos que la defensa, queda «dedans»: la defensa se anota los 162 puntos. Capot (todas las bazas): 252 puntos. En caso de empate 81-81 (litige), la defensa se anota sus puntos y los de quien tomó van al equipo que gane la mano siguiente. Los anuncios (tercera 20, cuarta 50, quinta 100, póqueres de 100 a 200) cuentan para superar a la defensa.',
     variants: 'Muchos juegan a 501 puntos en lugar de 1.000. No todas las mesas juegan con anuncios; los póqueres de sietes y de ochos no cuentan.',
   },
+  briscola: {
+    name: 'Briscola',
+    summary:
+      'Juego de bazas italiano, pariente de la brisca, con 40 cartas, un palo de triunfo, la briscola, y sin obligación de asistir. Hay 120 puntos en la baraja: quien hace al menos 61 gana la ronda. Gana la partida quien llega antes a 3 rondas.',
+    scoringHelp:
+      'Al final de la ronda, cuenta tus bazas: as 11, tres 10, rey 4, caballo 3, sota 2, las demás 0. Anota 1 para quien gana y 0 para los demás; con 60 iguales, nadie puntúa.',
+    variants:
+      'A 4 o 6 se juega en dos equipos: activa «Juego por equipos» en los ajustes del juego. Para una partida corta, pon el objetivo en 2. Con cartas francesas, la dama sustituye al caballo.',
+  },
   burraco: {
     name: 'Burraco',
     summary:
@@ -180,6 +189,15 @@ const es: GuideTranslations = {
     scoringHelp:
       'Cuenta las cartas de victoria de tu mazo: finca 1, ducado 3, provincia 6. Cada maldición vale −1. Algunas cartas de Reino también dan puntos (jardines…).',
   },
+  doppelkopf: {
+    name: 'Doppelkopf',
+    summary:
+      'Juego de bazas alemán con 48 cartas: los dos jugadores que tienen una dama de tréboles son pareja, y los demás solo lo descubren al jugar. Se juega el número de manos acordado; gana el total más alto.',
+    scoringHelp:
+      'Los ganadores se anotan el valor de la mano y los perdedores lo mismo en negativo: la suma siempre da 0. Cuenta 1 por la partida, 1 más si gana el equipo sin damas de tréboles, 2 por cada anuncio Re o Kontra, 1 por cada umbral que no alcanzan los perdedores (90, 60, 30, ninguna baza) y 1 por cada umbral anunciado. Los extras (zorro, Charlie, Doppelkopf) valen 1 cada uno. Solo contra tres, el solista gana o pierde el triple.',
+    variants:
+      'A 5, quien reparte no juega esa mano y se anota 0. En torneo se juegan 24 manos, con un solo obligatorio por jugador. Muchas mesas tienen sus propias reglas: poneos de acuerdo antes de empezar.',
+  },
   'duck-and-cover': {
     name: 'Duck & Cover',
     summary: 'Se mueven los patos llamados para cubrir una carta o zambullirse al lado. Tres rondas.',
@@ -222,6 +240,15 @@ const es: GuideTranslations = {
     scoringHelp:
       'Para cada territorio (casillas unidas del mismo terreno), multiplica el número de casillas por el número de coronas; un territorio sin corona vale 0. Suma todos tus territorios.',
     variants: 'Reglas avanzadas: +10 si el castillo está en el centro, +5 si el reino está completo.',
+  },
+  klaverjas: {
+    name: 'Klaverjas',
+    summary:
+      'El primo neerlandés de la belote, con 32 cartas y dos equipos de dos: quien elige el triunfo debe hacer más de la mitad de los puntos. Se juegan 16 manos; gana el total más alto.',
+    scoringHelp:
+      'Una mano vale 162 puntos, 10 de ellos por la última baza, más el roem: escalera de tres 20, de cuatro 50, rey y dama de triunfo 20, cuatro cartas iguales 100 (jotas 200) y 100 por hacer todas las bazas. Si el equipo que eligió el triunfo no hace más que el otro, se anota 0 y sus rivales se lo llevan todo, roem incluido.',
+    variants:
+      'Algunas mesas juegan a 1.500 puntos en lugar de 16 manos: fija el objetivo y quita el número de rondas. Cuando un equipo dobla (kraken), los puntos de la mano valen el doble.',
   },
   'le-baron': {
     name: 'Le Baron',
@@ -279,6 +306,22 @@ const es: GuideTranslations = {
       'En cada ronda: 1 punto por scopa, 1 por tener más cartas, 1 por tener más oros (o diamantes), 1 por el 7 de oros y 1 por la mejor primiera. En caso de empate, nadie se anota el punto. Primiera: suma tu mejor carta de cada palo (7: 21, 6: 18, as: 16, 5: 15, 4: 14, 3: 13, 2: 12, figura: 10).',
     variants:
       'A 4 o 6 se juega en dos equipos: activa «Juego por equipos» en los ajustes del juego. Algunas mesas juegan a 16 o 21 puntos. Si hay empate al final, se juega una ronda más.',
+  },
+  skat: {
+    name: 'Skat',
+    summary:
+      'El gran juego de bazas alemán, con 32 cartas: tras la subasta, un jugador solo anuncia su contrato contra los otros dos. Se juega el número de manos acordado; gana el total más alto.',
+    scoringHelp:
+      'Solo puntúa el declarante. Valor del contrato: diamantes 9, corazones 10, picas 11, tréboles 12 o grand 24, multiplicado por el número de matadores (triunfos más altos seguidos, en mano o ausentes) más 1, y otro 1 por cada uno: mano, Schneider, Schwarz y sus anuncios. Null: 23, mano 35, ouvert 46, ouvert mano 59. Contrato perdido: anota el doble en negativo.',
+    variants:
+      'A 4, quien reparte no juega esa mano y se anota 0. En torneo se juegan 48 manos a 4 y 36 a 3. No hay objetivo: fija el número de rondas antes de la partida o para cuando quieras.',
+  },
+  sueca: {
+    name: 'Sueca',
+    summary:
+      'El juego de cartas más jugado en Portugal, con 40 cartas y dos equipos de dos: hay que llevarse más de 60 de los 120 puntos de la baraja. Gana el primer equipo que llega a 4 juegos.',
+    scoringHelp:
+      'Cuenta tus bazas: as 11, siete 10, rey 4, jota 3, dama 2, las demás 0. El equipo que pasa de 60 se anota 1 juego, 2 a partir de 91 puntos y 4 si hace todas las bazas. Con 60 iguales, nadie puntúa y la ronda siguiente vale 1 juego más.',
   },
   triominos: {
     name: 'Triominos',

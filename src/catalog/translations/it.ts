@@ -61,6 +61,15 @@ const it: GuideTranslations = {
       'Una smazzata vale 162 punti (compreso il dix de der), più 20 per belote-rebelote. Se chi ha preso fa meno della difesa, è « dedans »: la difesa segna tutti i 162. Capot (tutte le prese): 252 punti. In caso di parità 81-81 (litige), la difesa segna i suoi punti e quelli di chi ha preso vanno alla squadra che vince la smazzata successiva. Gli annunci (terza 20, quarta 50, quinta 100, poker da 100 a 200) contano per battere la difesa.',
     variants: 'Molti giocano a 501 punti invece di 1.000. Non tutti i tavoli giocano con gli annunci; i poker di sette e di otto non contano.',
   },
+  briscola: {
+    name: 'Briscola',
+    summary:
+      'Gioco di prese con 40 carte, un seme di briscola e nessun obbligo di rispondere al seme. Nel mazzo ci sono 120 punti: chi ne fa almeno 61 vince la mano. Vince la partita chi arriva per primo a 3 mani.',
+    scoringHelp:
+      'A fine mano conta le tue prese: asso 11, tre 10, re 4, cavallo 3, fante 2, le altre 0. Inserisci 1 per chi vince e 0 per gli altri; sul 60 pari nessuno segna.',
+    variants:
+      'In 4 o 6 si gioca in due squadre: attiva «Gioco a squadre» nelle impostazioni del gioco. Per una partita breve, imposta l’obiettivo a 2. Con le carte francesi la donna sostituisce il cavallo.',
+  },
   burraco: {
     name: 'Burraco',
     summary:
@@ -179,6 +188,15 @@ const it: GuideTranslations = {
     scoringHelp:
       'Conta le carte vittoria nel tuo mazzo: tenuta 1, ducato 3, provincia 6. Ogni maledizione vale −1. Alcune carte regno fanno punti (giardini…).',
   },
+  doppelkopf: {
+    name: 'Doppelkopf',
+    summary:
+      'Gioco di prese tedesco con 48 carte: i due giocatori che hanno una donna di fiori sono compagni, e gli altri lo scoprono solo giocando. Si gioca il numero di mani stabilito; vince il totale più alto.',
+    scoringHelp:
+      'I vincitori segnano il valore della mano, i perdenti lo stesso in negativo: la somma fa sempre 0. Conta 1 per la partita, 1 in più se vince la squadra senza donne di fiori, 2 per ogni annuncio Re o Kontra, 1 per ogni soglia mancata dai perdenti (90, 60, 30, nessuna presa) e 1 per ogni soglia annunciata. I bonus (volpe, Charlie, Doppelkopf) valgono 1 ciascuno. Da solo contro tre, il solista vince o perde il triplo.',
+    variants:
+      'In 5 chi dà le carte salta la mano e segna 0. Nei tornei si giocano 24 mani, con un solo obbligatorio a testa. Molti tavoli hanno regole proprie: mettetevi d’accordo prima di iniziare.',
+  },
   'duck-and-cover': {
     name: 'Duck & Cover',
     summary: 'Sposta le anatre chiamate per coprire una carta o tuffarti accanto. Tre mani.',
@@ -221,6 +239,15 @@ const it: GuideTranslations = {
     scoringHelp:
       'Per ogni territorio (caselle collegate dello stesso terreno), moltiplica il numero di caselle per il numero di corone; un territorio senza corone vale 0. Somma tutti i tuoi territori.',
     variants: 'Regole avanzate: +10 se il castello è al centro, +5 se il regno è completo.',
+  },
+  klaverjas: {
+    name: 'Klaverjas',
+    summary:
+      'Il parente olandese della belote, con 32 carte e due squadre da due: chi sceglie la briscola deve fare più della metà dei punti. Si giocano 16 mani; vince il totale più alto.',
+    scoringHelp:
+      'Una mano vale 162 punti, di cui 10 per l’ultima presa, più il roem: scala di tre 20, di quattro 50, re e donna di briscola 20, quattro carte uguali 100 (fanti 200) e 100 per chi fa tutte le prese. Se la squadra che ha scelto la briscola non fa più dell’altra, segna 0 e gli avversari prendono tutto, roem compreso.',
+    variants:
+      'Alcuni tavoli giocano a 1.500 punti invece di 16 mani: imposta l’obiettivo e togli il numero di mani. Quando una squadra contra (kraken), i punti della mano valgono doppio.',
   },
   'le-baron': {
     name: 'Le Baron',
@@ -276,6 +303,22 @@ const it: GuideTranslations = {
       'A ogni mano: 1 punto per scopa, 1 per le carte, 1 per i denari (o i quadri), 1 per il settebello e 1 per la primiera. In caso di parità nessuno segna il punto. Primiera: somma la tua carta migliore di ogni seme (7: 21, 6: 18, asso: 16, 5: 15, 4: 14, 3: 13, 2: 12, figura: 10).',
     variants:
       'In 4 o 6 si gioca in due squadre: attiva «Gioco a squadre» nelle impostazioni del gioco. Alcuni tavoli giocano a 16 o 21 punti. In caso di parità alla fine, si gioca un’altra mano.',
+  },
+  skat: {
+    name: 'Skat',
+    summary:
+      'Il grande gioco di prese tedesco, con 32 carte: dopo la dichiarazione, un giocatore da solo annuncia il contratto contro gli altri due. Si gioca il numero di mani stabilito; vince il totale più alto.',
+    scoringHelp:
+      'Segna solo il dichiarante. Valore del contratto: quadri 9, cuori 10, picche 11, fiori 12 o grand 24, moltiplicato per il numero di matadores (le briscole più alte in fila, presenti o assenti) più 1, e un altro 1 per ciascuno: mano, Schneider, Schwarz e i loro annunci. Null: 23, mano 35, ouvert 46, ouvert mano 59. Contratto perso: inserisci il doppio in negativo.',
+    variants:
+      'In 4 chi dà le carte salta la mano e segna 0. Nei tornei si giocano 48 mani in 4 e 36 in 3. Non c’è un obiettivo: fissa il numero di mani prima della partita, oppure fermati quando vuoi.',
+  },
+  sueca: {
+    name: 'Sueca',
+    summary:
+      'Il gioco di carte più giocato in Portogallo, con 40 carte e due squadre da due: bisogna prendere più di 60 dei 120 punti del mazzo. Vince la prima squadra che arriva a 4 giochi.',
+    scoringHelp:
+      'Conta le tue prese: asso 11, sette 10, re 4, fante 3, donna 2, le altre 0. La squadra che supera 60 segna 1 gioco, 2 da 91 punti in su, 4 se fa tutte le prese. Sul 60 pari nessuno segna, e la mano successiva vale 1 gioco in più.',
   },
   triominos: {
     name: 'Triominos',

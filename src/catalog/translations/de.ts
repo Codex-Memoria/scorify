@@ -61,6 +61,15 @@ const de: GuideTranslations = {
       'Ein Spiel zählt 162 Punkte (dix de der inklusive), plus 20 für belote-rebelote. Macht der Spielnehmer weniger als die Verteidigung, ist er „dedans“: Die Verteidigung bekommt die 162 Punkte. Capot (alle Stiche): 252 Punkte. Bei Gleichstand 81-81 (litige) bekommt die Verteidigung ihre Punkte, die des Spielnehmers gehen an das Team, das das nächste Spiel gewinnt. Meldungen (Terz 20, Quarte 50, Quinte 100, Vierlinge 100 bis 200) zählen, um die Verteidigung zu schlagen.',
     variants: 'Viele spielen auf 501 Punkte statt 1.000. Nicht jede Runde spielt mit Meldungen; vier Siebenen oder vier Achten zählen nichts.',
   },
+  briscola: {
+    name: 'Briscola',
+    summary:
+      'Italienisches Stichspiel mit 40 Karten und einer Trumpffarbe, der Briscola, ohne Bedienpflicht. Im Spiel sind 120 Punkte: Wer mindestens 61 macht, gewinnt die Runde. Wer zuerst 3 Runden gewinnt, gewinnt das Spiel.',
+    scoringHelp:
+      'Zählt am Ende der Runde eure Stiche: Ass 11, Drei 10, König 4, Reiter 3, Bube 2, die übrigen 0. Gebt 1 für den Gewinner und 0 für die anderen ein; bei 60 zu 60 bekommt niemand etwas.',
+    variants:
+      'Zu viert oder zu sechst spielt man in zwei Teams: Schaltet in den Spieleinstellungen „Teamspiel“ ein. Für ein kurzes Spiel setzt das Ziel auf 2. Mit französischen Karten ersetzt die Dame den Reiter.',
+  },
   burraco: {
     name: 'Burraco',
     summary:
@@ -181,6 +190,15 @@ const de: GuideTranslations = {
     scoringHelp:
       'Zählt die Punktekarten in eurem Deck: Anwesen 1, Herzogtum 3, Provinz 6. Jeder Fluch zählt −1. Manche Königreichkarten bringen ebenfalls Punkte (Gärten…).',
   },
+  doppelkopf: {
+    name: 'Doppelkopf',
+    summary:
+      'Stichspiel mit 48 Karten: Die beiden mit den Kreuz-Damen spielen zusammen, und die anderen merken es erst im Spiel. Gespielt wird die vereinbarte Zahl von Spielen; die höchste Summe gewinnt.',
+    scoringHelp:
+      'Die Gewinner bekommen den Wert des Spiels, die Verlierer denselben als Minus: Die Summe ist immer 0. Zählt 1 fürs Spiel, 1 mehr gegen die Alten, 2 je Ansage Re oder Kontra, 1 für jede Stufe, die die Verlierer verfehlen (keine 90, keine 60, keine 30, schwarz), und 1 je angesagter Stufe. Sonderpunkte (Fuchs, Karlchen, Doppelkopf) zählen je 1. Beim Solo gewinnt oder verliert der Solist das Dreifache.',
+    variants:
+      'Zu fünft setzt der Geber aus und bekommt 0. Im Turnier spielt man 24 Spiele, mit einem Pflichtsolo pro Person. Viele Runden haben eigene Regeln: Einigt euch vor dem Start.',
+  },
   'duck-and-cover': {
     name: 'Duck & Cover',
     summary: 'Ihr bewegt die aufgerufenen Enten, um eine Karte zu bedecken oder daneben abzutauchen. Drei Runden.',
@@ -223,6 +241,15 @@ const de: GuideTranslations = {
     scoringHelp:
       'Für jedes Gebiet (verbundene Felder derselben Landschaft) multipliziert ihr die Anzahl der Felder mit der Anzahl der Kronen; ein Gebiet ohne Krone zählt 0. Addiert alle eure Gebiete.',
     variants: 'Fortgeschrittene Regeln: +10, wenn die Burg in der Mitte liegt, +5, wenn das Königreich vollständig ist.',
+  },
+  klaverjas: {
+    name: 'Klaverjas',
+    summary:
+      'Niederländischer Verwandter von Belote, mit 32 Karten und zwei Teams zu zweit: Wer Trumpf wählt, muss mehr als die Hälfte der Punkte machen. Gespielt werden 16 Spiele; die höchste Summe gewinnt.',
+    scoringHelp:
+      'Ein Spiel zählt 162 Punkte, davon 10 für den letzten Stich, plus Roem: Dreierfolge 20, Viererfolge 50, König und Dame in Trumpf 20, vier gleiche Karten 100 (Buben 200) und 100 für alle Stiche. Macht das Team, das Trumpf gewählt hat, nicht mehr als das andere, bekommt es 0, und die Gegner bekommen alles, auch den Roem.',
+    variants:
+      'Manche Runden spielen bis 1.500 Punkte statt 16 Spiele: Stellt das Ziel ein und entfernt die Zahl der Runden. Gibt ein Team Kontra (kraken), zählen die Punkte des Spiels doppelt.',
   },
   'le-baron': {
     name: 'Le Baron',
@@ -282,6 +309,22 @@ const de: GuideTranslations = {
       'In jeder Runde: 1 Punkt je Scopa, 1 für die meisten Karten, 1 für die meisten Münzen (oder Karos), 1 für die Münz-Sieben und 1 für die beste Primiera. Bei Gleichstand bekommt niemand den Punkt. Primiera: Zählt eure beste Karte jeder Farbe zusammen (7: 21, 6: 18, Ass: 16, 5: 15, 4: 14, 3: 13, 2: 12, Bildkarte: 10).',
     variants:
       'Zu viert oder zu sechst spielt man in zwei Teams: Schaltet in den Spieleinstellungen „Teamspiel“ ein. Manche Runden spielen bis 16 oder 21 Punkte. Steht es am Ende gleich, spielt ihr eine weitere Runde.',
+  },
+  skat: {
+    name: 'Skat',
+    summary:
+      'Stichspiel mit 32 Karten: Nach dem Reizen spielt einer allein gegen die beiden anderen. Gespielt wird die vereinbarte Zahl von Spielen; die höchste Summe gewinnt.',
+    scoringHelp:
+      'Nur der Alleinspieler bekommt Punkte. Spielwert: Karo 9, Herz 10, Pik 11, Kreuz 12 oder Grand 24, mal die Zahl der Spitzen (mit oder ohne) plus 1, und je 1 mehr für Hand, Schneider, Schwarz und deren Ansagen. Null: 23, Hand 35, Ouvert 46, Ouvert Hand 59. Verloren: Gebt den doppelten Wert als Minuspunkte ein.',
+    variants:
+      'Zu viert setzt der Geber aus und bekommt 0. Im Turnier spielt man 48 Spiele zu viert und 36 zu dritt. Es gibt kein Punkteziel: Legt die Zahl der Runden vor dem Spiel fest oder hört auf, wann ihr wollt.',
+  },
+  sueca: {
+    name: 'Sueca',
+    summary:
+      'Das meistgespielte Kartenspiel Portugals, mit 40 Karten und zwei Teams zu zweit: Ihr müsst mehr als 60 der 120 Punkte im Spiel holen. Das erste Team mit 4 Siegpunkten gewinnt.',
+    scoringHelp:
+      'Zählt eure Stiche: Ass 11, Sieben 10, König 4, Bube 3, Dame 2, die übrigen 0. Das Team über 60 bekommt 1 Siegpunkt, 2 ab 91 Punkten, 4, wenn es alle Stiche macht. Bei 60 zu 60 bekommt niemand etwas, und die nächste Runde ist 1 Siegpunkt mehr wert.',
   },
   triominos: {
     name: 'Triominos',

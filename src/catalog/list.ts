@@ -7,6 +7,7 @@ import { sevenWonders } from './games/7-wonders.game';
 import { aventuriersDuRail } from './games/aventuriers-du-rail.game';
 import { azul } from './games/azul.game';
 import { belote } from './games/belote.game';
+import { briscola } from './games/briscola.game';
 import { burraco } from './games/burraco.game';
 import { cabanga } from './games/cabanga.game';
 import { canasta } from './games/canasta.game';
@@ -23,6 +24,7 @@ import { dameDePique } from './games/dame-de-pique.game';
 import { dekal } from './games/dekal.game';
 import { dixit } from './games/dixit.game';
 import { dominion } from './games/dominion.game';
+import { doppelkopf } from './games/doppelkopf.game';
 import { duckAndCover } from './games/duck-and-cover.game';
 import { everdell } from './games/everdell.game';
 import { flip7 } from './games/flip-7.game';
@@ -30,6 +32,7 @@ import { gwent } from './games/gwent.game';
 import { harmonies } from './games/harmonies.game';
 import { jungo } from './games/jungo.game';
 import { kingdomino } from './games/kingdomino.game';
+import { klaverjas } from './games/klaverjas.game';
 import { leBaron } from './games/le-baron.game';
 import { lesCinqRois } from './games/les-cinq-rois.game';
 import { levelEight } from './games/level-8.game';
@@ -60,11 +63,13 @@ import { rami } from './games/rami.game';
 import { rummikub } from './games/rummikub.game';
 import { scopa } from './games/scopa.game';
 import { scrabble } from './games/scrabble.game';
+import { skat } from './games/skat.game';
 import { skullKing } from './games/skull-king.game';
 import { skyjo } from './games/skyjo.game';
 import { smileLife } from './games/smile-life.game';
 import { speedBac } from './games/speed-bac.game';
 import { splendor } from './games/splendor.game';
+import { sueca } from './games/sueca.game';
 import { tarot } from './games/tarot.game';
 import { terraformingMars } from './games/terraforming-mars.game';
 import { timesUp } from './games/time-s-up.game';
@@ -93,6 +98,11 @@ const GAMES = [
   burraco,
   scopa,
   chinchon,
+  skat,
+  doppelkopf,
+  klaverjas,
+  briscola,
+  sueca,
   kems,
   uno,
   unoFlip,
