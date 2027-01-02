@@ -10,8 +10,8 @@ import { Body } from '@/ui/typography/Body';
 import { Label } from '@/ui/typography/Label';
 import { Title } from '@/ui/typography/Title';
 import { OptionSwitch } from '@/features/round-entry/components/OptionSwitch';
-import type { RowChoice } from './RowChoices';
-import { RowChoices } from './RowChoices';
+import type { RowChoice } from '@/features/round-entry/components/RowChoices';
+import { RowChoices } from '@/features/round-entry/components/RowChoices';
 
 /** The bonuses the sheet's hook derives. */
 export interface PrimesCardProps {

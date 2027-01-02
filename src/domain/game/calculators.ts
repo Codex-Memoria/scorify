@@ -19,7 +19,7 @@ export interface Traits {
   readonly choosesTargetEnd: boolean;
   /** Whether the game can switch between points, wins and finish order, which a calculator that counts for itself cannot. */
   readonly choosesCounting: boolean;
-  /** Whether the game chooses its quick buttons: Manille's bar is its entry in total mode and so always shows. */
+  /** Whether the game chooses its quick buttons: Manille's bar in total mode and Klaverjas's for roem are the entry itself and so always show. */
   readonly choosesQuickButtons: boolean;
   /** Whether the game can end after a number of rounds: a finish order is one round, a darts round one visit (the visits are limited instead). */
   readonly roundLimit: boolean;
@@ -97,6 +97,7 @@ export const CALCULATORS: Readonly<Record<Calculator, Traits>> = {
   skyjo: { ...SCORING_SHEET, sheet: 'skyjo', openTable: true },
   hearts: { ...SCORING_SHEET, sheet: 'hearts', variants: 'hearts' },
   manille: { ...SCORING_SHEET, sheet: 'manille', choosesQuickButtons: false },
+  klaverjas: { ...SCORING_SHEET, sheet: 'klaverjas', choosesQuickButtons: false },
   yams: { ...SCORING_SHEET, sheet: 'yams', recorded: true },
   wins: { ...SCORING_SHEET, sheet: 'wins', openTable: true, choosesCounting: true },
   finishOrder: { ...SCORING_SHEET, sheet: 'finishOrder', choosesCounting: true, roundLimit: false },

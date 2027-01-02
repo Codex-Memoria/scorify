@@ -109,6 +109,7 @@ export type Calculator =
   | 'skyjo'
   | 'hearts'
   | 'manille'
+  | 'klaverjas'
   | 'unoFlip'
   | 'yams'
   | 'wins'

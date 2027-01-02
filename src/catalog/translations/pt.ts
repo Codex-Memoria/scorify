@@ -245,9 +245,9 @@ const pt: GuideTranslations = {
     summary:
       'O primo neerlandês da belote, com 32 cartas e duas equipas de dois: quem escolhe o trunfo tem de fazer mais de metade dos pontos. Jogam-se 16 mãos; ganha o total mais alto.',
     scoringHelp:
-      'Uma mão vale 162 pontos, 10 deles pela última vaza, mais o roem: sequência de três 20, de quatro 50, rei e dama de trunfo 20, quatro cartas iguais 100 (valetes 200) e 100 por fazer todas as vazas. Se a equipa que escolheu o trunfo não fizer mais do que a outra, marca 0 e os adversários ficam com tudo, roem incluído.',
+      'Uma mão vale 162 pontos, 10 deles pela última vaza, mais os anúncios (roem): sequência de três 20, de quatro 50, rei e dama de trunfo 20, quatro cartas iguais 100 (valetes 200 em muitas mesas) e 100 se a equipa que escolheu o trunfo fizer todas as vazas. Se não fizer mais do que a outra, marca 0 e os adversários ficam com tudo, anúncios incluídos.',
     variants:
-      'Algumas mesas jogam a 1 500 pontos em vez de 16 mãos: define o objetivo e tira o número de rondas. Quando uma equipa dobra (kraken), os pontos da mão valem o dobro.',
+      'Algumas mesas jogam a 1 500 pontos em vez de 16 mãos: define o objetivo e tira o número de rondas. Quando uma equipa dobra (kraken), quem ganha fica com todos os pontos da mão, a dobrar.',
   },
   'le-baron': {
     name: 'Le Baron',

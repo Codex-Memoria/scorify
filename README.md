@@ -33,7 +33,7 @@ Gratuit, sans publicité, sans compte, hors ligne.
     <td width="50%" valign="top">
       <img src="docs/images/fr/scores.webp" alt="Une partie de Skyjo : Léa mène avec 46 points, Tom est à 18 points de l'objectif.">
       <h3>2. Jouez, l'app compte</h3>
-      Belote, Tarot, Skyjo, Yams, Fléchettes… Dans 19 jeux, elle fait même le calcul. Une erreur, un retardataire ? Tout se corrige en cours de partie.
+      Belote, Tarot, Skyjo, Yams, Fléchettes… Dans 20 jeux, elle fait même le calcul. Une erreur, un retardataire ? Tout se corrige en cours de partie.
     </td>
   </tr>
   <tr>

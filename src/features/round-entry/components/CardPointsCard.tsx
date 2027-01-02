@@ -1,4 +1,5 @@
 import React from 'react';
+import { View } from 'react-native';
 import type { TeamIndex } from '@/domain/game/seats';
 import { TEAM_INDEXES } from '@/domain/game/seats';
 import { clampedCardPoints, DEAL_POINTS } from '@/domain/rulesets/belote/belote';
@@ -16,7 +17,7 @@ import { StackingRow } from '@/ui/layout/StackingRow';
 import { useTextScale } from '@/ui/layout/useTextScale';
 import { Body } from '@/ui/typography/Body';
 import { Title } from '@/ui/typography/Title';
-import { SplitSlider } from './SplitSlider';
+import { SplitSlider } from '@/features/round-entry/components/SplitSlider';
 
 /** Both teams, the left team's card points, and which team, if any, took every trick. */
 export interface CardPointsCardProps {
@@ -29,6 +30,8 @@ export interface CardPointsCardProps {
   readonly capot: TeamIndex | undefined;
   /** Gives a team every trick, or takes the capot back from it. */
   readonly onToggleCapot: (team: TeamIndex) => void;
+  /** What the game calls a team's every trick, on its button. */
+  readonly capotOf: (team: string) => string;
 }
 
 /** A team as the split shows it. */
@@ -38,7 +41,7 @@ export interface SplitTeam {
 }
 
 interface CapotButtonProps {
-  readonly team: SplitTeam;
+  readonly label: string;
   readonly isOn: boolean;
   readonly onPress: () => void;
 }
@@ -61,7 +64,7 @@ const FIELD_WIDTH_PT = 76;
  * The 162 card points between the two teams, dix de der included: typed, stepped a point at a time
  * or slid along the bar. A capot gives one team all of them and locks the rest.
  */
-export function CardPointsCard({ teams, left, onChange, onStep, capot, onToggleCapot }: Readonly<CardPointsCardProps>): React.JSX.Element {
+export function CardPointsCard({ teams, left, onChange, onStep, capot, onToggleCapot, capotOf }: Readonly<CardPointsCardProps>): React.JSX.Element {
   const th = useTheme();
   const tr = useT();
   const shown = shownPoints(left, capot);
@@ -71,12 +74,14 @@ export function CardPointsCard({ teams, left, onChange, onStep, capot, onToggleC
   const set = (team: TeamIndex, v: number) => onChange(team === 0 ? clampedCardPoints(v) : DEAL_POINTS - clampedCardPoints(v));
   return (
     <FormCard>
-      <Title size="titleMedium" accessibilityRole="header">
-        {tr.belote.cardPoints}{' '}
-        <Body size="small" weight="medium" color={th.colors.textMuted}>
+      <View>
+        <Title size="titleMedium" accessibilityRole="header">
+          {tr.belote.cardPoints}
+        </Title>
+        <Body size="small" muted>
           {tr.belote.cardPointsNote}
         </Body>
-      </Title>
+      </View>
       <Row align="center" justify="space-between">
         <PointsField team={teams[0]} points={points[0]} locked={locked} onSet={(v) => set(0, v)} />
         <Body size="small" muted>
@@ -101,7 +106,7 @@ export function CardPointsCard({ teams, left, onChange, onStep, capot, onToggleC
       </Row>
       <StackingRow gap="sm">
         {TEAM_INDEXES.map((i) => (
-          <CapotButton key={i} team={teams[i]} isOn={capot === i} onPress={() => onToggleCapot(i)} />
+          <CapotButton key={i} label={capotOf(teams[i].name)} isOn={capot === i} onPress={() => onToggleCapot(i)} />
         ))}
       </StackingRow>
     </FormCard>
@@ -139,16 +144,15 @@ function TeamSteppers({ team, locked, onStep }: Readonly<TeamSteppersProps>): Re
   );
 }
 
-function CapotButton({ team, isOn, onPress }: Readonly<CapotButtonProps>): React.JSX.Element {
+function CapotButton({ label, isOn, onPress }: Readonly<CapotButtonProps>): React.JSX.Element {
   const th = useTheme();
-  const tr = useT();
   const isStacked = useTextScale() === 'largest';
   const look = optionFrame(th, isOn);
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="togglebutton"
-      accessibilityLabel={tr.belote.capotOf(team.name)}
+      accessibilityLabel={label}
       accessibilityState={{ checked: isOn }}
       style={{
         flex: isStacked ? undefined : 1,
@@ -161,7 +165,7 @@ function CapotButton({ team, isOn, onPress }: Readonly<CapotButtonProps>): React
       }}
     >
       <Body size="body" weight={isOn ? 'bold' : 'medium'} color={look.ink} style={{ textAlign: 'center' }}>
-        {tr.belote.capotOf(team.name)}
+        {label}
       </Body>
     </Pressable>
   );

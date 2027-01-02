@@ -45,6 +45,7 @@ const DECIDED_WINNERS: Readonly<Record<Calculator, Decide>> = {
   skyjo: none,
   hearts: none,
   manille: none,
+  klaverjas: none,
   yams: none,
   wins: none,
   finishOrder: none,

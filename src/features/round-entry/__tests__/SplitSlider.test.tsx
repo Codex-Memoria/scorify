@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { describe, expect, it } from '@jest/globals';
 import { fireEvent, screen } from '@testing-library/react-native';
 import { renderApp } from '@/test/render';
-import { SplitSlider } from '@/features/round-entry/belote/components/SplitSlider';
+import { SplitSlider } from '@/features/round-entry/components/SplitSlider';
 
 function Split({ disabled = false }: { disabled?: boolean }) {
   const [value, setValue] = useState(81);

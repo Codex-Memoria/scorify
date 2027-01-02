@@ -249,9 +249,9 @@ const nl: GuideTranslations = {
     summary:
       'Slagenspel met 32 kaarten in twee teams van twee: wie troef maakt, moet meer dan de helft van de punten halen. Je speelt 16 rondes; het hoogste totaal wint.',
     scoringHelp:
-      'Een ronde is 162 punten waard, waarvan 10 voor de laatste slag, plus roem: driekaart 20, vierkaart 50, stuk 20, vier gelijke kaarten 100 (boeren 200), en 100 voor een pit. Haalt het team dat troef maakte niet meer dan het andere, dan is het nat: het scoort 0 en de tegenstanders krijgen alles, ook de roem.',
+      'Een ronde is 162 punten waard, waarvan 10 voor de laatste slag, plus roem: driekaart 20, vierkaart 50, stuk 20, vier gelijke kaarten 100 (boeren 200 aan veel tafels), en 100 voor een pit van het team dat troef maakte. Haalt dat team niet meer dan het andere, dan is het nat: het scoort 0 en de tegenstanders krijgen alles, ook de roem.',
     variants:
-      'Sommige tafels spelen tot 1.500 punten in plaats van 16 rondes: stel het doel in en haal het aantal rondes weg. Wordt er gekraakt, dan tellen de punten van de ronde dubbel.',
+      'Sommige tafels spelen tot 1.500 punten in plaats van 16 rondes: stel het doel in en haal het aantal rondes weg. Wordt er gekraakt, dan krijgt de winnaar alle punten van de ronde, verdubbeld.',
   },
   'le-baron': {
     name: 'Le Baron',

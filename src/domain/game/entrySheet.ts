@@ -24,11 +24,12 @@ export type EntrySheet =
   | 'perPoint'
   | 'mene'
   | 'manille'
+  | 'klaverjas'
   | 'belote'
   | 'final'
   | 'round';
 
-const TWO_SIDED: ReadonlySet<EntrySheet> = new Set<EntrySheet>(['babyfoot', 'pingPong', 'mene', 'manille', 'belote']);
+const TWO_SIDED: ReadonlySet<EntrySheet> = new Set<EntrySheet>(['babyfoot', 'pingPong', 'mene', 'manille', 'klaverjas', 'belote']);
 
 /** Whether a game with `seats` seats can be entered on `sheet`. */
 export function canEnterOnSheet(sheet: EntrySheet, seats: number): boolean {

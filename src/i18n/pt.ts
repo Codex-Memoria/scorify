@@ -1336,6 +1336,7 @@ const pt: Dict = {
       skyjo: 'Skyjo',
       hearts: 'Copas',
       manille: 'Manille',
+      klaverjas: 'Klaverjas',
       unoFlip: 'Uno Flip',
       yams: 'Yahtzee',
       wins: 'Contador de vitórias',
@@ -1656,6 +1657,15 @@ const pt: Dict = {
     noTrumpSub: 'Os pontos marcados são dobrados.',
     drawn: 'Empate 34-34: a mão não conta.',
     validate: 'Guardar a mão',
+  },
+  klaverjas: {
+    maker: 'Quem escolheu o trunfo?',
+    pickMaker: 'Escolhe a equipa que fez o trunfo para ver os pontos.',
+    roem: (points) => `Anúncios ${points}`,
+    pitOf: (team) => `Capot ${team}`,
+    kraak: 'Contra',
+    kraaks: { none: 'Nenhum', kraak: 'Contra ×2', herkraak: 'Recontra ×4', superkraak: 'Supercontra ×8' },
+    takesAll: (team, points) => `Todos os pontos: ${team}, ${fmt.score(points)}.`,
   },
   finalScore: {
     title: 'Fim do jogo',

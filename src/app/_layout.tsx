@@ -69,6 +69,7 @@ const SHEETS: readonly Sheet[] = [
   ['game/[id]/skyjo', [0.95, 1]],
   ['game/[id]/hearts', [0.95, 1]],
   ['game/[id]/manille', [0.95, 1]],
+  ['game/[id]/klaverjas', [0.95, 1]],
   ['game/[id]/yams', [0.95, 1]],
   ['game/[id]/wins', [0.95, 1]],
   ['game/[id]/finish-order', [0.95, 1]],

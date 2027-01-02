@@ -1334,6 +1334,7 @@ const es: Dict = {
       skyjo: 'Skyjo',
       hearts: 'Corazones',
       manille: 'Manille',
+      klaverjas: 'Klaverjas',
       unoFlip: 'Uno Flip',
       yams: 'Yahtzee',
       wins: 'Contador de victorias',
@@ -1654,6 +1655,15 @@ const es: Dict = {
     noTrumpSub: 'Los puntos anotados se doblan.',
     drawn: 'Empate 34-34: la mano no cuenta.',
     validate: 'Guardar la mano',
+  },
+  klaverjas: {
+    maker: '¿Quién eligió el triunfo?',
+    pickMaker: 'Elige el equipo que eligió el triunfo para ver los puntos.',
+    roem: (points) => `Anuncios ${points}`,
+    pitOf: (team) => `Capot ${team}`,
+    kraak: 'Contra',
+    kraaks: { none: 'Ninguno', kraak: 'Contra ×2', herkraak: 'Recontra ×4', superkraak: 'Supercontra ×8' },
+    takesAll: (team, points) => `Todos los puntos: ${team}, ${fmt.score(points)}.`,
   },
   finalScore: {
     title: 'Fin de la partida',

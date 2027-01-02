@@ -245,9 +245,9 @@ const it: GuideTranslations = {
     summary:
       'Il parente olandese della belote, con 32 carte e due squadre da due: chi sceglie la briscola deve fare più della metà dei punti. Si giocano 16 mani; vince il totale più alto.',
     scoringHelp:
-      'Una mano vale 162 punti, di cui 10 per l’ultima presa, più il roem: scala di tre 20, di quattro 50, re e donna di briscola 20, quattro carte uguali 100 (fanti 200) e 100 per chi fa tutte le prese. Se la squadra che ha scelto la briscola non fa più dell’altra, segna 0 e gli avversari prendono tutto, roem compreso.',
+      'Una mano vale 162 punti, di cui 10 per l’ultima presa, più gli annunci (roem): scala di tre 20, di quattro 50, re e donna di briscola 20, quattro carte uguali 100 (fanti 200 a molti tavoli) e 100 se la squadra che ha scelto la briscola fa tutte le prese. Se non fa più dell’altra, segna 0 e gli avversari prendono tutto, annunci compresi.',
     variants:
-      'Alcuni tavoli giocano a 1.500 punti invece di 16 mani: imposta l’obiettivo e togli il numero di mani. Quando una squadra contra (kraken), i punti della mano valgono doppio.',
+      'Alcuni tavoli giocano a 1.500 punti invece di 16 mani: imposta l’obiettivo e togli il numero di mani. Quando una squadra contra (kraken), chi vince prende tutti i punti della mano, raddoppiati.',
   },
   'le-baron': {
     name: 'Le Baron',

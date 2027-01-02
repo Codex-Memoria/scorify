@@ -20,6 +20,7 @@ const SHEET_ROUTES = {
   perPoint: 'per-point',
   mene: 'mene',
   manille: 'manille',
+  klaverjas: 'klaverjas',
   belote: 'belote',
   final: 'final',
   round: 'round',

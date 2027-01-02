@@ -8,7 +8,7 @@ import type { DealRecord, Game, Participant } from '@/domain/game/types';
 import type { BeloteResult, Coinche, Trump } from '@/domain/rulesets/belote/belote';
 import { CAPOT_CONTRACT, carriedPoints, clampedCardPoints, nextBid } from '@/domain/rulesets/belote/belote';
 import { resultOfDeal } from '@/domain/rulesets/belote/recordedDeal';
-import type { CardPointsCardProps } from '@/features/round-entry/belote/components/CardPointsCard';
+import type { CardPointsCardProps } from '@/features/round-entry/components/CardPointsCard';
 import type { DealVerdictView } from '@/features/round-entry/utils/dealVerdict';
 import { useParticipantName } from '@/hooks/useParticipantName';
 import type { SheetExits } from '@/features/round-entry/hooks/useCalculatorSheet';
@@ -151,6 +151,7 @@ function controlsOf(
       onStep: (delta) => set((now) => ({ left: clampedCardPoints(now.left + delta) })),
       capot,
       onToggleCapot: (team) => set((now) => ({ capot: now.capot === team ? undefined : team })),
+      capotOf: tr.belote.capotOf,
     },
   };
 }
