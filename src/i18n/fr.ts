@@ -1113,6 +1113,7 @@ const fr = {
     mail: 'Tu veux une réponse ? Écris-nous par mail',
     missingGame: 'Un jeu manque ?',
     missingGameSub: 'Dis-nous lequel ajouter',
+    tellMissingGame: 'Il manque un jeu ? Dis-le-nous',
     missingGameSubject: 'Scorify : un jeu qui manque',
     propose: (name: string) => `Proposer « ${name} »`,
   },

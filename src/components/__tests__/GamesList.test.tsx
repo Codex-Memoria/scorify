@@ -39,6 +39,16 @@ describe('GamesList', () => {
     expect(screen.getByText('Créer un jeu')).toBeOnTheScreen();
   });
 
+  it('ends on a way to tell the team about a missing game, whatever is searched', async () => {
+    testApp().telemetrySetup.url = 'https://telemetry.test';
+    await renderApp(<Harness onOpen={() => {}} />);
+    await search('belote');
+
+    await userEvent.press(screen.getByRole('button', { name: fr.message.tellMissingGame }));
+
+    expect(router.push).toHaveBeenCalledWith({ pathname: '/message', params: { kind: 'missingGame' } });
+  });
+
   it('offers to ask the team for the game searched, named as it was typed', async () => {
     testApp().telemetrySetup.url = 'https://telemetry.test';
     await renderApp(<Harness onOpen={() => {}} />);
@@ -51,6 +61,7 @@ describe('GamesList', () => {
 
   it('offers nothing to ask for while there is no server to take it', async () => {
     await renderApp(<Harness onOpen={() => {}} />);
+    expect(screen.queryByRole('button', { name: fr.message.tellMissingGame })).not.toBeOnTheScreen();
 
     await search('zzzz');
 

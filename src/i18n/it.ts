@@ -1094,6 +1094,7 @@ const it: Dict = {
     mail: 'Vuoi una risposta? Scrivici per email',
     missingGame: 'Manca un gioco?',
     missingGameSub: 'Dicci quale aggiungere',
+    tellMissingGame: 'Manca un gioco? Diccelo',
     missingGameSubject: 'Scorify: un gioco che manca',
     propose: (name: string) => `Proponi «${name}»`,
   },
