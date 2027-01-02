@@ -143,7 +143,7 @@ const nl: GuideTranslations = {
     scoringHelp:
       'Contract gemaakt: het team scoort de waarde van het contract plus de behaalde punten; de verdediging scoort haar punten. Een gehaalde capot, aangekondigd of niet, telt standaard alleen 250; de spelregels kunnen de behaalde punten toevoegen. Contract mislukt: de verdediging scoort 160 plus de waarde van het contract. Bij coinche worden de punten verdubbeld; bij surcoinche verviervoudigd. Roem (drie op rij 20, vier op rij 50, vijf op rij 100, vier gelijke 100 tot 200) telt mee voor het contract, en het team moet ook meer halen dan de verdediging; standaard wordt roem niet verdubbeld.',
     variants:
-      'Het doel verschilt per tafel: 1.000, 1.500 of 2.000 punten. De telling ook: sommige tafels scoren alleen het bod (zonder de behaalde punten), of tellen de coinche anders. Sommige tafels spelen ook Zonder Troef en Alles Troef.',
+      'Het doel verschilt per tafel: 1.000, 1.500 of 2.000 punten. De telling ook: sommige tafels scoren alleen het bod (zonder de behaalde punten), of tellen de coinche anders. Sommige tafels spelen ook Zonder Troef en Alles Troef. Zo telt de Franse belotebond: gecoincheerd contract voor 160, roem vermenigvuldigd en voor de winnaar, capot voor 250 plus het bod, scores afgerond op tientallen.',
   },
   'crack-list': {
     name: 'Crack List',
@@ -158,7 +158,7 @@ const nl: GuideTranslations = {
     scoringHelp:
       'Elke gepakte harten is 1 punt, schoppenvrouw 13. Pakt een speler alle harten en de vrouw (hij „schiet de maan”), dan scoort hij 0 en alle anderen 26 of, aan sommige tafels, trekt hij 26 af van zijn totaal.',
     variants:
-      'Kies in de spelvarianten hoe de maan telt: +26 voor elke andere speler of −26 voor wie het doet. De doorgeefrichting en wanneer harten mogen worden uitgekomen verschillen per tafel zonder de telling te veranderen. Met 3 of 5 spelers gaan er een paar lage kaarten uit om het spel te verdelen.',
+      'Kies in de spelvarianten hoe de maan telt: +26 voor elke andere speler of −26 voor wie het doet. De doorgeefrichting en wanneer harten mogen worden uitgekomen verschillen per tafel zonder de telling te veranderen. Met 3 of 5 spelers gaan er een paar lage kaarten uit om het spel te verdelen. Sommige tafels trekken 10 punten af bij wie ruitenboer pakt.',
   },
   darts: {
     name: 'Darts',
@@ -370,7 +370,7 @@ const nl: GuideTranslations = {
     scoringHelp:
       'Tien 5, aas 4, heer 3, vrouw 2, boer 1, plus 1 punt per slag: 68 per spel. Het winnende team krijgt zijn punten boven 34 (42 tegen 26: 8 punten), verdubbeld zonder troef. Bij 34-34 telt het spel niet.',
     variants:
-      'Er is geen officieel doel: kies er vóór de partij een in de spelinstellingen. Manille wordt stil, sprekend of coinchée gespeeld; de contracten van de coinchée worden niet door de rekenhulp verwerkt.',
+      'Er is geen officieel doel: kies er vóór de partij een in de spelinstellingen. Manille wordt stil, sprekend of coinchée gespeeld; de contracten van de coinchée worden niet door de rekenhulp verwerkt. Contra en recontra zet je aan in de spelvarianten.',
   },
   'mille-bornes': {
     name: 'Mille Bornes',

@@ -22,6 +22,12 @@ describe('Belote', () => {
     expect(beloteScore(capot)).toEqual({ taker: 272, defense: 70, made: true });
   });
 
+  it('gives a capot both sides’ announcements with the variant', () => {
+    const capot = { ...deal, points: 162, capot: 'taker' as const, announcements: { taker: 20, defense: 50 } };
+
+    expect(beloteScore(capot, { winnerTakesAnnouncements: true })).toEqual({ taker: 322, defense: 0, made: true });
+  });
+
   it('counts a negative belote or announcement as none', () => {
     const negative = { ...deal, points: 100, belotes: { taker: -1, defense: 0 }, announcements: { taker: -20, defense: 0 } };
 
@@ -46,7 +52,16 @@ describe('Belote', () => {
 describe('Coinche', () => {
   const deal = { belotes: { taker: 0, defense: 0 }, capot: 'none' as const, coinche: 'none' as const, announcements: { taker: 0, defense: 0 } };
 
-  it('fails a taker that reaches its bid but not the defence', () => {
+  it('scores a coinched contract as the French federation does, by variant', () => {
+    const federation = { coinchedScore: 'failedBase', multipliesAnnouncements: true, winnerTakesAnnouncements: true } as const;
+    const coinched = { ...deal, coinche: 'coinche' as const, contract: 100, announcements: { taker: 20, defense: 50 } };
+
+    // (160 + 20 + 50 + 100) × 2, won or lost.
+    expect(coincheScore({ ...coinched, points: 120 }, federation)).toEqual({ taker: 660, defense: 0, made: true });
+    expect(coincheScore({ ...coinched, points: 60 }, federation)).toEqual({ taker: 0, defense: 660, made: false });
+  });
+
+  it('fails a taker that reaches its bid but not the defence, unless the variant asks for the bid alone', () => {
     // 95 reaches 90, but the defence has 67 + a cinquante = 117.
     expect(coincheScore({ ...deal, contract: 90, points: 95, announcements: { taker: 0, defense: 50 } })).toEqual({
       taker: 0,
@@ -54,9 +69,17 @@ describe('Coinche', () => {
       made: false,
     });
     expect(coincheScore({ ...deal, contract: 80, points: 81 }).made).toBe(false);
+    expect(coincheScore({ ...deal, contract: 80, points: 80 }, { mustBeatDefense: false }).made).toBe(true);
   });
 
   describe('capot', () => {
+    it('is worth 250 plus the bid by variant, bid or not', () => {
+      const capot = { ...deal, points: 162, capot: 'taker' as const };
+      const scores = [100, 250].map((contract) => coincheScore({ ...capot, contract }, { capotScore: 'capotPlusBid' }).taker);
+
+      expect(scores).toEqual([350, 500]);
+    });
+
     const capotBid = { ...deal, contract: CAPOT_CONTRACT, points: 162, capot: 'taker' as const };
 
     it('adds the belote and the announcements to the 250', () => {

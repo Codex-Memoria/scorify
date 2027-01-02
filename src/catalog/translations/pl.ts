@@ -140,7 +140,7 @@ const pl: GuideTranslations = {
     scoringHelp:
       'Kontrakt zrealizowany: drużyna dostaje wartość kontraktu plus zdobyte punkty; obrona dostaje swoje punkty. Ugrany capot, zapowiedziany lub nie, daje domyślnie tylko 250; reguły gry pozwalają dodać zdobyte punkty. Kontrakt niezrealizowany: obrona dostaje 160 plus wartość kontraktu. Przy coinche punkty są podwojone; przy surcoinche – poczwórne. Meldunki (trójka 20, czwórka 50, piątka 100, karety od 100 do 200) pomagają ugrać kontrakt, a drużyna musi też zdobyć więcej niż obrona; domyślnie nie są podwajane.',
     variants:
-      'Cel różni się między stołami: 1000, 1500 lub 2000 punktów. Podobnie liczenie: przy niektórych stołach liczy się tylko licytację (bez zdobytych punktów) albo inaczej liczy coinche. Niektóre stoły dodają kontrakty Bez Atu i Wszystko Atu.',
+      'Cel różni się między stołami: 1000, 1500 lub 2000 punktów. Podobnie liczenie: przy niektórych stołach liczy się tylko licytację (bez zdobytych punktów) albo inaczej liczy coinche. Niektóre stoły dodają kontrakty Bez Atu i Wszystko Atu. Tak liczy francuska federacja belote: kontrakt z coinche za 160, meldunki mnożone i dla zwycięzcy, capot za 250 plus licytacja, wyniki zaokrąglone do dziesiątek.',
   },
   'crack-list': {
     name: 'Crack List',
@@ -155,7 +155,7 @@ const pl: GuideTranslations = {
     scoringHelp:
       'Każdy zebrany kier jest wart 1 punkt, dama pik 13. Jeśli gracz zbierze wszystkie kiery i damę (strzał w księżyc), dostaje 0, a wszyscy pozostali po 26 albo, zależnie od stołu, odejmuje 26 od swojej sumy.',
     variants:
-      'Wybierz w wariantach gry, jak liczy się strzał w księżyc: +26 dla każdego z pozostałych albo −26 dla strzelającego. Kierunek podawania i moment, od którego można wychodzić w kiery, różnią się przy stołach bez zmiany liczenia. Przy 3 lub 5 graczach usuwa się kilka niskich kart, by podzielić talię.',
+      'Wybierz w wariantach gry, jak liczy się strzał w księżyc: +26 dla każdego z pozostałych albo −26 dla strzelającego. Kierunek podawania i moment, od którego można wychodzić w kiery, różnią się przy stołach bez zmiany liczenia. Przy 3 lub 5 graczach usuwa się kilka niskich kart, by podzielić talię. Przy niektórych stołach walet karo odejmuje 10 punktów temu, kto go weźmie.',
   },
   darts: {
     name: 'Dart',
@@ -362,7 +362,7 @@ const pl: GuideTranslations = {
     scoringHelp:
       'Dziesiątka 5, as 4, król 3, dama 2, walet 1, do tego 1 punkt za lewę: 68 na rozdanie. Zwycięska drużyna dostaje punkty powyżej 34 (42 do 26: 8 punktów), podwojone bez atu. Przy 34-34 rozdanie się nie liczy.',
     variants:
-      'Nie ma oficjalnego celu: ustalcie go przed grą w ustawieniach gry. Manille gra się na milcząco, z rozmową lub jako coinchée; kontraktów coinchée kalkulator nie obsługuje.',
+      'Nie ma oficjalnego celu: ustalcie go przed grą w ustawieniach gry. Manille gra się na milcząco, z rozmową lub jako coinchée; kontraktów coinchée kalkulator nie obsługuje. Kontrę i rekontrę włącza się w wariantach gry.',
   },
   'mille-bornes': {
     name: 'Mille Bornes',

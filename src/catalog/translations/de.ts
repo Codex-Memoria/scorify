@@ -142,7 +142,7 @@ const de: GuideTranslations = {
     scoringHelp:
       'Kontrakt erfüllt: Das Team bekommt den Wert des Kontrakts plus seine gemachten Punkte; die Verteidigung bekommt ihre Punkte. Ein erfüllter Capot, angesagt oder nicht, zählt standardmäßig nur 250; die Spielregeln können die gemachten Punkte hinzufügen. Kontrakt verloren: Die Verteidigung bekommt 160 plus den Wert des Kontrakts. Coinché werden die Punkte verdoppelt, surcoinché vervierfacht. Meldungen (Terz 20, Quarte 50, Quinte 100, Vierlinge 100 bis 200) zählen für den Kontrakt, und das Team muss außerdem mehr als die Verteidigung machen; standardmäßig werden sie nicht verdoppelt.',
     variants:
-      'Das Ziel variiert je nach Runde: 1.000, 1.500 oder 2.000 Punkte. Auch die Abrechnung: Manche zählen nur die Ansage (ohne die gemachten Punkte) oder werten die Coinche anders. Manche Runden spielen auch Ohne Trumpf und Alles Trumpf.',
+      'Das Ziel variiert je nach Runde: 1.000, 1.500 oder 2.000 Punkte. Auch die Abrechnung: Manche zählen nur die Ansage (ohne die gemachten Punkte) oder werten die Coinche anders. Manche Runden spielen auch Ohne Trumpf und Alles Trumpf. So zählt der französische Belote-Verband: coinchierter Kontrakt mit 160, Meldungen vervielfacht und an den Sieger, Capot mit 250 plus Gebot, Punkte auf Zehner gerundet.',
   },
   'crack-list': {
     name: 'Crack List',
@@ -158,7 +158,7 @@ const de: GuideTranslations = {
     scoringHelp:
       'Jedes genommene Herz zählt 1 Punkt, die Pik-Dame 13. Nimmt jemand alle Herzen und die Dame („schießt den Mond“), bekommt er 0 und alle anderen je 26 oder er zieht, je nach Runde, 26 von seiner Summe ab.',
     variants:
-      'Legt in den Spielvarianten fest, wie der Mond zählt: +26 für jeden anderen oder −26 für den Schützen. Die Weitergaberichtung und wann Herz ausgespielt werden darf, sind von Runde zu Runde verschieden, ohne die Zählung zu ändern. Zu dritt oder zu fünft werden ein paar niedrige Karten entfernt, um das Spiel aufzuteilen.',
+      'Legt in den Spielvarianten fest, wie der Mond zählt: +26 für jeden anderen oder −26 für den Schützen. Die Weitergaberichtung und wann Herz ausgespielt werden darf, sind von Runde zu Runde verschieden, ohne die Zählung zu ändern. Zu dritt oder zu fünft werden ein paar niedrige Karten entfernt, um das Spiel aufzuteilen. Manche Runden ziehen 10 Punkte ab, wenn man den Karo-Buben nimmt.',
   },
   darts: {
     name: 'Darts',
@@ -370,7 +370,7 @@ const de: GuideTranslations = {
     scoringHelp:
       'Zehn 5, Ass 4, König 3, Dame 2, Bube 1, dazu 1 Punkt pro Stich: 68 pro Spiel. Das Gewinnerteam bekommt seine Punkte über 34 (42 zu 26: 8 Punkte), ohne Trumpf verdoppelt. Bei 34-34 zählt das Spiel nicht.',
     variants:
-      'Es gibt kein offizielles Ziel: Legt vor der Partie eines in den Spieleinstellungen fest. Manille wird stumm, gesprochen oder als Coinchée gespielt; die Kontrakte der Coinchée berücksichtigt der Rechner nicht.',
+      'Es gibt kein offizielles Ziel: Legt vor der Partie eines in den Spieleinstellungen fest. Manille wird stumm, gesprochen oder als Coinchée gespielt; die Kontrakte der Coinchée berücksichtigt der Rechner nicht. Kontra und Rekontra schaltet ihr in den Spielvarianten ein.',
   },
   'mille-bornes': {
     name: 'Mille Bornes',

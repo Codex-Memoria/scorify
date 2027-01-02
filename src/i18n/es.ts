@@ -1533,6 +1533,11 @@ const es: Dict = {
     failedBelote: 'Contrato fallado, la belote del que toma',
     failedBeloteHolder: 'Para el que toma',
     failedBeloteDefense: 'Para la defensa',
+    coinched: 'Contrato con coinche cumplido, el equipo se lleva',
+    coinchedMade: 'Como sin coinche',
+    mustBeatDefense: 'El equipo también debe hacer más que la defensa',
+    winnerTakesAnnouncements: 'Coinche o capot: el ganador se lleva también los anuncios rivales',
+    capotTakesAnnouncements: 'Capot: el equipo que lo hace se lleva también los anuncios rivales',
   },
   milleBornes: {
     title: (r: number) => `Mano ${r}`,
@@ -1639,6 +1644,10 @@ const es: Dict = {
     moon: 'Disparar a la luna',
     moonOthers: '+26 a los demás',
     moonShooter: '−26 para quien lo logra',
+    jackAsk: '¿Jota de diamantes?',
+    jackTaken: 'Se llevó la jota (−10)',
+    jack: '¿Quién se llevó la jota de diamantes?',
+    jackVariant: 'Jota de diamantes: −10',
   },
   manille: {
     title: (r: number) => `Mano ${r}`,
@@ -1657,6 +1666,8 @@ const es: Dict = {
     noTrumpSub: 'Los puntos anotados se doblan.',
     drawn: 'Empate 34-34: la mano no cuenta.',
     validate: 'Guardar la mano',
+    contre: 'Contra',
+    contres: { none: 'Sin contra', contre: 'Contra ×2', surcontre: 'Recontra ×4' },
   },
   cardVariants: {
     klaverjas: 'Variantes del Klaverjas',
@@ -1668,6 +1679,7 @@ const es: Dict = {
     kontra: 'Contra y recontra',
     tournament: 'Puntos de torneo: +50 por juego ganado, −50 por juego perdido',
     bock: 'Manos Bock, cuentan doble',
+    manille: 'Variantes de la Manille',
   },
   klaverjas: {
     maker: '¿Quién eligió el triunfo?',

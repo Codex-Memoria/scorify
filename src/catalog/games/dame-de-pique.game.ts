@@ -26,7 +26,7 @@ export const dameDePique = defineGame({
     en: 'Each heart taken is worth 1 point, the queen of spades 13. If a player takes every heart and the queen (shooting the moon), they score 0 and everyone else 26, or, at some tables, they take 26 off their own total.',
   },
   variants: {
-    fr: 'Choisissez la lune dans les variantes du jeu : +26 à chacun des autres ou −26 pour qui la fait. Le sens de la passe et l’ouverture des cœurs varient selon les tables sans changer le décompte. À 3 ou 5 joueurs, on retire des petites cartes pour partager le paquet.',
-    en: 'Pick how the moon scores in the game variants: +26 to each other player or −26 for the shooter. The passing direction and when hearts may be led vary between tables without changing the count. With 3 or 5 players, a few low cards are removed to share the deck.',
+    fr: 'Choisissez la lune dans les variantes du jeu : +26 à chacun des autres ou −26 pour qui la fait. Le sens de la passe et l’ouverture des cœurs varient selon les tables sans changer le décompte. À 3 ou 5 joueurs, on retire des petites cartes pour partager le paquet. Certaines tables retirent 10 points à qui prend le valet de carreau.',
+    en: 'Pick how the moon scores in the game variants: +26 to each other player or −26 for the shooter. The passing direction and when hearts may be led vary between tables without changing the count. With 3 or 5 players, a few low cards are removed to share the deck. Some tables take 10 points off whoever takes the jack of diamonds.',
   },
 });

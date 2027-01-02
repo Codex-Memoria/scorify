@@ -3,8 +3,12 @@ import { DEAL_POINTS, dealWinner, manilleScores, shiftedPoints } from '@/domain/
 
 describe('Manille deal', () => {
   it('keeps the first team’s points between 0 and 68', () => {
-    expect(manilleScores({ points: 70, noTrump: false })).toEqual({ first: 34, second: 0 });
-    expect(manilleScores({ points: -5, noTrump: false })).toEqual({ first: 0, second: 34 });
+    expect(manilleScores({ points: 70, noTrump: false, contre: 'none' })).toEqual({ first: 34, second: 0 });
+    expect(manilleScores({ points: -5, noTrump: false, contre: 'none' })).toEqual({ first: 0, second: 34 });
+  });
+
+  it('doubles the score for each contre, on top of a deal without trumps', () => {
+    expect(manilleScores({ points: 42, noTrump: true, contre: 'surcontre' })).toEqual({ first: 64, second: 0 });
   });
 });
 

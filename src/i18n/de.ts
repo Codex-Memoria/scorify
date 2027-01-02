@@ -1541,6 +1541,11 @@ const de: Dict = {
     failedBelote: 'Gebot verfehlt, Belote des Spielers',
     failedBeloteHolder: 'Beim Spieler',
     failedBeloteDefense: 'An die Verteidigung',
+    coinched: 'Coinchierter Kontrakt erfüllt, das Team bekommt',
+    coinchedMade: 'Wie ohne Coinche',
+    mustBeatDefense: 'Das Team muss auch mehr machen als die Verteidigung',
+    winnerTakesAnnouncements: 'Coinche oder Capot: Der Sieger bekommt auch die gegnerischen Meldungen',
+    capotTakesAnnouncements: 'Capot: Das Team bekommt auch die gegnerischen Meldungen',
   },
   milleBornes: {
     title: (r: number) => `Runde ${r}`,
@@ -1647,6 +1652,10 @@ const de: Dict = {
     moon: 'Den Mond schießen',
     moonOthers: '+26 für die anderen',
     moonShooter: '−26 für den Schützen',
+    jackAsk: 'Karo-Bube?',
+    jackTaken: 'Hat den Buben (−10)',
+    jack: 'Wer hat den Karo-Buben genommen?',
+    jackVariant: 'Karo-Bube: −10',
   },
   manille: {
     title: (r: number) => `Spiel ${r}`,
@@ -1665,6 +1674,8 @@ const de: Dict = {
     noTrumpSub: 'Die erzielten Punkte werden verdoppelt.',
     drawn: 'Gleichstand 34-34: Das Spiel zählt nicht.',
     validate: 'Spiel speichern',
+    contre: 'Kontra',
+    contres: { none: 'Ohne Kontra', contre: 'Kontra ×2', surcontre: 'Rekontra ×4' },
   },
   cardVariants: {
     klaverjas: 'Klaverjas-Varianten',
@@ -1676,6 +1687,7 @@ const de: Dict = {
     kontra: 'Kontra und Rekontra',
     tournament: 'Turnierwertung: +50 pro gewonnenem, −50 pro verlorenem Spiel',
     bock: 'Bockspiele, doppelt gezählt',
+    manille: 'Manille-Varianten',
   },
   klaverjas: {
     maker: 'Wer hat Trumpf gewählt?',

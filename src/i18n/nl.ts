@@ -1540,6 +1540,11 @@ const nl: Dict = {
     failedBelote: 'Contract mislukt, de belote van de nemer',
     failedBeloteHolder: 'Blijft bij de nemer',
     failedBeloteDefense: 'Naar de verdediging',
+    coinched: 'Gecoincheerd contract gehaald, het team krijgt',
+    coinchedMade: 'Zoals zonder coinche',
+    mustBeatDefense: 'Het team moet ook meer halen dan de verdediging',
+    winnerTakesAnnouncements: 'Coinche of capot: de winnaar krijgt ook de roem van de tegenpartij',
+    capotTakesAnnouncements: 'Capot: het team dat die haalt, krijgt ook de roem van de tegenpartij',
   },
   milleBornes: {
     title: (r: number) => `Ronde ${r}`,
@@ -1646,6 +1651,10 @@ const nl: Dict = {
     moon: 'De maan schieten',
     moonOthers: '+26 voor de anderen',
     moonShooter: '−26 voor wie het doet',
+    jackAsk: 'Ruitenboer?',
+    jackTaken: 'Pakte de boer (−10)',
+    jack: 'Wie pakte ruitenboer?',
+    jackVariant: 'Ruitenboer: −10',
   },
   manille: {
     title: (r: number) => `Spel ${r}`,
@@ -1664,6 +1673,8 @@ const nl: Dict = {
     noTrumpSub: 'De behaalde punten worden verdubbeld.',
     drawn: 'Gelijkspel 34-34: het spel telt niet.',
     validate: 'Spel opslaan',
+    contre: 'Contra',
+    contres: { none: 'Zonder contra', contre: 'Contra ×2', surcontre: 'Recontra ×4' },
   },
   cardVariants: {
     klaverjas: 'Varianten van Klaverjassen',
@@ -1675,6 +1686,7 @@ const nl: Dict = {
     kontra: 'Contra en recontra',
     tournament: 'Toernooipunten: +50 per gewonnen spel, −50 per verloren spel',
     bock: 'Bockrondes, tellen dubbel',
+    manille: 'Varianten van Manille',
   },
   klaverjas: {
     maker: 'Wie maakte troef?',

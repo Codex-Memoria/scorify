@@ -21,6 +21,8 @@ it.each([
   ['klaverjas', { fourJacks: 200, kraakMultipliesRoem: false, defensePit: true }, [fr.cardVariants.kraakMultipliesRoem, fr.cardVariants.defensePit]],
   ['skat', { kontra: true, tournament: true }, [fr.cardVariants.kontra, fr.cardVariants.tournament]],
   ['doppelkopf', { bock: true }, [fr.cardVariants.bock]],
+  ['manille', { contre: true }, [fr.cardVariants.kontra]],
+  ['hearts', { jackOfDiamonds: true }, [fr.hearts.jackVariant]],
 ] as const)('saves the variants chosen for a %s game', async (calculator, variants, switches) => {
   await testApp().services.templates.save({ ...QUICK_RULES, id: toTemplateId('t1'), name: 'Cartes', calculator });
   await renderApp(<TemplateEditor />);

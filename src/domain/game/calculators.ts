@@ -40,7 +40,7 @@ export interface Traits {
 }
 
 /** The fields of `Rules` that hold one calculator's variants. */
-export type VariantsField = 'belote' | 'coinche' | 'hearts' | 'klaverjas' | 'skat' | 'doppelkopf' | 'molkky' | 'darts' | 'babyfoot';
+export type VariantsField = 'belote' | 'coinche' | 'hearts' | 'manille' | 'klaverjas' | 'skat' | 'doppelkopf' | 'molkky' | 'darts' | 'babyfoot';
 
 /** What a round of a game is called. */
 export type RoundNoun = 'round' | 'visit' | 'mene' | 'match';
@@ -96,7 +96,7 @@ export const CALCULATORS: Readonly<Record<Calculator, Traits>> = {
   unoFlip: { ...SCORING_SHEET, sheet: 'uno', openTable: true },
   skyjo: { ...SCORING_SHEET, sheet: 'skyjo', openTable: true },
   hearts: { ...SCORING_SHEET, sheet: 'hearts', variants: 'hearts' },
-  manille: { ...SCORING_SHEET, sheet: 'manille', choosesQuickButtons: false },
+  manille: { ...SCORING_SHEET, sheet: 'manille', variants: 'manille', choosesQuickButtons: false },
   klaverjas: { ...SCORING_SHEET, sheet: 'klaverjas', variants: 'klaverjas', choosesQuickButtons: false },
   skat: { ...SCORING_SHEET, sheet: 'skat', variants: 'skat' },
   doppelkopf: { ...SCORING_SHEET, sheet: 'doppelkopf', variants: 'doppelkopf' },

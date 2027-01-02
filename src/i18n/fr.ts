@@ -1552,6 +1552,11 @@ const fr = {
     failedBelote: 'Contrat chuté, la belote du preneur',
     failedBeloteHolder: 'Au preneur',
     failedBeloteDefense: 'À la défense',
+    coinched: 'Contrat coinché réussi, l’équipe marque',
+    coinchedMade: 'Comme sans coinche',
+    mustBeatDefense: 'Le preneur doit aussi faire plus que la défense',
+    winnerTakesAnnouncements: 'Coinche ou capot : le gagnant prend aussi les annonces adverses',
+    capotTakesAnnouncements: 'Capot : l’équipe qui le fait prend aussi les annonces adverses',
   },
   milleBornes: {
     title: (r: number) => `Manche ${r}`,
@@ -1658,6 +1663,10 @@ const fr = {
     moon: 'La lune',
     moonOthers: '+26 aux autres',
     moonShooter: '−26 pour qui la fait',
+    jackAsk: 'Valet de carreau ?',
+    jackTaken: 'A pris le valet (−10)',
+    jack: 'Qui a pris le valet de carreau ?',
+    jackVariant: 'Valet de carreau : −10',
   },
   manille: {
     title: (r: number) => `Donne ${r}`,
@@ -1676,6 +1685,8 @@ const fr = {
     noTrumpSub: 'Les points marqués sont doublés.',
     drawn: 'Égalité 34-34 : la donne ne compte pas.',
     validate: 'Valider la donne',
+    contre: 'Contre',
+    contres: { none: 'Sans contre', contre: 'Contré ×2', surcontre: 'Surcontré ×4' },
   },
   cardVariants: {
     klaverjas: 'Variantes du Klaverjas',
@@ -1687,6 +1698,7 @@ const fr = {
     kontra: 'Contre et surcontre',
     tournament: 'Points de tournoi : +50 par jeu gagné, −50 par jeu perdu',
     bock: 'Donnes Bock, comptées double',
+    manille: 'Variantes de la Manille',
   },
   klaverjas: {
     maker: 'Qui a choisi l’atout ?',

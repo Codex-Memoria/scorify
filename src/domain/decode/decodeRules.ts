@@ -29,6 +29,7 @@ import type {
   DoppelkopfVariants,
   HeartsVariants,
   KlaverjasVariants,
+  ManilleVariants,
   MolkkyVariants,
   Rules,
   SheetLine,
@@ -61,6 +62,7 @@ export function rulesIn(r: Fields): Rules {
     ...optional(r, 'belote', beloteVariantsOf),
     ...optional(r, 'coinche', coincheVariantsOf),
     ...optional(r, 'hearts', heartsVariantsOf),
+    ...optional(r, 'manille', manilleVariantsOf),
     ...optional(r, 'klaverjas', klaverjasVariantsOf),
     ...optional(r, 'skat', skatVariantsOf),
     ...optional(r, 'doppelkopf', doppelkopfVariantsOf),
@@ -89,6 +91,7 @@ function beloteVariantsIn(b: Fields): BeloteVariants {
     ...optional(b, 'failedAnnouncements', oneOf('defense', 'kept', 'lost')),
     ...optional(b, 'failedBelote', oneOf('holder', 'defense')),
     ...optional(b, 'roundToTen', readBoolean),
+    ...optional(b, 'winnerTakesAnnouncements', readBoolean),
   };
 }
 
@@ -96,7 +99,9 @@ function coincheVariantsOf(v: unknown): CoincheVariants {
   return recordOf(v, (c) => ({
     ...beloteVariantsIn(c),
     ...optional(c, 'madeScore', oneOf('bidPlusPoints', 'bidOnly')),
-    ...optional(c, 'capotScore', oneOf('bidPlusPoints', 'bidOnly')),
+    ...optional(c, 'capotScore', oneOf('bidPlusPoints', 'bidOnly', 'capotPlusBid')),
+    ...optional(c, 'coinchedScore', oneOf('made', 'failedBase')),
+    ...optional(c, 'mustBeatDefense', readBoolean),
     ...optional(c, 'failedBase', oneOf(160, 162)),
     ...optional(c, 'multiplies', oneOf('all', 'bid')),
     ...optional(c, 'beloteHelpsBid', readBoolean),
@@ -105,7 +110,10 @@ function coincheVariantsOf(v: unknown): CoincheVariants {
   }));
 }
 
-const heartsVariantsOf = (v: unknown): HeartsVariants => recordOf(v, (h) => optional(h, 'moon', oneOf('others', 'shooter')));
+const heartsVariantsOf = (v: unknown): HeartsVariants =>
+  recordOf(v, (h) => ({ ...optional(h, 'moon', oneOf('others', 'shooter')), ...optional(h, 'jackOfDiamonds', readBoolean) }));
+
+const manilleVariantsOf = (v: unknown): ManilleVariants => recordOf(v, (m) => optional(m, 'contre', readBoolean));
 const doppelkopfVariantsOf = (v: unknown): DoppelkopfVariants => recordOf(v, (d) => optional(d, 'bock', readBoolean));
 const molkkyVariantsOf = (v: unknown): MolkkyVariants => recordOf(v, (m) => optional(m, 'misses', oneOf('out', 'reset')));
 

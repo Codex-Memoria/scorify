@@ -141,7 +141,7 @@ const it: GuideTranslations = {
     scoringHelp:
       'Contratto realizzato: la squadra segna il valore del contratto più i punti fatti; la difesa segna i suoi punti. Un capot fatto, dichiarato o no, vale per impostazione predefinita solo 250; le regole del gioco permettono di aggiungere i punti fatti. Contratto fallito: la difesa segna 160 più il valore del contratto. Con coinche i punti sono raddoppiati; con surcoinche, quadruplicati. Gli annunci (terza 20, quarta 50, quinta 100, poker da 100 a 200) aiutano a fare il contratto, e la squadra deve anche superare la difesa; per impostazione predefinita non vengono raddoppiati.',
     variants:
-      'Il traguardo varia da tavolo a tavolo: 1.000, 1.500 o 2.000 punti. Anche il conteggio: alcuni tavoli segnano solo il contratto (non i punti fatti), o contano la coinche in modo diverso. Alcuni tavoli aggiungono i contratti Senza Atout e Tutto Atout.',
+      'Il traguardo varia da tavolo a tavolo: 1.000, 1.500 o 2.000 punti. Anche il conteggio: alcuni tavoli segnano solo il contratto (non i punti fatti), o contano la coinche in modo diverso. Alcuni tavoli aggiungono i contratti Senza Atout e Tutto Atout. Per contare come la federazione francese di belote: contratto con coinche a 160, annunci moltiplicati e presi da chi vince, capot a 250 più il contratto, punti arrotondati alla decina.',
   },
   'crack-list': {
     name: 'Crack List',
@@ -157,7 +157,7 @@ const it: GuideTranslations = {
     scoringHelp:
       'Ogni cuori preso vale 1 punto, la donna di picche 13. Se un giocatore prende tutti i cuori e la donna (cappotto), segna 0 e tutti gli altri 26 oppure, secondo il tavolo, toglie 26 dal proprio totale.',
     variants:
-      'Scegli come conta il cappotto nelle varianti del gioco: +26 a ciascuno degli altri o −26 per chi lo fa. Il senso del passaggio e quando si possono giocare i cuori cambiano da tavolo a tavolo senza cambiare il conteggio. In 3 o 5 si tolgono alcune carte basse per dividere il mazzo.',
+      'Scegli come conta il cappotto nelle varianti del gioco: +26 a ciascuno degli altri o −26 per chi lo fa. Il senso del passaggio e quando si possono giocare i cuori cambiano da tavolo a tavolo senza cambiare il conteggio. In 3 o 5 si tolgono alcune carte basse per dividere il mazzo. Alcuni tavoli tolgono 10 punti a chi prende il fante di quadri.',
   },
   darts: {
     name: 'Freccette',
@@ -365,7 +365,7 @@ const it: GuideTranslations = {
     scoringHelp:
       'Dieci 5, asso 4, re 3, donna 2, fante 1, più 1 punto per presa: 68 per mano. La squadra vincente segna i punti sopra 34 (42 a 26: 8 punti), raddoppiati senza briscola. Sul 34-34 la mano non conta.',
     variants:
-      'Non c’è un obiettivo ufficiale: fissatene uno prima della partita nelle impostazioni del gioco. La manille si gioca muta, parlata o coinchée; i contratti della coinchée non sono gestiti dal calcolatore.',
+      'Non c’è un obiettivo ufficiale: fissatene uno prima della partita nelle impostazioni del gioco. La manille si gioca muta, parlata o coinchée; i contratti della coinchée non sono gestiti dal calcolatore. Contro e surcontro si attivano nelle varianti del gioco.',
   },
   'mille-bornes': {
     name: 'Mille Bornes',

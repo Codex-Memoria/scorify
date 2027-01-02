@@ -75,8 +75,11 @@ const VARIANT_DEFAULTS: Readonly<Required<CoincheVariants>> = {
   failedAnnouncements: 'defense',
   failedBelote: 'holder',
   roundToTen: false,
+  winnerTakesAnnouncements: false,
   madeScore: 'bidPlusPoints',
   capotScore: 'bidOnly',
+  coinchedScore: 'made',
+  mustBeatDefense: true,
   failedBase: 160,
   multiplies: 'all',
   beloteHelpsBid: true,
@@ -147,7 +150,8 @@ export function beloteScore(deal: BeloteDeal, variants: BeloteVariants = {}, car
 const roundTen = (v: number) => Math.round(v / 10) * 10;
 const rounded = (r: BeloteResult, on: boolean): BeloteResult => (on ? { ...r, taker: roundTen(r.taker), defense: roundTen(r.defense) } : r);
 
-function beloteResult(deal: BeloteDeal, variants: BeloteVariants, carried: number): BeloteResult {
+function beloteResult(entered: BeloteDeal, variants: BeloteVariants, carried: number): BeloteResult {
+  const deal = resolveVariants(variants).winnerTakesAnnouncements && entered.capot !== 'none' ? withAnnouncementsTo(entered, entered.capot) : entered;
   const points = takerCards(deal);
   const taker = points + announced(deal, 'taker') + bonus(deal, 'taker');
   const defense = DEAL_POINTS - points + announced(deal, 'defense') + bonus(deal, 'defense');
@@ -161,6 +165,13 @@ function beloteResult(deal: BeloteDeal, variants: BeloteVariants, carried: numbe
   if (taker === defense) return { taker: bonus(deal, 'taker'), defense, made: false, held: carried + taker - bonus(deal, 'taker') };
   // Dedans: the defence takes 162.
   return failedScore(deal, DEAL_POINTS + carried + extras(deal, 'defense'), variants);
+}
+
+/** The deal with both sides' announcements given to `side`. */
+function withAnnouncementsTo<D extends BeloteDeal>(deal: D, side: TeamSide): D {
+  const all = announced(deal, 'taker') + announced(deal, 'defense');
+
+  return { ...deal, announcements: { taker: 0, defense: 0, [side]: all } };
 }
 
 /** The taker's card points: all of them on its capot, none on the defence's. */
@@ -194,34 +205,52 @@ function failedScore(deal: BeloteDeal, defense: number, variants: BeloteVariants
  * Coinche: the contract is made when the taker reaches its bid and beats the defence, announcements
  * included; `variants` pick the regional scoring.
  */
-export function coincheScore(deal: CoincheDeal, variants: CoincheVariants = {}): BeloteResult {
+export function coincheScore(entered: CoincheDeal, variants: CoincheVariants = {}): BeloteResult {
   const resolved = resolveVariants(variants);
-  const { failedBase, multiplies, beloteHelpsBid, multipliesAnnouncements, defenseKeepsPoints, roundToTen } = resolved;
-  const points = takerCards(deal);
-  const counted = (side: TeamSide, cards: number) => cards + announced(deal, side) + (beloteHelpsBid ? bonus(deal, side) : 0);
-  const taker = counted('taker', points);
-  const beats = taker >= deal.contract && taker > counted('defense', DEAL_POINTS - points);
-  // A capot bid or a capot played is made by the taker's capot alone.
-  const made = deal.contract === CAPOT_CONTRACT || deal.capot !== 'none' ? deal.capot === 'taker' : beats;
+  const { failedBase, multiplies, multipliesAnnouncements, defenseKeepsPoints, winnerTakesAnnouncements, roundToTen } = resolved;
+  const points = takerCards(entered);
+  const made = isContractMade(entered, resolved);
+  const isShared = winnerTakesAnnouncements && (entered.coinche !== 'none' || entered.capot !== 'none');
+  const deal = isShared ? withAnnouncementsTo(entered, made ? 'taker' : 'defense') : entered;
   // Coinched, the winner's score is doubled (quadrupled when surcoinched); the loser scores only its belote and announcements, not multiplied.
   const multiplier = COINCHE_MULTIPLIER[deal.coinche];
   const scale = (bid: number, rest: number) => (multiplies === 'all' ? (bid + rest) * multiplier : bid * multiplier + rest);
   // The winner's belote and announcements, inside the multiplied score or added after it.
   const won = (bid: number, rest: number, side: TeamSide) =>
     multipliesAnnouncements ? scale(bid, rest + extras(deal, side)) : scale(bid, rest) + extras(deal, side);
-  // A made contract scores its bid plus the points made, or the bid alone by variant (`madePoints`), and the defence its points; a failed one, the defence 160 + bid and the taker's announcements.
+  // A made contract scores its bid plus the points made, or what its variants say (`madeParts`), and the defence its points; a failed one, the defence 160 + bid and the taker's announcements.
   if (!made) return rounded(failedScore(deal, won(deal.contract, failedBase, 'defense'), variants), roundToTen);
   const defenseCards = deal.coinche !== 'none' && !defenseKeepsPoints ? 0 : DEAL_POINTS - points;
-  // A capot played is worth a capot bid, announced or not, so the bid it was over never makes it worth more.
-  const bid = deal.capot === 'taker' ? CAPOT_CONTRACT : deal.contract;
-  return rounded({ taker: won(bid, madePoints(bid, points, resolved), 'taker'), defense: defenseCards + extras(deal, 'defense'), made }, roundToTen);
+  const { bid, rest } = madeParts(deal, points, resolved);
+  return rounded({ taker: won(bid, rest, 'taker'), defense: defenseCards + extras(deal, 'defense'), made }, roundToTen);
 }
 
-/** The card points a made contract adds to its bid: none when its variant scores the bid alone, a capot bid following `capotScore`. */
-function madePoints(contract: number, points: number, { madeScore, capotScore }: Readonly<Required<CoincheVariants>>): number {
-  const score = contract === CAPOT_CONTRACT ? capotScore : madeScore;
+/** Whether the taker makes its contract: a capot, bid or played, by its own capot alone; else by its bid, and more than the defence unless a variant says otherwise. */
+function isContractMade(deal: CoincheDeal, { beloteHelpsBid, mustBeatDefense }: Readonly<Required<CoincheVariants>>): boolean {
+  if (deal.contract === CAPOT_CONTRACT || deal.capot !== 'none') return deal.capot === 'taker';
+  const points = takerCards(deal);
+  const counted = (side: TeamSide, cards: number) => cards + announced(deal, side) + (beloteHelpsBid ? bonus(deal, side) : 0);
+  const taker = counted('taker', points);
 
-  return score === 'bidOnly' ? 0 : points;
+  return taker >= deal.contract && (!mustBeatDefense || taker > counted('defense', DEAL_POINTS - points));
+}
+
+/** What a made contract scores before its belote and announcements: the bid a coinche multiplies, and the rest. */
+function madeParts(
+  deal: CoincheDeal,
+  points: number,
+  variants: Readonly<Required<CoincheVariants>>
+): { readonly bid: number; readonly rest: number } {
+  const { madeScore, capotScore, coinchedScore, failedBase } = variants;
+  if (deal.capot === 'taker') {
+    // By default a capot is worth a capot bid, announced or not: the bid it was over adds nothing.
+    return capotScore === 'capotPlusBid'
+      ? { bid: deal.contract, rest: CAPOT_CONTRACT }
+      : { bid: CAPOT_CONTRACT, rest: capotScore === 'bidOnly' ? 0 : points };
+  }
+  if (deal.coinche !== 'none' && coinchedScore === 'failedBase') return { bid: deal.contract, rest: failedBase };
+
+  return { bid: deal.contract, rest: madeScore === 'bidOnly' ? 0 : points };
 }
 
 /** A team's card points kept between none and the 162 of a deal. */

@@ -61,6 +61,17 @@ describe('Hearts sheet', () => {
     expect(await saved()).toEqual({ [ana]: 5, [ben]: 8, [cleo]: 13, [dan]: 0 });
   });
 
+  it('takes 10 off whoever took the jack of diamonds, where the table plays it', async () => {
+    const [ana, ben, cleo, dan] = await openSheet({ jackOfDiamonds: true });
+    await addHearts('Ana', 13);
+    await takeQueen('Cléo');
+    expect(screen.getByText('Qui a pris le valet de carreau\u00a0?')).toBeOnTheScreen();
+
+    await userEvent.press(screen.getByRole('radio', { name: 'Dan, Valet de carreau\u00a0?' }));
+
+    expect(await saved()).toEqual({ [ana]: 13, [ben]: 0, [cleo]: 13, [dan]: -10 });
+  });
+
   it('asks before a deal that ends the game, naming the lowest total, and ends it once confirmed', async () => {
     await openSheet(undefined, 10);
     await addHearts('Ana', 5);

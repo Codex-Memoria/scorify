@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from '@jest/globals';
-import { screen, userEvent, waitFor } from '@testing-library/react-native';
+import { screen, userEvent, waitFor, within } from '@testing-library/react-native';
 import TemplateEditor from '@/features/library/screens/TemplateEditorScreen';
 import { QUICK_RULES } from '@/domain/game/scoring';
 import fr from '@/i18n/fr';
@@ -46,9 +46,10 @@ describe('Belote and Coinche variants', () => {
     await renderApp(<TemplateEditor />);
 
     await userEvent.press(screen.getByRole('switch', { name: 'Arrondir les scores à la dizaine' }));
+    await userEvent.press(screen.getByRole('switch', { name: fr.coincheVariants.capotTakesAnnouncements }));
     await userEvent.press(screen.getByRole('button', { name: 'OK' }));
 
-    await waitFor(() => expect(testApp().store.getState().templates[0]?.belote).toEqual({ roundToTen: true }));
+    await waitFor(() => expect(testApp().store.getState().templates[0]?.belote).toEqual({ roundToTen: true, winnerTakesAnnouncements: true }));
   });
 
   it('saves the Coinche variants that change what a made contract scores and what a failed one falls back to', async () => {
@@ -82,9 +83,10 @@ describe('Belote and Coinche variants', () => {
       coinche: { failedBase: 162 },
     });
     await renderApp(<TemplateEditor />);
-    expect(screen.getByRole('radio', { name: fr.coincheVariants.failedBase(162) })).toBeChecked();
+    const failed = within(screen.getByLabelText(fr.coincheVariants.failed));
+    expect(failed.getByRole('radio', { name: fr.coincheVariants.failedBase(162) })).toBeChecked();
 
-    await userEvent.press(screen.getByRole('radio', { name: fr.coincheVariants.failedBase(160) }));
+    await userEvent.press(failed.getByRole('radio', { name: fr.coincheVariants.failedBase(160) }));
     await userEvent.press(screen.getByRole('button', { name: 'OK' }));
 
     await waitFor(() => expect(testApp().store.getState().templates[0]?.coinche).toEqual({ failedBase: 160 }));
@@ -101,16 +103,28 @@ describe('Belote and Coinche variants', () => {
     await waitFor(() => expect(testApp().store.getState().templates[0]?.coinche).toEqual({ capotScore: 'bidPlusPoints' }));
   });
 
-  it('saves the Coinche variants that multiply announcements and keep the defence’s points', async () => {
+  it('saves the Coinche variants that set what a coinche and a capot are worth', async () => {
     await testApp().services.templates.save({ ...QUICK_RULES, id: toTemplateId('t1'), name: 'Coinche', calculator: 'coinche' });
     await renderApp(<TemplateEditor />);
 
     await userEvent.press(screen.getByRole('switch', { name: 'La coinche multiplie aussi les annonces et la belote' }));
     await userEvent.press(screen.getByRole('switch', { name: 'Coinché et réussi, la défense garde ses points' }));
+    await userEvent.press(screen.getByRole('switch', { name: fr.coincheVariants.winnerTakesAnnouncements }));
+    await userEvent.press(screen.getByRole('switch', { name: fr.coincheVariants.mustBeatDefense }));
+    await userEvent.press(screen.getByRole('radio', { name: fr.coincheVariants.failedBase(250) }));
+    const coinched = within(screen.getByLabelText(fr.coincheVariants.coinched));
+    await userEvent.press(coinched.getByRole('radio', { name: fr.coincheVariants.failedBase(160) }));
     await userEvent.press(screen.getByRole('button', { name: 'OK' }));
 
     await waitFor(() =>
-      expect(testApp().store.getState().templates[0]?.coinche).toEqual({ multipliesAnnouncements: true, defenseKeepsPoints: true })
+      expect(testApp().store.getState().templates[0]?.coinche).toEqual({
+        multipliesAnnouncements: true,
+        defenseKeepsPoints: true,
+        winnerTakesAnnouncements: true,
+        mustBeatDefense: false,
+        capotScore: 'capotPlusBid',
+        coinchedScore: 'failedBase',
+      })
     );
   });
 });

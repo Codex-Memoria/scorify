@@ -1,6 +1,6 @@
 import type { ParticipantId } from '@/domain/game/ids';
 import { seatOf } from '@/domain/game/seats';
-import type { Participant } from '@/domain/game/types';
+import type { Game, Participant } from '@/domain/game/types';
 import type { HeartsByPlayer, HeartsResult } from '@/domain/rulesets/hearts/hearts';
 import { HEARTS, heartsGiven, heartsScores, withHearts } from '@/domain/rulesets/hearts/hearts';
 import type { DealVerdictView } from '@/features/round-entry/utils/dealVerdict';
@@ -31,6 +31,7 @@ export interface HeartsSheetView {
   /** Gives a player `delta` more hearts, or takes them back when negative. */
   readonly stepHearts: (participantId: ParticipantId, delta: number) => void;
   readonly takeQueen: (participantId: ParticipantId) => void;
+  readonly takeJack: (participantId: ParticipantId) => void;
   readonly verdict: DealVerdictView;
 }
 
@@ -42,13 +43,16 @@ export interface HeartsSeat {
   /** Whether the pool has a heart left for a step to give. */
   readonly canAdd: boolean;
   readonly hasQueen: boolean;
+  /** Whether they took the jack of diamonds; undefined at a table that does not play it. */
+  readonly hasJack: boolean | undefined;
   readonly score: number | undefined;
 }
 
-/** The deal as entered: the hearts each player took, and who took the queen once told. */
+/** The deal as entered: the hearts each player took, and who took the queen and the jack once told. */
 interface HeartsEntry {
   readonly hearts: HeartsByPlayer;
   readonly queenId: ParticipantId | undefined;
+  readonly jackId: ParticipantId | undefined;
 }
 
 /** The Dame de pique sheet of the route's game: the hearts each player took and the queen in, the penalties out. */
@@ -56,15 +60,13 @@ export function useHeartsSheetScreen(): HeartsSheetView | UnavailableSheetView {
   const tr = useT();
   const { game, submit, saving, exits, unavailableView } = useCalculatorSheet('hearts');
   const name = useParticipantName();
-  const { drawn, latest, set } = useLatestState<HeartsEntry>(() => ({ hearts: {}, queenId: undefined }));
+  const { drawn, latest, set } = useLatestState<HeartsEntry>(() => ({ hearts: {}, queenId: undefined, jackId: undefined }));
   if (!game) return unavailableView;
 
   const players = game.participants;
-  const ids = players.map((p) => p.id);
-  const resultOf = ({ hearts: taken, queenId: queen }: HeartsEntry): HeartsResult | undefined =>
-    queen && heartsScores(ids, { hearts: taken, queenId: queen }, game.rulesSnapshot.hearts);
-  const { hearts, queenId } = drawn;
-  const result = resultOf(drawn);
+  const playsJack = game.rulesSnapshot.hearts?.jackOfDiamonds ?? false;
+  const { hearts, queenId, jackId } = drawn;
+  const result = resultOf(game, drawn);
   const scores = result?.ok ? result.scores : undefined;
   const left = HEARTS - heartsGiven(hearts);
   // A step moves the player's hearts and the pool together: both are said in one announcement, as a second would cut the first.
@@ -83,7 +85,7 @@ export function useHeartsSheetScreen(): HeartsSheetView | UnavailableSheetView {
     canValidate: scores !== undefined,
     validate: () => {
       // The deal as it stands at the press, which can come before the last change is drawn.
-      const pressed = resultOf(latest());
+      const pressed = resultOf(game, latest());
       if (pressed?.ok) submit(pressed.scores);
     },
     left,
@@ -95,10 +97,24 @@ export function useHeartsSheetScreen(): HeartsSheetView | UnavailableSheetView {
       count: hearts[p.id] ?? 0,
       canAdd: left > 0,
       hasQueen: queenId === p.id,
+      hasJack: playsJack ? jackId === p.id : undefined,
       score: scores?.[p.id],
     })),
     stepHearts,
     takeQueen: (participantId) => set({ ...latest(), queenId: participantId }),
-    verdict: verdictOf(tr, name, { players, queenId, result }),
+    takeJack: (participantId) => set({ ...latest(), jackId: participantId }),
+    verdict: verdictOf(tr, name, { players, queenId, isJackMissing: playsJack && !jackId, result }),
   };
+}
+
+/** The deal's penalties once it says who took the queen, and the jack at a table that plays it. */
+function resultOf({ participants, rulesSnapshot }: Readonly<Game>, { hearts, queenId, jackId }: Readonly<HeartsEntry>): HeartsResult | undefined {
+  const variants = rulesSnapshot.hearts;
+  if (!queenId || (variants?.jackOfDiamonds && !jackId)) return undefined;
+
+  return heartsScores(
+    participants.map((p) => p.id),
+    { hearts, queenId, jackId },
+    variants
+  );
 }
