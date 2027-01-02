@@ -6,7 +6,7 @@ import { entriesOf } from '@/lib/records';
 /**
  * Mölkky, per the French Mölkky Federation: one pin scores its number, several score how many fell;
  * exactly 50 wins (or the game's own target), more drops back to half of it, and three misses in a
- * row put a player out. Pure functions: the rounds so far in, the scores, the misses and who throws
+ * row put a player out, the last one in then winning with 50 (law 4). Pure functions: the rounds so far in, the scores, the misses and who throws
  * next out.
  */
 
@@ -153,7 +153,9 @@ function addThrow(tally: Tally, t: MolkkyThrow, goal: MolkkyGoal): void {
   tally.out.add(t.by);
   // Named as soon as the others are out: once a throw is deleted, the rounds after could put this player out too.
   const last = onlyItem(playersIn(tally));
-  if (last !== undefined) nameWinner(tally, last, 'lastStanding');
+  if (last === undefined || tally.winnerId) return;
+  tally.scores[last] = goal.target;
+  nameWinner(tally, last, 'lastStanding');
 }
 
 /** Records the first winner; a later one changes nothing. */
@@ -170,7 +172,7 @@ function playersIn(tally: Tally): ParticipantId[] {
 
 /** The player's score, misses and whether they are out after one more throw; against rivals, a player already out stays as they are. */
 function afterThrow({ score, misses, hasRivals }: PlayerScore, points: number, { target, fallback, variants }: MolkkyGoal) {
-  // Against rivals only an exit leaves MAX_MISSES misses on the count (the reset variant sends it back to 0).
+  // The reset variant sends the count back to 0, so a player at MAX_MISSES is out.
   if (hasRivals && misses >= MAX_MISSES) return { score, misses, out: true };
   if (points > 0) {
     const raw = score + points;
@@ -191,12 +193,21 @@ function turnOf(ids: readonly ParticipantId[], { out, thrown }: Tally): Pick<Mol
   return { turnId, turnsEach };
 }
 
-/** One throw as a round: the change in the thrower's score, nothing for the others nor once the game is won. */
+/** One throw as a round: the change in the thrower's score, what the last player in gains by their exit, nothing once the game is won. */
 export function throwScores({ ids, state, throwing, goal = STANDARD_GOAL }: ThrowToScore): Record<ParticipantId, number> {
   const current = { score: state.scores[throwing.by] ?? 0, misses: state.misses[throwing.by] ?? 0, hasRivals: ids.length > 1 };
-  const change = state.winnerId ? 0 : afterThrow(current, throwPoints(throwing.pins), goal).score - current.score;
+  const next = afterThrow(current, throwPoints(throwing.pins), goal);
+  const changes = Object.fromEntries(ids.map((id) => [id, 0]));
+  if (state.winnerId) return changes;
+  const last = next.out ? onlyItem(ids.filter((id) => id !== throwing.by && !isOut(state, id))) : undefined;
+  if (last !== undefined) changes[last] = goal.target - (state.scores[last] ?? 0);
 
-  return Object.fromEntries(ids.map((id) => [id, id === throwing.by ? change : 0]));
+  return { ...changes, [throwing.by]: next.score - current.score };
+}
+
+/** Against rivals only an exit leaves `MAX_MISSES` misses on a player's count. */
+function isOut({ misses }: Pick<MolkkyState, 'misses'>, id: ParticipantId): boolean {
+  return (misses[id] ?? 0) >= MAX_MISSES;
 }
 
 /**

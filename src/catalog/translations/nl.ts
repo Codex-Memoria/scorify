@@ -58,7 +58,8 @@ const nl: GuideTranslations = {
       'Slagenspel met 32 kaarten, vaak in twee teams van twee. Wie troef kiest, moet meer punten halen dan de tegenstanders. Het eerste team met 1.000 punten wint.',
     scoringHelp:
       'Een spel is 162 punten waard (dix de der inbegrepen), plus 20 voor belote-rebelote. Haalt de nemer minder dan de verdediging, dan is hij „dedans”: de verdediging scoort de 162 punten. Capot (alle slagen): 252 punten. Bij een gelijkspel 81-81 (litige) krijgt de verdediging haar punten en gaan die van de nemer naar het team dat het volgende spel wint. Roem (drie op rij 20, vier op rij 50, vijf op rij 100, vier gelijke 100 tot 200) telt mee om de verdediging te verslaan.',
-    variants: 'Velen spelen tot 501 punten in plaats van 1.000. Niet elke tafel speelt met roem; vier zevens of vier achten tellen niet.',
+    variants:
+      'Velen spelen tot 501 punten in plaats van 1.000. Niet elke tafel speelt met roem; vier zevens of vier achten tellen niet. De Franse belotebond speelt de klassieke belote zonder roem.',
   },
   briscola: {
     name: 'Briscola',
@@ -74,9 +75,9 @@ const nl: GuideTranslations = {
     summary:
       'Italiaanse neef van canasta: in teams leg je kaarten van dezelfde waarde en reeksen neer, en een combinatie van minstens zeven kaarten is een burraco. Wie zijn hand leeg heeft, pakt een pozzetto, een tweede hand van elf kaarten. Het spel eindigt wanneer een team boven 2.000 punten komt; het hoogste totaal wint.',
     scoringHelp:
-      'Tel de neergelegde kaarten op en trek de kaarten in de hand eraf: joker 30, twee 20, aas 15, acht tot en met heer 10, drie tot en met zeven 5. Daarna +200 per zuivere burraco, +100 per burraco waarin een joker of een twee een kaart vervangt, +100 voor het team dat uitgaat, −100 voor een team dat zijn pozzetto niet heeft gepakt. Een ronde kan dus negatief zijn.',
+      'Tel de neergelegde kaarten op en trek de kaarten in de hand eraf: joker 30, twee 20, aas 15, acht tot en met heer 10, drie tot en met zeven 5. Daarna +200 per zuivere burraco, +150 per halfzuivere burraco, +100 per burraco waarin een joker of een twee een kaart vervangt, +100 voor het team dat uitgaat, −100 voor een team dat zijn pozzetto niet heeft gepakt (0 als geen van beide teams het deed). Een ronde kan dus negatief zijn.',
     variants:
-      'Sommige tafels geven 150 punten voor een halfzuivere burraco: zeven natuurlijke kaarten plus een joker. Met 2 spelers tel je hetzelfde.',
+      'Een burraco is halfzuiver met zeven natuurlijke kaarten op rij en een joker of een twee aan het eind, of met zeven kaarten van dezelfde waarde en een joker of een twee. Toernooien spelen een vast aantal rondes, zonder puntendoel. Met 2 spelers tel je hetzelfde.',
   },
   cabanga: {
     name: 'Cabanga',
@@ -92,7 +93,7 @@ const nl: GuideTranslations = {
     scoringHelp:
       'Tel de neergelegde kaarten op en trek de kaarten in de hand eraf: joker 50, aas en twee 20, acht tot en met heer 10, de andere 5. Daarna +500 per zuivere canasta, +300 per canasta met een joker of een twee, +100 voor wie uitgaat (+200 als de hele hand in één keer op tafel komt) en +100 per rode drie (800 voor alle vier). Een team dat niets heeft neergelegd, trekt zijn rode drieën af.',
     variants:
-      'Met 2 of 3 speelt iedereen voor zichzelf: zet „Teamspel” uit in de spelinstellingen. De eerste combinaties moeten minstens 50 punten waard zijn, 90 vanaf een totaal van 1.500 en 120 vanaf 3.000. Sommige tafels spelen tot 7.000 punten.',
+      'Met 2 of 3 speelt iedereen voor zichzelf: zet „Teamspel” uit in de spelinstellingen. De eerste combinaties moeten minstens 50 punten waard zijn, 90 vanaf een totaal van 1.500 en 120 vanaf 3.000. Een team met een negatief totaal heeft aan 15 punten genoeg. Moderne Amerikaanse canasta telt anders en gaat tot 8.500 punten.',
   },
   carcassonne: {
     name: 'Carcassonne',
@@ -126,7 +127,7 @@ const nl: GuideTranslations = {
     summary:
       'Spaans kaartspel: je ruilt je zeven kaarten één voor één om sets en reeksen te vormen, en sluit zodra je weinig punten in je hand hebt. Het spel eindigt wanneer iemand boven 100 punten komt; het laagste totaal wint.',
     scoringHelp:
-      'Iedereen scoort de waarde van de kaarten die hij niet heeft gecombineerd; in het Spaanse spel van 40 kaarten is de boer 8 waard, de ruiter 9 en de heer 10. Wie sluit met alle zeven kaarten gecombineerd, trekt 10 punten af: voer −10 in.',
+      'Iedereen scoort de waarde van de kaarten die hij niet heeft gecombineerd; in het Spaanse spel van 40 kaarten is de boer 8 waard, de ruiter 9 en de heer 10. Wie sluit met alle zeven kaarten gecombineerd, trekt 10 punten af: voer −10 in. Behalve dan mogen de anderen hun overgebleven kaarten bij de combinaties van de sluiter aanleggen voor ze tellen.',
     variants:
       'Aan veel tafels wint een chinchón, zeven opeenvolgende kaarten van één kleur, meteen het spel, wat de stand ook is. Vaak ligt ook uit wie boven 100 komt, en spelen de anderen door: haal dan het doel weg en beëindig het spel zelf.',
   },
@@ -140,7 +141,7 @@ const nl: GuideTranslations = {
     summary:
       'Belote met bieden, in twee teams van twee. De teams bieden een contract (van 80 tot 180, of capot); het team dat het haalt, moet het ook maken. Het eerste team dat het afgesproken totaal bereikt, wint.',
     scoringHelp:
-      'Contract gemaakt: het team scoort de waarde van het contract plus de behaalde punten; de verdediging scoort haar punten. Een gehaalde capot, aangekondigd of niet, telt standaard alleen 250; de spelregels kunnen de behaalde punten toevoegen. Contract mislukt: de verdediging scoort 160 plus de waarde van het contract. Bij coinche worden de punten verdubbeld; bij surcoinche verviervoudigd. Roem (drie op rij 20, vier op rij 50, vijf op rij 100, vier gelijke 100 tot 200) telt mee voor het contract, en het team moet ook meer halen dan de verdediging; roem wordt nooit verdubbeld.',
+      'Contract gemaakt: het team scoort de waarde van het contract plus de behaalde punten; de verdediging scoort haar punten. Een gehaalde capot, aangekondigd of niet, telt standaard alleen 250; de spelregels kunnen de behaalde punten toevoegen. Contract mislukt: de verdediging scoort 160 plus de waarde van het contract. Bij coinche worden de punten verdubbeld; bij surcoinche verviervoudigd. Roem (drie op rij 20, vier op rij 50, vijf op rij 100, vier gelijke 100 tot 200) telt mee voor het contract, en het team moet ook meer halen dan de verdediging; standaard wordt roem niet verdubbeld.',
     variants:
       'Het doel verschilt per tafel: 1.000, 1.500 of 2.000 punten. De telling ook: sommige tafels scoren alleen het bod (zonder de behaalde punten), of tellen de coinche anders. Sommige tafels spelen ook Zonder Troef en Alles Troef.',
   },
@@ -307,7 +308,7 @@ const nl: GuideTranslations = {
     summary:
       'Italiaans kaartspel: met een kaart uit je hand pak je een kaart van dezelfde waarde van tafel, of meerdere die samen zoveel waard zijn. De tafel in één keer leegmaken is een scopa. Het spel eindigt wanneer iemand 11 punten bereikt; het hoogste totaal wint.',
     scoringHelp:
-      'Elke ronde: 1 punt per scopa, 1 voor de meeste kaarten, 1 voor de meeste munten (of ruiten), 1 voor de munten 7 en 1 voor de beste primiera. Bij een gelijke stand krijgt niemand het punt. Primiera: tel je beste kaart van elke kleur op (7: 21, 6: 18, aas: 16, 5: 15, 4: 14, 3: 13, 2: 12, plaatje: 10).',
+      'Elke ronde: 1 punt per scopa, 1 voor de meeste kaarten, 1 voor de meeste munten (of ruiten), 1 voor de munten 7 en 1 voor de beste primiera. Bij een gelijke stand krijgt niemand het punt. Primiera: tel je beste kaart van elke kleur op (7: 21, 6: 18, aas: 16, 5: 15, 4: 14, 3: 13, 2: 12, plaatje: 10). Voor de primiera heb je een kaart van elke kleur nodig. De laatste kaarten van de ronde pakken is geen scopa.',
     variants:
       'Met 4 of 6 speel je in twee teams: zet „Teamspel” aan in de spelinstellingen. Sommige tafels spelen tot 16 of 21 punten. Staat het op het einde gelijk, dan speel je nog een ronde.',
   },
@@ -360,7 +361,7 @@ const nl: GuideTranslations = {
     scoringHelp:
       'Een juiste Kems of Contra-Kems geeft 1 punt aan het team dat hem roept, een dubbele Kems (beide partners hebben vier gelijke) 2 punten. Een verkeerde roep geeft 1 punt aan de tegenstanders.',
     variants:
-      'Er is geen officieel doel: 5 punten passen bij een eerste partij. Met 6 of 8 spelers speel je in 3 of 4 teams. Variant KEMPS: het team dat een ronde verliest krijgt een letter, en wie als eerste KEMPS schrijft, verliest (kies „Laagste score wint” met het doel 5).',
+      'Er is geen officieel doel: 5 punten passen bij een eerste partij. Met 6 of 8 spelers speel je in 3 of 4 teams. Variant KEMPS: het team dat een ronde verliest krijgt een letter, en wie als eerste KEMPS schrijft, verliest (kies „Laagste score wint” met het doel 5). Sommige tafels geven 2 punten voor een Kems en 4 voor een dubbele Kems.',
   },
   manille: {
     name: 'Manille',
@@ -444,7 +445,7 @@ const nl: GuideTranslations = {
     summary:
       'Twee kanten, alleen of met twee, bewegen hun stangen met spelers om de bal in het doel van de tegenpartij te krijgen. De wedstrijden volgen elkaar op; de rangschikking telt de gewonnen wedstrijden.',
     scoringHelp:
-      'Elke goal telt 1. De wedstrijd gaat naar de kant die als eerste het gekozen aantal goals haalt: 5 volgens de internationale federatie, in cafés vaak 10 of 11. In kroegen gelden soms huisregels, te kiezen in de spelregels: de demi (een doelpunt vanaf de middenvelders) kan in de wacht blijven tot het volgende doelpunt of bestraft worden, en de gamelle (een bal die in het doel gaat en er weer uit komt) kost het team dat haar ondergaat een punt.',
+      'Elke goal telt 1. De wedstrijd gaat naar de kant die als eerste het gekozen aantal goals haalt: 5 in internationale wedstrijden, waar je vaak drie sets moet winnen, in cafés vaak 10 of 11. In kroegen gelden soms huisregels, te kiezen in de spelregels: de demi (een doelpunt vanaf de middenvelders) kan in de wacht blijven tot het volgende doelpunt of bestraft worden, en de gamelle (een bal die in het doel gaat en er weer uit komt) kost het team dat haar ondergaat een punt.',
   },
   'ping-pong': {
     name: 'Tafeltennis',
@@ -458,22 +459,23 @@ const nl: GuideTranslations = {
     summary:
       'Twee teams gooien hun ballen zo dicht mogelijk bij het doelballetje: één tegen één, met twee of met drie. Het eerste team met 13 punten wint.',
     scoringHelp:
-      'Per werpronde scoort maar één team: 1 punt per bal die dichter bij het doelballetje ligt dan de beste bal van de tegenpartij, hoogstens 6.',
+      'Per werpronde scoort maar één team: 1 punt per bal die dichter bij het doelballetje ligt dan de beste bal van de tegenpartij, hoogstens 6, één tegen één 3. Gaat het doelballetje uit het spel en heeft maar één team nog ballen, dan scoort dat 1 punt per nog te spelen bal; anders telt de werpronde niet.',
     variants: 'Sommige toernooien gaan tot 11 punten; het doel stel je in in de spel-editor.',
   },
   molkky: {
     name: 'Mölkky',
     summary: 'Om de beurt gooi je een houten stok naar twaalf genummerde kegels. Wie als eerste precies 50 punten haalt, wint.',
     scoringHelp:
-      'Valt er één kegel, dan telt zijn nummer; vallen er meer, dan telt hun aantal. Boven 50 val je terug naar 25. Drie misworpen op rij: de speler ligt eruit en valt terug naar 0.',
+      'Valt er één kegel, dan telt zijn nummer; vallen er meer, dan telt hun aantal. Boven 50 val je terug naar 25. Drie misworpen op rij: de speler ligt eruit en valt terug naar 0. Blijft er maar één speler over, dan wint die met 50 punten.',
     variants: 'Sommige tafels houden de speler met drie misworpen in het spel, alleen terug naar 0. Dat kies je in de spel-editor.',
   },
   palet: {
     name: 'Bretoens palet',
     summary:
       'Gietijzeren schijven worden op een plank gegooid, zo dicht mogelijk bij de meester, de kleine schijf die eerst gegooid wordt. Het eerste team met 12 punten wint.',
-    scoringHelp: 'Per ronde scoort maar één team: 1 punt per schijf die dichter bij de meester ligt dan de beste schijf van de tegenpartij.',
-    variants: 'De beslissende partij, als elk team er één won, gaat tot 15 punten.',
+    scoringHelp:
+      'Per ronde scoort maar één team: 1 punt per schijf die dichter bij de meester ligt dan de beste schijf van de tegenpartij. Een schijf op de meester verslaat alle andere. Bij gelijke afstand scoort niemand.',
+    variants: 'In wedstrijden gaan finales tot 15 punten; het doel stel je in in de spel-editor.',
   },
   qwirkle: {
     name: 'Qwirkle',
@@ -543,7 +545,7 @@ const nl: GuideTranslations = {
     scoringHelp:
       'Te halen punten volgens de bouts: 56 (geen), 51 (1), 41 (2), 36 (3). Contractscore = (25 + verschil) × vermenigvuldiger: petite ×1, garde ×2, garde sans ×4, garde contre ×6. Tel petit au bout (10 × vermenigvuldiger) en de poignées (20, 30 of 40) erbij. Elke verdediger betaalt die score aan de nemer, of ontvangt hem als het contract mislukt: de som van de scores van een spel is altijd 0. Slem: +400 aangekondigd en gehaald, +200 onaangekondigd, −200 aangekondigd en mislukt; haalt de verdediging alle slagen, dan krijgt elke verdediger 200 extra. Een halve punt gaat altijd naar de winnende kant.',
     variants:
-      'Met 5 spelers roept de nemer een heer en speelt hij met zijn geheime partner, die een derde van het aandeel krijgt (de nemer twee derde).',
+      'Met 5 spelers roept de nemer een heer en speelt hij met zijn geheime partner, die een derde van het aandeel krijgt (de nemer twee derde). Ligt de gevraagde heer in de hond, dan speelt de nemer alleen.',
   },
   'time-s-up': {
     name: 'Time’s Up!',
@@ -554,7 +556,8 @@ const nl: GuideTranslations = {
     name: 'Mexican Train',
     summary:
       'Domino: iedereen verlengt zijn eigen trein of de gezamenlijke Mexicaanse trein. Een ronde eindigt wanneer een speler al zijn stenen heeft gelegd; met een dubbel-12-set speel je 13 rondes.',
-    scoringHelp: 'Aan het einde van de ronde telt iedereen de punten van zijn resterende stenen. Het laagste totaal na de 13 rondes wint.',
+    scoringHelp:
+      'Aan het einde van de ronde telt iedereen de punten van zijn resterende stenen. Het laagste totaal na de 13 rondes wint. De ronde eindigt ook als niemand meer kan spelen.',
     variants: 'Velen tellen dubbel blanco als 50 punten in plaats van 0.',
   },
   uno: {

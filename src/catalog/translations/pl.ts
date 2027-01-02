@@ -57,7 +57,8 @@ const pl: GuideTranslations = {
       'Gra w lewy talią 32 kart, zwykle w dwóch parach. Kto wybiera atut, musi zdobyć więcej niż przeciwnicy. Wygrywa para, która pierwsza osiągnie 1000 punktów.',
     scoringHelp:
       'Rozdanie jest warte 162 punkty (wliczając premię za ostatnią lewę, dix de der), plus 20 za belote-rebelote. Jeśli biorący zdobędzie mniej niż obrona, jest „dedans”: obrona dostaje wszystkie 162. Capot (wszystkie lewy): 252 punkty. Przy remisie 81-81 (litige) obrona dostaje swoje punkty, a punkty biorącego trafiają do drużyny, która wygra następne rozdanie. Meldunki (trójka 20, czwórka 50, piątka 100, karety od 100 do 200) liczą się, by pokonać obronę.',
-    variants: 'Wielu gra do 501 punktów zamiast 1000. Nie przy każdym stole gra się z meldunkami; karety siódemek i ósemek nie liczą się.',
+    variants:
+      'Wielu gra do 501 punktów zamiast 1000. Nie przy każdym stole gra się z meldunkami; karety siódemek i ósemek nie liczą się. Francuska federacja belote gra w klasyczną belote bez meldunków.',
   },
   briscola: {
     name: 'Briscola',
@@ -73,8 +74,9 @@ const pl: GuideTranslations = {
     summary:
       'Włoska krewna kanasty: w drużynach wykładacie karty tej samej wartości i sekwensy, a układ z co najmniej siedmiu kart to burraco. Kto pozbędzie się kart, bierze pozzetto, czyli drugą rękę z jedenastu kart. Gra kończy się, gdy drużyna przekroczy 2000 punktów; wygrywa najwyższy wynik.',
     scoringHelp:
-      'Dodajcie karty wyłożone i odejmijcie te, które zostały na ręce: joker 30, dwójka 20, as 15, od ósemki do króla 10, od trójki do siódemki 5. Potem +200 za każde czyste burraco, +100 za burraco, w którym joker lub dwójka zastępuje kartę, +100 dla drużyny, która kończy rozdanie, −100 dla tej, która nie wzięła swojego pozzetto. Wynik rundy może więc być ujemny.',
-    variants: 'Niektórzy dają 150 punktów za półczyste burraco, czyli siedem naturalnych kart i dodatkowo joker. We dwoje liczy się tak samo.',
+      'Dodajcie karty wyłożone i odejmijcie te, które zostały na ręce: joker 30, dwójka 20, as 15, od ósemki do króla 10, od trójki do siódemki 5. Potem +200 za każde czyste burraco, +150 za półczyste burraco, +100 za burraco, w którym joker lub dwójka zastępuje kartę, +100 dla drużyny, która kończy rozdanie, −100 dla tej, która nie wzięła swojego pozzetto (0, jeśli nie wzięła go żadna). Wynik rundy może więc być ujemny.',
+    variants:
+      'Burraco jest półczyste, gdy ma siedem naturalnych kart po kolei i jokera lub dwójkę na końcu albo siedem kart tej samej wartości i jokera lub dwójkę. W turniejach gra się ustaloną liczbę rund, bez celu punktowego. We dwoje liczy się tak samo.',
   },
   cabanga: {
     name: 'Cabanga',
@@ -90,7 +92,7 @@ const pl: GuideTranslations = {
     scoringHelp:
       'Dodajcie karty wyłożone i odejmijcie te, które zostały na ręce: joker 50, as i dwójka 20, od ósemki do króla 10, pozostałe 5. Potem +500 za każdą czystą kanastę, +300 za kanastę z jokerem lub dwójką, +100 za zakończenie rozdania (+200, jeśli cała ręka została wyłożona naraz) i +100 za każdą czerwoną trójkę (800 za wszystkie cztery). Drużyna, która nic nie wyłożyła, odejmuje swoje czerwone trójki.',
     variants:
-      'We dwoje lub troje każdy gra dla siebie: wyłącz „Gra drużynowa” w ustawieniach gry. Pierwsze wyłożenie musi być warte co najmniej 50 punktów, 90 od łącznego wyniku 1500 i 120 od 3000. Niektórzy grają do 7000 punktów.',
+      'We dwoje lub troje każdy gra dla siebie: wyłącz „Gra drużynowa” w ustawieniach gry. Pierwsze wyłożenie musi być warte co najmniej 50 punktów, 90 od łącznego wyniku 1500 i 120 od 3000. Drużynie z ujemnym wynikiem wystarczy 15 punktów. Nowoczesna kanasta amerykańska liczy inaczej i toczy się do 8500 punktów.',
   },
   carcassonne: {
     name: 'Carcassonne',
@@ -122,7 +124,7 @@ const pl: GuideTranslations = {
     summary:
       'Hiszpańska gra karciana: wymieniasz po jednej swoje siedem kart, by ułożyć grupy i sekwensy, i zamykasz, gdy na ręce zostało mało punktów. Gra kończy się, gdy ktoś przekroczy 100 punktów; wygrywa najniższy wynik.',
     scoringHelp:
-      'Każdy zapisuje wartość kart, których nie ułożył; w hiszpańskiej talii 40 kart walet jest wart 8, jeździec 9, a król 10. Kto zamyka z siedmioma ułożonymi kartami, odejmuje 10 punktów: wpisz −10.',
+      'Każdy zapisuje wartość kart, których nie ułożył; w hiszpańskiej talii 40 kart walet jest wart 8, jeździec 9, a król 10. Kto zamyka z siedmioma ułożonymi kartami, odejmuje 10 punktów: wpisz −10. Poza tym przypadkiem pozostali mogą przed liczeniem dołożyć swoje karty do układów zamykającego.',
     variants:
       'Przy wielu stołach chinchón, czyli siedem kolejnych kart jednego koloru, od razu wygrywa grę, niezależnie od wyniku. Często też kto przekroczy 100, odpada, a pozostali grają dalej: usuń wtedy cel i samodzielnie zakończ grę.',
   },
@@ -136,7 +138,7 @@ const pl: GuideTranslations = {
     summary:
       'Belote z licytacją, w dwóch parach. Drużyny licytują kontrakt (od 80 do 180 lub capot); wygrywająca licytację drużyna musi go zrealizować. Wygrywa drużyna, która pierwsza osiągnie ustaloną sumę.',
     scoringHelp:
-      'Kontrakt zrealizowany: drużyna dostaje wartość kontraktu plus zdobyte punkty; obrona dostaje swoje punkty. Ugrany capot, zapowiedziany lub nie, daje domyślnie tylko 250; reguły gry pozwalają dodać zdobyte punkty. Kontrakt niezrealizowany: obrona dostaje 160 plus wartość kontraktu. Przy coinche punkty są podwojone; przy surcoinche – poczwórne. Meldunki (trójka 20, czwórka 50, piątka 100, karety od 100 do 200) pomagają ugrać kontrakt, a drużyna musi też zdobyć więcej niż obrona; nigdy nie są podwajane.',
+      'Kontrakt zrealizowany: drużyna dostaje wartość kontraktu plus zdobyte punkty; obrona dostaje swoje punkty. Ugrany capot, zapowiedziany lub nie, daje domyślnie tylko 250; reguły gry pozwalają dodać zdobyte punkty. Kontrakt niezrealizowany: obrona dostaje 160 plus wartość kontraktu. Przy coinche punkty są podwojone; przy surcoinche – poczwórne. Meldunki (trójka 20, czwórka 50, piątka 100, karety od 100 do 200) pomagają ugrać kontrakt, a drużyna musi też zdobyć więcej niż obrona; domyślnie nie są podwajane.',
     variants:
       'Cel różni się między stołami: 1000, 1500 lub 2000 punktów. Podobnie liczenie: przy niektórych stołach liczy się tylko licytację (bez zdobytych punktów) albo inaczej liczy coinche. Niektóre stoły dodają kontrakty Bez Atu i Wszystko Atu.',
   },
@@ -298,7 +300,7 @@ const pl: GuideTranslations = {
     summary:
       'Włoska gra karciana: kartą z ręki zabierasz ze stołu kartę tej samej wartości albo kilka, które razem tyle dają. Opróżnienie stołu jednym ruchem to scopa. Gra kończy się, gdy ktoś osiągnie 11 punktów; wygrywa najwyższy wynik.',
     scoringHelp:
-      'W każdej rundzie: 1 punkt za każdą scopę, 1 za najwięcej kart, 1 za najwięcej monet (lub kar), 1 za siódemkę monet i 1 za najlepszą primierę. Przy remisie nikt nie dostaje punktu. Primiera: dodaj swoją najlepszą kartę każdego koloru (7: 21, 6: 18, as: 16, 5: 15, 4: 14, 3: 13, 2: 12, figura: 10).',
+      'W każdej rundzie: 1 punkt za każdą scopę, 1 za najwięcej kart, 1 za najwięcej monet (lub kar), 1 za siódemkę monet i 1 za najlepszą primierę. Przy remisie nikt nie dostaje punktu. Primiera: dodaj swoją najlepszą kartę każdego koloru (7: 21, 6: 18, as: 16, 5: 15, 4: 14, 3: 13, 2: 12, figura: 10). O primierę walczy tylko ten, kto ma kartę każdego koloru. Zabranie ostatnich kart rundy nie jest scopą.',
     variants:
       'W 4 lub 6 osób gra się w dwóch drużynach: włącz „Gra drużynowa” w ustawieniach gry. Niektórzy grają do 16 lub 21 punktów. Przy remisie na koniec rozgrywa się jeszcze jedną rundę.',
   },
@@ -351,7 +353,7 @@ const pl: GuideTranslations = {
     scoringHelp:
       'Trafny Kems lub Kontra-Kems daje 1 punkt drużynie, która go woła, podwójny Kems (obaj partnerzy mają karetę) 2 punkty. Błędne wołanie daje 1 punkt przeciwnikom.',
     variants:
-      'Nie ma oficjalnego celu: 5 punktów pasuje na pierwszą grę. W 6 lub 8 osób gra się w 3 lub 4 drużynach. Wariant KEMPS: drużyna, która przegra rundę, dostaje literę, a pierwsza, która ułoży KEMPS, przegrywa (ustaw „Wygrywa najniższy wynik” z celem 5).',
+      'Nie ma oficjalnego celu: 5 punktów pasuje na pierwszą grę. W 6 lub 8 osób gra się w 3 lub 4 drużynach. Wariant KEMPS: drużyna, która przegra rundę, dostaje literę, a pierwsza, która ułoży KEMPS, przegrywa (ustaw „Wygrywa najniższy wynik” z celem 5). Niektórzy dają 2 punkty za Kems i 4 za podwójny Kems.',
   },
   manille: {
     name: 'Manille',
@@ -434,7 +436,7 @@ const pl: GuideTranslations = {
     summary:
       'Dwie strony, w pojedynkę lub w parach, poruszają drążkami z zawodnikami, by wbić piłkę do bramki rywali. Mecze następują po sobie; ranking liczy wygrane mecze.',
     scoringHelp:
-      'Każdy gol to 1 punkt. Mecz wygrywa strona, która pierwsza zdobędzie wybraną liczbę goli: 5 według federacji międzynarodowej, w barach często 10 lub 11. W barach czasem gra się według zasad domowych, wybieranych w zasadach partii: demi (gol zdobyty z rzędu pomocników) może zostać w zawieszeniu do następnego gola albo być karane, a gamelle (piłka, która wpada do bramki i z niej wypada) odbiera punkt drużynie, która ją traci.',
+      'Każdy gol to 1 punkt. Mecz wygrywa strona, która pierwsza zdobędzie wybraną liczbę goli: 5 w zawodach międzynarodowych, gdzie często trzeba wygrać trzy sety, w barach często 10 lub 11. W barach czasem gra się według zasad domowych, wybieranych w zasadach partii: demi (gol zdobyty z rzędu pomocników) może zostać w zawieszeniu do następnego gola albo być karane, a gamelle (piłka, która wpada do bramki i z niej wypada) odbiera punkt drużynie, która ją traci.',
   },
   'ping-pong': {
     name: 'Tenis stołowy',
@@ -446,22 +448,24 @@ const pl: GuideTranslations = {
     name: 'Petanka',
     summary:
       'Dwie drużyny rzucają kule jak najbliżej świnki: jeden na jednego, w parach lub w trójkach. Wygrywa pierwsza drużyna, która zdobędzie 13 punktów.',
-    scoringHelp: 'W każdej rozgrywce punktuje tylko jedna drużyna: 1 punkt za każdą kulę bliżej świnki niż najlepsza kula rywali, najwyżej 6.',
+    scoringHelp:
+      'W każdej rozgrywce punktuje tylko jedna drużyna: 1 punkt za każdą kulę bliżej świnki niż najlepsza kula rywali, najwyżej 6, a jeden na jednego 3. Gdy świnka wypadnie z gry i tylko jedna drużyna ma jeszcze kule, dostaje 1 punkt za każdą niezagraną kulę; w innym razie rozgrywka jest nieważna.',
     variants: 'Niektóre turnieje gra się do 11 punktów; cel ustawia się w edytorze gry.',
   },
   molkky: {
     name: 'Mölkky',
     summary: 'Po kolei rzuca się drewnianym kijem w dwanaście numerowanych kręgli. Wygrywa ten, kto pierwszy zdobędzie dokładnie 50 punktów.',
     scoringHelp:
-      'Jeden przewrócony kręgiel daje swój numer; kilka daje ich liczbę. Przekroczenie 50 cofa do 25. Trzy pudła z rzędu eliminują gracza, który wraca do 0.',
+      'Jeden przewrócony kręgiel daje swój numer; kilka daje ich liczbę. Przekroczenie 50 cofa do 25. Trzy pudła z rzędu eliminują gracza, który wraca do 0. Gdy zostaje tylko jeden gracz, wygrywa z wynikiem 50 punktów.',
     variants: 'Przy niektórych stołach gracz po trzech pudłach zostaje w grze i tylko wraca do 0. Wybiera się to w edytorze gry.',
   },
   palet: {
     name: 'Palet bretoński',
     summary:
       'Rzuca się żeliwne krążki na deskę, jak najbliżej mistrza, małego krążka rzuconego jako pierwszy. Wygrywa pierwsza drużyna, która zdobędzie 12 punktów.',
-    scoringHelp: 'W każdej rozgrywce punktuje tylko jedna drużyna: 1 punkt za każdy krążek bliżej mistrza niż najlepszy krążek rywali.',
-    variants: 'Decydującą partię, gdy każda drużyna wygrała jedną, gra się do 15 punktów.',
+    scoringHelp:
+      'W każdej rozgrywce punktuje tylko jedna drużyna: 1 punkt za każdy krążek bliżej mistrza niż najlepszy krążek rywali. Krążek leżący na mistrzu bije wszystkie inne. Przy równej odległości nikt nie punktuje.',
+    variants: 'W zawodach finały gra się do 15 punktów; cel ustawia się w edytorze gry.',
   },
   qwirkle: {
     name: 'Qwirkle',
@@ -528,7 +532,8 @@ const pl: GuideTranslations = {
       'Gra w lewy talią 78 kart. W każdym rozdaniu biorący licytuje kontrakt i gra przeciwko pozostałym; potrzebuje liczby punktów zależnej od liczby posiadanych bouts (oudlers). Grajcie ustaloną liczbę rozdań.',
     scoringHelp:
       'Wymagane punkty według bouts: 56 (brak), 51 (1), 41 (2), 36 (3). Wynik kontraktu = (25 + różnica) × mnożnik: petite ×1, garde ×2, garde sans ×4, garde contre ×6. Dodaj petit au bout (10 × mnożnik) i poignées (20, 30 lub 40). Każdy obrońca płaci ten wynik biorącemu albo go otrzymuje, jeśli kontrakt upadnie: wyniki rozdania zawsze sumują się do 0. Szlem: +400 zapowiedziany i ugrany, +200 niezapowiedziany, −200 zapowiedziany i przegrany; jeśli obrona weźmie wszystkie lewy, każdy obrońca dostaje 200 więcej. Pół punktu trafia zawsze do strony wygrywającej.',
-    variants: 'W 5 graczy biorący wywołuje króla i gra z tajnym partnerem, który dostaje jedną trzecią udziału (biorący dwie trzecie).',
+    variants:
+      'W 5 graczy biorący wywołuje króla i gra z tajnym partnerem, który dostaje jedną trzecią udziału (biorący dwie trzecie). Jeśli wezwany król leży w psie, rozgrywający gra sam.',
   },
   'time-s-up': {
     name: 'Time’s Up!',
@@ -540,7 +545,8 @@ const pl: GuideTranslations = {
     name: 'Mexican Train',
     summary:
       'Domino: przedłużaj swój pociąg albo wspólny pociąg meksykański. Runda kończy się, gdy ktoś wyłoży wszystkie swoje kostki; z kompletem do podwójnej 12 grajcie 13 rund.',
-    scoringHelp: 'Na koniec rundy każdy sumuje oczka na pozostałych kostkach. Wygrywa najniższy wynik po 13 rundach.',
+    scoringHelp:
+      'Na koniec rundy każdy sumuje oczka na pozostałych kostkach. Wygrywa najniższy wynik po 13 rundach. Runda kończy się też, gdy nikt nie może już grać.',
     variants: 'Wielu liczy podwójne zero jako 50 punktów zamiast 0.',
   },
   uno: {

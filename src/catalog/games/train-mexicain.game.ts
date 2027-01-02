@@ -12,8 +12,8 @@ export const mexicanTrain = defineGame({
     en: 'Dominoes: extend your own train or the shared Mexican train. A round stops when a player has laid all their dominoes; with a double-12 set, play 13 rounds.',
   },
   scoringHelp: {
-    fr: 'À la fin de la manche, chacun compte les points de ses dominos restants. Le plus petit total à la fin des 13 manches gagne.',
-    en: 'At the end of the round, everyone adds up the pips on their remaining dominoes. The lowest total after 13 rounds wins.',
+    fr: 'À la fin de la manche, chacun compte les points de ses dominos restants. Le plus petit total à la fin des 13 manches gagne. La manche s’arrête aussi quand plus personne ne peut jouer.',
+    en: 'At the end of the round, everyone adds up the pips on their remaining dominoes. The lowest total after 13 rounds wins. The round also ends when nobody can play.',
   },
   variants: {
     fr: 'Beaucoup comptent le double blanc 50 points au lieu de 0.',
