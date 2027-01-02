@@ -35,6 +35,7 @@ export default function GameScreen(): React.JSX.Element {
       header={
         <GameHero
           label={screen.navLabel}
+          winText={screen.winText}
           startedAt={screen.game.startedAt}
           mode={screen.mode}
           onModeChange={screen.setMode}

@@ -41,6 +41,8 @@ const nl: GuideTranslations = {
       'Je neemt wagons om steden te verbinden en je bestemmingskaarten te voltooien. Het spel eindigt wanneer een speler bijna geen wagons meer heeft.',
     scoringHelp:
       'Elke route is waard volgens haar lengte: 1, 2, 4, 7, 10 of 15 punten voor 1 tot 6 wagons. Aan het einde levert een voltooide bestemmingskaart haar waarde op, een mislukte kost die waarde. De langste doorlopende route levert 10 op.',
+    tieBreak:
+      'Bij gelijkspel wint wie de meeste bestemmingskaarten heeft voltooid, daarna wie de langste route heeft; blijft het gelijk, dan wordt de overwinning gedeeld.',
   },
   azul: {
     name: 'Azul',
@@ -48,6 +50,7 @@ const nl: GuideTranslations = {
       'Je neemt tegels om je muur te versieren. Elke gelegde tegel levert punten op volgens zijn buren. Het spel eindigt na de ronde waarin een speler een rij voltooit.',
     scoringHelp:
       'Een losse tegel is 1 waard; tel anders de verbonden tegels in de rij en in de kolom. Tegels op de vloer kosten −1, −1, −2, −2, −2, −3, −3, maar het totaal zakt nooit onder 0. Aan het einde: 2 per rij, 7 per kolom, 10 per volledige kleur.',
+    tieBreak: 'Bij gelijkspel wint wie de meeste rijen van zijn muur heeft voltooid; blijft het gelijk, dan wordt de overwinning gedeeld.',
   },
   belote: {
     name: 'Belote',
@@ -94,7 +97,7 @@ const nl: GuideTranslations = {
   codenames: {
     name: 'Codenames',
     summary: 'Twee teams: de spymaster van elk team laat zijn woorden raden met telkens één enkele hint, zonder op de sluipmoordenaar uit te komen.',
-    scoringHelp: 'Het spel telt geen punten: voer 1 punt in voor het team dat de ronde wint, en speel het gewenste aantal rondes.',
+    scoringHelp: 'Het spel telt geen punten: tik op het team dat de ronde wint, en speel het gewenste aantal rondes.',
   },
   coinche: {
     name: 'Coinche',
@@ -130,10 +133,11 @@ const nl: GuideTranslations = {
       'Er wordt ook vanaf 301 of 701 gespeeld. Sommige tafels laten beginnen op een dubbel, of laten met elke pijl uitgooien, of met een dubbel of een triple („master out”).',
   },
   dekal: {
-    name: 'Dekal',
+    name: 'Dékal',
     summary: 'Je bouwt een raster van 4 × 4 kaarten door elke beurt een kaart in te schuiven. Alles wordt aan het einde geteld.',
     scoringHelp:
-      'Twee aangrenzende kaarten (naast elkaar, niet diagonaal) met dezelfde waarde heffen elkaar op; tel de overige kaarten op. Het laagste totaal wint.',
+      'Alle aangrenzende kaarten (naast elkaar, niet diagonaal) met dezelfde waarde heffen elkaar op; tel de overige kaarten op. Het laagste totaal wint.',
+    tieBreak: 'Bij gelijkspel wint wie de minste kaarten overheeft; blijft het gelijk, dan wordt de overwinning gedeeld.',
     variants: 'Voor een langer spel speel je rondes tot een speler 100 bereikt.',
   },
   dixit: {
@@ -155,6 +159,8 @@ const nl: GuideTranslations = {
     summary: 'Je verplaatst de omgeroepen eenden om een kaart te bedekken of ernaast te duiken. Drie rondes.',
     scoringHelp:
       'Tel de zichtbare spatten (1 tot 5) van je stapels op. Eindig je de ronde met maar één stapel, dan wordt dat totaal negatief. Het laagste totaal na 3 rondes wint.',
+    tieBreak:
+      'Bij gelijkspel wint wie aan het einde van de 3e ronde de minste zichtbare kaarten heeft; blijft het gelijk, dan wordt de overwinning gedeeld.',
     variants: 'Varianten Competitie, Druk (negatieve punten verdubbeld in de 3e ronde), Coöperatief.',
   },
   'flip-7': {
@@ -439,7 +445,8 @@ const nl: GuideTranslations = {
     name: 'Splendor',
     summary:
       'Je verzamelt edelstenen om ontwikkelingskaarten te kopen en edelen aan te trekken. Zodra een speler 15 prestigepunten bereikt, wordt de ronde afgemaakt.',
-    scoringHelp: 'Tel de prestigepunten van je kaarten en je edelen (3 per stuk) op. Bij gelijkspel wint wie de minste kaarten heeft.',
+    scoringHelp: 'Tel de prestigepunten van je kaarten en je edelen (3 per stuk) op.',
+    tieBreak: 'Bij gelijkspel wint wie de minste ontwikkelingskaarten heeft gekocht.',
   },
   tarot: {
     name: 'Frans tarot',

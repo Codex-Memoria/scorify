@@ -42,6 +42,8 @@ const it: GuideTranslations = {
       'Prendi carte vagone per collegare città e completare i tuoi biglietti destinazione. La partita finisce quando a un giocatore restano quasi finiti i vagoni.',
     scoringHelp:
       'Ogni tratta vale in base alla lunghezza: 1, 2, 4, 7, 10 o 15 punti per 1–6 vagoni. Alla fine, un biglietto completato aggiunge il suo valore, uno fallito lo sottrae. Il percorso continuo più lungo vale 10.',
+    tieBreak:
+      'In caso di parità, vince chi ha completato più biglietti, poi chi ha il percorso più lungo; se la parità resta, la vittoria è condivisa.',
   },
   azul: {
     name: 'Azul',
@@ -49,6 +51,7 @@ const it: GuideTranslations = {
       'Scegli le piastrelle per decorare il tuo muro. Ogni piastrella posata fa punti in base alle vicine. La partita finisce dopo il turno in cui un giocatore completa una riga.',
     scoringHelp:
       'Una piastrella isolata vale 1; altrimenti conta le piastrelle collegate nella sua riga e nella sua colonna. Le piastrelle sul pavimento costano −1, −1, −2, −2, −2, −3, −3, ma il totale non scende mai sotto 0. Alla fine: 2 per riga, 7 per colonna, 10 per colore completo.',
+    tieBreak: 'In caso di parità, vince chi ha completato più righe del proprio muro; se la parità resta, la vittoria è condivisa.',
   },
   belote: {
     name: 'Belote',
@@ -92,7 +95,7 @@ const it: GuideTranslations = {
   codenames: {
     name: 'Codenames',
     summary: 'Due squadre: il capo spia di ogni squadra fa indovinare le proprie parole con un indizio alla volta, senza toccare l’assassino.',
-    scoringHelp: 'Il gioco non ha punti: inserisci 1 punto alla squadra che vince la mano e gioca quante mani vuoi.',
+    scoringHelp: 'Il gioco non ha punti: tocca la squadra che vince la mano e gioca quante mani vuoi.',
   },
   coinche: {
     name: 'Coinche',
@@ -129,9 +132,11 @@ const it: GuideTranslations = {
       'Si gioca anche da 301 o 701. Alcuni tavoli chiedono di aprire con un doppio, o lasciano chiudere con qualsiasi freccetta, o con un doppio o un triplo («master»).',
   },
   dekal: {
-    name: 'Dekal',
+    name: 'Dékal',
     summary: 'Costruisci una griglia di carte 4 × 4, facendo scorrere una carta a ogni turno. Si conta tutto alla fine.',
-    scoringHelp: 'Due carte vicine (affiancate, non in diagonale) dello stesso valore si annullano; somma le altre carte. Vince il totale più basso.',
+    scoringHelp:
+      'Tutte le carte vicine (affiancate, non in diagonale) dello stesso valore si annullano; somma le altre carte. Vince il totale più basso.',
+    tieBreak: 'In caso di parità, vince chi ha meno carte rimaste; se la parità resta, la vittoria è condivisa.',
     variants: 'Per una partita più lunga, gioca più mani finché un giocatore arriva a 100.',
   },
   dixit: {
@@ -153,6 +158,7 @@ const it: GuideTranslations = {
     summary: 'Sposta le anatre chiamate per coprire una carta o tuffarti accanto. Tre mani.',
     scoringHelp:
       'Somma gli spruzzi visibili (da 1 a 5) sulle tue pile. Se finisci la mano con una sola pila, quel totale diventa negativo. Vince il totale più basso dopo 3 mani.',
+    tieBreak: 'In caso di parità, vince chi ha meno carte visibili alla fine della 3ª mano; se la parità resta, la vittoria è condivisa.',
     variants: 'Varianti Competizione, Pressione (negativi raddoppiati nella 3ª mano) e Cooperativa.',
   },
   'flip-7': {
@@ -432,7 +438,8 @@ const it: GuideTranslations = {
   splendor: {
     name: 'Splendor',
     summary: 'Raccogli gemme per comprare carte sviluppo e attirare i nobili. Quando un giocatore arriva a 15 punti prestigio, si finisce il giro.',
-    scoringHelp: 'Somma i punti prestigio delle tue carte e dei nobili (3 ciascuno). In caso di parità, vince il giocatore con meno carte.',
+    scoringHelp: 'Somma i punti prestigio delle tue carte e dei nobili (3 ciascuno).',
+    tieBreak: 'In caso di parità, vince chi ha comprato meno carte sviluppo.',
   },
   tarot: {
     name: 'Tarocchi francesi',

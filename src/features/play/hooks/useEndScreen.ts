@@ -1,13 +1,15 @@
 import type { RefObject } from 'react';
 import type { HostInstance } from 'react-native';
 import { useRouter } from 'expo-router';
+import { getCatalogGame } from '@/catalog/entries';
+import { guideText } from '@/catalog/guides';
 import type { GameId } from '@/domain/game/ids';
 import type { RankingEntry } from '@/domain/game/scoring';
 import { ranking } from '@/domain/game/scoring';
 import { isFinished } from '@/domain/game/lifecycle';
 import type { FinishedGame, Participant } from '@/domain/game/types';
 import { useAction } from '@/hooks/useAction';
-import { useT } from '@/i18n';
+import { useI18n } from '@/i18n';
 import { useServices } from '@/hooks/useServices';
 import { endReasonLabel, endShortSummary, endSummary, roundsPlayed } from '@/features/play/utils/endScreenLabels';
 import type { SpokenLine } from '@/features/play/utils/spokenLine';
@@ -38,6 +40,8 @@ export interface EndScreenModel extends EndHighlights {
   readonly ranking: readonly RankingEntry[];
   /** Every seat sharing the first place. */
   readonly winners: readonly RankingEntry[];
+  /** How the game's own rules settle a shared first place; undefined with a single winner or a game whose rule is not known. */
+  readonly tieBreak: string | undefined;
   /** The seats from first to last, each with its gap to the first. */
   readonly podium: readonly PodiumEntry[];
   /** Where each winner stands across the screen, from 0 to 1, for the celebration's light. */
@@ -69,7 +73,7 @@ export type EndScreenState = { readonly kind: 'missing' } | RunningGameState | E
  * @param card - the off-screen card captured as the shared image; the screen owns it, as it renders it.
  */
 export function useEndScreen(card: RefObject<HostInstance | null>): EndScreenState {
-  const tr = useT();
+  const { tr, locale } = useI18n();
   const router = useRouter();
   const { id, game } = useRouteGame();
   const highlights = useEndHighlights(game);
@@ -94,6 +98,7 @@ export function useEndScreen(card: RefObject<HostInstance | null>): EndScreenSta
   if (!isFinished(game)) return { kind: 'running', gameId: game.id, reopened };
   const rows = ranking(game);
   const winners = rows.filter((r) => r.rank === 1);
+  const entry = getCatalogGame(game.catalogId);
   return {
     kind: 'finished',
     game,
@@ -103,6 +108,7 @@ export function useEndScreen(card: RefObject<HostInstance | null>): EndScreenSta
     playedLabel: roundsPlayed(tr, game),
     ranking: rows,
     winners,
+    tieBreak: winners.length > 1 && entry ? guideText(entry, locale).tieBreak : undefined,
     podium: podiumEntries(tr, rows, game.rulesSnapshot),
     winnersAt: winnerSpots(rows),
     sheet,

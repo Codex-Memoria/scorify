@@ -1,6 +1,7 @@
 import React from 'react';
 import type { NewGameScreenModel } from '@/features/new-game/hooks/useNewGameScreen';
-import { detailChip, winChip } from '@/features/new-game/utils/newGameLabels';
+import { detailChip } from '@/features/new-game/utils/newGameLabels';
+import { whoWins } from '@/utils/ruleLabels';
 import { useT } from '@/i18n';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Chip } from '@/ui/display/Chip';
@@ -39,7 +40,7 @@ export function NewGameHero({
       </Title>
       {showsRules ? (
         <Row wrap gap="sm" marginTop="md">
-          <Chip tone="hero" strong label={winChip(tr, rules)} />
+          <Chip tone="hero" strong label={whoWins(tr, rules)} />
           <Chip tone="hero" label={detailChip(tr, rules, isFromTemplate)} />
         </Row>
       ) : null}

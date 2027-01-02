@@ -1,10 +1,11 @@
 import type { CatalogId } from '@/catalog/list';
 
-/** A game's guide in one language. `variants` is present exactly when the game has variants. */
+/** A game's guide in one language. `tieBreak` and `variants` are present exactly when the game has them. */
 export interface GameText {
   readonly name: string;
   readonly summary: string;
   readonly scoringHelp: string;
+  readonly tieBreak?: string;
   readonly variants?: string;
 }
 

@@ -14,11 +14,14 @@ import type { Dict } from '@/i18n';
 import type { NoticeContent } from '@/ui/feedback/NoticeBanner';
 import type { FinalRoundNotice } from '@/utils/finalRoundNotice';
 import { roundWordingOf } from '@/utils/roundWording';
+import { winDirection } from '@/utils/ruleLabels';
 
 /** What the free round sheet shows of the round being typed. */
 export interface RoundSheetDisplay {
   readonly game: Game;
   readonly catalogId: string | undefined;
+  /** Who wins a game counted in points (winDirection). */
+  readonly winText: string | undefined;
   readonly isEditing: boolean;
   readonly roundNumber: number;
   readonly step: number;
@@ -108,6 +111,7 @@ export function roundSheetDisplay({
   return {
     game,
     catalogId,
+    winText: winDirection(tr, rules),
     isEditing: setup.isEditing,
     roundNumber: setup.roundNumber,
     step: scoreStepOf(rules),

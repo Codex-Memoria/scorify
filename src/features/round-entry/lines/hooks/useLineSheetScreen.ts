@@ -16,6 +16,7 @@ import { finalTotalsOf } from '@/features/round-entry/utils/finalScore';
 import { lineRates } from '@/features/round-entry/utils/scoringReminder';
 import { useParticipantName } from '@/hooks/useParticipantName';
 import { useI18n } from '@/i18n';
+import { winDirection } from '@/utils/ruleLabels';
 
 /** What the sheet by lines shows, and what its boxes and buttons do. */
 export interface LineSheetView {
@@ -24,6 +25,8 @@ export interface LineSheetView {
   readonly exits: SheetExits;
   /** The catalogue game being scored, undefined for one made by hand. */
   readonly catalogId: string | undefined;
+  /** Who wins a game counted in points (winDirection). */
+  readonly winText: string | undefined;
   /** Opens the full guide of the catalogue game `catalogId`. */
   readonly openGuide: (catalogId: string) => void;
   readonly sheetLines: readonly SheetLine[];
@@ -68,6 +71,7 @@ export function useLineSheetScreen(game: Readonly<Game>): LineSheetView | Unavai
     validateLabel: editing ? tr.finalScore.saveEdit : tr.finalScore.validate,
     exits: sheet.exits,
     catalogId: game.catalogId,
+    winText: winDirection(tr, game.rulesSnapshot),
     openGuide: (catalogId) => router.push({ pathname: '/games/guide', params: { catalogId, rulesOnly: '1' } }),
     sheetLines,
     allowNegative,

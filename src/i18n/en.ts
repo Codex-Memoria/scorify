@@ -384,7 +384,6 @@ const en: Dict = {
   game: {
     missing: 'This game no longer exists.',
     wrongSheet: 'This game is not entered on this sheet.',
-    targetLabel: (name, target) => `${name} · target ${fmt.score(target)}`,
     endlessLabel: (name: string) => `${name} · no end, finish by hand`,
     backHome: 'Back to home',
     options: 'Game options',
@@ -1344,6 +1343,7 @@ const en: Dict = {
     },
     summary: 'The game',
     scoring: 'Counting the points',
+    tieBreak: 'Ties',
     variants: 'Common variants',
     officialRules: 'Official rules',
     disclaimer: 'Summary written by Scorify to help with scoring. Only the publisher’s rules are authoritative.',

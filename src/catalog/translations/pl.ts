@@ -40,6 +40,8 @@ const pl: GuideTranslations = {
     summary: 'Dobieraj karty wagonów, by łączyć miasta i realizować bilety. Gra kończy się, gdy komuś prawie skończą się wagoniki.',
     scoringHelp:
       'Każda trasa punktuje według długości: 1, 2, 4, 7, 10 lub 15 punktów za 1 do 6 wagoników. Na koniec zrealizowany bilet dodaje swoją wartość, niezrealizowany ją odejmuje. Najdłuższa nieprzerwana trasa daje 10.',
+    tieBreak:
+      'Przy remisie wygrywa gracz z największą liczbą zrealizowanych biletów, a potem ten, kto ma najdłuższą trasę; jeśli remis trwa, zwycięstwo jest wspólne.',
   },
   azul: {
     name: 'Azul',
@@ -47,6 +49,7 @@ const pl: GuideTranslations = {
       'Wybieraj płytki, by ozdobić swoją ścianę. Każda położona płytka punktuje według sąsiadów. Gra kończy się po rundzie, w której ktoś ukończy rząd.',
     scoringHelp:
       'Samotna płytka jest warta 1; w przeciwnym razie policz połączone płytki w jej rzędzie i kolumnie. Płytki na podłodze kosztują −1, −1, −2, −2, −2, −3, −3, ale suma nigdy nie spada poniżej 0. Na koniec: 2 za rząd, 7 za kolumnę, 10 za pełny kolor.',
+    tieBreak: 'Przy remisie wygrywa gracz z największą liczbą ukończonych rzędów na ścianie; jeśli remis trwa, zwycięstwo jest wspólne.',
   },
   belote: {
     name: 'Belote',
@@ -91,7 +94,7 @@ const pl: GuideTranslations = {
   codenames: {
     name: 'Tajniacy',
     summary: 'Dwie drużyny: szef wywiadu każdej drużyny naprowadza na swoje słowa jedną wskazówką naraz, unikając zabójcy.',
-    scoringHelp: 'Gra nie ma punktów: wpisz 1 punkt drużynie, która wygrała rundę, i graj tyle rund, ile chcesz.',
+    scoringHelp: 'Gra nie ma punktów: dotknij drużyny, która wygrała rundę, i graj tyle rund, ile chcesz.',
   },
   coinche: {
     name: 'Coinche',
@@ -127,9 +130,11 @@ const pl: GuideTranslations = {
       'Gra się też od 301 lub 701. Przy niektórych stołach trzeba zacząć od podwójnego pola, albo kończyć można dowolną lotką, albo podwójnym lub potrójnym polem („master”).',
   },
   dekal: {
-    name: 'Dekal',
+    name: 'Dékal',
     summary: 'Zbuduj siatkę 4 × 4 z kart, wsuwając w każdej turze jedną kartę. Wszystko liczy się na końcu.',
-    scoringHelp: 'Dwie sąsiednie karty (bokiem, nie po skosie) o tej samej wartości znoszą się; zsumuj pozostałe karty. Wygrywa najniższy wynik.',
+    scoringHelp:
+      'Wszystkie sąsiednie karty (bokiem, nie po skosie) o tej samej wartości znoszą się; zsumuj pozostałe karty. Wygrywa najniższy wynik.',
+    tieBreak: 'Przy remisie wygrywa gracz, któremu zostało najmniej kart; jeśli remis trwa, zwycięstwo jest wspólne.',
     variants: 'Dla dłuższej gry graj rundy, aż ktoś osiągnie 100.',
   },
   dixit: {
@@ -150,6 +155,7 @@ const pl: GuideTranslations = {
     summary: 'Przesuwaj wywołane kaczki, by przykryć kartę albo zanurkować obok niej. Trzy rundy.',
     scoringHelp:
       'Zsumuj widoczne plusknięcia (od 1 do 5) na swoich stosach. Jeśli kończysz rundę z jednym stosem, ta suma staje się ujemna. Wygrywa najniższy wynik po 3 rundach.',
+    tieBreak: 'Przy remisie wygrywa gracz z najmniejszą liczbą widocznych kart na koniec 3. rundy; jeśli remis trwa, zwycięstwo jest wspólne.',
     variants: 'Warianty Rywalizacja, Presja (wartości ujemne podwojone w 3. rundzie) i Kooperacja.',
   },
   'flip-7': {
@@ -426,7 +432,8 @@ const pl: GuideTranslations = {
   splendor: {
     name: 'Splendor',
     summary: 'Zbieraj klejnoty, by kupować karty rozwoju i przyciągać arystokratów. Gdy ktoś osiągnie 15 punktów prestiżu, dokończcie rundę.',
-    scoringHelp: 'Zsumuj punkty prestiżu z kart i arystokratów (po 3). Przy remisie wygrywa gracz z najmniejszą liczbą kart.',
+    scoringHelp: 'Zsumuj punkty prestiżu z kart i arystokratów (po 3).',
+    tieBreak: 'Przy remisie wygrywa gracz, który kupił najmniej kart rozwoju.',
   },
   tarot: {
     name: 'Tarot francuski',

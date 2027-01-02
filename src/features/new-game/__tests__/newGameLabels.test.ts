@@ -5,7 +5,7 @@ import type { LineUpIssue } from '@/domain/game/newGame';
 import { QUICK_RULES } from '@/domain/game/scoring';
 import type { Seat } from '@/features/new-game/utils/lineUp';
 import type { LineUpHintInput } from '@/features/new-game/utils/newGameLabels';
-import { detailChip, lineUpHint, rulesRecap, stepAction, winChip } from '@/features/new-game/utils/newGameLabels';
+import { detailChip, lineUpHint, rulesRecap, stepAction } from '@/features/new-game/utils/newGameLabels';
 
 const rules = { ...QUICK_RULES, minPlayers: 2, maxPlayers: 4 };
 const ana: Seat = { playerId: toPlayerId('ana'), color: 0 };
@@ -42,18 +42,6 @@ describe('rulesRecap', () => {
 
     expect(rulesRecap(fr, scoredAtTheEnd, ['Panthéon', 'Agora'])).toBe(recap('Panthéon et Agora'));
     expect(rulesRecap(fr, scoredAtTheEnd, [])).toBe(recap(fr.newGame.noExpansion));
-  });
-});
-
-describe('winChip', () => {
-  it('says who wins, a darts game going to the first player down to 0', () => {
-    expect(winChip(fr, QUICK_RULES)).toBe(fr.rules.highestWins);
-    expect(winChip(fr, { ...QUICK_RULES, winCondition: 'lowest' })).toBe(fr.rules.lowestWins);
-    expect(winChip(fr, { ...QUICK_RULES, calculator: 'darts' })).toBe('↓ Premier à 0 gagne');
-  });
-
-  it('names the counting of a finish order, whose win condition is not a choice', () => {
-    expect(winChip(fr, { ...QUICK_RULES, calculator: 'finishOrder' })).toBe(fr.rules.countingFinishOrder);
   });
 });
 

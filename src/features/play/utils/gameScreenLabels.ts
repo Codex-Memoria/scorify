@@ -18,9 +18,9 @@ export interface EmptyBoard {
  * says so. A finish order ends once everyone is placed: its name says that.
  */
 export function gameHeaderLabel(tr: Dict, game: Readonly<Game>): string {
-  const { targetScore, maxRounds } = game.rulesSnapshot;
+  const { targetScore, maxRounds, winCondition } = game.rulesSnapshot;
   if (isFinishOrder(game.rulesSnapshot)) return `${game.name} · ${tr.rules.countingFinishOrder}`;
-  if (targetScore !== undefined) return tr.game.targetLabel(game.name, targetScore);
+  if (targetScore !== undefined) return `${game.name} · ${winCondition === 'highest' ? tr.rules.target(targetScore) : tr.rules.endAt(targetScore)}`;
   if (maxRounds !== undefined) return `${game.name} · ${roundWordingOf(tr, game.rulesSnapshot).count(maxRounds)}`;
   return tr.game.endlessLabel(game.name);
 }

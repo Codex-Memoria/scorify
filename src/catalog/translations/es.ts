@@ -41,6 +41,8 @@ const es: GuideTranslations = {
       'Se toman vagones para unir ciudades y completar los billetes de destino. La partida termina cuando a un jugador casi no le quedan vagones.',
     scoringHelp:
       'Cada ruta vale según su longitud: 1, 2, 4, 7, 10 o 15 puntos para 1 a 6 vagones. Al final, un billete completado suma su valor y uno fallido lo resta. El recorrido continuo más largo da 10.',
+    tieBreak:
+      'En caso de empate, gana quien haya completado más billetes y, después, quien tenga el recorrido más largo; si persiste, la victoria se comparte.',
   },
   azul: {
     name: 'Azul',
@@ -48,6 +50,7 @@ const es: GuideTranslations = {
       'Se toman azulejos para decorar el muro. Cada azulejo colocado puntúa según sus vecinos. La partida termina al final de la ronda en la que un jugador completa una fila.',
     scoringHelp:
       'Un azulejo aislado vale 1; si no, cuenta los azulejos unidos en fila y en columna. Los azulejos caídos al suelo cuestan −1, −1, −2, −2, −2, −3, −3, sin que el total baje de 0. Al final: 2 por fila, 7 por columna, 10 por color completo.',
+    tieBreak: 'En caso de empate, gana quien haya completado más filas de su muro; si persiste, la victoria se comparte.',
   },
   belote: {
     name: 'Belote',
@@ -93,7 +96,7 @@ const es: GuideTranslations = {
   codenames: {
     name: 'Código Secreto',
     summary: 'Dos equipos: el jefe de espías de cada equipo hace adivinar sus palabras con una sola pista cada vez, sin dar con el asesino.',
-    scoringHelp: 'El juego no cuenta puntos: introduce 1 punto para el equipo que gana la ronda y jugad las rondas que queráis.',
+    scoringHelp: 'El juego no cuenta puntos: tocad el equipo que gana la ronda y jugad las rondas que queráis.',
   },
   coinche: {
     name: 'Coinche',
@@ -130,9 +133,11 @@ const es: GuideTranslations = {
       'También se juega desde 301 o 701. Algunas mesas piden abrir con un doble, o dejan cerrar con cualquier dardo, o con un doble o un triple («master»).',
   },
   dekal: {
-    name: 'Dekal',
+    name: 'Dékal',
     summary: 'Se construye una cuadrícula de 4 × 4 cartas deslizando una carta por turno. Todo se cuenta al final.',
-    scoringHelp: 'Dos cartas vecinas (lado a lado, no en diagonal) del mismo valor se anulan; suma las cartas restantes. Gana el total más bajo.',
+    scoringHelp:
+      'Todas las cartas vecinas (lado a lado, no en diagonal) del mismo valor se anulan; suma las cartas restantes. Gana el total más bajo.',
+    tieBreak: 'En caso de empate, gana quien tenga menos cartas restantes; si persiste, la victoria se comparte.',
     variants: 'Para una partida más larga, encadena rondas hasta que un jugador llegue a 100.',
   },
   dixit: {
@@ -154,6 +159,7 @@ const es: GuideTranslations = {
     summary: 'Se mueven los patos llamados para cubrir una carta o zambullirse al lado. Tres rondas.',
     scoringHelp:
       'Suma las salpicaduras visibles (1 a 5) de tus montones. Si terminas la ronda con un solo montón, ese total pasa a ser negativo. Gana el total más bajo tras 3 rondas.',
+    tieBreak: 'En caso de empate, gana quien tenga menos cartas visibles al final de la 3.ª ronda; si persiste, la victoria se comparte.',
     variants: 'Variantes Competición, Presión (negativos dobles en la 3.ª ronda), Cooperativa.',
   },
   'flip-7': {
@@ -436,7 +442,8 @@ const es: GuideTranslations = {
     name: 'Splendor',
     summary:
       'Se reúnen gemas para comprar cartas de desarrollo y atraer nobles. Cuando un jugador llega a 15 puntos de prestigio, se termina la ronda.',
-    scoringHelp: 'Suma los puntos de prestigio de tus cartas y de tus nobles (3 cada uno). En caso de empate, gana quien tenga menos cartas.',
+    scoringHelp: 'Suma los puntos de prestigio de tus cartas y de tus nobles (3 cada uno).',
+    tieBreak: 'En caso de empate, gana quien haya comprado menos cartas de desarrollo.',
   },
   tarot: {
     name: 'Tarot francés',

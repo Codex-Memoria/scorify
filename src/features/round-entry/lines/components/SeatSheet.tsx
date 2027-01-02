@@ -50,6 +50,7 @@ export function SeatSheet({ sheet }: Readonly<SeatSheetProps>): React.JSX.Elemen
       <SeatSwitch seats={sheet.seats} current={current.participant.id} refused={sheet.refusedSeat} onSelect={select} />
       <ScoringHelp
         catalogId={sheet.catalogId}
+        winText={sheet.winText}
         sheet={{ lines: sheet.sheetLines, seatCount: sheet.seats.length }}
         open={helpedSeat === current.participant.id}
         onToggle={() => setHelpedSeat((seat) => (seat === current.participant.id ? undefined : current.participant.id))}

@@ -14,4 +14,8 @@ export const azul = defineGame({
     fr: 'Un carreau isolé vaut 1 ; sinon, comptez les carreaux reliés en ligne et en colonne. Les carreaux tombés au sol coûtent −1, −1, −2, −2, −2, −3, −3, sans que le total passe sous 0. En fin de partie : 2 par ligne, 7 par colonne, 10 par couleur complète.',
     en: 'A lone tile is worth 1; otherwise, count the connected tiles in its row and column. Tiles on the floor cost −1, −1, −2, −2, −2, −3, −3, though the total never drops below 0. At the end: 2 per row, 7 per column, 10 per complete colour.',
   },
+  tieBreak: {
+    fr: 'En cas d’égalité, celui qui a complété le plus de lignes de son mur gagne ; sinon, la victoire est partagée.',
+    en: 'On a tie, whoever completed the most rows of their wall wins; if still tied, they share the victory.',
+  },
 });

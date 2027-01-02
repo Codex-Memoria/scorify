@@ -32,14 +32,6 @@ export function launchReason(tr: Dict, issue: LineUpIssue | undefined, rules: Re
   return issue === 'empty' ? tr.newGame.noPlayers : lineUpIssueText(tr, issue, rules);
 }
 
-/** The header's strong chip: who wins, a darts game being won by the first player down to 0; a finish order and a point race name their counting. */
-export function winChip(tr: Dict, rules: Readonly<Pick<Rules, 'winCondition' | 'calculator'>>): string {
-  if (rules.calculator === 'darts') return tr.darts.firstToZero;
-  if (isFinishOrder(rules)) return tr.rules.countingFinishOrder;
-  if (rules.calculator === 'perPoint') return tr.rules.countingPerPoint;
-  return rules.winCondition === 'highest' ? tr.rules.highestWins : tr.rules.lowestWins;
-}
-
 /** The header's second chip: the players the game takes, or for a quick game that it ends by hand, which a finish order and a point race do not. */
 export function detailChip(tr: Dict, rules: Readonly<Pick<Rules, 'minPlayers' | 'maxPlayers' | 'calculator'>>, isFromTemplate: boolean): string {
   if (isFromTemplate || isFinishOrder(rules) || rules.calculator === 'perPoint') return tr.rules.playersRange(rules.minPlayers, rules.maxPlayers);

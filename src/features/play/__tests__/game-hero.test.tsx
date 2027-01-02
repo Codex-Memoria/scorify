@@ -21,6 +21,7 @@ async function renderHero(changes: Partial<GameHeroProps> = {}): Promise<void> {
   await renderApp(
     <GameHero
       label={LABEL}
+      winText={undefined}
       startedAt={STARTED_AT}
       mode="table"
       onModeChange={() => {}}
@@ -58,6 +59,14 @@ describe('game header guide button', () => {
   });
 });
 
+describe('game header win direction', () => {
+  it('says under the game name which total wins', async () => {
+    await renderHero({ winText: fr.rules.lowestWins });
+
+    expect(screen.getByText(fr.rules.lowestWins)).toBeOnTheScreen();
+  });
+});
+
 describe('game header view switch', () => {
   it('offers the chart, and counts the round, for a game of rounds', async () => {
     await renderHero();
@@ -71,6 +80,7 @@ describe('game header view switch', () => {
     await renderApp(
       <GameHero
         label={LABEL}
+        winText={undefined}
         startedAt={STARTED_AT}
         mode="table"
         onModeChange={() => {}}

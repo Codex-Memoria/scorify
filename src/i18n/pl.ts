@@ -395,7 +395,6 @@ const pl: Dict = {
   game: {
     missing: 'Ta partia już nie istnieje.',
     wrongSheet: 'Tej partii nie zapisuje się na tym arkuszu.',
-    targetLabel: (name, target) => `${name} · cel ${fmt.score(target)}`,
     endlessLabel: (name: string) => `${name} · bez końca, kończysz ręcznie`,
     backHome: 'Wróć na start',
     options: 'Opcje partii',
@@ -1355,6 +1354,7 @@ const pl: Dict = {
     },
     summary: 'O grze',
     scoring: 'Liczenie punktów',
+    tieBreak: 'Remis',
     variants: 'Popularne warianty',
     officialRules: 'Oficjalne zasady',
     disclaimer: 'Streszczenie przygotowane przez Scorify jako pomoc w liczeniu. Wiążące są tylko zasady wydawcy.',

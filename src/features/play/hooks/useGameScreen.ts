@@ -25,6 +25,7 @@ import { useServices } from '@/hooks/useServices';
 import { useUndoLastRound } from '@/hooks/useUndoLastRound';
 import { roundUndoQuestion } from '@/utils/undoQuestion';
 import { emptyBoardNote, finalRoundLabel, gameHeaderLabel, leaderLabel, nextRoundLabel, podiumLabel } from '@/features/play/utils/gameScreenLabels';
+import { winDirection } from '@/utils/ruleLabels';
 import { runAfter } from '@/utils/runAfter';
 import { canChangeRules } from '@/utils/settableRules';
 import { useOrderPlaced } from './useOrderPlaced';
@@ -68,6 +69,8 @@ export interface GameScreenModel extends GameViews {
   readonly menuItems: readonly GameMenuItem[];
   /** The game and how it ends, or the round on the podium. */
   readonly navLabel: string;
+  /** Who wins a game counted in points; the podium shows it by its steps. */
+  readonly winText: string | undefined;
   readonly leaderText: string;
   readonly played: number;
   /** The word over the board's count, « Tour ». */
@@ -160,6 +163,7 @@ export function useGameScreen(): GameScreenState {
     ...views,
     menuItems,
     navLabel: mode === 'podium' ? podiumLabel(tr, game) : gameHeaderLabel(tr, game),
+    winText: mode === 'podium' ? undefined : winDirection(tr, game.rulesSnapshot),
     leaderText: leaderLabel(tr, game, name),
     played,
     roundName: roundWordingOf(tr, game.rulesSnapshot).name,

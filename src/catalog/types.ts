@@ -53,6 +53,8 @@ export interface CatalogGame<Id extends string = CatalogId> {
   readonly scoringHelp: Localized;
   /** The points of each line of the sheet, shown in place of `scoringHelp` while counting. */
   readonly scoringReminder?: readonly ReminderEntry[];
+  /** Who wins when the first place is shared, as the official rules settle it; none while it is not checked. */
+  readonly tieBreak?: Localized;
   /** Common house rules worth knowing, such as Belote played to 501. */
   readonly variants?: Localized;
   /** Link to the publisher's official rules, only when checked. */

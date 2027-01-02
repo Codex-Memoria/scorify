@@ -14,4 +14,8 @@ export const aventuriersDuRail = defineGame({
     fr: 'Chaque route vaut selon sa longueur : 1, 2, 4, 7, 10 ou 15 points pour 1 à 6 wagons. En fin de partie, un billet réalisé ajoute sa valeur, un billet raté la retire. Le plus long chemin continu rapporte 10.',
     en: 'Each route scores by length: 1, 2, 4, 7, 10 or 15 points for 1 to 6 trains. At the end, a completed ticket adds its value, a failed one subtracts it. The longest continuous path scores 10.',
   },
+  tieBreak: {
+    fr: 'En cas d’égalité, celui qui a réalisé le plus de billets gagne, puis celui qui a le chemin le plus long ; sinon, la victoire est partagée.',
+    en: 'On a tie, whoever completed the most tickets wins, then whoever holds the longest path; if still tied, they share the victory.',
+  },
 });

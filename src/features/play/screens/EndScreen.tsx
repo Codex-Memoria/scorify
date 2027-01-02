@@ -172,6 +172,11 @@ function EndResult({ screen }: Readonly<EndScreenPartProps>): React.JSX.Element 
   return (
     <>
       <WinnerTitle winners={screen.winners} />
+      {screen.tieBreak ? (
+        <Body size="body" color={th.colors.stage.muted} style={{ textAlign: 'center' }}>
+          {screen.tieBreak}
+        </Body>
+      ) : null}
       {!isLargestText ? (
         // The steps repeat the list, which names every seat and opens its detail: screen readers skip them, avatars included (decision 0017).
         // They run edge to edge, as on the live podium.

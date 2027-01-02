@@ -382,7 +382,6 @@ const es: Dict = {
   game: {
     missing: 'Esta partida ya no existe.',
     wrongSheet: 'Esta partida no se anota en esta hoja.',
-    targetLabel: (name, target) => `${name} · objetivo ${fmt.score(target)}`,
     endlessLabel: (name: string) => `${name} · sin fin, termina a mano`,
     backHome: 'Volver al inicio',
     options: 'Opciones de la partida',
@@ -1349,6 +1348,7 @@ const es: Dict = {
     },
     summary: 'El juego',
     scoring: 'Contar los puntos',
+    tieBreak: 'Empate',
     variants: 'Variantes habituales',
     officialRules: 'Reglas oficiales',
     disclaimer: 'Resumen escrito por Scorify para ayudar a puntuar. Solo valen las reglas de la editorial.',

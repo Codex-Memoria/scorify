@@ -134,7 +134,7 @@ export default function GameGuideScreen(): React.JSX.Element {
   );
 }
 
-/** What the catalogue writes about its game, around the default rules: the box, the summary, the scoring, the variants and the official rules. */
+/** What the catalogue writes about its game, around the default rules: the box, the summary, the scoring, the ties, the variants and the official rules. */
 function CatalogueSections({ facts, defaultRules, onOpenUrl, onSendFeedback, feedbackNotice }: Readonly<CatalogueSectionsProps>): React.JSX.Element {
   const tr = useT();
   const { game, text, credits, tiles } = facts;
@@ -146,6 +146,7 @@ function CatalogueSections({ facts, defaultRules, onOpenUrl, onSendFeedback, fee
       <GuideSection title={tr.guide.summary} text={text.summary} />
       {defaultRules}
       <GuideSection title={tr.guide.scoring} text={text.scoringHelp} />
+      {text.tieBreak ? <GuideSection title={tr.guide.tieBreak} text={text.tieBreak} /> : null}
       {text.variants ? <GuideSection title={tr.guide.variants} text={text.variants} /> : null}
       {officialRules ? <GuideLink icon={ExternalLink} label={tr.guide.officialRules} onPress={() => onOpenUrl(officialRules)} /> : null}
       <Body size="footnote" muted>
