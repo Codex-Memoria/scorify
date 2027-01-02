@@ -2,6 +2,7 @@ import type { SheetBox } from '@/domain/game/sheetLines';
 import { isSheetLineKey } from '@/domain/game/sheetLines';
 import type { SheetLine } from '@/domain/game/types';
 import type { Dict } from '@/i18n';
+import { isPresent } from '@/lib/list';
 
 /** The lines Cascadia counts in two boxes, the size of the largest area then its bonus. */
 const HABITATS: ReadonlySet<string> = new Set(['mountains', 'forests', 'prairies', 'wetlands', 'rivers']);
@@ -15,8 +16,18 @@ export function sheetLineName(tr: Dict, line: Readonly<SheetLine>): string {
   return line.name ?? (isSheetLineKey(line.id) ? tr.sheetLines[line.id] : line.id);
 }
 
-/** What a box is called: its line, and which of its boxes when the line has several. */
+/** What a line that takes a count multiplies it by, « nombre × 3 pts »; undefined for a line that takes points. */
+export function countNote(tr: Dict, { pointsEach }: Readonly<SheetLine>): string | undefined {
+  return pointsEach === undefined ? undefined : tr.finalScore.counted(tr.common.points(pointsEach));
+}
+
+/** What a box is called: its line, which of its boxes when the line has several, and that it takes a count where it does. */
 export function sheetBoxName(tr: Dict, box: Readonly<Pick<SheetBox, 'line' | 'rank'>>): string {
+  return [rankedName(tr, box), countNote(tr, box.line)].filter(isPresent).join(', ');
+}
+
+/** The name of a box's line, and which of its boxes when the line has several. */
+function rankedName(tr: Dict, box: Readonly<Pick<SheetBox, 'line' | 'rank'>>): string {
   const name = sheetLineName(tr, box.line);
   if ((box.line.boxes ?? 1) === 1) return name;
   const part = boxPart(tr, box);

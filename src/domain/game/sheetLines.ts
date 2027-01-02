@@ -130,8 +130,8 @@ export function sheetBoxes(lines: readonly SheetLine[]): SheetBox[] {
 /** What the typed values of one seat add up to on `lines`; an empty box counts 0. */
 export function sheetTotal(lines: readonly SheetLine[], values: Readonly<Record<string, number>>): number {
   return sheetBoxes(lines).reduce((total, { id, line }) => {
-    const value = values[id] ?? 0;
+    const points = (values[id] ?? 0) * (line.pointsEach ?? 1);
 
-    return line.subtracts ? total - value : total + value;
+    return line.subtracts ? total - points : total + points;
   }, 0);
 }

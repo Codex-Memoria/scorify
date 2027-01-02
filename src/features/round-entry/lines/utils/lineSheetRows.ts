@@ -7,7 +7,7 @@ import type { RefusedBox, SheetTexts } from '@/features/round-entry/lines/utils/
 import type { FinalTotals } from '@/features/round-entry/utils/finalScore';
 import type { Dict } from '@/i18n';
 import { isPresent } from '@/lib/list';
-import { sheetBoxName, sheetLineName } from '@/utils/sheetLineName';
+import { countNote, sheetBoxName, sheetLineName } from '@/utils/sheetLineName';
 
 /** A seat on the sheet by lines. */
 export interface LineSheetSeat {
@@ -29,7 +29,7 @@ export interface SeatBox {
 export interface SeatLine {
   readonly line: SheetLine;
   readonly name: string;
-  /** What one of its things is worth, and that its points come off the total. */
+  /** What one of its things is worth or what its count is multiplied by, and that its points come off the total. */
   readonly note: string | undefined;
   readonly boxes: readonly SeatBox[];
 }
@@ -71,7 +71,7 @@ export function seatLines(
 /** A line the player renamed keeps no rate: it may count something else. */
 function lineNote(tr: Dict, line: Readonly<SheetLine>, rates: ReadonlyMap<string, string>): string | undefined {
   const rate = line.name === undefined ? rates.get(line.id) : undefined;
-  const parts = [rate, line.subtracts ? tr.finalScore.subtracted : undefined].filter(isPresent);
+  const parts = [rate, countNote(tr, line), line.subtracts ? tr.finalScore.subtracted : undefined].filter(isPresent);
 
   return parts.length > 0 ? parts.join(', ') : undefined;
 }

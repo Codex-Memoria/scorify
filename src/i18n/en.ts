@@ -1666,6 +1666,7 @@ const en: Dict = {
     seatTotal: (name: string, total: string) => `${name} · ${total}`,
     subtracted: 'to subtract',
     rate: (points: number, when: string) => `${n(points, 'point', 'points')} ${when}`,
+    counted: (points: string) => `number × ${points}`,
     boxA11y: (line: string, seat: string) => `${line}, ${seat}`,
     editTitle: 'Edit sheet',
     saveEdit: 'Save sheet',

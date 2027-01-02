@@ -12,7 +12,7 @@ import { Toggle } from '@/ui/forms/Toggle';
 import { Column } from '@/ui/layout/Column';
 import { Row } from '@/ui/layout/Row';
 import { Body } from '@/ui/typography/Body';
-import { sheetLineName } from '@/utils/sheetLineName';
+import { countNote, sheetLineName } from '@/utils/sheetLineName';
 
 /** A line being composed, its place from 1, the game it belongs to and how to change it. */
 export interface SheetComposerLineProps {
@@ -30,6 +30,7 @@ export function SheetComposerLine({ draft, line, position, update, isNameRefused
   const tr = useT();
   const lines = draft.sheetLines ?? [];
   const name = sheetLineName(tr, line);
+  const counted = countNote(tr, line);
   // A line the user has not named yet is told by its place.
   const spoken = name || tr.template.lineNumber(position);
   const changeLines = (change: (lines: readonly SheetLine[]) => readonly SheetLine[]): void =>
@@ -46,6 +47,7 @@ export function SheetComposerLine({ draft, line, position, update, isNameRefused
         maxLength={LINE_NAME_MAX_LENGTH}
         invalid={isNameRefused && isUnnamed(line)}
       />
+      {counted === undefined ? null : <Body size="callout">{counted}</Body>}
       <Row wrap align="center" gap="sm">
         <Row align="center" gap="sm" style={{ flexGrow: 1 }}>
           <Toggle

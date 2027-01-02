@@ -135,6 +135,7 @@ function sheetLineOf(v: unknown): SheetLine {
       ...optional(l, 'subtracts', readBoolean),
       // Bounded before the boxes are counted out: a forged number must not size a list.
       ...optional(l, 'boxes', readWhole(1, MAX_SHEET_BOXES)),
+      ...optional(l, 'pointsEach', readWhole(1)),
     };
     if (line.name === undefined && !isSheetLineKey(line.id)) throw new Refused('neither a named line nor a known one', 'id');
     return line;

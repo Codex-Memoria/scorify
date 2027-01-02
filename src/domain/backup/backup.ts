@@ -12,7 +12,7 @@ import { nameKey } from '@/domain/game/playerNames';
  * The backup layout's version, raised with every field a record gains (decision 0034). A newer file is refused; an older
  * one is read when it holds only fields this version knows.
  */
-export const BACKUP_VERSION = 7;
+export const BACKUP_VERSION = 8;
 
 /** A larger file is refused unread. A four-player game takes 2 kB for ten typed rounds and 22 kB for darts of twenty visits each: this holds some 3,000 of the heaviest. */
 export const MAX_BACKUP_BYTES = 64 * 1024 * 1024;

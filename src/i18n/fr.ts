@@ -1691,6 +1691,8 @@ const fr = {
     subtracted: 'à retrancher',
     /** « 6 points par carte », under a line's name. */
     rate: (points: number, when: string) => `${n(points, 'point', 'points')} ${when}`,
+    /** « nombre × 3 pts », under the name of a line one types a count in. */
+    counted: (points: string) => `nombre × ${points}`,
     boxA11y: (line: string, seat: string) => `${line}, ${seat}`,
     editTitle: 'Modifier la feuille',
     saveEdit: 'Enregistrer la feuille',
