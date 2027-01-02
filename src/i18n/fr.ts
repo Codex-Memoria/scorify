@@ -1690,7 +1690,7 @@ const fr = {
     sitsOut: (name: string) => `${name} distribue et ne joue pas cette donne.`,
     game: 'Jeu',
     games: { grand: 'Grand', null: 'Null' },
-    hand: 'Main',
+    hand: 'De la main',
     handHint: 'Joué sans ramasser le skat.',
     openHint: 'Cartes sur table.',
     matadors: 'Matadors',

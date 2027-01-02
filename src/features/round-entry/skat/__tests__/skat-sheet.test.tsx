@@ -41,7 +41,7 @@ describe('Skat deal sheet', () => {
     await press('radio', 'Ben');
     await press('radio', /^Pique/);
     await press('button', 'Un matador de plus');
-    await press('switch', 'Main');
+    await press('switch', 'De la main');
     await userEvent.press(required(screen.getAllByRole('radio', { name: 'Schneider' })[1], 'the announced Schneider'));
     await press('radio', 'Gagné');
 
