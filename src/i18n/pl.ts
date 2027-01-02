@@ -1666,10 +1666,10 @@ const pl: Dict = {
   klaverjas: {
     maker: 'Kto wybrał atut?',
     pickMaker: 'Wybierz drużynę, która wybrała atut, żeby zobaczyć wyniki.',
-    roem: (points) => `Roem ${points}`,
-    pitOf: (team) => `Pit ${team}`,
-    kraak: 'Kraken',
-    kraaks: { none: 'Brak', kraak: 'Kraak ×2', herkraak: 'Herkraak ×4' },
+    roem: (points) => `Meldunki ${points}`,
+    pitOf: (team) => `Capot ${team}`,
+    kraak: 'Kontra',
+    kraaks: { none: 'Brak', kraak: 'Kontra ×2', herkraak: 'Rekontra ×4' },
     takesAll: (team, points) => `Wszystkie punkty: ${team}, ${fmt.score(points)}.`,
   },
   finalScore: {

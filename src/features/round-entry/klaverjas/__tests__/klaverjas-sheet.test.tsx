@@ -59,10 +59,10 @@ describe('Klaverjas deal sheet', () => {
   it('gives a kraakt pit whole to the team that made it', async () => {
     const [us, them] = await openSheet();
     await press('radio', 'Eux');
-    await press('togglebutton', 'Pit Eux');
-    await press('togglebutton', 'Pit Eux');
-    await press('togglebutton', 'Pit Nous');
-    await press('radio', 'Kraak ×2');
+    await press('togglebutton', 'Capot Eux');
+    await press('togglebutton', 'Capot Eux');
+    await press('togglebutton', 'Capot Nous');
+    await press('radio', 'Contré ×2');
 
     expect(screen.getByText('Tous les points : Nous, 524.')).toBeOnTheScreen();
     expect(await saved()).toEqual({ [us]: 524, [them]: 0 });

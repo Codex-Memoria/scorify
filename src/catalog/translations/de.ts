@@ -247,7 +247,7 @@ const de: GuideTranslations = {
     summary:
       'Niederländischer Verwandter von Belote, mit 32 Karten und zwei Teams zu zweit: Wer Trumpf wählt, muss mehr als die Hälfte der Punkte machen. Gespielt werden 16 Spiele; die höchste Summe gewinnt.',
     scoringHelp:
-      'Ein Spiel zählt 162 Punkte, davon 10 für den letzten Stich, plus Roem: Dreierfolge 20, Viererfolge 50, König und Dame in Trumpf 20, vier gleiche Karten 100 (Buben 200) und 100 für alle Stiche. Macht das Team, das Trumpf gewählt hat, nicht mehr als das andere, bekommt es 0, und die Gegner bekommen alles, auch den Roem.',
+      'Ein Spiel zählt 162 Punkte, davon 10 für den letzten Stich, plus Meldungen (Roem): Dreierfolge 20, Viererfolge 50, König und Dame in Trumpf 20, vier gleiche Karten 100 (Buben 200) und 100 für alle Stiche. Macht das Team, das Trumpf gewählt hat, nicht mehr als das andere, bekommt es 0, und die Gegner bekommen alles, auch den Roem.',
     variants:
       'Manche Runden spielen bis 1.500 Punkte statt 16 Spiele: Stellt das Ziel ein und entfernt die Zahl der Runden. Gibt ein Team Kontra (kraken), bekommen die Gewinner alle Punkte des Spiels, verdoppelt.',
   },

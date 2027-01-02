@@ -1659,10 +1659,10 @@ const it: Dict = {
   klaverjas: {
     maker: 'Chi ha scelto la briscola?',
     pickMaker: 'Scegli la squadra che ha fatto la briscola per vedere i punti.',
-    roem: (points) => `Roem ${points}`,
-    pitOf: (team) => `Pit ${team}`,
-    kraak: 'Kraken',
-    kraaks: { none: 'Nessuno', kraak: 'Kraak ×2', herkraak: 'Herkraak ×4' },
+    roem: (points) => `Annunci ${points}`,
+    pitOf: (team) => `Capot ${team}`,
+    kraak: 'Contro',
+    kraaks: { none: 'Nessuno', kraak: 'Contro ×2', herkraak: 'Surcontro ×4' },
     takesAll: (team, points) => `Tutti i punti: ${team}, ${fmt.score(points)}.`,
   },
   finalScore: {

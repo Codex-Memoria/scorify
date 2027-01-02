@@ -1667,10 +1667,10 @@ const de: Dict = {
   klaverjas: {
     maker: 'Wer hat Trumpf gewählt?',
     pickMaker: 'Wähl das Team, das Trumpf gemacht hat, um die Punkte zu sehen.',
-    roem: (points) => `Roem ${points}`,
-    pitOf: (team) => `Pit ${team}`,
-    kraak: 'Kraken',
-    kraaks: { none: 'Keins', kraak: 'Kraak ×2', herkraak: 'Herkraak ×4' },
+    roem: (points) => `Meldungen ${points}`,
+    pitOf: (team) => `Capot ${team}`,
+    kraak: 'Kontra',
+    kraaks: { none: 'Keins', kraak: 'Kontra ×2', herkraak: 'Rekontra ×4' },
     takesAll: (team, points) => `Alle Punkte: ${team}, ${fmt.score(points)}.`,
   },
   finalScore: {

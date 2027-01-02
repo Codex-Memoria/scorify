@@ -1661,10 +1661,10 @@ const pt: Dict = {
   klaverjas: {
     maker: 'Quem escolheu o trunfo?',
     pickMaker: 'Escolhe a equipa que fez o trunfo para ver os pontos.',
-    roem: (points) => `Roem ${points}`,
-    pitOf: (team) => `Pit ${team}`,
-    kraak: 'Kraken',
-    kraaks: { none: 'Nenhum', kraak: 'Kraak ×2', herkraak: 'Herkraak ×4' },
+    roem: (points) => `Anúncios ${points}`,
+    pitOf: (team) => `Capot ${team}`,
+    kraak: 'Contra',
+    kraaks: { none: 'Nenhum', kraak: 'Contra ×2', herkraak: 'Recontra ×4' },
     takesAll: (team, points) => `Todos os pontos: ${team}, ${fmt.score(points)}.`,
   },
   finalScore: {

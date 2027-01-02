@@ -1678,10 +1678,10 @@ const fr = {
   klaverjas: {
     maker: 'Qui a choisi l’atout ?',
     pickMaker: 'Choisis l’équipe qui a fait l’atout pour voir les points.',
-    roem: (points: number) => `Roem ${points}`,
-    pitOf: (team: string) => `Pit ${team}`,
-    kraak: 'Kraken',
-    kraaks: { none: 'Aucun', kraak: 'Kraak ×2', herkraak: 'Herkraak ×4' },
+    roem: (points: number) => `Annonces ${points}`,
+    pitOf: (team: string) => `Capot ${team}`,
+    kraak: 'Contre',
+    kraaks: { none: 'Aucun', kraak: 'Contré ×2', herkraak: 'Surcontré ×4' },
     takesAll: (team: string, points: number) => `Tous les points : ${team}, ${fmt.score(points)}.`,
   },
   finalScore: {
