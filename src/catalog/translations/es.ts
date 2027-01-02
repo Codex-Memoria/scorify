@@ -133,9 +133,11 @@ const es: GuideTranslations = {
       'También se juega desde 301 o 701. Algunas mesas piden abrir con un doble, o dejan cerrar con cualquier dardo, o con un doble o un triple («master»).',
   },
   dekal: {
-    name: 'Dekal',
+    name: 'Dékal',
     summary: 'Se construye una cuadrícula de 4 × 4 cartas deslizando una carta por turno. Todo se cuenta al final.',
-    scoringHelp: 'Dos cartas vecinas (lado a lado, no en diagonal) del mismo valor se anulan; suma las cartas restantes. Gana el total más bajo.',
+    scoringHelp:
+      'Todas las cartas vecinas (lado a lado, no en diagonal) del mismo valor se anulan; suma las cartas restantes. Gana el total más bajo.',
+    tieBreak: 'En caso de empate, gana quien tenga menos cartas restantes; si persiste, la victoria se comparte.',
     variants: 'Para una partida más larga, encadena rondas hasta que un jugador llegue a 100.',
   },
   dixit: {

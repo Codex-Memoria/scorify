@@ -133,10 +133,11 @@ const nl: GuideTranslations = {
       'Er wordt ook vanaf 301 of 701 gespeeld. Sommige tafels laten beginnen op een dubbel, of laten met elke pijl uitgooien, of met een dubbel of een triple („master out”).',
   },
   dekal: {
-    name: 'Dekal',
+    name: 'Dékal',
     summary: 'Je bouwt een raster van 4 × 4 kaarten door elke beurt een kaart in te schuiven. Alles wordt aan het einde geteld.',
     scoringHelp:
-      'Twee aangrenzende kaarten (naast elkaar, niet diagonaal) met dezelfde waarde heffen elkaar op; tel de overige kaarten op. Het laagste totaal wint.',
+      'Alle aangrenzende kaarten (naast elkaar, niet diagonaal) met dezelfde waarde heffen elkaar op; tel de overige kaarten op. Het laagste totaal wint.',
+    tieBreak: 'Bij gelijkspel wint wie de minste kaarten overheeft; blijft het gelijk, dan wordt de overwinning gedeeld.',
     variants: 'Voor een langer spel speel je rondes tot een speler 100 bereikt.',
   },
   dixit: {

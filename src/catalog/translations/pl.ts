@@ -130,9 +130,11 @@ const pl: GuideTranslations = {
       'Gra się też od 301 lub 701. Przy niektórych stołach trzeba zacząć od podwójnego pola, albo kończyć można dowolną lotką, albo podwójnym lub potrójnym polem („master”).',
   },
   dekal: {
-    name: 'Dekal',
+    name: 'Dékal',
     summary: 'Zbuduj siatkę 4 × 4 z kart, wsuwając w każdej turze jedną kartę. Wszystko liczy się na końcu.',
-    scoringHelp: 'Dwie sąsiednie karty (bokiem, nie po skosie) o tej samej wartości znoszą się; zsumuj pozostałe karty. Wygrywa najniższy wynik.',
+    scoringHelp:
+      'Wszystkie sąsiednie karty (bokiem, nie po skosie) o tej samej wartości znoszą się; zsumuj pozostałe karty. Wygrywa najniższy wynik.',
+    tieBreak: 'Przy remisie wygrywa gracz, któremu zostało najmniej kart; jeśli remis trwa, zwycięstwo jest wspólne.',
     variants: 'Dla dłuższej gry graj rundy, aż ktoś osiągnie 100.',
   },
   dixit: {

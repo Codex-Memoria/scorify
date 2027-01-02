@@ -132,9 +132,11 @@ const it: GuideTranslations = {
       'Si gioca anche da 301 o 701. Alcuni tavoli chiedono di aprire con un doppio, o lasciano chiudere con qualsiasi freccetta, o con un doppio o un triplo («master»).',
   },
   dekal: {
-    name: 'Dekal',
+    name: 'Dékal',
     summary: 'Costruisci una griglia di carte 4 × 4, facendo scorrere una carta a ogni turno. Si conta tutto alla fine.',
-    scoringHelp: 'Due carte vicine (affiancate, non in diagonale) dello stesso valore si annullano; somma le altre carte. Vince il totale più basso.',
+    scoringHelp:
+      'Tutte le carte vicine (affiancate, non in diagonale) dello stesso valore si annullano; somma le altre carte. Vince il totale più basso.',
+    tieBreak: 'In caso di parità, vince chi ha meno carte rimaste; se la parità resta, la vittoria è condivisa.',
     variants: 'Per una partita più lunga, gioca più mani finché un giocatore arriva a 100.',
   },
   dixit: {

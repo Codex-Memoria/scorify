@@ -133,10 +133,11 @@ const de: GuideTranslations = {
       'Gespielt wird auch ab 301 oder 701. Manche Runden verlangen, mit einem Doppel zu beginnen, oder lassen jeden Pfeil zum Finish zu, oder ein Doppel oder Triple („Master Out“).',
   },
   dekal: {
-    name: 'Dekal',
+    name: 'Dékal',
     summary: 'Ihr baut ein Raster aus 4 × 4 Karten, indem ihr pro Zug eine Karte einschiebt. Alles wird am Ende gezählt.',
     scoringHelp:
-      'Zwei benachbarte Karten (nebeneinander, nicht diagonal) mit gleichem Wert heben sich auf; addiert die übrigen Karten. Die niedrigste Summe gewinnt.',
+      'Alle benachbarten Karten (nebeneinander, nicht diagonal) mit gleichem Wert heben sich auf; addiert die übrigen Karten. Die niedrigste Summe gewinnt.',
+    tieBreak: 'Bei Gleichstand gewinnt, wer die wenigsten Karten übrig hat; sonst wird der Sieg geteilt.',
     variants: 'Für eine längere Partie spielt Runde um Runde, bis jemand 100 erreicht.',
   },
   dixit: {
