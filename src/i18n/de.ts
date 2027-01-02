@@ -1342,6 +1342,7 @@ const de: Dict = {
       skyjo: 'Skyjo',
       hearts: 'Hearts',
       manille: 'Manille',
+      klaverjas: 'Klaverjas',
       unoFlip: 'Uno Flip',
       yams: 'Kniffel',
       wins: 'Siegzähler',
@@ -1662,6 +1663,15 @@ const de: Dict = {
     noTrumpSub: 'Die erzielten Punkte werden verdoppelt.',
     drawn: 'Gleichstand 34-34: Das Spiel zählt nicht.',
     validate: 'Spiel speichern',
+  },
+  klaverjas: {
+    maker: 'Wer hat Trumpf gewählt?',
+    pickMaker: 'Wähl das Team, das Trumpf gemacht hat, um die Punkte zu sehen.',
+    roem: (points) => `Roem ${points}`,
+    pitOf: (team) => `Pit ${team}`,
+    kraak: 'Kraken',
+    kraaks: { none: 'Keins', kraak: 'Kraak ×2', herkraak: 'Herkraak ×4' },
+    takesAll: (team, points) => `Alle Punkte: ${team}, ${fmt.score(points)}.`,
   },
   finalScore: {
     title: 'Spielende',

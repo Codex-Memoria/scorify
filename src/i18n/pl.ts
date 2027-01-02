@@ -1340,6 +1340,7 @@ const pl: Dict = {
       skyjo: 'Skyjo',
       hearts: 'Kierki',
       manille: 'Manille',
+      klaverjas: 'Klaverjas',
       unoFlip: 'Uno Flip',
       yams: 'Yahtzee',
       wins: 'Licznik zwycięstw',
@@ -1661,6 +1662,15 @@ const pl: Dict = {
     noTrumpSub: 'Zdobyte punkty są podwajane.',
     drawn: 'Remis 34-34: rozdanie się nie liczy.',
     validate: 'Zapisz rozdanie',
+  },
+  klaverjas: {
+    maker: 'Kto wybrał atut?',
+    pickMaker: 'Wybierz drużynę, która wybrała atut, żeby zobaczyć wyniki.',
+    roem: (points) => `Roem ${points}`,
+    pitOf: (team) => `Pit ${team}`,
+    kraak: 'Kraken',
+    kraaks: { none: 'Brak', kraak: 'Kraak ×2', herkraak: 'Herkraak ×4' },
+    takesAll: (team, points) => `Wszystkie punkty: ${team}, ${fmt.score(points)}.`,
   },
   finalScore: {
     title: 'Koniec gry',

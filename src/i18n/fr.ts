@@ -1353,6 +1353,7 @@ const fr = {
       skyjo: 'Skyjo',
       hearts: 'Dame de pique',
       manille: 'Manille',
+      klaverjas: 'Klaverjas',
       unoFlip: 'Uno Flip',
       yams: 'Yams',
       wins: 'Compteur de victoires',
@@ -1673,6 +1674,15 @@ const fr = {
     noTrumpSub: 'Les points marqués sont doublés.',
     drawn: 'Égalité 34-34 : la donne ne compte pas.',
     validate: 'Valider la donne',
+  },
+  klaverjas: {
+    maker: 'Qui a choisi l’atout ?',
+    pickMaker: 'Choisis l’équipe qui a fait l’atout pour voir les points.',
+    roem: (points: number) => `Roem ${points}`,
+    pitOf: (team: string) => `Pit ${team}`,
+    kraak: 'Kraken',
+    kraaks: { none: 'Aucun', kraak: 'Kraak ×2', herkraak: 'Herkraak ×4' },
+    takesAll: (team: string, points: number) => `Tous les points : ${team}, ${fmt.score(points)}.`,
   },
   finalScore: {
     title: 'Fin de partie',

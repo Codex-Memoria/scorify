@@ -1329,6 +1329,7 @@ const en: Dict = {
       skyjo: 'Skyjo',
       hearts: 'Hearts',
       manille: 'Manille',
+      klaverjas: 'Klaverjas',
       unoFlip: 'Uno Flip',
       yams: 'Yahtzee',
       wins: 'Win counter',
@@ -1649,6 +1650,15 @@ const en: Dict = {
     noTrumpSub: 'The points scored are doubled.',
     drawn: '34-34 tie: the deal does not count.',
     validate: 'Save the deal',
+  },
+  klaverjas: {
+    maker: 'Who chose trumps?',
+    pickMaker: 'Pick the team that chose trumps to see the scores.',
+    roem: (points) => `Roem ${points}`,
+    pitOf: (team) => `Pit ${team}`,
+    kraak: 'Kraken',
+    kraaks: { none: 'None', kraak: 'Kraak ×2', herkraak: 'Herkraak ×4' },
+    takesAll: (team, points) => `All the points: ${team}, ${fmt.score(points)}.`,
   },
   finalScore: {
     title: 'End of game',

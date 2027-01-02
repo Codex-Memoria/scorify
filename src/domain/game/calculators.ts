@@ -97,6 +97,7 @@ export const CALCULATORS: Readonly<Record<Calculator, Traits>> = {
   skyjo: { ...SCORING_SHEET, sheet: 'skyjo', openTable: true },
   hearts: { ...SCORING_SHEET, sheet: 'hearts', variants: 'hearts' },
   manille: { ...SCORING_SHEET, sheet: 'manille', choosesQuickButtons: false },
+  klaverjas: { ...SCORING_SHEET, sheet: 'klaverjas' },
   yams: { ...SCORING_SHEET, sheet: 'yams', recorded: true },
   wins: { ...SCORING_SHEET, sheet: 'wins', openTable: true, choosesCounting: true },
   finishOrder: { ...SCORING_SHEET, sheet: 'finishOrder', choosesCounting: true, roundLimit: false },

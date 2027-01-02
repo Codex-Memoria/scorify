@@ -1,6 +1,6 @@
 Scorify houdt de score bij van je bord- en kaartspellen, van de eerste ronde tot het podium.
 
-• 55 spellen met uitleg over de telling, waarvan 19 waarbij de app voor je rekent: Belote, Coinche, Frans tarot, Manille, Hartenjagen, Skyjo, Uno, Mille Bornes, Yahtzee, Mölkky, Jeu de boules, Darts, Tafelvoetbal, Tafeltennis…
+• 55 spellen met uitleg over de telling, waarvan 20 waarbij de app voor je rekent: Belote, Coinche, Frans tarot, Manille, Hartenjagen, Skyjo, Uno, Mille Bornes, Yahtzee, Mölkky, Jeu de boules, Darts, Tafelvoetbal, Tafeltennis…
 • Een snel potje voor elk ander spel, of een spel dat je zelf maakt.
 • Verbeter een eerdere ronde, voeg tijdens het potje een speler toe of haal er een weg.
 • De tabel met rondes, de grafiek van het potje, de eindstand en een titel voor wie die verdiend heeft.

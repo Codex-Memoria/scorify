@@ -1341,6 +1341,7 @@ const nl: Dict = {
       skyjo: 'Skyjo',
       hearts: 'Hartenjagen',
       manille: 'Manille',
+      klaverjas: 'Klaverjassen',
       unoFlip: 'Uno Flip',
       yams: 'Yahtzee',
       wins: 'Overwinningsteller',
@@ -1661,6 +1662,15 @@ const nl: Dict = {
     noTrumpSub: 'De behaalde punten worden verdubbeld.',
     drawn: 'Gelijkspel 34-34: het spel telt niet.',
     validate: 'Spel opslaan',
+  },
+  klaverjas: {
+    maker: 'Wie maakte troef?',
+    pickMaker: 'Kies het team dat troef maakte om de scores te zien.',
+    roem: (points) => `Roem ${points}`,
+    pitOf: (team) => `Pit ${team}`,
+    kraak: 'Kraken',
+    kraaks: { none: 'Geen', kraak: 'Kraak ×2', herkraak: 'Herkraak ×4' },
+    takesAll: (team, points) => `Alle punten: ${team}, ${fmt.score(points)}.`,
   },
   finalScore: {
     title: 'Einde van het spel',

@@ -248,7 +248,7 @@ const es: GuideTranslations = {
     scoringHelp:
       'Una mano vale 162 puntos, 10 de ellos por la última baza, más el roem: escalera de tres 20, de cuatro 50, rey y dama de triunfo 20, cuatro cartas iguales 100 (jotas 200) y 100 por hacer todas las bazas. Si el equipo que eligió el triunfo no hace más que el otro, se anota 0 y sus rivales se lo llevan todo, roem incluido.',
     variants:
-      'Algunas mesas juegan a 1.500 puntos en lugar de 16 manos: fija el objetivo y quita el número de rondas. Cuando un equipo dobla (kraken), los puntos de la mano valen el doble.',
+      'Algunas mesas juegan a 1.500 puntos en lugar de 16 manos: fija el objetivo y quita el número de rondas. Cuando un equipo dobla (kraken), quien gana se lleva todos los puntos de la mano, doblados.',
   },
   'le-baron': {
     name: 'Le Baron',

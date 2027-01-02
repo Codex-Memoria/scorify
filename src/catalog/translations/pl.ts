@@ -243,7 +243,7 @@ const pl: GuideTranslations = {
     scoringHelp:
       'Rozdanie jest warte 162 punkty, w tym 10 za ostatnią lewę, plus roem: sekwens trzech kart 20, czterech 50, król i dama atutowa 20, cztery jednakowe karty 100 (walety 200) oraz 100 za wszystkie lewy. Jeśli para, która wybrała atut, nie zdobędzie więcej niż druga, dostaje 0, a przeciwnicy biorą wszystko, razem z roem.',
     variants:
-      'Niektórzy grają do 1500 punktów zamiast 16 rozdań: ustaw cel i usuń liczbę rund. Gdy para kontruje (kraken), punkty rozdania liczą się podwójnie.',
+      'Niektórzy grają do 1500 punktów zamiast 16 rozdań: ustaw cel i usuń liczbę rund. Gdy para kontruje (kraken), zwycięzcy biorą wszystkie punkty rozdania, podwojone.',
   },
   'le-baron': {
     name: 'Le Baron',

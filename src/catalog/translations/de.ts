@@ -249,7 +249,7 @@ const de: GuideTranslations = {
     scoringHelp:
       'Ein Spiel zählt 162 Punkte, davon 10 für den letzten Stich, plus Roem: Dreierfolge 20, Viererfolge 50, König und Dame in Trumpf 20, vier gleiche Karten 100 (Buben 200) und 100 für alle Stiche. Macht das Team, das Trumpf gewählt hat, nicht mehr als das andere, bekommt es 0, und die Gegner bekommen alles, auch den Roem.',
     variants:
-      'Manche Runden spielen bis 1.500 Punkte statt 16 Spiele: Stellt das Ziel ein und entfernt die Zahl der Runden. Gibt ein Team Kontra (kraken), zählen die Punkte des Spiels doppelt.',
+      'Manche Runden spielen bis 1.500 Punkte statt 16 Spiele: Stellt das Ziel ein und entfernt die Zahl der Runden. Gibt ein Team Kontra (kraken), bekommen die Gewinner alle Punkte des Spiels, verdoppelt.',
   },
   'le-baron': {
     name: 'Le Baron',
