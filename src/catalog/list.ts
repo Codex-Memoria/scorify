@@ -7,12 +7,15 @@ import { sevenWonders } from './games/7-wonders.game';
 import { aventuriersDuRail } from './games/aventuriers-du-rail.game';
 import { azul } from './games/azul.game';
 import { belote } from './games/belote.game';
+import { burraco } from './games/burraco.game';
 import { cabanga } from './games/cabanga.game';
+import { canasta } from './games/canasta.game';
 import { carcassonne } from './games/carcassonne.game';
 import { cascadia } from './games/cascadia.game';
 import { cartographers } from './games/cartographers.game';
 import { catan } from './games/catan.game';
 import { chateauCombo } from './games/chateau-combo.game';
+import { chinchon } from './games/chinchon.game';
 import { codenames } from './games/codenames.game';
 import { coinche } from './games/coinche.game';
 import { crackList } from './games/crack-list.game';
@@ -53,7 +56,9 @@ import { petanque } from './games/petanque.game';
 import { pingPong } from './games/ping-pong.game';
 import { qwirkle } from './games/qwirkle.game';
 import { qwixx } from './games/qwixx.game';
+import { rami } from './games/rami.game';
 import { rummikub } from './games/rummikub.game';
+import { scopa } from './games/scopa.game';
 import { scrabble } from './games/scrabble.game';
 import { skullKing } from './games/skull-king.game';
 import { skyjo } from './games/skyjo.game';
@@ -83,6 +88,11 @@ const GAMES = [
   coinche,
   milleBornes,
   manille,
+  rami,
+  canasta,
+  burraco,
+  scopa,
+  chinchon,
   kems,
   uno,
   unoFlip,

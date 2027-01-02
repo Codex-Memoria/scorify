@@ -60,12 +60,29 @@ const es: GuideTranslations = {
       'Una mano vale 162 puntos (dix de der incluido), más 20 por belote-rebelote. Si quien tomó hace menos que la defensa, queda «dedans»: la defensa se anota los 162 puntos. Capot (todas las bazas): 252 puntos. En caso de empate 81-81 (litige), la defensa se anota sus puntos y los de quien tomó van al equipo que gane la mano siguiente. Los anuncios (tercera 20, cuarta 50, quinta 100, póqueres de 100 a 200) cuentan para superar a la defensa.',
     variants: 'Muchos juegan a 501 puntos en lugar de 1.000. No todas las mesas juegan con anuncios; los póqueres de sietes y de ochos no cuentan.',
   },
+  burraco: {
+    name: 'Burraco',
+    summary:
+      'Primo italiano de la canasta: por equipos, se bajan cartas del mismo valor y escaleras, y una combinación de al menos siete cartas es un burraco. Quien se queda sin cartas toma un pozzetto, una segunda mano de once cartas. La partida termina cuando un equipo pasa de 2.000 puntos; gana el total más alto.',
+    scoringHelp:
+      'Suma las cartas bajadas y resta las que quedan en la mano: comodín 30, dos 20, as 15, del 8 al rey 10, del 3 al 7 5. Después, +200 por burraco limpio, +100 por burraco en el que un comodín o un dos sustituye a una carta, +100 para el equipo que cierra, −100 para el que no ha tomado su pozzetto. Una ronda puede ser negativa.',
+    variants: 'Algunas mesas dan 150 puntos por un burraco semilimpio, es decir, siete cartas naturales y además un comodín. A 2, se cuenta igual.',
+  },
   cabanga: {
     name: 'Cabanga',
     summary:
       'Se vacía la mano jugando en los huecos entre los valores colocados; abrir un hueco permite a los demás pasarte cartas. La partida termina cuando un jugador llega a 18.',
     scoringHelp:
       'Cada carta que queda en la mano cuesta 1 punto (valores 1–3 y 16–18), 2 puntos (4–6 y 13–15) o 3 puntos (7–12). Gana el total más bajo.',
+  },
+  canasta: {
+    name: 'Canasta',
+    summary:
+      'Juego de combinaciones por equipos, con dos barajas y cuatro comodines: se bajan cartas del mismo valor, y siete juntas forman una canasta. Hace falta al menos una para cerrar la mano. La partida termina cuando un equipo llega a 5.000 puntos; gana el total más alto.',
+    scoringHelp:
+      'Suma las cartas bajadas y resta las que quedan en la mano: comodín 50, as y dos 20, del 8 al rey 10, las demás 5. Después, +500 por canasta limpia, +300 por canasta con comodín o dos, +100 por cerrar (+200 si se baja toda la mano de una vez) y +100 por tres rojo (800 por los cuatro). Un equipo que no ha bajado nada resta sus treses rojos.',
+    variants:
+      'A 2 o 3, cada uno juega para sí: desactiva «Juego por equipos» en los ajustes del juego. La primera bajada debe valer al menos 50 puntos, 90 a partir de 1.500 puntos en total y 120 a partir de 3.000. Algunas mesas juegan a 7.000 puntos.',
   },
   carcassonne: {
     name: 'Carcassonne',
@@ -92,6 +109,15 @@ const es: GuideTranslations = {
     summary: 'Se reclutan personajes para construir un castillo de 3 × 3 cartas cuyos efectos se combinan. Todo se cuenta al final.',
     scoringHelp:
       'Cada carta de tu castillo da los puntos que indica su efecto (según su posición, sus vecinas, los escudos…). Una carta boca abajo no da nada. Súmalas todas, más 1 punto por cada llave restante.',
+  },
+  chinchon: {
+    name: 'Chinchón',
+    summary:
+      'Se cambian las siete cartas una a una para formar tríos, cuartetos y escaleras, y se cierra cuando quedan pocos puntos en la mano. La partida termina cuando alguien pasa de 100 puntos; gana el total más bajo.',
+    scoringHelp:
+      'Cada uno se anota el valor de las cartas que no ha ligado; con la baraja de 40 cartas, la sota vale 8, el caballo 9 y el rey 10. Quien cierra con las siete cartas ligadas resta 10 puntos: anota −10.',
+    variants:
+      'En muchas mesas, un chinchón, siete cartas seguidas del mismo palo, gana la partida al momento, sea cual sea el total. También es habitual que quien pasa de 100 quede eliminado y los demás sigan: quita entonces el objetivo y termina la partida tú mismo.',
   },
   codenames: {
     name: 'Código Secreto',
@@ -235,6 +261,24 @@ const es: GuideTranslations = {
     summary: 'Se hace adivinar una palabra con un número exacto de pistas de una sola palabra. Cada uno hace adivinar dos veces.',
     scoringHelp:
       'Acertada justo con el número de pistas anunciado: quien adivina y quien hace adivinar se anotan cada uno ese número. Acertada antes: solo se anota quien adivina. Al final, Mal fario −1 y Maldición −4.',
+  },
+  rami: {
+    name: 'Remigio',
+    summary:
+      'Juego de combinaciones con dos barajas: se bajan tríos, cuartetos y escaleras para ser el primero en quedarse sin cartas, lo que termina la ronda. La partida termina cuando alguien llega a 1.000 puntos; gana el total más bajo.',
+    scoringHelp:
+      'Quien se queda sin cartas se anota 0. Los demás cuentan las que les quedan: del 2 al 10 su valor, las figuras 10, el as 11, el comodín 20.',
+    variants:
+      'Según la mesa, quien aún no ha bajado nada se anota 100, bajar toda la mano de una vez dobla los puntos de los demás, y el comodín vale 25 o 50. El objetivo también varía: cámbialo antes de la partida o fija un número de rondas.',
+  },
+  scopa: {
+    name: 'Scopa',
+    summary:
+      'Juego de cartas italiano, pariente de la escoba: con una carta de la mano se recoge de la mesa una del mismo valor, o varias que sumen lo mismo. Vaciar la mesa de una vez es una scopa. La partida termina cuando alguien llega a 11 puntos; gana el total más alto.',
+    scoringHelp:
+      'En cada ronda: 1 punto por scopa, 1 por tener más cartas, 1 por tener más oros (o diamantes), 1 por el 7 de oros y 1 por la mejor primiera. En caso de empate, nadie se anota el punto. Primiera: suma tu mejor carta de cada palo (7: 21, 6: 18, as: 16, 5: 15, 4: 14, 3: 13, 2: 12, figura: 10).',
+    variants:
+      'A 4 o 6 se juega en dos equipos: activa «Juego por equipos» en los ajustes del juego. Algunas mesas juegan a 16 o 21 puntos. Si hay empate al final, se juega una ronda más.',
   },
   triominos: {
     name: 'Triominos',

@@ -61,11 +61,28 @@ const it: GuideTranslations = {
       'Una smazzata vale 162 punti (compreso il dix de der), più 20 per belote-rebelote. Se chi ha preso fa meno della difesa, è « dedans »: la difesa segna tutti i 162. Capot (tutte le prese): 252 punti. In caso di parità 81-81 (litige), la difesa segna i suoi punti e quelli di chi ha preso vanno alla squadra che vince la smazzata successiva. Gli annunci (terza 20, quarta 50, quinta 100, poker da 100 a 200) contano per battere la difesa.',
     variants: 'Molti giocano a 501 punti invece di 1.000. Non tutti i tavoli giocano con gli annunci; i poker di sette e di otto non contano.',
   },
+  burraco: {
+    name: 'Burraco',
+    summary:
+      'Parente della canasta: a squadre si calano carte dello stesso valore e sequenze, e una combinazione di almeno sette carte è un burraco. Chi resta senza carte prende il pozzetto, una seconda mano di undici carte. La partita finisce quando una squadra supera i 2.000 punti; vince il totale più alto.',
+    scoringHelp:
+      'Somma le carte calate e togli quelle rimaste in mano: jolly 30, due (pinella) 20, asso 15, dall’8 al re 10, dal 3 al 7 5. Poi +200 per ogni burraco pulito, +100 per ogni burraco sporco, +100 per la squadra che chiude, −100 per quella che non ha preso il pozzetto. Una mano può quindi essere negativa.',
+    variants: 'Alcuni tavoli danno 150 punti al burraco semipulito: sette carte naturali più una matta. In 2 il conteggio è lo stesso.',
+  },
   cabanga: {
     name: 'Cabanga',
     summary:
       'Svuota la mano giocando negli spazi tra i valori; aprire uno spazio permette agli altri di passarti carte. La partita finisce quando un giocatore arriva a 18.',
     scoringHelp: 'Ogni carta rimasta in mano costa 1 punto (valori 1–3 e 16–18), 2 punti (4–6 e 13–15) o 3 punti (7–12). Vince il totale più basso.',
+  },
+  canasta: {
+    name: 'Canasta',
+    summary:
+      'Gioco di combinazioni a squadre, con due mazzi e quattro jolly: si calano carte dello stesso valore, e sette insieme fanno una canasta. Ne serve almeno una per chiudere la mano. La partita finisce quando una squadra arriva a 5.000 punti; vince il totale più alto.',
+    scoringHelp:
+      'Somma le carte calate e togli quelle rimaste in mano: jolly 50, asso e due 20, dall’8 al re 10, le altre 5. Poi +500 per ogni canasta pura, +300 per ogni canasta con un jolly o un due, +100 per chi chiude (+200 se cala tutta la mano in una volta) e +100 per ogni tre rosso (800 per tutti e quattro). Una squadra che non ha calato nulla toglie i suoi tre rossi.',
+    variants:
+      'In 2 o 3 ognuno gioca per sé: disattiva «Gioco a squadre» nelle impostazioni del gioco. La prima calata deve valere almeno 50 punti, 90 da un totale di 1.500 e 120 da 3.000. Alcuni tavoli giocano a 7.000 punti.',
   },
   carcassonne: {
     name: 'Carcassonne',
@@ -91,6 +108,15 @@ const it: GuideTranslations = {
     summary: 'Recluta personaggi per costruire un castello di carte 3 × 3 i cui effetti si combinano. Si conta tutto alla fine.',
     scoringHelp:
       'Ogni carta del tuo castello fa punti come indica il suo effetto (posizione, vicine, stemmi…). Una carta coperta non vale nulla. Somma tutto, più 1 punto per ogni chiave rimasta.',
+  },
+  chinchon: {
+    name: 'Chinchón',
+    summary:
+      'Gioco di carte spagnolo: si scambiano le sette carte una alla volta per formare tris, poker e scale, poi si chiude quando restano pochi punti in mano. La partita finisce quando qualcuno supera i 100 punti; vince il totale più basso.',
+    scoringHelp:
+      'Ognuno segna il valore delle carte che non ha combinato; nel mazzo spagnolo da 40 carte il fante vale 8, il cavallo 9 e il re 10. Chi chiude con tutte e sette le carte combinate toglie 10 punti: inserisci −10.',
+    variants:
+      'A molti tavoli un chinchón, sette carte in fila dello stesso seme, vince subito la partita, qualunque sia il totale. Spesso, inoltre, chi supera 100 è eliminato e gli altri continuano: in quel caso togli l’obiettivo e chiudi tu la partita.',
   },
   codenames: {
     name: 'Codenames',
@@ -232,6 +258,24 @@ const it: GuideTranslations = {
     summary: 'Fai indovinare una parola con un numero esatto di indizi di una parola. Ognuno dà indizi due volte.',
     scoringHelp:
       'Indovinata esattamente al numero di indizi annunciato: chi indovina e chi dà gli indizi segnano ciascuno quel numero. Indovinata prima: segna solo chi indovina. Alla fine, Sfortuna −1 e Maledizione −4.',
+  },
+  rami: {
+    name: 'Ramino',
+    summary:
+      'Gioco di combinazioni con due mazzi: si calano tris, poker e scale per restare senza carte per primi, il che chiude la mano. La partita finisce quando qualcuno arriva a 1.000 punti; vince il totale più basso.',
+    scoringHelp:
+      'Chi è rimasto senza carte segna 0. Gli altri contano quelle che hanno ancora: dal 2 al 10 il loro valore, le figure 10, l’asso 11, il jolly 20.',
+    variants:
+      'A seconda dei tavoli, chi non ha ancora calato nulla segna 100, una mano calata tutta in una volta raddoppia i punti degli altri, e il jolly vale 25 o 50. Anche l’obiettivo varia: cambialo prima della partita, oppure fissa un numero di mani.',
+  },
+  scopa: {
+    name: 'Scopa',
+    summary:
+      'Con una carta della mano si prende dal tavolo una carta dello stesso valore, o più carte che insieme lo formano. Chi libera il tavolo in un colpo fa scopa. La partita finisce quando qualcuno arriva a 11 punti; vince il totale più alto.',
+    scoringHelp:
+      'A ogni mano: 1 punto per scopa, 1 per le carte, 1 per i denari (o i quadri), 1 per il settebello e 1 per la primiera. In caso di parità nessuno segna il punto. Primiera: somma la tua carta migliore di ogni seme (7: 21, 6: 18, asso: 16, 5: 15, 4: 14, 3: 13, 2: 12, figura: 10).',
+    variants:
+      'In 4 o 6 si gioca in due squadre: attiva «Gioco a squadre» nelle impostazioni del gioco. Alcuni tavoli giocano a 16 o 21 punti. In caso di parità alla fine, si gioca un’altra mano.',
   },
   triominos: {
     name: 'Triominos',

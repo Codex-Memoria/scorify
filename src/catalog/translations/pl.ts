@@ -59,12 +59,29 @@ const pl: GuideTranslations = {
       'Rozdanie jest warte 162 punkty (wliczając premię za ostatnią lewę, dix de der), plus 20 za belote-rebelote. Jeśli biorący zdobędzie mniej niż obrona, jest „dedans”: obrona dostaje wszystkie 162. Capot (wszystkie lewy): 252 punkty. Przy remisie 81-81 (litige) obrona dostaje swoje punkty, a punkty biorącego trafiają do drużyny, która wygra następne rozdanie. Meldunki (trójka 20, czwórka 50, piątka 100, karety od 100 do 200) liczą się, by pokonać obronę.',
     variants: 'Wielu gra do 501 punktów zamiast 1000. Nie przy każdym stole gra się z meldunkami; karety siódemek i ósemek nie liczą się.',
   },
+  burraco: {
+    name: 'Burraco',
+    summary:
+      'Włoska krewna kanasty: w drużynach wykładacie karty tej samej wartości i sekwensy, a układ z co najmniej siedmiu kart to burraco. Kto pozbędzie się kart, bierze pozzetto, czyli drugą rękę z jedenastu kart. Gra kończy się, gdy drużyna przekroczy 2000 punktów; wygrywa najwyższy wynik.',
+    scoringHelp:
+      'Dodajcie karty wyłożone i odejmijcie te, które zostały na ręce: joker 30, dwójka 20, as 15, od ósemki do króla 10, od trójki do siódemki 5. Potem +200 za każde czyste burraco, +100 za burraco, w którym joker lub dwójka zastępuje kartę, +100 dla drużyny, która kończy rozdanie, −100 dla tej, która nie wzięła swojego pozzetto. Wynik rundy może więc być ujemny.',
+    variants: 'Niektórzy dają 150 punktów za półczyste burraco, czyli siedem naturalnych kart i dodatkowo joker. We dwoje liczy się tak samo.',
+  },
   cabanga: {
     name: 'Cabanga',
     summary:
       'Pozbądź się kart, zagrywając je w luki między wartościami; otwarcie luki pozwala innym przekazać ci karty. Gra kończy się, gdy ktoś osiągnie 18.',
     scoringHelp:
       'Każda karta pozostała w ręce kosztuje 1 punkt (wartości 1–3 i 16–18), 2 punkty (4–6 i 13–15) lub 3 punkty (7–12). Wygrywa najniższy wynik.',
+  },
+  canasta: {
+    name: 'Kanasta',
+    summary:
+      'Drużynowa gra w układy, dwiema taliami z czterema jokerami: wykładacie karty tej samej wartości, a siedem razem tworzy kanastę. Potrzebna jest co najmniej jedna, żeby zakończyć rozdanie. Gra kończy się, gdy drużyna osiągnie 5000 punktów; wygrywa najwyższy wynik.',
+    scoringHelp:
+      'Dodajcie karty wyłożone i odejmijcie te, które zostały na ręce: joker 50, as i dwójka 20, od ósemki do króla 10, pozostałe 5. Potem +500 za każdą czystą kanastę, +300 za kanastę z jokerem lub dwójką, +100 za zakończenie rozdania (+200, jeśli cała ręka została wyłożona naraz) i +100 za każdą czerwoną trójkę (800 za wszystkie cztery). Drużyna, która nic nie wyłożyła, odejmuje swoje czerwone trójki.',
+    variants:
+      'We dwoje lub troje każdy gra dla siebie: wyłącz „Gra drużynowa” w ustawieniach gry. Pierwsze wyłożenie musi być warte co najmniej 50 punktów, 90 od łącznego wyniku 1500 i 120 od 3000. Niektórzy grają do 7000 punktów.',
   },
   carcassonne: {
     name: 'Carcassonne',
@@ -90,6 +107,15 @@ const pl: GuideTranslations = {
     summary: 'Werbuj postacie, by zbudować zamek 3 × 3 z kart, których efekty się łączą. Wszystko liczy się na końcu.',
     scoringHelp:
       'Każda karta w zamku punktuje zgodnie ze swoim efektem (według pozycji, sąsiadów, herbów…). Zakryta karta nie daje punktów. Zsumuj wszystko i dodaj 1 punkt za każdy pozostały klucz.',
+  },
+  chinchon: {
+    name: 'Chinchón',
+    summary:
+      'Hiszpańska gra karciana: wymieniasz po jednej swoje siedem kart, by ułożyć grupy i sekwensy, i zamykasz, gdy na ręce zostało mało punktów. Gra kończy się, gdy ktoś przekroczy 100 punktów; wygrywa najniższy wynik.',
+    scoringHelp:
+      'Każdy zapisuje wartość kart, których nie ułożył; w hiszpańskiej talii 40 kart walet jest wart 8, jeździec 9, a król 10. Kto zamyka z siedmioma ułożonymi kartami, odejmuje 10 punktów: wpisz −10.',
+    variants:
+      'Przy wielu stołach chinchón, czyli siedem kolejnych kart jednego koloru, od razu wygrywa grę, niezależnie od wyniku. Często też kto przekroczy 100, odpada, a pozostali grają dalej: usuń wtedy cel i samodzielnie zakończ grę.',
   },
   codenames: {
     name: 'Tajniacy',
@@ -230,6 +256,24 @@ const pl: GuideTranslations = {
     summary: 'Naprowadź na słowo dokładnie zapowiedzianą liczbą jednowyrazowych wskazówek. Każdy podaje wskazówki dwa razy.',
     scoringHelp:
       'Odgadnięte dokładnie przy zapowiedzianej liczbie wskazówek: zgadujący i podający dostają po tyle punktów. Odgadnięte wcześniej: punktuje tylko zgadujący. Na koniec Pech −1 i Klątwa −4.',
+  },
+  rami: {
+    name: 'Remik',
+    summary:
+      'Gra w układy dwiema taliami: wykładasz grupy i sekwensy, żeby pierwszy pozbyć się kart, co kończy rozdanie. Gra kończy się, gdy ktoś osiągnie 1000 punktów; wygrywa najniższy wynik.',
+    scoringHelp:
+      'Kto pozbył się wszystkich kart, dostaje 0. Pozostali liczą karty, które im zostały: od dwójki do dziesiątki według wartości, figury 10, as 11, joker 20.',
+    variants:
+      'Przy niektórych stołach kto nic jeszcze nie wyłożył, dostaje 100, ręka wyłożona w całości naraz podwaja punkty pozostałych, a joker liczy się za 25 lub 50. Cel też bywa inny: zmień go przed grą albo ustal liczbę rund.',
+  },
+  scopa: {
+    name: 'Scopa',
+    summary:
+      'Włoska gra karciana: kartą z ręki zabierasz ze stołu kartę tej samej wartości albo kilka, które razem tyle dają. Opróżnienie stołu jednym ruchem to scopa. Gra kończy się, gdy ktoś osiągnie 11 punktów; wygrywa najwyższy wynik.',
+    scoringHelp:
+      'W każdej rundzie: 1 punkt za każdą scopę, 1 za najwięcej kart, 1 za najwięcej monet (lub kar), 1 za siódemkę monet i 1 za najlepszą primierę. Przy remisie nikt nie dostaje punktu. Primiera: dodaj swoją najlepszą kartę każdego koloru (7: 21, 6: 18, as: 16, 5: 15, 4: 14, 3: 13, 2: 12, figura: 10).',
+    variants:
+      'W 4 lub 6 osób gra się w dwóch drużynach: włącz „Gra drużynowa” w ustawieniach gry. Niektórzy grają do 16 lub 21 punktów. Przy remisie na koniec rozgrywa się jeszcze jedną rundę.',
   },
   triominos: {
     name: 'Triominos',

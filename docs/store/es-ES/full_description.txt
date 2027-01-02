@@ -1,6 +1,6 @@
 Scorify lleva la cuenta de tus juegos de mesa y de cartas, desde la primera ronda hasta el podio.
 
-• 45 juegos con su puntuación explicada, 19 de ellos con el cálculo hecho por la app: Belote, Coinche, Tarot francés, Manille, Corazones, Skyjo, Uno, Mille Bornes, Yahtzee, Mölkky, Petanca, Dardos, Futbolín, Ping-pong…
+• 50 juegos con su puntuación explicada, 19 de ellos con el cálculo hecho por la app: Belote, Coinche, Tarot francés, Manille, Corazones, Skyjo, Uno, Mille Bornes, Yahtzee, Mölkky, Petanca, Dardos, Futbolín, Ping-pong…
 • Una partida rápida para cualquier otro juego, o un juego que creas tú.
 • Corrige una ronda pasada, añade o quita un jugador en plena partida.
 • La tabla de rondas, el gráfico de la partida, la clasificación final y un título para quien se lo ha ganado.

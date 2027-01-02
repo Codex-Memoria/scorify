@@ -28,7 +28,7 @@ Gratuit, sans publicité, sans compte, hors ligne.
     <td width="50%" valign="top">
       <img src="docs/images/fr/games.webp" alt="La liste des jeux, avec une recherche et des filtres.">
       <h3>1. Choisissez votre jeu</h3>
-      45 jeux avec leurs règles de score : cartes, plateau, dés, plein air. Le vôtre n'y est pas ? Lancez une partie rapide, ou créez sa fiche.
+      50 jeux avec leurs règles de score : cartes, plateau, dés, plein air. Le vôtre n'y est pas ? Lancez une partie rapide, ou créez sa fiche.
     </td>
     <td width="50%" valign="top">
       <img src="docs/images/fr/scores.webp" alt="Une partie de Skyjo : Léa mène avec 46 points, Tom est à 18 points de l'objectif.">

@@ -60,12 +60,30 @@ const nl: GuideTranslations = {
       'Een spel is 162 punten waard (dix de der inbegrepen), plus 20 voor belote-rebelote. Haalt de nemer minder dan de verdediging, dan is hij „dedans”: de verdediging scoort de 162 punten. Capot (alle slagen): 252 punten. Bij een gelijkspel 81-81 (litige) krijgt de verdediging haar punten en gaan die van de nemer naar het team dat het volgende spel wint. Roem (drie op rij 20, vier op rij 50, vijf op rij 100, vier gelijke 100 tot 200) telt mee om de verdediging te verslaan.',
     variants: 'Velen spelen tot 501 punten in plaats van 1.000. Niet elke tafel speelt met roem; vier zevens of vier achten tellen niet.',
   },
+  burraco: {
+    name: 'Burraco',
+    summary:
+      'Italiaanse neef van canasta: in teams leg je kaarten van dezelfde waarde en reeksen neer, en een combinatie van minstens zeven kaarten is een burraco. Wie zijn hand leeg heeft, pakt een pozzetto, een tweede hand van elf kaarten. Het spel eindigt wanneer een team boven 2.000 punten komt; het hoogste totaal wint.',
+    scoringHelp:
+      'Tel de neergelegde kaarten op en trek de kaarten in de hand eraf: joker 30, twee 20, aas 15, acht tot en met heer 10, drie tot en met zeven 5. Daarna +200 per zuivere burraco, +100 per burraco waarin een joker of een twee een kaart vervangt, +100 voor het team dat uitgaat, −100 voor een team dat zijn pozzetto niet heeft gepakt. Een ronde kan dus negatief zijn.',
+    variants:
+      'Sommige tafels geven 150 punten voor een halfzuivere burraco: zeven natuurlijke kaarten plus een joker. Met 2 spelers tel je hetzelfde.',
+  },
   cabanga: {
     name: 'Cabanga',
     summary:
       'Je speelt je hand leeg door kaarten in de gaten tussen de gelegde waarden te spelen; wie een gat opent, laat de anderen kaarten aan hem doorschuiven. Het spel eindigt wanneer een speler 18 bereikt.',
     scoringHelp:
       'Elke kaart die je nog in handen hebt kost 1 punt (waarden 1–3 en 16–18), 2 punten (4–6 en 13–15) of 3 punten (7–12). Het laagste totaal wint.',
+  },
+  canasta: {
+    name: 'Canasta',
+    summary:
+      'Combinatiespel in teams, met twee kaartspellen en vier jokers: je legt kaarten van dezelfde waarde neer, en zeven bij elkaar vormen een canasta. Je hebt er minstens één nodig om uit te gaan. Het spel eindigt wanneer een team 5.000 punten bereikt; het hoogste totaal wint.',
+    scoringHelp:
+      'Tel de neergelegde kaarten op en trek de kaarten in de hand eraf: joker 50, aas en twee 20, acht tot en met heer 10, de andere 5. Daarna +500 per zuivere canasta, +300 per canasta met een joker of een twee, +100 voor wie uitgaat (+200 als de hele hand in één keer op tafel komt) en +100 per rode drie (800 voor alle vier). Een team dat niets heeft neergelegd, trekt zijn rode drieën af.',
+    variants:
+      'Met 2 of 3 speelt iedereen voor zichzelf: zet „Teamspel” uit in de spelinstellingen. De eerste combinaties moeten minstens 50 punten waard zijn, 90 vanaf een totaal van 1.500 en 120 vanaf 3.000. Sommige tafels spelen tot 7.000 punten.',
   },
   carcassonne: {
     name: 'Carcassonne',
@@ -93,6 +111,15 @@ const nl: GuideTranslations = {
       'Je werft personages om een kasteel van 3 × 3 kaarten te bouwen waarvan de effecten elkaar versterken. Alles wordt aan het einde geteld.',
     scoringHelp:
       'Elke kaart in je kasteel levert de punten op die haar effect aangeeft (volgens haar positie, haar buren, de wapenschilden…). Een gedekte kaart levert niets op. Tel ze allemaal op, plus 1 punt per overgebleven sleutel.',
+  },
+  chinchon: {
+    name: 'Chinchón',
+    summary:
+      'Spaans kaartspel: je ruilt je zeven kaarten één voor één om sets en reeksen te vormen, en sluit zodra je weinig punten in je hand hebt. Het spel eindigt wanneer iemand boven 100 punten komt; het laagste totaal wint.',
+    scoringHelp:
+      'Iedereen scoort de waarde van de kaarten die hij niet heeft gecombineerd; in het Spaanse spel van 40 kaarten is de boer 8 waard, de ruiter 9 en de heer 10. Wie sluit met alle zeven kaarten gecombineerd, trekt 10 punten af: voer −10 in.',
+    variants:
+      'Aan veel tafels wint een chinchón, zeven opeenvolgende kaarten van één kleur, meteen het spel, wat de stand ook is. Vaak ligt ook uit wie boven 100 komt, en spelen de anderen door: haal dan het doel weg en beëindig het spel zelf.',
   },
   codenames: {
     name: 'Codenames',
@@ -238,6 +265,24 @@ const nl: GuideTranslations = {
     summary: 'Je laat een woord raden met een exact aantal hints van één woord. Iedereen laat twee keer raden.',
     scoringHelp:
       'Precies geraden bij het aangekondigde aantal hints: de rader en de hintgever scoren elk dat aantal. Eerder geraden: alleen de rader scoort. Aan het einde: Pech −1 en Vloek −4.',
+  },
+  rami: {
+    name: 'Rummy',
+    summary:
+      'Combinatiespel met twee kaartspellen: je legt sets en reeksen neer om als eerste je hand leeg te spelen, en dat beëindigt de ronde. Het spel eindigt wanneer iemand 1.000 punten bereikt; het laagste totaal wint.',
+    scoringHelp:
+      'Wie zijn hand leeg heeft, scoort 0. De anderen tellen de kaarten die ze over hebben: twee tot en met tien hun waarde, plaatjes 10, een aas 11, een joker 20.',
+    variants:
+      'Aan sommige tafels scoort wie nog niets heeft neergelegd 100, verdubbelt een hand die in één keer op tafel komt de punten van de anderen, en telt een joker 25 of 50. Ook het doel verschilt: pas het vóór het spel aan, of spreek een aantal rondes af.',
+  },
+  scopa: {
+    name: 'Scopa',
+    summary:
+      'Italiaans kaartspel: met een kaart uit je hand pak je een kaart van dezelfde waarde van tafel, of meerdere die samen zoveel waard zijn. De tafel in één keer leegmaken is een scopa. Het spel eindigt wanneer iemand 11 punten bereikt; het hoogste totaal wint.',
+    scoringHelp:
+      'Elke ronde: 1 punt per scopa, 1 voor de meeste kaarten, 1 voor de meeste munten (of ruiten), 1 voor de munten 7 en 1 voor de beste primiera. Bij een gelijke stand krijgt niemand het punt. Primiera: tel je beste kaart van elke kleur op (7: 21, 6: 18, aas: 16, 5: 15, 4: 14, 3: 13, 2: 12, plaatje: 10).',
+    variants:
+      'Met 4 of 6 speel je in twee teams: zet „Teamspel” aan in de spelinstellingen. Sommige tafels spelen tot 16 of 21 punten. Staat het op het einde gelijk, dan speel je nog een ronde.',
   },
   triominos: {
     name: 'Triominos',

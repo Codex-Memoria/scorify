@@ -61,12 +61,29 @@ const pt: GuideTranslations = {
       'Uma mão vale 162 pontos (dix de der incluído), mais 20 pela belote-rebelote. Se quem tomou o trunfo fizer menos do que a defesa, fica «dedans»: a defesa marca os 162 pontos. Capot (todas as vazas): 252 pontos. Em caso de empate 81-81 (litige), a defesa marca os seus pontos e os de quem tomou vão para a equipa que ganhar a mão seguinte. Os anúncios (terça 20, quarta 50, quinta 100, quadras de 100 a 200) contam para superar a defesa.',
     variants: 'Muitos jogam a 501 pontos em vez de 1 000. Nem todas as mesas jogam com anúncios; as quadras de setes e de oitos não contam.',
   },
+  burraco: {
+    name: 'Burraco',
+    summary:
+      'Primo italiano da canasta: em equipas, baixam-se cartas do mesmo valor e sequências, e uma combinação de pelo menos sete cartas é um burraco. Quem fica sem cartas pega num pozzetto, uma segunda mão de onze cartas. O jogo termina quando uma equipa passa dos 2 000 pontos; ganha o total mais alto.',
+    scoringHelp:
+      'Soma as cartas baixadas e tira as que ficaram na mão: joker 30, dois 20, ás 15, do 8 ao rei 10, do 3 ao 7 5. Depois, +200 por burraco limpo, +100 por burraco em que um joker ou um dois substitui uma carta, +100 para a equipa que fecha, −100 para a que não pegou no seu pozzetto. Uma ronda pode, portanto, ser negativa.',
+    variants: 'Algumas mesas dão 150 pontos a um burraco semilimpo, ou seja, sete cartas naturais e mais um joker. A 2, a contagem é a mesma.',
+  },
   cabanga: {
     name: 'Cabanga',
     summary:
       'Esvazia-se a mão jogando nos intervalos entre os valores na mesa; abrir um intervalo permite aos outros passarem-lhe cartas. O jogo termina quando um jogador chega a 18.',
     scoringHelp:
       'Cada carta que fica na mão custa 1 ponto (valores 1–3 e 16–18), 2 pontos (4–6 e 13–15) ou 3 pontos (7–12). Ganha o total mais baixo.',
+  },
+  canasta: {
+    name: 'Canasta',
+    summary:
+      'Jogo de combinações em equipas, com dois baralhos e quatro jokers: baixam-se cartas do mesmo valor, e sete juntas fazem uma canasta. É preciso pelo menos uma para fechar a mão. O jogo termina quando uma equipa chega aos 5 000 pontos; ganha o total mais alto.',
+    scoringHelp:
+      'Soma as cartas baixadas e tira as que ficaram na mão: joker 50, ás e dois 20, do 8 ao rei 10, as outras 5. Depois, +500 por canasta limpa, +300 por canasta com joker ou dois, +100 para quem fecha (+200 se baixar a mão toda de uma vez) e +100 por cada três vermelho (800 pelos quatro). Uma equipa que não baixou nada tira os seus três vermelhos.',
+    variants:
+      'A 2 ou 3, cada um joga por si: desativa «Jogo de equipas» nas definições do jogo. A primeira descida tem de valer pelo menos 50 pontos, 90 a partir de um total de 1 500 e 120 a partir de 3 000. Algumas mesas jogam a 7 000 pontos.',
   },
   carcassonne: {
     name: 'Carcassonne',
@@ -93,6 +110,15 @@ const pt: GuideTranslations = {
     summary: 'Recrutam-se personagens para construir um castelo de 3 × 3 cartas cujos efeitos se combinam. Tudo se conta no fim.',
     scoringHelp:
       'Cada carta do seu castelo dá os pontos indicados pelo seu efeito (conforme a posição, as vizinhas, os brasões…). Uma carta virada para baixo não vale nada. Some-as todas, mais 1 ponto por cada chave restante.',
+  },
+  chinchon: {
+    name: 'Chinchón',
+    summary:
+      'Jogo de cartas espanhol: trocam-se as sete cartas uma a uma para formar trios, quadras e sequências, e fecha-se quando restam poucos pontos na mão. O jogo termina quando alguém passa dos 100 pontos; ganha o total mais baixo.',
+    scoringHelp:
+      'Cada um marca o valor das cartas que não combinou; no baralho espanhol de 40 cartas, o valete vale 8, o cavalo 9 e o rei 10. Quem fecha com as sete cartas combinadas tira 10 pontos: introduz −10.',
+    variants:
+      'Em muitas mesas, um chinchón, sete cartas seguidas do mesmo naipe, ganha logo o jogo, seja qual for o total. Muitas vezes também, quem passa dos 100 é eliminado e os outros continuam: tira então o objetivo e termina tu o jogo.',
   },
   codenames: {
     name: 'Código Secreto',
@@ -233,6 +259,23 @@ const pt: GuideTranslations = {
     summary: 'Faz-se adivinhar uma palavra com um número exato de pistas de uma só palavra. Cada um dá pistas duas vezes.',
     scoringHelp:
       'Adivinhada exatamente no número de pistas anunciado: quem adivinha e quem dá as pistas marcam cada um esse número. Adivinhada antes: só quem adivinha marca. No fim do jogo, Azar −1 e Maldição −4.',
+  },
+  rami: {
+    name: 'Rummy',
+    summary:
+      'Jogo de combinações com dois baralhos: baixam-se trios, quadras e sequências para ser o primeiro a ficar sem cartas, o que termina a ronda. O jogo termina quando alguém chega aos 1 000 pontos; ganha o total mais baixo.',
+    scoringHelp: 'Quem ficou sem cartas marca 0. Os outros contam as que lhes restam: do 2 ao 10 o seu valor, as figuras 10, o ás 11, o joker 20.',
+    variants:
+      'Conforme a mesa, quem ainda não baixou nada marca 100, uma mão baixada toda de uma vez dobra os pontos dos outros, e o joker vale 25 ou 50. O objetivo também varia: muda-o antes do jogo ou fixa um número de rondas.',
+  },
+  scopa: {
+    name: 'Scopa',
+    summary:
+      'Jogo de cartas italiano: com uma carta da mão apanha-se da mesa uma carta do mesmo valor, ou várias que somem o mesmo. Limpar a mesa de uma vez é uma scopa. O jogo termina quando alguém chega aos 11 pontos; ganha o total mais alto.',
+    scoringHelp:
+      'Em cada ronda: 1 ponto por scopa, 1 para quem tem mais cartas, 1 para quem tem mais moedas (ou ouros), 1 pelo 7 de moedas e 1 pela melhor primiera. Em caso de empate, ninguém marca o ponto. Primiera: soma a tua melhor carta de cada naipe (7: 21, 6: 18, ás: 16, 5: 15, 4: 14, 3: 13, 2: 12, figura: 10).',
+    variants:
+      'A 4 ou 6, joga-se em duas equipas: ativa «Jogo de equipas» nas definições do jogo. Algumas mesas jogam a 16 ou 21 pontos. Em caso de empate no fim, joga-se mais uma ronda.',
   },
   triominos: {
     name: 'Triominos',
