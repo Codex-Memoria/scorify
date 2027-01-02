@@ -43,6 +43,7 @@ const de: GuideTranslations = {
       'Ihr setzt Waggons ein, um Städte zu verbinden und eure Zielkarten zu erfüllen. Das Spiel endet, wenn jemand fast keine Waggons mehr hat.',
     scoringHelp:
       'Jede Strecke zählt nach ihrer Länge: 1, 2, 4, 7, 10 oder 15 Punkte für 1 bis 6 Waggons. Am Ende bringt eine erfüllte Zielkarte ihren Wert, eine nicht erfüllte kostet ihn. Die längste zusammenhängende Strecke bringt 10.',
+    tieBreak: 'Bei Gleichstand gewinnt, wer die meisten Zielkarten erfüllt hat, dann wer die längste Strecke hat; sonst wird der Sieg geteilt.',
   },
   azul: {
     name: 'Azul',
@@ -50,6 +51,7 @@ const de: GuideTranslations = {
       'Ihr nehmt Fliesen, um eure Wand zu verzieren. Jede gelegte Fliese punktet nach ihren Nachbarn. Das Spiel endet am Ende der Runde, in der jemand eine Reihe vervollständigt.',
     scoringHelp:
       'Eine einzelne Fliese zählt 1; sonst zählt ihr die verbundenen Fliesen in Reihe und Spalte. Fliesen auf dem Boden kosten −1, −1, −2, −2, −2, −3, −3, die Summe sinkt aber nie unter 0. Am Ende: 2 je Reihe, 7 je Spalte, 10 je vollständiger Farbe.',
+    tieBreak: 'Bei Gleichstand gewinnt, wer die meisten Reihen seiner Wand vervollständigt hat; sonst wird der Sieg geteilt.',
   },
   belote: {
     name: 'Belote',
@@ -156,6 +158,7 @@ const de: GuideTranslations = {
     summary: 'Ihr bewegt die aufgerufenen Enten, um eine Karte zu bedecken oder daneben abzutauchen. Drei Runden.',
     scoringHelp:
       'Addiert die sichtbaren Spritzer (1 bis 5) eurer Stapel. Beendet ihr die Runde mit nur einem Stapel, wird diese Summe negativ. Die niedrigste Summe nach 3 Runden gewinnt.',
+    tieBreak: 'Bei Gleichstand gewinnt, wer am Ende der 3. Runde die wenigsten sichtbaren Karten hat; sonst wird der Sieg geteilt.',
     variants: 'Varianten Wettkampf, Druck (Minuspunkte in der 3. Runde verdoppelt), Kooperativ.',
   },
   'flip-7': {
@@ -441,7 +444,8 @@ const de: GuideTranslations = {
     name: 'Splendor',
     summary:
       'Ihr sammelt Edelsteine, um Entwicklungskarten zu kaufen und Adlige anzulocken. Erreicht jemand 15 Prestigepunkte, wird die Runde zu Ende gespielt.',
-    scoringHelp: 'Addiert die Prestigepunkte eurer Karten und eurer Adligen (je 3). Bei Gleichstand gewinnt, wer die wenigsten Karten hat.',
+    scoringHelp: 'Addiert die Prestigepunkte eurer Karten und eurer Adligen (je 3).',
+    tieBreak: 'Bei Gleichstand gewinnt, wer die wenigsten Entwicklungskarten gekauft hat.',
   },
   tarot: {
     name: 'Französisches Tarot',

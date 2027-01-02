@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, screen, userEvent, waitFor, within } from '@testing-library/react-native';
+import { azul } from '@/catalog/games/azul.game';
+import { guideText } from '@/catalog/guides';
 import EndScreen from '@/features/play/screens/EndScreen';
 import type { GameId } from '@/domain/game/ids';
 import { QUICK_RULES } from '@/domain/game/scoring';
@@ -37,6 +39,21 @@ async function finishedGame(rules: Rules = QUICK_RULES, scores: readonly [number
     templateId: null,
     name: 'Skyjo',
     rules,
+    participants: ['Ana', 'Ben'].map((guestName, color) => ({ guestName, color })),
+  });
+  const [ana, ben] = seatIdsOf(game, 2);
+  await services.games.submitRound(game.id, { [ana]: scores[0], [ben]: scores[1] });
+  await services.games.finish(game.id);
+  setParams({ id: game.id });
+}
+
+/** Two guests whose totals at Azul are `scores`, ended by hand; the end screen's route is set to it. */
+async function finishedAzul(scores: readonly [number, number]) {
+  const { services } = testApp();
+  const game = await services.games.start({
+    templateId: (await services.templates.ensureCatalogGame(azul, 'fr')).id,
+    name: 'Azul',
+    rules: azul.rules,
     participants: ['Ana', 'Ben'].map((guestName, color) => ({ guestName, color })),
   });
   const [ana, ben] = seatIdsOf(game, 2);
@@ -85,6 +102,24 @@ afterEach(() => {
 });
 
 describe('end screen', () => {
+  describe('of a game whose rules settle a tie', () => {
+    const tieBreak = required(guideText(azul, 'fr').tieBreak, 'the tie-break of Azul');
+
+    it('says how when the first place is shared', async () => {
+      await finishedAzul([81, 81]);
+      await renderApp(<EndScreen />);
+
+      expect(screen.getByText(tieBreak)).toBeOnTheScreen();
+    });
+
+    it('says nothing of it with a single winner', async () => {
+      await finishedAzul([81, 64]);
+      await renderApp(<EndScreen />);
+
+      expect(screen.queryByText(tieBreak)).not.toBeOnTheScreen();
+    });
+  });
+
   it('registers a guest once from two taps while the first one saves', async () => {
     await finishedGame();
     const { db } = testApp();

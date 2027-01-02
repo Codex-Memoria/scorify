@@ -1356,6 +1356,7 @@ const de: Dict = {
     },
     summary: 'Das Spiel',
     scoring: 'Punkte zählen',
+    tieBreak: 'Gleichstand',
     variants: 'Gängige Varianten',
     officialRules: 'Offizielle Regeln',
     disclaimer: 'Zusammenfassung von Scorify als Hilfe beim Zählen. Maßgeblich sind nur die Regeln des Verlags.',

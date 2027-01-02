@@ -1367,6 +1367,7 @@ const fr = {
     },
     summary: 'Le jeu',
     scoring: 'Compter les points',
+    tieBreak: 'Égalité',
     variants: 'Variantes courantes',
     officialRules: 'Règles officielles',
     disclaimer: 'Résumé rédigé par Scorify pour aider au comptage. Seules les règles de l’éditeur font foi.',

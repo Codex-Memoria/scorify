@@ -42,6 +42,8 @@ const pt: GuideTranslations = {
       'Tiram-se cartas de comboio para ligar cidades e cumprir os bilhetes de destino. O jogo termina quando um jogador fica quase sem comboios.',
     scoringHelp:
       'Cada rota vale conforme o seu comprimento: 1, 2, 4, 7, 10 ou 15 pontos para 1 a 6 comboios. No fim, um bilhete cumprido soma o seu valor e um bilhete falhado subtrai-o. O caminho contínuo mais longo vale 10.',
+    tieBreak:
+      'Em caso de empate, ganha quem tiver cumprido mais bilhetes e, depois, quem tiver o caminho mais longo; se o empate continuar, a vitória é partilhada.',
   },
   azul: {
     name: 'Azul',
@@ -49,6 +51,7 @@ const pt: GuideTranslations = {
       'Escolhem-se azulejos para decorar a parede. Cada azulejo colocado pontua conforme os vizinhos. O jogo termina no fim da ronda em que um jogador completa uma linha.',
     scoringHelp:
       'Um azulejo isolado vale 1; caso contrário, conte os azulejos ligados na linha e na coluna. Os azulejos caídos no chão custam −1, −1, −2, −2, −2, −3, −3, sem que o total desça abaixo de 0. No fim do jogo: 2 por linha, 7 por coluna, 10 por cor completa.',
+    tieBreak: 'Em caso de empate, ganha quem tiver completado mais linhas da sua parede; se o empate continuar, a vitória é partilhada.',
   },
   belote: {
     name: 'Belote',
@@ -155,6 +158,7 @@ const pt: GuideTranslations = {
     summary: 'Movem-se os patos chamados para cobrir uma carta ou mergulhar ao lado. Três rondas.',
     scoringHelp:
       'Some os salpicos visíveis (1 a 5) dos seus montes. Se terminar a ronda com um só monte, esse total passa a negativo. Ganha o total mais baixo após 3 rondas.',
+    tieBreak: 'Em caso de empate, ganha quem tiver menos cartas visíveis no fim da 3.ª ronda; se o empate continuar, a vitória é partilhada.',
     variants: 'Variantes Competição, Pressão (negativos dobrados na 3.ª ronda) e Cooperativa.',
   },
   'flip-7': {
@@ -433,7 +437,8 @@ const pt: GuideTranslations = {
     name: 'Splendor',
     summary:
       'Recolhem-se gemas para comprar cartas de desenvolvimento e atrair nobres. Quando um jogador chega aos 15 pontos de prestígio, termina-se a ronda.',
-    scoringHelp: 'Some os pontos de prestígio das suas cartas e dos seus nobres (3 cada). Em caso de empate, ganha quem tiver menos cartas.',
+    scoringHelp: 'Some os pontos de prestígio das suas cartas e dos seus nobres (3 cada).',
+    tieBreak: 'Em caso de empate, ganha quem tiver comprado menos cartas de desenvolvimento.',
   },
   tarot: {
     name: 'Tarot francês',

@@ -27,6 +27,7 @@ export function guideText(game: CatalogGame, locale: Locale): GameText {
     name: pick(game.name),
     summary: pick(game.summary),
     scoringHelp: pick(game.scoringHelp),
+    ...(game.tieBreak === undefined ? {} : { tieBreak: pick(game.tieBreak) }),
     ...(game.variants === undefined ? {} : { variants: pick(game.variants) }),
   };
 }

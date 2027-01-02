@@ -1348,6 +1348,7 @@ const it: Dict = {
     },
     summary: 'Il gioco',
     scoring: 'Contare i punti',
+    tieBreak: 'Parità',
     variants: 'Varianti comuni',
     officialRules: 'Regole ufficiali',
     disclaimer: 'Riassunto scritto da Scorify per aiutarti con i punti. Fanno fede solo le regole dell’editore.',

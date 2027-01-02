@@ -1355,6 +1355,7 @@ const nl: Dict = {
     },
     summary: 'Het spel',
     scoring: 'Punten tellen',
+    tieBreak: 'Gelijkspel',
     variants: 'Bekende varianten',
     officialRules: 'Officiële regels',
     disclaimer: 'Samenvatting door Scorify om te helpen bij het tellen. Alleen de regels van de uitgever zijn bindend.',

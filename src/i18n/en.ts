@@ -1343,6 +1343,7 @@ const en: Dict = {
     },
     summary: 'The game',
     scoring: 'Counting the points',
+    tieBreak: 'Ties',
     variants: 'Common variants',
     officialRules: 'Official rules',
     disclaimer: 'Summary written by Scorify to help with scoring. Only the publisher’s rules are authoritative.',

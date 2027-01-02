@@ -1354,6 +1354,7 @@ const pl: Dict = {
     },
     summary: 'O grze',
     scoring: 'Liczenie punktów',
+    tieBreak: 'Remis',
     variants: 'Popularne warianty',
     officialRules: 'Oficjalne zasady',
     disclaimer: 'Streszczenie przygotowane przez Scorify jako pomoc w liczeniu. Wiążące są tylko zasady wydawcy.',

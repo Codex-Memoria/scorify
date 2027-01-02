@@ -1350,6 +1350,7 @@ const pt: Dict = {
     },
     summary: 'O jogo',
     scoring: 'Contar os pontos',
+    tieBreak: 'Empate',
     variants: 'Variantes comuns',
     officialRules: 'Regras oficiais',
     disclaimer: 'Resumo escrito pelo Scorify para ajudar a contar. Só as regras da editora fazem fé.',
