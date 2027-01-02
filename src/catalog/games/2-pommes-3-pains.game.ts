@@ -3,6 +3,7 @@ import { defineGame } from '@/catalog/types';
 export const twoPommesThreePains = defineGame({
   id: '2-pommes-3-pains',
   name: { fr: '2 Pommes 3 Pains', en: '2 Pommes 3 Pains' },
+  aliases: ['Deux pommes trois pains'],
   category: 'party',
   box: { publisher: 'Prétexte', designers: ['Tommy Paupe', 'Clément Gustave'], year: 2024, playMinutes: { min: 15, max: 15 }, minAge: 8 },
   rules: { winCondition: 'lowest', finalScoring: true, maxPlayers: 6 },

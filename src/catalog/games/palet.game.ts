@@ -3,6 +3,7 @@ import { defineGame } from '@/catalog/types';
 export const palet = defineGame({
   id: 'palet',
   name: { fr: 'Palet breton', en: 'Breton palet' },
+  aliases: ['Palets bretons', 'Palet sur planche'],
   category: 'outdoor',
   box: { traditional: true },
   rules: { targetScore: 12, minPlayers: 2, maxPlayers: 6, teamPlay: true, calculator: 'palet' },

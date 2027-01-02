@@ -3,6 +3,7 @@ import { defineGame } from '@/catalog/types';
 export const pingPong = defineGame({
   id: 'ping-pong',
   name: { fr: 'Ping-pong', en: 'Table tennis' },
+  aliases: ['Tennis de table'],
   category: 'outdoor',
   box: { traditional: true },
   rules: { minPlayers: 2, maxPlayers: 2, calculator: 'pingPong' },

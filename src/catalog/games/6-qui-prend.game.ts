@@ -4,6 +4,7 @@ import { defineGame } from '@/catalog/types';
 export const sixQuiPrend = defineGame({
   id: '6-qui-prend',
   name: { fr: '6 qui prend !', en: 'Take 5' },
+  aliases: ['Six qui prend', 'Take 6', 'Sechs nimmt'],
   category: 'cards',
   box: { publisher: 'Gigamic', designers: ['Wolfgang Kramer'], year: 1994, minAge: 10 },
   rules: { winCondition: 'lowest', targetScore: 67, maxPlayers: 10, rotatingDealer: true },

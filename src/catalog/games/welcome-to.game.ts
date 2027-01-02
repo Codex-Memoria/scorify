@@ -4,6 +4,7 @@ import { defineGame } from '@/catalog/types';
 export const welcomeTo = defineGame({
   id: 'welcome-to',
   name: { fr: 'Welcome To…', en: 'Welcome To…' },
+  aliases: ['Welcome to Your Perfect Home'],
   category: 'board',
   unconfirmed: true,
   box: { publisher: 'Blue Cocker', designers: ['Benoit Turpin'], year: 2018, playMinutes: { min: 20, max: 40 }, minAge: 10 },

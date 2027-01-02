@@ -3,6 +3,7 @@ import { defineGame } from '@/catalog/types';
 export const mito = defineGame({
   id: 'mito',
   name: { fr: 'Mito', en: 'Mito' },
+  aliases: ['Mogel Motte', 'Cheating Moth'],
   category: 'cards',
   box: { publisher: 'Gigamic', designers: ['Emely Brand', 'Lukas Brand'], year: 2012, playMinutes: { min: 20, max: 40 }, minAge: 7 },
   rules: { winCondition: 'lowest', minPlayers: 3, maxPlayers: 5 },

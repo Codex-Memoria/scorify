@@ -3,6 +3,7 @@ import { defineGame } from '@/catalog/types';
 export const manille = defineGame({
   id: 'manille',
   name: { fr: 'Manille', en: 'Manille' },
+  aliases: ['Manille coinchée', 'Manille parlée'],
   category: 'cards',
   box: { traditional: true },
   // On: its own sheet always shows the bar, the editor hides the setting, so its free entry keeps the bar as well (decision 0028).

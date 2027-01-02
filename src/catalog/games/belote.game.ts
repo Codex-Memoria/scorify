@@ -3,6 +3,7 @@ import { defineGame } from '@/catalog/types';
 export const belote = defineGame({
   id: 'belote',
   name: { fr: 'Belote', en: 'Belote' },
+  aliases: ['Belotte'],
   category: 'cards',
   box: { traditional: true },
   rules: {

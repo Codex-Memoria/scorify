@@ -3,6 +3,7 @@ import { defineGame } from '@/catalog/types';
 export const aventuriersDuRail = defineGame({
   id: 'aventuriers-du-rail',
   name: { fr: 'Les Aventuriers du Rail', en: 'Ticket to Ride' },
+  aliases: ['Aventurier du rail'],
   category: 'board',
   box: { publisher: 'Days of Wonder', designers: ['Alan R. Moon'], year: 2004, playMinutes: { min: 60, max: 60 }, minAge: 8 },
   rules: { allowNegative: true, maxPlayers: 5 },

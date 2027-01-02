@@ -3,6 +3,7 @@ import { defineGame } from '@/catalog/types';
 export const yams = defineGame({
   id: 'yams',
   name: { fr: 'Yams', en: 'Yahtzee' },
+  aliases: ['Yatzy', 'Yathzee'],
   category: 'dice',
   box: { traditional: true },
   rules: { maxRounds: 13, minPlayers: 1, maxPlayers: 8, calculator: 'yams' },

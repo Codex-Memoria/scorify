@@ -3,6 +3,7 @@ import { defineGame } from '@/catalog/types';
 export const molkky = defineGame({
   id: 'molkky',
   name: { fr: 'Mölkky', en: 'Mölkky' },
+  aliases: ['Quilles finlandaises', 'Molky', 'Molkki'],
   category: 'outdoor',
   box: { publisher: 'Tactic', year: 1996, minAge: 6 },
   rules: { targetScore: 50, minPlayers: 2, maxPlayers: 12, calculator: 'molkky' },

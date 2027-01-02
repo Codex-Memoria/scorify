@@ -3,6 +3,7 @@ import { defineGame } from '@/catalog/types';
 export const lesCinqRois = defineGame({
   id: 'les-cinq-rois',
   name: { fr: 'Les Cinq Rois', en: 'Les Cinq Rois' },
+  aliases: ['Les 5 rois', 'Five Crowns', '5 Crowns'],
   category: 'cards',
   box: { publisher: 'Gigamic', designers: ['Marsha J. Falco'], year: 1996, playMinutes: { min: 45, max: 45 }, minAge: 8 },
   rules: { winCondition: 'lowest', maxRounds: 11, maxPlayers: 7 },

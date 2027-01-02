@@ -42,6 +42,8 @@ export interface CatalogGame<Id extends string = CatalogId> {
   /** Stable id, kept on templates added from the catalogue. Also the file name. */
   readonly id: Id;
   readonly name: Localized;
+  /** Other names and spellings players type for it, in any language: searched, never shown. */
+  readonly aliases?: readonly string[];
   readonly category: CatalogCategory;
   /** Scorify rules applied when the game is added; the user can change them afterwards. */
   readonly rules: Readonly<Rules>;

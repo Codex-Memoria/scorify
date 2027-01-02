@@ -3,6 +3,15 @@ import { defineGame } from '@/catalog/types';
 export const catan = defineGame({
   id: 'catan',
   name: { fr: 'Catan', en: 'Catan' },
+  aliases: [
+    'Les Colons de Catane',
+    'The Settlers of Catan',
+    'Die Siedler von Catan',
+    'Los colonos de Catán',
+    'I coloni di Catan',
+    'De Kolonisten van Catan',
+    'Osadnicy z Catanu',
+  ],
   category: 'board',
   box: { publisher: 'Kosmos', designers: ['Klaus Teuber'], year: 1995, playMinutes: { min: 75, max: 75 }, minAge: 10 },
   rules: { targetScore: 10, minPlayers: 3, maxPlayers: 4 },

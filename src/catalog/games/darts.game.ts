@@ -3,6 +3,7 @@ import { defineGame } from '@/catalog/types';
 export const darts = defineGame({
   id: 'darts',
   name: { fr: 'Fléchettes', en: 'Darts' },
+  aliases: ['501', '301'],
   category: 'outdoor',
   box: { traditional: true },
   rules: { targetScore: 501, minPlayers: 2, maxPlayers: 8, calculator: 'darts' },

@@ -3,6 +3,7 @@ import { defineGame } from '@/catalog/types';
 export const petanque = defineGame({
   id: 'petanque',
   name: { fr: 'Pétanque', en: 'Pétanque' },
+  aliases: ['Boules'],
   category: 'outdoor',
   box: { traditional: true },
   rules: { targetScore: 13, minPlayers: 2, maxPlayers: 6, teamPlay: true, calculator: 'petanque' },

@@ -3,6 +3,7 @@ import { defineGame } from '@/catalog/types';
 export const milleSabords = defineGame({
   id: 'mille-sabords',
   name: { fr: 'Mille Sabords', en: 'Mille Sabords' },
+  aliases: ['1000 Sabords'],
   category: 'dice',
   box: { publisher: 'Gigamic', designers: ['Haim Shafir'], year: 2012, playMinutes: { min: 20, max: 40 }, minAge: 8 },
   rules: { targetScore: 6000, onTarget: 'oneMoreRound', allowNegative: true, floorAtZero: true, scoreStep: 100, quickButtons: true, maxPlayers: 5 },

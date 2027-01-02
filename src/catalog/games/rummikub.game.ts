@@ -3,6 +3,7 @@ import { defineGame } from '@/catalog/types';
 export const rummikub = defineGame({
   id: 'rummikub',
   name: { fr: 'Rummikub', en: 'Rummikub' },
+  aliases: ['Rummykub', 'Rummicub'],
   category: 'board',
   box: { publisher: 'Hasbro', designers: ['Ephraim Hertzano'], playMinutes: { min: 45, max: 45 }, minAge: 7 },
   rules: { allowNegative: true, maxPlayers: 4, roundTotal: 0 },
