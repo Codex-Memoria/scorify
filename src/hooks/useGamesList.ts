@@ -11,6 +11,13 @@ import { catalogFilterGroups, chooseCatalogFilter, NO_CATALOG_FILTERS } from '@/
 import type { GamesSection } from '@/utils/gameSections';
 import { gameSections } from '@/utils/gameSections';
 
+/** Asking the team for a game the catalogue lacks. */
+export interface MissingGameProposal {
+  /** The game searched, as it was typed, when none matches and no filter may hide it. */
+  readonly name: string | undefined;
+  readonly write: () => void;
+}
+
 /** The games list: its search and filters, and the sections they leave. */
 export interface GamesListModel {
   readonly query: string;
@@ -20,8 +27,8 @@ export interface GamesListModel {
   readonly clearFilters: () => void;
   /** « Tes jeux » then « Tous les jeux », each left out when empty. */
   readonly sections: readonly GamesSection[];
-  /** Asks the team for the game searched, named as it was typed; undefined while a filter may hide it, or with no server to ask. */
-  readonly propose: (() => void) | undefined;
+  /** Undefined with no server to ask. */
+  readonly proposal: MissingGameProposal | undefined;
 }
 
 /** The games the user plays and the rest of the catalogue, searched and filtered (decision 0021). */
@@ -32,8 +39,9 @@ export function useGamesList(): GamesListModel {
   const templates = useTemplatesByPlays();
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<CatalogFilters>(NO_CATALOG_FILTERS);
-  const missingName = query.trim();
-  const canPropose = feedback.takesMessages() && missingName !== '' && !isFiltering(filter);
+  const sections = gameSections({ templates, query, filters: filter, locale });
+  const name = sections.length === 0 && !isFiltering(filter) ? query.trim() : undefined;
+  const write = (): void => router.push({ pathname: '/message', params: { kind: 'missingGame', ...(name === undefined ? {} : { text: name }) } });
 
   return {
     query,
@@ -43,7 +51,7 @@ export function useGamesList(): GamesListModel {
       choose: (group, optionKey) => setFilter((f) => chooseCatalogFilter(f, group, optionKey)),
     },
     clearFilters: () => setFilter(NO_CATALOG_FILTERS),
-    sections: gameSections({ templates, query, filters: filter, locale }),
-    propose: canPropose ? () => router.push({ pathname: '/message', params: { kind: 'missingGame', text: missingName } }) : undefined,
+    sections,
+    proposal: feedback.takesMessages() ? { name, write } : undefined,
   };
 }

@@ -1105,6 +1105,7 @@ const nl: Dict = {
     mail: 'Wil je antwoord? Mail ons',
     missingGame: 'Ontbreekt er een spel?',
     missingGameSub: 'Vertel ons welk spel erbij moet',
+    tellMissingGame: 'Ontbreekt er een spel? Laat het ons weten',
     missingGameSubject: 'Scorify: een spel dat ontbreekt',
     propose: (name: string) => `‘${name}’ voorstellen`,
   },

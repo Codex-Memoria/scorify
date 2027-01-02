@@ -2,7 +2,7 @@ import React from 'react';
 import type { SectionListData, SectionListRenderItemInfo } from 'react-native';
 import { SectionList, View } from 'react-native';
 import { GameEntryCard } from '@/components/GameEntryCard';
-import type { GamesListModel } from '@/hooks/useGamesList';
+import type { GamesListModel, MissingGameProposal } from '@/hooks/useGamesList';
 import { useT } from '@/i18n';
 import { useTheme } from '@/theme/ThemeProvider';
 import { TextLink } from '@/ui/buttons/TextLink';
@@ -35,9 +35,8 @@ interface SectionTitleProps {
   readonly tone: GamesListProps['tone'];
 }
 
-interface NoGamesProps {
-  readonly query: string;
-  readonly onPropose: GamesListModel['propose'];
+interface MissingGameLinkProps {
+  readonly proposal: MissingGameProposal;
   readonly tone: GamesListProps['tone'];
 }
 
@@ -61,8 +60,13 @@ export function GamesList({ list, onOpen, tone, footer }: Readonly<GamesListProp
       renderSectionHeader={renderSectionHeader}
       ItemSeparatorComponent={ItemGap}
       ListHeaderComponent={<SearchBar list={list} />}
-      ListEmptyComponent={<NoGames query={list.query.trim()} onPropose={list.propose} tone={tone} />}
-      ListFooterComponent={footer}
+      ListEmptyComponent={<NoGames />}
+      ListFooterComponent={
+        <>
+          {footer}
+          {list.proposal ? <MissingGameLink proposal={list.proposal} tone={tone} /> : null}
+        </>
+      }
       stickySectionHeadersEnabled={false}
       keyboardShouldPersistTaps="handled"
       contentContainerStyle={{ paddingTop: th.space.lg, paddingHorizontal: th.space.xl, paddingBottom: th.space.xxl }}
@@ -101,18 +105,21 @@ function ItemGap(): React.JSX.Element {
   return <View style={{ height: th.space.sm }} />;
 }
 
-/** No game matches: the one searched can be asked for, which is how the catalogue learns what it lacks. */
-function NoGames({ query, onPropose, tone }: NoGamesProps): React.JSX.Element {
+function NoGames(): React.JSX.Element {
   const tr = useT();
 
+  return <Body muted>{tr.catalog.none}</Body>;
+}
+
+/** After the last game: the one not found can be asked for, which is how the catalogue learns what it lacks. */
+function MissingGameLink({ proposal, tone }: Readonly<MissingGameLinkProps>): React.JSX.Element {
+  const tr = useT();
+  const { name, write } = proposal;
+  const label = name === undefined ? tr.message.tellMissingGame : tr.message.propose(name);
+
   return (
-    <Column gap="md">
-      <Body muted>{tr.catalog.none}</Body>
-      {onPropose ? (
-        <Row>
-          <TextLink label={tr.message.propose(query)} onPress={onPropose} tone={tone} size="callout" weight="semi" />
-        </Row>
-      ) : null}
-    </Column>
+    <Row paddingTop="md">
+      <TextLink label={label} onPress={write} tone={tone} size="callout" weight="semi" />
+    </Row>
   );
 }
