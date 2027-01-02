@@ -9,7 +9,10 @@ const FILL_WEIGHT = 0.3;
 
 /** The fill of the zone of line `id`. */
 function zoneFill(th: Theme, id: string): string {
-  return blend(th.colors.surface, playerColor(th, lineLookOf(id).color).bg, FILL_WEIGHT);
+  const look = lineLookOf(id);
+  const color = 'token' in look ? look.token.rim : playerColor(th, look.color).bg;
+
+  return blend(th.colors.surface, color, FILL_WEIGHT);
 }
 
 /** The box of a zone, whose content is beside the line's name or under it. */
