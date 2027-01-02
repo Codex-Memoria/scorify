@@ -391,7 +391,6 @@ const fr = {
   game: {
     missing: 'Cette partie n’existe plus.',
     wrongSheet: 'Cette partie ne se saisit pas sur cette feuille.',
-    targetLabel: (name: string, target: number) => `${name} · objectif ${fmt.score(target)}`,
     endlessLabel: (name: string) => `${name} · sans fin, à terminer à la main`,
     backHome: 'Retour à l’accueil',
     options: 'Options de la partie',

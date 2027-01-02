@@ -1,7 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 import { classic } from '@/theme/themes';
 import { inlineList } from '@/utils/inlineList';
-import { rulesSummary, templateBadge } from '@/utils/ruleLabels';
+import { rulesSummary, templateBadge, whoWins, winDirection } from '@/utils/ruleLabels';
 import { QUICK_RULES } from '@/domain/game/scoring';
 import fr from '@/i18n/fr';
 
@@ -27,5 +27,28 @@ describe('rule labels', () => {
     // On the header, the initials are written in the primary as it reads there.
     const onHero = badges.filter((b) => b.bg === classic.colors.hero);
     expect(onHero.every((b) => b.fg === classic.colors.heroPrimary.bg)).toBe(true);
+  });
+});
+
+describe('whoWins', () => {
+  it('says who wins, a darts game going to the first player down to 0', () => {
+    expect(whoWins(fr, QUICK_RULES)).toBe(fr.rules.highestWins);
+    expect(whoWins(fr, { ...QUICK_RULES, winCondition: 'lowest' })).toBe(fr.rules.lowestWins);
+    expect(whoWins(fr, { ...QUICK_RULES, calculator: 'darts' })).toBe('↓ Premier à 0 gagne');
+  });
+
+  it('names the counting of a finish order, whose win condition is not a choice', () => {
+    expect(whoWins(fr, { ...QUICK_RULES, calculator: 'finishOrder' })).toBe(fr.rules.countingFinishOrder);
+  });
+});
+
+describe('winDirection', () => {
+  it('says whether the highest or the lowest total wins a game counted in points', () => {
+    expect(winDirection(fr, QUICK_RULES)).toBe(fr.rules.highestWins);
+    expect(winDirection(fr, { ...QUICK_RULES, winCondition: 'lowest' })).toBe(fr.rules.lowestWins);
+  });
+
+  it.each(['wins', 'finishOrder', 'perPoint'] as const)('says nothing for a game counted in %s', (calculator) => {
+    expect(winDirection(fr, { ...QUICK_RULES, calculator })).toBeUndefined();
   });
 });

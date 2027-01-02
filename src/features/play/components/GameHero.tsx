@@ -20,6 +20,8 @@ import { Title } from '@/ui/typography/Title';
 /** What the game's header band says and the actions of its navigation row. */
 export interface GameHeroProps {
   readonly label: string;
+  /** « ↓ Plus petit score gagne », under the label; undefined where no total says who is ahead, and on the podium. */
+  readonly winText: string | undefined;
   readonly startedAt: EpochMs;
   readonly mode: GameMode;
   readonly onModeChange: (mode: GameMode) => void;
@@ -35,7 +37,7 @@ export interface GameHeroProps {
   readonly onToggleMenu: () => void;
 }
 
-type GameNavProps = Pick<GameHeroProps, 'label' | 'startedAt' | 'onBack' | 'onOpenGuide' | 'onToggleMenu'>;
+type GameNavProps = Pick<GameHeroProps, 'label' | 'winText' | 'startedAt' | 'onBack' | 'onOpenGuide' | 'onToggleMenu'>;
 
 type ModeSwitchProps = Pick<GameHeroProps, 'mode' | 'onModeChange'>;
 
@@ -69,7 +71,7 @@ export function GameHero(props: Readonly<GameHeroProps>): React.JSX.Element {
   );
 }
 
-function GameNav({ label, startedAt, onBack, onOpenGuide, onToggleMenu }: Readonly<GameNavProps>): React.JSX.Element {
+function GameNav({ label, winText, startedAt, onBack, onOpenGuide, onToggleMenu }: Readonly<GameNavProps>): React.JSX.Element {
   const th = useTheme();
   const tr = useT();
   return (
@@ -96,6 +98,11 @@ function GameNav({ label, startedAt, onBack, onOpenGuide, onToggleMenu }: Readon
         <Label heading color={th.colors.heroMuted}>
           {label}
         </Label>
+        {winText ? (
+          <Body size="small" weight="semi" color={th.colors.onHero}>
+            {winText}
+          </Body>
+        ) : null}
       </Column>
     </>
   );

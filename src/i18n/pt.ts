@@ -382,7 +382,6 @@ const pt: Dict = {
   game: {
     missing: 'Esta partida já não existe.',
     wrongSheet: 'Esta partida não se anota nesta folha.',
-    targetLabel: (name, target) => `${name} · objetivo ${fmt.score(target)}`,
     endlessLabel: (name: string) => `${name} · sem fim, acabas à mão`,
     backHome: 'Voltar ao início',
     options: 'Opções da partida',

@@ -383,7 +383,6 @@ const nl: Dict = {
   game: {
     missing: 'Dit potje bestaat niet meer.',
     wrongSheet: 'Dit potje wordt niet op dit blad bijgehouden.',
-    targetLabel: (name, target) => `${name} · doel ${fmt.score(target)}`,
     endlessLabel: (name: string) => `${name} · geen einde, stop zelf`,
     backHome: 'Terug naar start',
     options: 'Opties',

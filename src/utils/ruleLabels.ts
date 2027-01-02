@@ -1,4 +1,4 @@
-import { isFinishOrder } from '@/domain/game/counting';
+import { countingOf, isFinishOrder } from '@/domain/game/counting';
 import type { Rules } from '@/domain/game/types';
 import type { Theme } from '@/theme/theme.types';
 import { playerColor } from '@/theme/themes';
@@ -29,6 +29,19 @@ export function rulesSummary(tr: Dict, rules: Rules): string {
   if (isFinishOrder(rules)) return tr.rules.countingFinishOrder;
   const direction = rules.winCondition === 'highest' ? tr.rules.highestShort : tr.rules.lowestShort;
   return inlineList([direction, endOf(tr, rules)]);
+}
+
+/** Who wins, in a few words, a darts game being won by the first player down to 0; a finish order and a point race name their counting. */
+export function whoWins(tr: Dict, rules: Readonly<Pick<Rules, 'winCondition' | 'calculator'>>): string {
+  if (rules.calculator === 'darts') return tr.darts.firstToZero;
+  if (isFinishOrder(rules)) return tr.rules.countingFinishOrder;
+  if (rules.calculator === 'perPoint') return tr.rules.countingPerPoint;
+  return rules.winCondition === 'highest' ? tr.rules.highestWins : tr.rules.lowestWins;
+}
+
+/** Who wins a game counted in points, whose totals alone do not say whether high is good; none for the other countings. */
+export function winDirection(tr: Dict, rules: Readonly<Pick<Rules, 'winCondition' | 'calculator'>>): string | undefined {
+  return countingOf(rules) === 'points' ? whoWins(tr, rules) : undefined;
 }
 
 /** How the game ends first: its target, its final count, its number of rounds, or by hand. */

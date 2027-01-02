@@ -382,7 +382,6 @@ const de: Dict = {
   game: {
     missing: 'Diese Partie gibt es nicht mehr.',
     wrongSheet: 'Diese Partie wird nicht auf diesem Blatt eingetragen.',
-    targetLabel: (name, target) => `${name} · Ziel ${fmt.score(target)}`,
     endlessLabel: (name: string) => `${name} · ohne Ende, von Hand beenden`,
     backHome: 'Zurück zum Start',
     options: 'Partie-Optionen',

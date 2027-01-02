@@ -384,7 +384,6 @@ const en: Dict = {
   game: {
     missing: 'This game no longer exists.',
     wrongSheet: 'This game is not entered on this sheet.',
-    targetLabel: (name, target) => `${name} · target ${fmt.score(target)}`,
     endlessLabel: (name: string) => `${name} · no end, finish by hand`,
     backHome: 'Back to home',
     options: 'Game options',

@@ -380,7 +380,6 @@ const it: Dict = {
   game: {
     missing: 'Questa partita non esiste più.',
     wrongSheet: 'Questa partita non si segna su questo foglio.',
-    targetLabel: (name, target) => `${name} · obiettivo ${fmt.score(target)}`,
     endlessLabel: (name: string) => `${name} · senza fine, chiudi a mano`,
     backHome: 'Torna alla home',
     options: 'Opzioni partita',

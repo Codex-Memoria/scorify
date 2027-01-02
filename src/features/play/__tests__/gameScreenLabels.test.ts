@@ -28,6 +28,11 @@ describe('gameHeaderLabel', () => {
   it('names the round limit of a game without a target', () => {
     expect(gameHeaderLabel(fr, aGame({ maxRounds: 5 }))).toBe('Skyjo · 5 tours');
   });
+
+  it('calls a target an aim where the highest total wins, and an end where the lowest does', () => {
+    expect(gameHeaderLabel(fr, aGame({ targetScore: 100 }))).toBe('Skyjo · objectif 100');
+    expect(gameHeaderLabel(fr, aGame({ targetScore: 100, winCondition: 'lowest' }))).toBe('Skyjo · fin à 100');
+  });
 });
 
 describe('podiumLabel', () => {
