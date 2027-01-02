@@ -150,6 +150,8 @@ function splitOf(
     capot: entry.pit,
     onToggleCapot: (team) => change((now) => ({ pit: now.pit === team ? undefined : team })),
     capotOf: tr.klaverjas.pitOf,
+    total: DEAL_POINTS,
+    note: tr.belote.cardPointsNote,
   };
 }
 

@@ -195,7 +195,7 @@ const nl: GuideTranslations = {
     summary:
       'Duits slagenspel met 48 kaarten: de twee spelers met een klaverenvrouw spelen samen, en de anderen ontdekken dat pas tijdens het spel. Je speelt het afgesproken aantal rondes; het hoogste totaal wint.',
     scoringHelp:
-      'De winnaars scoren de waarde van de ronde, de verliezers hetzelfde als negatieve score: samen is het altijd 0. Tel 1 voor het spel, 1 extra als het team zonder klaverenvrouwen wint, 2 per aankondiging Re of Kontra, 1 voor elke grens die de verliezers niet halen (90, 60, 30, geen slag) en 1 per aangekondigde grens. Bonussen (vos, Charlie, Doppelkopf) zijn elk 1 waard. Alleen tegen drie wint of verliest de solist het drievoudige.',
+      'De winnaars scoren de waarde van de ronde, de verliezers hetzelfde als negatieve score: samen is het altijd 0. Tel 1 voor het spel, 1 extra als het team zonder klaverenvrouwen wint, 2 per aankondiging Re of Contra (Kontra), 1 voor elke grens die de verliezers niet halen (90, 60, 30, geen slag) en 1 per aangekondigde grens. Bonussen (vos, Charlie, Doppelkopf) zijn elk 1 waard, behalve bij een solo. Alleen tegen drie wint of verliest de solist het drievoudige.',
     variants:
       'Met 5 spelers slaat de gever de ronde over en scoort hij 0. In toernooien speel je 24 rondes, met één verplichte solo per speler. Veel tafels hebben eigen regels: spreek ze af voor je begint.',
   },

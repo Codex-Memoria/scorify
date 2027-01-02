@@ -22,6 +22,7 @@ const SHEET_ROUTES = {
   manille: 'manille',
   klaverjas: 'klaverjas',
   skat: 'skat',
+  doppelkopf: 'doppelkopf',
   belote: 'belote',
   final: 'final',
   round: 'round',

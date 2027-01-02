@@ -6,7 +6,7 @@ import type { SeatPair } from '@/domain/game/seats';
 import { seatPair } from '@/domain/game/seats';
 import type { DealRecord, Game, Participant } from '@/domain/game/types';
 import type { BeloteResult, Coinche, Trump } from '@/domain/rulesets/belote/belote';
-import { CAPOT_CONTRACT, carriedPoints, clampedCardPoints, nextBid } from '@/domain/rulesets/belote/belote';
+import { CAPOT_CONTRACT, carriedPoints, clampedCardPoints, DEAL_POINTS, nextBid } from '@/domain/rulesets/belote/belote';
 import { resultOfDeal } from '@/domain/rulesets/belote/recordedDeal';
 import type { CardPointsCardProps } from '@/features/round-entry/components/CardPointsCard';
 import type { DealVerdictView } from '@/features/round-entry/utils/dealVerdict';
@@ -152,6 +152,8 @@ function controlsOf(
       capot,
       onToggleCapot: (team) => set((now) => ({ capot: now.capot === team ? undefined : team })),
       capotOf: tr.belote.capotOf,
+      total: DEAL_POINTS,
+      note: tr.belote.cardPointsNote,
     },
   };
 }

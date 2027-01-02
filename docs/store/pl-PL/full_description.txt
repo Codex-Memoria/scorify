@@ -1,6 +1,6 @@
 Scorify liczy punkty w grach planszowych i karcianych, od pierwszej rundy aż po podium.
 
-• 55 gier z wyjaśnioną punktacją, w tym 21, w których aplikacja liczy za Ciebie: Belote, Coinche, Tarot francuski, Manille, Kierki, Skyjo, Uno, Mille Bornes, Yahtzee, Mölkky, Petanka, Dart, Piłkarzyki, Tenis stołowy…
+• 55 gier z wyjaśnioną punktacją, w tym 22, w których aplikacja liczy za Ciebie: Belote, Coinche, Tarot francuski, Manille, Kierki, Skyjo, Uno, Mille Bornes, Yahtzee, Mölkky, Petanka, Dart, Piłkarzyki, Tenis stołowy…
 • Szybka partia dla każdej innej gry albo gra, którą tworzysz samodzielnie.
 • Popraw wcześniejszą rundę, dodaj lub usuń gracza w trakcie partii.
 • Tabela rund, wykres partii, ranking końcowy i tytuł dla tych, którzy na niego zasłużyli.

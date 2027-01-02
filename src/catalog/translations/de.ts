@@ -195,7 +195,7 @@ const de: GuideTranslations = {
     summary:
       'Stichspiel mit 48 Karten: Die beiden mit den Kreuz-Damen spielen zusammen, und die anderen merken es erst im Spiel. Gespielt wird die vereinbarte Zahl von Spielen; die höchste Summe gewinnt.',
     scoringHelp:
-      'Die Gewinner bekommen den Wert des Spiels, die Verlierer denselben als Minus: Die Summe ist immer 0. Zählt 1 fürs Spiel, 1 mehr gegen die Alten, 2 je Ansage Re oder Kontra, 1 für jede Stufe, die die Verlierer verfehlen (keine 90, keine 60, keine 30, schwarz), und 1 je angesagter Stufe. Sonderpunkte (Fuchs, Karlchen, Doppelkopf) zählen je 1. Beim Solo gewinnt oder verliert der Solist das Dreifache.',
+      'Die Gewinner bekommen den Wert des Spiels, die Verlierer denselben als Minus: Die Summe ist immer 0. Zählt 1 fürs Spiel, 1 mehr gegen die Alten, 2 je Ansage Re oder Kontra, 1 für jede Stufe, die die Verlierer verfehlen (keine 90, keine 60, keine 30, schwarz), und 1 je angesagter Stufe. Sonderpunkte (Fuchs, Karlchen, Doppelkopf) zählen je 1, außer beim Solo. Beim Solo gewinnt oder verliert der Solist das Dreifache.',
     variants:
       'Zu fünft setzt der Geber aus und bekommt 0. Im Turnier spielt man 24 Spiele, mit einem Pflichtsolo pro Person. Viele Runden haben eigene Regeln: Einigt euch vor dem Start.',
   },

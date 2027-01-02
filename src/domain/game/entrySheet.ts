@@ -26,6 +26,7 @@ export type EntrySheet =
   | 'manille'
   | 'klaverjas'
   | 'skat'
+  | 'doppelkopf'
   | 'belote'
   | 'final'
   | 'round';
@@ -39,6 +40,7 @@ const SEATS: Partial<Readonly<Record<EntrySheet, readonly number[]>>> = {
   klaverjas: [2],
   belote: [2],
   skat: [3, 4],
+  doppelkopf: [4, 5],
 };
 
 /** Whether a game with `seats` seats can be entered on `sheet`. */

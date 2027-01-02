@@ -190,7 +190,7 @@ const pl: GuideTranslations = {
     summary:
       'Niemiecka gra w lewy talią 48 kart: dwaj gracze z damami trefl grają razem, a pozostali odkrywają to dopiero w trakcie gry. Gra się ustaloną liczbę rozdań; wygrywa najwyższy wynik.',
     scoringHelp:
-      'Zwycięzcy dostają wartość rozdania, a przegrani tyle samo na minusie: suma zawsze wynosi 0. Licz 1 za grę, 1 więcej, jeśli wygra drużyna bez dam trefl, 2 za każdą zapowiedź Re lub Kontra, 1 za każdy próg, którego przegrani nie osiągnęli (90, 60, 30, bez lewy) i 1 za każdy zapowiedziany próg. Premie (lis, Charlie, Doppelkopf) są warte po 1. Sam przeciw trzem solista zyskuje lub traci potrójną wartość.',
+      'Zwycięzcy dostają wartość rozdania, a przegrani tyle samo na minusie: suma zawsze wynosi 0. Licz 1 za grę, 1 więcej, jeśli wygra drużyna bez dam trefl, 2 za każdą zapowiedź Re lub Kontra, 1 za każdy próg, którego przegrani nie osiągnęli (90, 60, 30, bez lewy) i 1 za każdy zapowiedziany próg. Premie (lis, Charlie, Doppelkopf) są warte po 1, oprócz solo. Sam przeciw trzem solista zyskuje lub traci potrójną wartość.',
     variants:
       'W pięć osób rozdający pauzuje i dostaje 0. Na turniejach gra się 24 rozdania, w tym jedno obowiązkowe solo na gracza. Wiele stołów ma własne zasady: ustalcie je przed rozpoczęciem.',
   },
