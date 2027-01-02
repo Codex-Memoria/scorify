@@ -1,7 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import { useTheme } from '@/theme/ThemeProvider';
-import { useSplitDrag } from '@/features/round-entry/belote/hooks/useSplitDrag';
+import { useSplitDrag } from '@/features/round-entry/hooks/useSplitDrag';
 
 /** The share between two sides, its colours, and what screen readers say. */
 export interface SplitSliderProps {

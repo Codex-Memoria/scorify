@@ -7,30 +7,31 @@ import { useTextScale } from '@/ui/layout/useTextScale';
 import { Body } from '@/ui/typography/Body';
 
 /** The choices sharing the row, the chosen one, and what picking one does. */
-export interface RowChoicesProps<T extends string> {
+export interface RowChoicesProps<T extends string | number> {
   /** What the group is called, read by screen readers: the row's visible label. */
   readonly label: string;
   readonly choices: readonly RowChoice<T>[];
-  readonly value: T;
+  /** None until one is picked. */
+  readonly value: T | undefined;
   readonly onChange: (value: T) => void;
 }
 
 /** One choice of a row, and its label. */
-export interface RowChoice<T extends string> {
+export interface RowChoice<T extends string | number> {
   readonly value: T;
   readonly label: string;
   /** A second line, such as the trumps a handful needs. */
   readonly sub?: string;
 }
 
-interface RowChoiceButtonProps<T extends string> {
+interface RowChoiceButtonProps<T extends string | number> {
   readonly choice: RowChoice<T>;
   readonly isOn: boolean;
   readonly onChange: (value: T) => void;
 }
 
 /** One choice among a few that share a row: who took the petit au bout, the handful shown. */
-export function RowChoices<T extends string>({ label, choices, value, onChange }: Readonly<RowChoicesProps<T>>): React.JSX.Element {
+export function RowChoices<T extends string | number>({ label, choices, value, onChange }: Readonly<RowChoicesProps<T>>): React.JSX.Element {
   return (
     <StackingRow accessibilityRole="radiogroup" accessibilityLabel={label} gap="sm">
       {choices.map((c) => (
@@ -40,7 +41,7 @@ export function RowChoices<T extends string>({ label, choices, value, onChange }
   );
 }
 
-function RowChoiceButton<T extends string>({ choice, isOn, onChange }: Readonly<RowChoiceButtonProps<T>>): React.JSX.Element {
+function RowChoiceButton<T extends string | number>({ choice, isOn, onChange }: Readonly<RowChoiceButtonProps<T>>): React.JSX.Element {
   const th = useTheme();
   const look = optionFrame(th, isOn);
   const isStacked = useTextScale() === 'largest';

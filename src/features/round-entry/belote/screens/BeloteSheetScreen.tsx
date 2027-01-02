@@ -1,7 +1,7 @@
 import React from 'react';
 import { useWindowDimensions } from 'react-native';
 import { SUITS } from '@/domain/rulesets/belote/belote';
-import { CardPointsCard } from '@/features/round-entry/belote/components/CardPointsCard';
+import { CardPointsCard } from '@/features/round-entry/components/CardPointsCard';
 import { CoincheBidCard } from '@/features/round-entry/belote/components/CoincheBidCard';
 import { TeamColumn } from '@/features/round-entry/belote/components/TeamColumn';
 import { TrumpPicker } from '@/features/round-entry/belote/components/TrumpPicker';
