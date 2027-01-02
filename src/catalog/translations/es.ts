@@ -196,7 +196,7 @@ const es: GuideTranslations = {
     scoringHelp:
       'Los ganadores se anotan el valor de la mano y los perdedores lo mismo en negativo: la suma siempre da 0. Cuenta 1 por la partida, 1 más si gana el equipo sin damas de tréboles, 2 por cada anuncio Re o Contra (Kontra), 1 por cada umbral que no alcanzan los perdedores (90, 60, 30, ninguna baza) y 1 por cada umbral anunciado. Los extras (zorro, Charlie, Doppelkopf) valen 1 cada uno, salvo en un solo. Solo contra tres, el solista gana o pierde el triple.',
     variants:
-      'A 5, quien reparte no juega esa mano y se anota 0. En torneo se juegan 24 manos, con un solo obligatorio por jugador. Muchas mesas tienen sus propias reglas: poneos de acuerdo antes de empezar.',
+      'A 5, quien reparte no juega esa mano y se anota 0. En torneo se juegan 24 manos, con un solo obligatorio por jugador. Muchas mesas tienen sus propias reglas: poneos de acuerdo antes de empezar. Las variantes del juego añaden las manos Bock, que cuentan doble.',
   },
   'duck-and-cover': {
     name: 'Duck & Cover',
@@ -248,7 +248,7 @@ const es: GuideTranslations = {
     scoringHelp:
       'Una mano vale 162 puntos, 10 de ellos por la última baza, más los anuncios (roem): escalera de tres 20, de cuatro 50, rey y dama de triunfo 20, cuatro cartas iguales 100 (jotas 200 en muchas mesas) y 100 si el equipo que eligió el triunfo hace todas las bazas. Si no hace más que el otro, se anota 0 y sus rivales se lo llevan todo, anuncios incluidos.',
     variants:
-      'Algunas mesas juegan a 1.500 puntos en lugar de 16 manos: fija el objetivo y quita el número de rondas. Cuando un equipo dobla (kraken), quien gana se lleva todos los puntos de la mano, doblados.',
+      'Algunas mesas juegan a 1.500 puntos en lugar de 16 manos: fija el objetivo y quita el número de rondas. Cuando un equipo dobla (kraken), quien gana se lleva todos los puntos de la mano, doblados. En las variantes del juego, elige si cuatro jotas valen 100 o 200, si el contra también multiplica los anuncios y si un capot de la defensa da 100.',
   },
   'le-baron': {
     name: 'Le Baron',
@@ -314,7 +314,7 @@ const es: GuideTranslations = {
     scoringHelp:
       'Solo puntúa el declarante. Valor del contrato: diamantes 9, corazones 10, picas 11, tréboles 12 o grand 24, multiplicado por el número de matadores (triunfos más altos seguidos, en mano o ausentes) más 1, y otro 1 por cada uno: mano, Schneider (30 puntos o menos para quien pierde), capot (Schwarz) y sus anuncios. Null (no hacer ninguna baza): 23, mano 35, abierto 46, abierto mano 59. Contrato perdido: se resta el doble.',
     variants:
-      'A 4, quien reparte no juega esa mano y se anota 0. En torneo se juegan 48 manos a 4 y 36 a 3. No hay objetivo: fija el número de rondas antes de la partida o para cuando quieras.',
+      'A 4, quien reparte no juega esa mano y se anota 0. En torneo se juegan 48 manos a 4 y 36 a 3. No hay objetivo: fija el número de rondas antes de la partida o para cuando quieras. Las variantes del juego añaden el contra y los puntos de torneo. Un Ramsch se anota a mano.',
   },
   sueca: {
     name: 'Sueca',

@@ -196,7 +196,7 @@ const pt: GuideTranslations = {
     scoringHelp:
       'Os vencedores marcam o valor da mão e os vencidos o mesmo em negativo: a soma dá sempre 0. Conta 1 pelo jogo, mais 1 se ganhar a equipa sem damas de paus, 2 por cada anúncio Re ou Contra (Kontra), 1 por cada patamar que os vencidos falham (90, 60, 30, nenhuma vaza) e 1 por cada patamar anunciado. Os bónus (raposa, Charlie, Doppelkopf) valem 1 cada, exceto num solo. Sozinho contra três, o solista ganha ou perde o triplo.',
     variants:
-      'A 5, quem dá as cartas não joga essa mão e marca 0. Em torneio jogam-se 24 mãos, com um solo obrigatório por jogador. Muitas mesas têm regras próprias: combinem-nas antes de começar.',
+      'A 5, quem dá as cartas não joga essa mão e marca 0. Em torneio jogam-se 24 mãos, com um solo obrigatório por jogador. Muitas mesas têm regras próprias: combinem-nas antes de começar. As variantes do jogo acrescentam as mãos Bock, que contam a dobrar.',
   },
   'duck-and-cover': {
     name: 'Duck & Cover',
@@ -247,7 +247,7 @@ const pt: GuideTranslations = {
     scoringHelp:
       'Uma mão vale 162 pontos, 10 deles pela última vaza, mais os anúncios (roem): sequência de três 20, de quatro 50, rei e dama de trunfo 20, quatro cartas iguais 100 (valetes 200 em muitas mesas) e 100 se a equipa que escolheu o trunfo fizer todas as vazas. Se não fizer mais do que a outra, marca 0 e os adversários ficam com tudo, anúncios incluídos.',
     variants:
-      'Algumas mesas jogam a 1 500 pontos em vez de 16 mãos: define o objetivo e tira o número de rondas. Quando uma equipa dobra (kraken), quem ganha fica com todos os pontos da mão, a dobrar.',
+      'Algumas mesas jogam a 1 500 pontos em vez de 16 mãos: define o objetivo e tira o número de rondas. Quando uma equipa dobra (kraken), quem ganha fica com todos os pontos da mão, a dobrar. Nas variantes do jogo, escolhe se quatro valetes valem 100 ou 200, se o contra também multiplica os anúncios e se um capot da defesa vale 100.',
   },
   'le-baron': {
     name: 'Le Baron',
@@ -311,7 +311,7 @@ const pt: GuideTranslations = {
     scoringHelp:
       'Só o declarante marca. Valor do contrato: ouros 9, copas 10, espadas 11, paus 12 ou grand 24, a multiplicar pelo número de matadores (trunfos mais altos seguidos, presentes ou ausentes) mais 1, e outro 1 por cada um: mão, Schneider (30 pontos ou menos para quem perde), capot (Schwarz) e os seus anúncios. Null (não fazer vazas): 23, mão 35, aberto 46, aberto mão 59. Contrato perdido: retira-se o dobro.',
     variants:
-      'A 4, quem dá as cartas não joga essa mão e marca 0. Em torneio jogam-se 48 mãos a 4 e 36 a 3. Não há objetivo: fixa o número de rondas antes do jogo ou para quando quiseres.',
+      'A 4, quem dá as cartas não joga essa mão e marca 0. Em torneio jogam-se 48 mãos a 4 e 36 a 3. Não há objetivo: fixa o número de rondas antes do jogo ou para quando quiseres. As variantes do jogo acrescentam o contra e os pontos de torneio. Um Ramsch regista-se à mão.',
   },
   sueca: {
     name: 'Sueca',

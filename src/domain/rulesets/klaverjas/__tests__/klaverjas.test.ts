@@ -26,4 +26,16 @@ describe('klaverjasScore', () => {
   ] as const)('%s', (_rule, over, [maker, defense, made]) => {
     expect(klaverjasScore(deal(over))).toEqual({ maker, defense, made });
   });
+
+  it.each([
+    ['gives the defence 100 for its pit', { defensePit: true }, { pit: 'defense' }, 262],
+    [
+      'keeps the roem of a kraakt deal out of the doubling',
+      { kraakMultipliesRoem: false },
+      { makerPoints: 60, roem: { maker: 20, defense: 50 }, kraak: 'kraak' },
+      394,
+    ],
+  ] as const)('%s, by variant', (_rule, variants, over, defense) => {
+    expect(klaverjasScore(deal(over), variants).defense).toBe(defense);
+  });
 });

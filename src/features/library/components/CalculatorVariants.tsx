@@ -3,8 +3,11 @@ import type { Calculator, TemplateDraft } from '@/domain/game/types';
 import { BabyfootVariantsCard } from '@/features/library/components/BabyfootVariantsCard';
 import { BeloteVariantsCard } from '@/features/library/components/BeloteVariantsCard';
 import { CoincheVariantsCard } from '@/features/library/components/CoincheVariantsCard';
+import { DoppelkopfVariantsCard } from '@/features/library/components/DoppelkopfVariantsCard';
 import { HeartsVariantsCard } from '@/features/library/components/HeartsVariantsCard';
+import { KlaverjasVariantsCard } from '@/features/library/components/KlaverjasVariantsCard';
 import { MolkkyVariantsCard } from '@/features/library/components/MolkkyVariantsCard';
+import { SkatVariantsCard } from '@/features/library/components/SkatVariantsCard';
 import type { UpdateDraft } from '@/features/library/hooks/useTemplateEditorScreen';
 
 /** The game being edited, and how to change it. */
@@ -20,8 +23,11 @@ const VARIANTS_CARDS: Partial<Record<Calculator, VariantsCardComponent>> = {
   babyfoot: BabyfootVariantsCard,
   belote: BeloteVariantsCard,
   coinche: CoincheVariantsCard,
+  doppelkopf: DoppelkopfVariantsCard,
   hearts: HeartsVariantsCard,
+  klaverjas: KlaverjasVariantsCard,
   molkky: MolkkyVariantsCard,
+  skat: SkatVariantsCard,
 };
 
 /** The variants card of the game's calculator; nothing for free entry or a calculator without variants. */

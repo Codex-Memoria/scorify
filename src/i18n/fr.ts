@@ -1677,6 +1677,17 @@ const fr = {
     drawn: 'Égalité 34-34 : la donne ne compte pas.',
     validate: 'Valider la donne',
   },
+  cardVariants: {
+    klaverjas: 'Variantes du Klaverjas',
+    skat: 'Variantes du Skat',
+    doppelkopf: 'Variantes du Doppelkopf',
+    fourJacks: 'Quatre valets valent',
+    kraakMultipliesRoem: 'Le contre multiplie aussi les annonces',
+    defensePit: 'Capot de la défense : +100',
+    kontra: 'Contre et surcontre',
+    tournament: 'Points de tournoi : +50 par jeu gagné, −50 par jeu perdu',
+    bock: 'Donnes Bock, comptées double',
+  },
   klaverjas: {
     maker: 'Qui a choisi l’atout ?',
     pickMaker: 'Choisis l’équipe qui a fait l’atout pour voir les points.',
@@ -1711,6 +1722,9 @@ const fr = {
     nullBelowBid: (bid: number) => `Ce Null vaut moins que l’enchère de ${bid} : il ne peut pas être annoncé.`,
     overbid: (bid: number) => `Le jeu vaut moins que l’enchère de ${bid} : perdu.`,
     scored: (name: string, score: string, factors: string) => `${name} : ${score} (${factors})`,
+    kontra: 'Contre',
+    kontras: { none: 'Sans contre', kontra: 'Contré ×2', rekontra: 'Surcontré ×4' },
+    othersScore: (score: string) => `Les autres : ${score} chacun.`,
   },
   doppelkopf: {
     sides: { re: 'Re', kontra: 'Contre' },
@@ -1727,6 +1741,8 @@ const fr = {
     wins: (side: string) => `Victoire : ${side}.`,
     nobodyWins: 'Personne ne gagne : chaque camp a manqué son annonce.',
     scored: (re: string, kontra: string) => `Re ${re}, Contre ${kontra} (chacun)`,
+    bock: 'Bock',
+    bockHint: 'Cette donne compte double.',
   },
   finalScore: {
     title: 'Fin de partie',

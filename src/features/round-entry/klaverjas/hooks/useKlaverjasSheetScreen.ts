@@ -1,7 +1,7 @@
 import type { NameOf } from '@/domain/game/participants';
 import type { SeatPair, TeamIndex } from '@/domain/game/seats';
 import { seatPair, TEAM_INDEXES } from '@/domain/game/seats';
-import type { Participant } from '@/domain/game/types';
+import type { KlaverjasVariants, Participant } from '@/domain/game/types';
 import type { KlaverjasResult, KlaverjasSide, Kraak } from '@/domain/rulesets/klaverjas/klaverjas';
 import { DEAL_POINTS, klaverjasScore } from '@/domain/rulesets/klaverjas/klaverjas';
 import type { CardPointsCardProps } from '@/features/round-entry/components/CardPointsCard';
@@ -26,6 +26,8 @@ export interface KlaverjasSheetView {
   /** Makes a team the one that chose trumps. */
   readonly pickMaker: (team: TeamIndex) => void;
   readonly split: CardPointsCardProps;
+  /** What roem comes in, smallest first. */
+  readonly roemSteps: readonly number[];
   /** Adds `delta` to a team's roem, which never goes below none. */
   readonly addRoem: (team: TeamIndex, delta: number) => void;
   readonly kraak: Kraak;
@@ -53,6 +55,9 @@ interface DealEntry {
   readonly kraak: Kraak;
 }
 
+/** Every roem is made of these: a run of three or a stuk, a run of four, four of a kind. */
+const ROEM_STEPS = [20, 50, 100] as const;
+
 const INITIAL_DEAL: DealEntry = { maker: undefined, left: DEAL_POINTS / 2, roem: { 0: 0, 1: 0 }, pit: undefined, kraak: 'none' };
 
 /**
@@ -68,7 +73,8 @@ export function useKlaverjasSheetScreen(): KlaverjasSheetView | UnavailableSheet
   if (!game || !teams) return unavailableView;
 
   const change = (next: (now: DealEntry) => Partial<DealEntry>): void => set({ ...latest(), ...next(latest()) });
-  const result = resultOf(entry);
+  const variants = game.rulesSnapshot.klaverjas;
+  const result = resultOf(entry, variants);
 
   return {
     exits,
@@ -78,12 +84,13 @@ export function useKlaverjasSheetScreen(): KlaverjasSheetView | UnavailableSheet
     validate: () => {
       // The deal as it stands at the press, which can come before the last change is drawn.
       const pressed = latest();
-      const scored = resultOf(pressed);
+      const scored = resultOf(pressed, variants);
       if (scored) submit({ [teams[0].id]: scoreOf(pressed, scored, 0), [teams[1].id]: scoreOf(pressed, scored, 1) });
     },
     teams: teamsOf(entry, { teams, name, result }),
     pickMaker: (team) => change(() => ({ maker: team })),
     split: splitOf(tr, { teams, name, entry, change }),
+    roemSteps: variants?.fourJacks === 200 ? [...ROEM_STEPS, 200] : ROEM_STEPS,
     addRoem: (team, delta) => change((now) => ({ roem: { ...now.roem, [team]: Math.max(0, now.roem[team] + delta) } })),
     kraak: entry.kraak,
     setKraak: (kraak) => change(() => ({ kraak })),
@@ -92,16 +99,19 @@ export function useKlaverjasSheetScreen(): KlaverjasSheetView | UnavailableSheet
 }
 
 /** The deal's result, none until a team made trumps. */
-function resultOf({ maker, left, roem, pit, kraak }: Readonly<DealEntry>): KlaverjasResult | undefined {
+function resultOf({ maker, left, roem, pit, kraak }: Readonly<DealEntry>, variants: KlaverjasVariants | undefined): KlaverjasResult | undefined {
   if (maker === undefined) return undefined;
   const defense: TeamIndex = maker === 0 ? 1 : 0;
 
-  return klaverjasScore({
-    makerPoints: maker === 0 ? left : DEAL_POINTS - left,
-    roem: { maker: roem[maker], defense: roem[defense] },
-    pit: pit === undefined ? 'none' : sideOf(pit, maker),
-    kraak,
-  });
+  return klaverjasScore(
+    {
+      makerPoints: maker === 0 ? left : DEAL_POINTS - left,
+      roem: { maker: roem[maker], defense: roem[defense] },
+      pit: pit === undefined ? 'none' : sideOf(pit, maker),
+      kraak,
+    },
+    variants
+  );
 }
 
 /** A team's part in the deal. */

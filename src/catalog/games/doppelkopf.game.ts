@@ -17,7 +17,7 @@ export const doppelkopf = defineGame({
     en: 'The winners score the value of the deal, the losers the same as a negative: the total is always 0. Count 1 for the game, 1 more if the team without the queens of clubs wins, 2 for each Re or Contra (Kontra) announced, 1 for each threshold the losers miss (90, 60, 30, no trick) and 1 for each threshold announced. Bonuses (fox, Charlie, Doppelkopf) are worth 1 each, except in a solo. Alone against three, the soloist wins or loses three times the value.',
   },
   variants: {
-    fr: 'À 5, le donneur ne joue pas la donne et marque 0. En tournoi, on joue 24 donnes, dont un solo obligatoire par joueur. Beaucoup de tables ont leurs propres règles : mettez-vous d’accord avant de commencer.',
-    en: 'With 5 players, the dealer sits the deal out and scores 0. Tournaments play 24 deals, with one compulsory solo per player. Many tables have their own rules: agree on them before you start.',
+    fr: 'À 5, le donneur ne joue pas la donne et marque 0. En tournoi, on joue 24 donnes, dont un solo obligatoire par joueur. Beaucoup de tables ont leurs propres règles : mettez-vous d’accord avant de commencer. Les variantes du jeu ajoutent les donnes Bock, comptées double.',
+    en: 'With 5 players, the dealer sits the deal out and scores 0. Tournaments play 24 deals, with one compulsory solo per player. Many tables have their own rules: agree on them before you start. The game variants add Bock deals, counted twice.',
   },
 });

@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import { screen, userEvent, within } from '@testing-library/react-native';
 import DoppelkopfSheet from '@/features/round-entry/doppelkopf/screens/DoppelkopfSheetScreen';
 import { QUICK_RULES } from '@/domain/game/scoring';
+import type { DoppelkopfVariants } from '@/domain/game/types';
 import { atTextSize } from '@/test/atTextSize';
 import { pressOnFakeClock } from '@/test/pressClock';
 import { renderApp } from '@/test/render';
@@ -21,11 +22,11 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-async function openSheet(names: readonly string[] = ['Ana', 'Ben', 'Cléo', 'Dan']) {
+async function openSheet(names: readonly string[] = ['Ana', 'Ben', 'Cléo', 'Dan'], doppelkopf: DoppelkopfVariants = {}) {
   const game = await testApp().services.games.start({
     templateId: null,
     name: 'Doppelkopf',
-    rules: { ...QUICK_RULES, allowNegative: true, roundTotal: 0, rotatingDealer: true, calculator: 'doppelkopf' },
+    rules: { ...QUICK_RULES, allowNegative: true, roundTotal: 0, rotatingDealer: true, calculator: 'doppelkopf', doppelkopf },
     participants: names.map((guestName, color) => ({ color, guestName })),
   });
   setParams({ id: game.id });
@@ -53,6 +54,15 @@ describe('Doppelkopf deal sheet', () => {
     await press('button', 'Un bonus de moins · Contre');
 
     expect(await saved()).toEqual({ [ana]: 4, [ben]: -4, [cleo]: 4, [dan]: -4 });
+  });
+
+  it('counts a Bock deal twice where the table plays them', async () => {
+    const [ana, ben] = await openSheet(undefined, { bock: true });
+    await press('switch', 'Ana');
+    await press('switch', 'Ben');
+    await press('switch', 'Bock');
+
+    expect(await saved()).toMatchObject({ [ana]: -4, [ben]: -4 });
   });
 
   it('scores a soloist for three, without extras', async () => {

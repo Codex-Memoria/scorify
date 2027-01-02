@@ -1666,6 +1666,17 @@ const de: Dict = {
     drawn: 'Gleichstand 34-34: Das Spiel zählt nicht.',
     validate: 'Spiel speichern',
   },
+  cardVariants: {
+    klaverjas: 'Klaverjas-Varianten',
+    skat: 'Skat-Varianten',
+    doppelkopf: 'Doppelkopf-Varianten',
+    fourJacks: 'Vier Buben zählen',
+    kraakMultipliesRoem: 'Kontra vervielfacht auch die Meldungen',
+    defensePit: 'Alle Stiche für die Gegner: +100',
+    kontra: 'Kontra und Rekontra',
+    tournament: 'Turnierwertung: +50 pro gewonnenem, −50 pro verlorenem Spiel',
+    bock: 'Bockspiele, doppelt gezählt',
+  },
   klaverjas: {
     maker: 'Wer hat Trumpf gewählt?',
     pickMaker: 'Wähl das Team, das Trumpf gemacht hat, um die Punkte zu sehen.',
@@ -1700,6 +1711,9 @@ const de: Dict = {
     nullBelowBid: (bid) => `Dieses Null ist weniger wert als der Reizwert ${bid}: Es darf nicht angesagt werden.`,
     overbid: (bid) => `Überreizt, das Spiel ist weniger wert als ${bid}: verloren.`,
     scored: (name, score, factors) => `${name}: ${score} (${factors})`,
+    kontra: 'Kontra',
+    kontras: { none: 'Ohne Kontra', kontra: 'Kontra ×2', rekontra: 'Rekontra ×4' },
+    othersScore: (score) => `Die anderen: je ${score}.`,
   },
   doppelkopf: {
     sides: { re: 'Re', kontra: 'Kontra' },
@@ -1716,6 +1730,8 @@ const de: Dict = {
     wins: (side) => `Sieg: ${side}.`,
     nobodyWins: 'Niemand gewinnt: Beide Parteien haben ihre Absage verfehlt.',
     scored: (re, kontra) => `Re ${re}, Kontra ${kontra} (je Spieler)`,
+    bock: 'Bock',
+    bockHint: 'Dieses Spiel zählt doppelt.',
   },
   finalScore: {
     title: 'Spielende',

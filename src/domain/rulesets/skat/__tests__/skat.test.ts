@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 import type { SkatDeal } from '@/domain/rulesets/skat/skat';
-import { mostMatadors, SKAT_BIDS, skatScore } from '@/domain/rulesets/skat/skat';
+import { mostMatadors, SKAT_BIDS, skatScore, tournamentPoints } from '@/domain/rulesets/skat/skat';
 
 const deal = (over: Partial<SkatDeal> = {}): SkatDeal => ({
   game: 'clubs',
@@ -10,6 +10,7 @@ const deal = (over: Partial<SkatDeal> = {}): SkatDeal => ({
   announced: 'none',
   bid: 18,
   won: true,
+  kontra: 'none',
   ...over,
 });
 
@@ -26,6 +27,8 @@ describe('skatScore', () => {
     ['gives a null hand 35', { game: 'null', hand: true }, 35],
     ['gives an open null 46', { game: 'null', announced: 'open' }, 46],
     ['takes twice an open null hand', { game: 'null', hand: true, announced: 'open', won: false }, -118],
+    ['doubles a game under Kontra', { kontra: 'kontra' }, 48],
+    ['doubles it again under Rekontra, lost as well as won', { kontra: 'rekontra', won: false }, -192],
   ] as const)('%s', (_rule, over, score) => {
     expect(skatScore(deal(over))).toMatchObject({ ok: true, score, overbid: false });
   });
@@ -37,6 +40,14 @@ describe('skatScore', () => {
   it('refuses a null worth less than its bid, which cannot be announced', () => {
     expect(skatScore(deal({ game: 'null', bid: 24 }))).toEqual({ ok: false, error: 'nullBelowBid' });
   });
+});
+
+it.each([
+  ['gives the declarer 50 for a game won', true, 4, { declarer: 50, others: 0 }],
+  ['gives each opponent 40 for a game lost at a table of three', false, 3, { declarer: -50, others: 40 }],
+  ['gives every other player 30 at a table of four', false, 4, { declarer: -50, others: 30 }],
+] as const)('%s in a tournament', (_rule, won, seatCount, points) => {
+  expect(tournamentPoints(won, seatCount)).toEqual(points);
 });
 
 it('offers the bids a game can be worth, from 18 to 264', () => {

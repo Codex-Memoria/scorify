@@ -10,14 +10,13 @@ import { Score } from '@/ui/typography/Score';
 /** A team, and what adding roem to it does. */
 export interface RoemCardProps {
   readonly team: KlaverjasTeam;
+  /** What a press adds or takes back, smallest first. */
+  readonly steps: readonly number[];
   readonly onRoem: (delta: number) => void;
 }
 
-/** Every roem is made of these: a run of three or a stuk, a run of four, four of a kind (twice for jacks). */
-const ROEM_STEPS = [20, 50, 100] as const;
-
 /** A team's card on the Klaverjas sheet: its roem, added from the values it comes in, and its score. */
-export function RoemCard({ team, onRoem }: Readonly<RoemCardProps>): React.JSX.Element {
+export function RoemCard({ team, steps, onRoem }: Readonly<RoemCardProps>): React.JSX.Element {
   const th = useTheme();
   const tr = useT();
   return (
@@ -38,7 +37,7 @@ export function RoemCard({ team, onRoem }: Readonly<RoemCardProps>): React.JSX.E
         </>
       }
     >
-      <QuickBar steps={ROEM_STEPS} name={team.name} onAdd={onRoem} />
+      <QuickBar steps={steps} name={team.name} onAdd={onRoem} />
     </SeatCard>
   );
 }

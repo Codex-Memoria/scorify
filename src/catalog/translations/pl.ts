@@ -192,7 +192,7 @@ const pl: GuideTranslations = {
     scoringHelp:
       'Zwycięzcy dostają wartość rozdania, a przegrani tyle samo na minusie: suma zawsze wynosi 0. Licz 1 za grę, 1 więcej, jeśli wygra drużyna bez dam trefl, 2 za każdą zapowiedź Re lub Kontra, 1 za każdy próg, którego przegrani nie osiągnęli (90, 60, 30, bez lewy) i 1 za każdy zapowiedziany próg. Premie (lis, Charlie, Doppelkopf) są warte po 1, oprócz solo. Sam przeciw trzem solista zyskuje lub traci potrójną wartość.',
     variants:
-      'W pięć osób rozdający pauzuje i dostaje 0. Na turniejach gra się 24 rozdania, w tym jedno obowiązkowe solo na gracza. Wiele stołów ma własne zasady: ustalcie je przed rozpoczęciem.',
+      'W pięć osób rozdający pauzuje i dostaje 0. Na turniejach gra się 24 rozdania, w tym jedno obowiązkowe solo na gracza. Wiele stołów ma własne zasady: ustalcie je przed rozpoczęciem. Warianty gry dodają rozdania Bock, liczone podwójnie.',
   },
   'duck-and-cover': {
     name: 'Duck & Cover',
@@ -243,7 +243,7 @@ const pl: GuideTranslations = {
     scoringHelp:
       'Rozdanie jest warte 162 punkty, w tym 10 za ostatnią lewę, plus meldunki (roem): sekwens trzech kart 20, czterech 50, król i dama atutowa 20, cztery jednakowe karty 100 (walety 200 przy wielu stołach) oraz 100, jeśli para, która wybrała atut, weźmie wszystkie lewy. Jeśli nie zdobędzie więcej niż druga, dostaje 0, a przeciwnicy biorą wszystko, razem z meldunkami.',
     variants:
-      'Niektórzy grają do 1500 punktów zamiast 16 rozdań: ustaw cel i usuń liczbę rund. Gdy para kontruje (kraken), zwycięzcy biorą wszystkie punkty rozdania, podwojone.',
+      'Niektórzy grają do 1500 punktów zamiast 16 rozdań: ustaw cel i usuń liczbę rund. Gdy para kontruje (kraken), zwycięzcy biorą wszystkie punkty rozdania, podwojone. W wariantach gry wybierz, czy cztery walety są warte 100 czy 200, czy kontra mnoży także meldunki i czy capot obrony daje 100.',
   },
   'le-baron': {
     name: 'Le Baron',
@@ -309,7 +309,7 @@ const pl: GuideTranslations = {
     scoringHelp:
       'Punkty dostaje tylko rozgrywający. Wartość kontraktu: karo 9, kier 10, pik 11, trefl 12 lub grand 24, razy liczba szczytów (najwyższych kolejnych atutów, posiadanych lub brakujących) plus 1, i jeszcze po 1 za każde z tych: z ręki, sznajder (najwyżej 30 punktów dla przegranych), szwarc (ani jednej lewy) i ich zapowiedzi. Null (bez żadnej lewy): 23, z ręki 35, otwarta 46, otwarta z ręki 59. Kontrakt przegrany: odejmuje się podwójną wartość.',
     variants:
-      'We czworo rozdający pauzuje i dostaje 0. Na turniejach gra się 48 rozdań we czworo i 36 we troje. Nie ma celu punktowego: ustal liczbę rund przed grą albo skończ, kiedy chcesz.',
+      'We czworo rozdający pauzuje i dostaje 0. Na turniejach gra się 48 rozdań we czworo i 36 we troje. Nie ma celu punktowego: ustal liczbę rund przed grą albo skończ, kiedy chcesz. Warianty gry dodają kontrę i punkty turniejowe. Ramsch wpisuje się ręcznie.',
   },
   sueca: {
     name: 'Sueca',

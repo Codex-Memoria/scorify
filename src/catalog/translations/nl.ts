@@ -197,7 +197,7 @@ const nl: GuideTranslations = {
     scoringHelp:
       'De winnaars scoren de waarde van de ronde, de verliezers hetzelfde als negatieve score: samen is het altijd 0. Tel 1 voor het spel, 1 extra als het team zonder klaverenvrouwen wint, 2 per aankondiging Re of Contra (Kontra), 1 voor elke grens die de verliezers niet halen (90, 60, 30, geen slag) en 1 per aangekondigde grens. Bonussen (vos, Charlie, Doppelkopf) zijn elk 1 waard, behalve bij een solo. Alleen tegen drie wint of verliest de solist het drievoudige.',
     variants:
-      'Met 5 spelers slaat de gever de ronde over en scoort hij 0. In toernooien speel je 24 rondes, met één verplichte solo per speler. Veel tafels hebben eigen regels: spreek ze af voor je begint.',
+      'Met 5 spelers slaat de gever de ronde over en scoort hij 0. In toernooien speel je 24 rondes, met één verplichte solo per speler. Veel tafels hebben eigen regels: spreek ze af voor je begint. De spelvarianten voegen bockrondes toe, die dubbel tellen.',
   },
   'duck-and-cover': {
     name: 'Duck & Cover',
@@ -251,7 +251,7 @@ const nl: GuideTranslations = {
     scoringHelp:
       'Een ronde is 162 punten waard, waarvan 10 voor de laatste slag, plus roem: driekaart 20, vierkaart 50, stuk 20, vier gelijke kaarten 100 (boeren 200 aan veel tafels), en 100 voor een pit van het team dat troef maakte. Haalt dat team niet meer dan het andere, dan is het nat: het scoort 0 en de tegenstanders krijgen alles, ook de roem.',
     variants:
-      'Sommige tafels spelen tot 1.500 punten in plaats van 16 rondes: stel het doel in en haal het aantal rondes weg. Wordt er gekraakt, dan krijgt de winnaar alle punten van de ronde, verdubbeld.',
+      'Sommige tafels spelen tot 1.500 punten in plaats van 16 rondes: stel het doel in en haal het aantal rondes weg. Wordt er gekraakt, dan krijgt de winnaar alle punten van de ronde, verdubbeld. In de spelvarianten kies je of vier boeren 100 of 200 waard zijn, of kraken ook de roem vermenigvuldigt en of een tegenpit 100 oplevert.',
   },
   'le-baron': {
     name: 'Le Baron',
@@ -318,7 +318,7 @@ const nl: GuideTranslations = {
     scoringHelp:
       'Alleen de alleenspeler scoort. Waarde van het contract: ruiten 9, harten 10, schoppen 11, klaveren 12 of grand 24, maal het aantal matadors (hoogste troeven op rij, in bezit of afwezig) plus 1, en nog 1 voor elk van deze: hand, Schneider (hooguit 30 punten voor de verliezers), capot (Schwarz) en de aankondiging ervan. Null (geen slag halen): 23, hand 35, open 46, open hand 59. Contract verloren: het dubbele gaat eraf.',
     variants:
-      'Met 4 spelers slaat de gever de ronde over en scoort hij 0. In toernooien speel je 48 rondes met 4 en 36 met 3. Er is geen doel: spreek het aantal rondes vooraf af, of stop wanneer je wilt.',
+      'Met 4 spelers slaat de gever de ronde over en scoort hij 0. In toernooien speel je 48 rondes met 4 en 36 met 3. Er is geen doel: spreek het aantal rondes vooraf af, of stop wanneer je wilt. De spelvarianten voegen contra en de toernooipunten toe. Een Ramsch vul je met de hand in.',
   },
   sueca: {
     name: 'Sueca',

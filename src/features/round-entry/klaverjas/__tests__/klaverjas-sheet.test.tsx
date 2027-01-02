@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from '@jest/globals';
 import { screen, userEvent } from '@testing-library/react-native';
 import KlaverjasSheet from '@/features/round-entry/klaverjas/screens/KlaverjasSheetScreen';
 import { QUICK_RULES } from '@/domain/game/scoring';
+import type { KlaverjasVariants } from '@/domain/game/types';
 import { pressOnFakeClock } from '@/test/pressClock';
 import { renderApp } from '@/test/render';
 import { roundAddedBy } from '@/test/roundAddedBy';
@@ -16,11 +17,11 @@ beforeEach(() => {
   resetRouter();
 });
 
-async function openSheet() {
+async function openSheet(klaverjas: KlaverjasVariants = {}) {
   const game = await testApp().services.games.start({
     templateId: null,
     name: 'Klaverjas',
-    rules: { ...QUICK_RULES, teamPlay: true, calculator: 'klaverjas' },
+    rules: { ...QUICK_RULES, teamPlay: true, calculator: 'klaverjas', klaverjas },
     participants: [
       { color: 0, teamName: 'Nous', members: [{ guestName: 'Ana' }, { guestName: 'Cléo' }] },
       { color: 1, teamName: 'Eux', members: [{ guestName: 'Ben' }, { guestName: 'Dan' }] },
@@ -54,6 +55,14 @@ describe('Klaverjas deal sheet', () => {
     await press('button', 'Retirer 50 à Nous');
 
     expect(await saved()).toEqual({ [us]: 60, [them]: 152 });
+  });
+
+  it('adds 200 in one press where four jacks are worth them', async () => {
+    const [us] = await openSheet({ fourJacks: 200 });
+    await press('radio', 'Nous');
+    await press('button', 'Ajouter 200 à Nous');
+
+    expect((await saved())[us]).toBe(281);
   });
 
   it('gives a kraakt deal whole to the defence that took every trick', async () => {

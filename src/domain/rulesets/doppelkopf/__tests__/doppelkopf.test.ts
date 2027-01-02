@@ -8,6 +8,7 @@ const deal = (over: Partial<DoppelkopfDeal> = {}): DoppelkopfDeal => ({
   announced: { re: 'none', kontra: 'none' },
   extras: { re: 0, kontra: 0 },
   solo: false,
+  bock: false,
   ...over,
 });
 
@@ -24,6 +25,7 @@ describe('doppelkopfScore', () => {
     ['adds the points made well above an announced floor', { rePoints: 120, announced: { re: 'no90', kontra: 'none' } }, -6, 'kontra'],
     ['lets one trick defeat an announced schwarz', { rePoints: 240, announced: { re: 'schwarz', kontra: 'none' } }, -11, 'kontra'],
     ['lets nobody win when both fail what they announced', { rePoints: 120, announced: { re: 'no90', kontra: 'no90' } }, 0, undefined],
+    ['counts a Bock deal twice, extras included', { bock: true, extras: { re: 2, kontra: 0 } }, 6, 're'],
     ['sets the extras of both sides against each other', { extras: { re: 1, kontra: 3 } }, -1, 're'],
   ] as const)('%s', (_rule, over, re, winner) => {
     expect(doppelkopfScore(deal(over))).toEqual({ re, kontra: re === 0 ? 0 : -re, winner });

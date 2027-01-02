@@ -197,7 +197,7 @@ const de: GuideTranslations = {
     scoringHelp:
       'Die Gewinner bekommen den Wert des Spiels, die Verlierer denselben als Minus: Die Summe ist immer 0. Zählt 1 fürs Spiel, 1 mehr gegen die Alten, 2 je Ansage Re oder Kontra, 1 für jede Stufe, die die Verlierer verfehlen (keine 90, keine 60, keine 30, schwarz), und 1 je angesagter Stufe. Sonderpunkte (Fuchs, Karlchen, Doppelkopf) zählen je 1, außer beim Solo. Beim Solo gewinnt oder verliert der Solist das Dreifache.',
     variants:
-      'Zu fünft setzt der Geber aus und bekommt 0. Im Turnier spielt man 24 Spiele, mit einem Pflichtsolo pro Person. Viele Runden haben eigene Regeln: Einigt euch vor dem Start.',
+      'Zu fünft setzt der Geber aus und bekommt 0. Im Turnier spielt man 24 Spiele, mit einem Pflichtsolo pro Person. Viele Runden haben eigene Regeln: Einigt euch vor dem Start. Die Spielvarianten bieten Bockspiele, die doppelt zählen.',
   },
   'duck-and-cover': {
     name: 'Duck & Cover',
@@ -249,7 +249,7 @@ const de: GuideTranslations = {
     scoringHelp:
       'Ein Spiel zählt 162 Punkte, davon 10 für den letzten Stich, plus Meldungen (Roem): Dreierfolge 20, Viererfolge 50, König und Dame in Trumpf 20, vier gleiche Karten 100 (Buben 200 an vielen Tischen) und 100, wenn das Team, das Trumpf gewählt hat, alle Stiche macht. Macht es nicht mehr als das andere, bekommt es 0, und die Gegner bekommen alles, auch den Roem.',
     variants:
-      'Manche Runden spielen bis 1.500 Punkte statt 16 Spiele: Stellt das Ziel ein und entfernt die Zahl der Runden. Gibt ein Team Kontra (kraken), bekommen die Gewinner alle Punkte des Spiels, verdoppelt.',
+      'Manche Runden spielen bis 1.500 Punkte statt 16 Spiele: Stellt das Ziel ein und entfernt die Zahl der Runden. Gibt ein Team Kontra (kraken), bekommen die Gewinner alle Punkte des Spiels, verdoppelt. In den Spielvarianten wählt ihr, ob vier Buben 100 oder 200 zählen, ob Kontra auch die Meldungen vervielfacht und ob alle Stiche den Gegnern 100 bringen.',
   },
   'le-baron': {
     name: 'Le Baron',
@@ -317,7 +317,7 @@ const de: GuideTranslations = {
     scoringHelp:
       'Nur der Alleinspieler bekommt Punkte. Spielwert: Karo 9, Herz 10, Pik 11, Kreuz 12 oder Grand 24, mal die Zahl der Spitzen (mit oder ohne) plus 1, und je 1 mehr für Hand, Schneider, Schwarz und deren Ansagen. Null: 23, Hand 35, Ouvert 46, Ouvert Hand 59. Verloren: Der doppelte Wert wird abgezogen.',
     variants:
-      'Zu viert setzt der Geber aus und bekommt 0. Im Turnier spielt man 48 Spiele zu viert und 36 zu dritt. Es gibt kein Punkteziel: Legt die Zahl der Runden vor dem Spiel fest oder hört auf, wann ihr wollt.',
+      'Zu viert setzt der Geber aus und bekommt 0. Im Turnier spielt man 48 Spiele zu viert und 36 zu dritt. Es gibt kein Punkteziel: Legt die Zahl der Runden vor dem Spiel fest oder hört auf, wann ihr wollt. Die Spielvarianten bieten Kontra und die Turnierwertung. Einen Ramsch tragt ihr von Hand ein.',
   },
   sueca: {
     name: 'Sueca',

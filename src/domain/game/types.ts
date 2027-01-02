@@ -57,6 +57,30 @@ export interface BabyfootVariants {
   readonly gamelle?: boolean;
 }
 
+/** Klaverjas variants; each defaults to the Dutch card federation's rule, or to the most common way where it has none. */
+export interface KlaverjasVariants {
+  /** What four jacks are worth, which the sheet then offers in one press: 100 (default) or 200. */
+  readonly fourJacks?: 100 | 200;
+  /** A kraak also multiplies the roem (default true), or only the card points. */
+  readonly kraakMultipliesRoem?: boolean;
+  /** A pit by the defence earns it the 100 too (default false). */
+  readonly defensePit?: boolean;
+}
+
+/** Skat variants, both off by default. */
+export interface SkatVariants {
+  /** The opponents may double the game (Kontra), and the declarer double it again. */
+  readonly kontra?: boolean;
+  /** Adds the tournament points (Seeger-Fabian) to each deal. */
+  readonly tournament?: boolean;
+}
+
+/** Doppelkopf variants. */
+export interface DoppelkopfVariants {
+  /** The sheet offers to count a deal twice, as in a Bock round (default false). */
+  readonly bock?: boolean;
+}
+
 /** How the darts go in: tapped on the board then its zoom, or typed on the keypad. */
 export type DartsInput = 'board' | 'keypad';
 
@@ -174,6 +198,12 @@ export interface Rules {
   readonly coinche?: CoincheVariants;
   /** Scoring variants for the Dame de pique calculator. */
   readonly hearts?: HeartsVariants;
+  /** Scoring variants for the Klaverjas calculator. */
+  readonly klaverjas?: KlaverjasVariants;
+  /** Scoring variants for the Skat calculator. */
+  readonly skat?: SkatVariants;
+  /** Scoring variants for the Doppelkopf calculator. */
+  readonly doppelkopf?: DoppelkopfVariants;
   /** Variants for the Mölkky calculator. */
   readonly molkky?: MolkkyVariants;
   /** Variants for the darts calculator. */
