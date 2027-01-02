@@ -1687,6 +1687,7 @@ const de: Dict = {
     matadorLess: 'Eine Spitze weniger',
     matadorMore: 'Eine Spitze mehr',
     tricks: 'Schneider / Schwarz',
+    tricksHint: 'Schneider: höchstens 30 Augen für die Verlierer. Schwarz: kein Stich für sie.',
     announced: 'Vor dem Spiel angesagt',
     announcements: { none: 'Keins', schneider: 'Schneider', schwarz: 'Schwarz', open: 'Ouvert' },
     bid: 'Reizwert',

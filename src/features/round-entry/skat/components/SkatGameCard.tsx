@@ -74,6 +74,9 @@ function SkatMultipliers({ deal, change, stepMatadors }: Readonly<SkatGameCardPr
       <Title size="titleMedium" accessibilityRole="header">
         {tr.skat.tricks}
       </Title>
+      <Body size="footnote" muted>
+        {tr.skat.tricksHint}
+      </Body>
       <RowChoices
         label={tr.skat.tricks}
         choices={SKAT_TRICKS.map((tricks) => ({ value: tricks, label: tr.skat.announcements[tricks] }))}
