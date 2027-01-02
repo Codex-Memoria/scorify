@@ -7,6 +7,7 @@ import { cascadia } from '@/catalog/games/cascadia.game';
 import { chateauCombo } from '@/catalog/games/chateau-combo.game';
 import { dominion } from '@/catalog/games/dominion.game';
 import { kingdomino } from '@/catalog/games/kingdomino.game';
+import { splendor } from '@/catalog/games/splendor.game';
 import { SCORE_KEYS } from '@/domain/preferences';
 import type { Game, Rules } from '@/domain/game/types';
 import fr from '@/i18n/fr';
@@ -110,6 +111,23 @@ describe('the Dominion sheet', () => {
 
     expect(screen.getByText(PER_PROVINCE)).toBeOnTheScreen();
     expect(screen.getByText(`1 point par carte, ${fr.finalScore.subtracted}`)).toBeOnTheScreen();
+  });
+});
+
+describe('the Splendor sheet', () => {
+  it('takes the points of each colour and how many nobles, worth 3 each', async () => {
+    await open(await started(splendor.rules));
+    const { whiteCards, blueCards, greenCards, redCards, blackCards, nobles } = fr.sheetLines;
+    const counted = fr.finalScore.counted(fr.common.points(3));
+    await type(whiteCards, 'Alice', '3');
+    await type(blueCards, 'Alice', '4');
+    await type(greenCards, 'Alice', '0');
+    await type(redCards, 'Alice', '5');
+    await type(blackCards, 'Alice', '1');
+    await type(`${nobles}, ${counted}`, 'Alice', '1');
+
+    expect(screen.getByText(counted)).toBeOnTheScreen();
+    expect(total('16')).toBeOnTheScreen();
   });
 });
 

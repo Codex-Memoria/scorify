@@ -138,6 +138,8 @@ export interface SheetLine {
   readonly subtracts?: boolean;
   /** How many boxes the line has, each typed apart, as one per animal card; one when absent. */
   readonly boxes?: number;
+  /** What one of the things typed is worth, for a line whose boxes take how many there are; the boxes take points when absent. */
+  readonly pointsEach?: number;
 }
 
 /** What was typed on the end-of-game sheet, by seat then box id (sheetBoxes); an empty box is left out. */

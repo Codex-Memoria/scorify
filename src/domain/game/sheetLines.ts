@@ -9,6 +9,8 @@ export const SHEET_LINE_KEYS = [
   'bears',
   'birds',
   'bisHouses',
+  'blackCards',
+  'blueCards',
   'blueRow',
   'bonusCards',
   'buildings',
@@ -33,6 +35,7 @@ export const SHEET_LINE_KEYS = [
   'foxes',
   'fullKingdom',
   'grandTemples',
+  'greenCards',
   'greenRow',
   'greeneries',
   'guilds',
@@ -46,6 +49,7 @@ export const SHEET_LINE_KEYS = [
   'mines',
   'mountains',
   'natureTokens',
+  'nobles',
   'otherVictoryCards',
   'parks',
   'penalties',
@@ -56,6 +60,7 @@ export const SHEET_LINE_KEYS = [
   'progressTokens',
   'prosperity',
   'provinceCards',
+  'redCards',
   'redRow',
   'rivers',
   'roundGoals',
@@ -74,6 +79,7 @@ export const SHEET_LINE_KEYS = [
   'wetlands',
   'wheatFields',
   'whispers',
+  'whiteCards',
   'wonder',
   'wonders',
   'woods',
@@ -130,8 +136,8 @@ export function sheetBoxes(lines: readonly SheetLine[]): SheetBox[] {
 /** What the typed values of one seat add up to on `lines`; an empty box counts 0. */
 export function sheetTotal(lines: readonly SheetLine[], values: Readonly<Record<string, number>>): number {
   return sheetBoxes(lines).reduce((total, { id, line }) => {
-    const value = values[id] ?? 0;
+    const points = (values[id] ?? 0) * (line.pointsEach ?? 1);
 
-    return line.subtracts ? total - value : total + value;
+    return line.subtracts ? total - points : total + points;
   }, 0);
 }

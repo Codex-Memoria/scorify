@@ -19,6 +19,15 @@ describe('appendSheet', () => {
     expect(() => appendSheet(game, bySeat({ a: { 'animals#4': 1 } }))).toThrow('does not fit');
   });
 
+  it('multiplies what is counted on a line by the points of one', () => {
+    const game = aSheetGame({
+      rules: { sheetLines: [{ id: 'water' }, { id: 'nobles', pointsEach: 3 }, { id: 'penalties', pointsEach: 2, subtracts: true }] },
+    });
+    const sheet = bySeat({ a: { water: 5, nobles: 2, penalties: 1 }, b: { nobles: 1 } });
+
+    expect(appendSheet(game, sheet)).toEqual([{ index: 1, scores: { a: 9, b: 3 }, sheet }]);
+  });
+
   it('refuses a total below zero when the game counts no negatives, and keeps the total out of the error log', () => {
     const game = aSheetGame({ rules: { allowNegative: false } });
 

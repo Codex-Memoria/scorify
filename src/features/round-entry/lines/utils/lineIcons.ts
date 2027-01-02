@@ -43,24 +43,36 @@ import { BearHead, ElkHead, FoxHead, HareHead, SalmonLeap, SoaringHawk } from '@
 import { Amphora, GuildBanner, SenateSeats, SteppedTemple } from '@/ui/icons/antiquityIcons';
 import { CardFan, CrystalCube, PointToken, ProgressToken, StarCard, TokenStack, TuckedCard } from '@/ui/icons/boardGameIcons';
 import { Acorn, FullSack, GreeneryTile, SproutingPlanet } from '@/ui/icons/natureIcons';
+import type { TokenArt } from '@/ui/icons/splendorTokens';
+import { DIAMOND, EMERALD, NOBLE, ONYX, RUBY, SAPPHIRE } from '@/ui/icons/splendorTokens';
 import { Cottage, DomedCity, PoolLadder, RefusedPermit, SiteWorker, TwinHouses } from '@/ui/icons/townIcons';
 
 /** A line's pictogram and the palette colour behind it: library or own drawings, never a publisher's artwork. */
-export interface LineIconLook {
+interface LineIconLook {
   readonly icon: LucideIcon;
   readonly color: number;
 }
+
+/** The look of a line that stands for a piece of its game: the piece in its own colours, whatever the theme. */
+interface LineTokenLook {
+  readonly token: TokenArt;
+}
+
+/** How a line is drawn. */
+export type LineLook = LineIconLook | LineTokenLook;
 
 /** The look of a line the player wrote. */
 const OWN_LINE: LineIconLook = { icon: Star, color: 0 };
 
 /** One look for every line the dictionaries name. */
-const LINE_ICONS: Readonly<Record<SheetLineKey, LineIconLook>> = {
+const LINE_ICONS: Readonly<Record<SheetLineKey, LineLook>> = {
   animals: { icon: HareHead, color: 2 },
   awards: { icon: Award, color: 5 },
   bears: { icon: BearHead, color: 9 },
   birds: { icon: Bird, color: 7 },
   bisHouses: { icon: TwinHouses, color: 6 },
+  blackCards: { token: ONYX },
+  blueCards: { token: SAPPHIRE },
   blueRow: { icon: Dices, color: 7 },
   bonusCards: { icon: StarCard, color: 6 },
   buildings: { icon: House, color: 4 },
@@ -85,6 +97,7 @@ const LINE_ICONS: Readonly<Record<SheetLineKey, LineIconLook>> = {
   foxes: { icon: FoxHead, color: 4 },
   fullKingdom: { icon: Grid3x3, color: 2 },
   grandTemples: { icon: SteppedTemple, color: 3 },
+  greenCards: { token: EMERALD },
   greenRow: { icon: Dices, color: 8 },
   greeneries: { icon: GreeneryTile, color: 8 },
   guilds: { icon: GuildBanner, color: 3 },
@@ -98,6 +111,7 @@ const LINE_ICONS: Readonly<Record<SheetLineKey, LineIconLook>> = {
   mines: { icon: Pickaxe, color: 3 },
   mountains: { icon: Mountain, color: 9 },
   natureTokens: { icon: Leaf, color: 8 },
+  nobles: { token: NOBLE },
   otherVictoryCards: { icon: Trophy, color: 5 },
   parks: { icon: Flower2, color: 8 },
   penalties: { icon: CircleMinus, color: 4 },
@@ -108,6 +122,7 @@ const LINE_ICONS: Readonly<Record<SheetLineKey, LineIconLook>> = {
   progressTokens: { icon: ProgressToken, color: 8 },
   prosperity: { icon: FullSack, color: 3 },
   provinceCards: { icon: Crown, color: 7 },
+  redCards: { token: RUBY },
   redRow: { icon: Dices, color: 4 },
   rivers: { icon: Waves, color: 7 },
   roundGoals: { icon: Target, color: 6 },
@@ -126,6 +141,7 @@ const LINE_ICONS: Readonly<Record<SheetLineKey, LineIconLook>> = {
   wetlands: { icon: Droplets, color: 1 },
   wheatFields: { icon: Wheat, color: 5 },
   whispers: { icon: CrystalCube, color: 3 },
+  whiteCards: { token: DIAMOND },
   wonder: { icon: Pyramid, color: 0 },
   wonders: { icon: Pyramid, color: 0 },
   woods: { icon: Trees, color: 1 },
@@ -133,6 +149,6 @@ const LINE_ICONS: Readonly<Record<SheetLineKey, LineIconLook>> = {
 };
 
 /** The look of line `id`, a star for a line the player wrote. */
-export function lineLookOf(id: string): LineIconLook {
+export function lineLookOf(id: string): LineLook {
   return isSheetLineKey(id) ? LINE_ICONS[id] : OWN_LINE;
 }
