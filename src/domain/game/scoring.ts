@@ -224,7 +224,7 @@ export function hasQuickButtonsByDefault(step: number): boolean {
   return step > 1;
 }
 
-/** Whether a game can choose its quick buttons: not Manille, whose bar is its entry in total mode and so always shows. */
+/** Whether a game can choose its quick buttons: not when a bar is the entry itself and so always shows, as in Manille and Klaverjas. */
 export function canChooseQuickButtons(rules: Pick<Rules, 'calculator'>): boolean {
   return traitsOf(rules).choosesQuickButtons;
 }
