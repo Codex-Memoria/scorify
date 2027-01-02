@@ -194,7 +194,7 @@ const es: GuideTranslations = {
     summary:
       'Juego de bazas alemán con 48 cartas: los dos jugadores que tienen una dama de tréboles son pareja, y los demás solo lo descubren al jugar. Se juega el número de manos acordado; gana el total más alto.',
     scoringHelp:
-      'Los ganadores se anotan el valor de la mano y los perdedores lo mismo en negativo: la suma siempre da 0. Cuenta 1 por la partida, 1 más si gana el equipo sin damas de tréboles, 2 por cada anuncio Re o Kontra, 1 por cada umbral que no alcanzan los perdedores (90, 60, 30, ninguna baza) y 1 por cada umbral anunciado. Los extras (zorro, Charlie, Doppelkopf) valen 1 cada uno, salvo en un solo. Solo contra tres, el solista gana o pierde el triple.',
+      'Los ganadores se anotan el valor de la mano y los perdedores lo mismo en negativo: la suma siempre da 0. Cuenta 1 por la partida, 1 más si gana el equipo sin damas de tréboles, 2 por cada anuncio Re o Contra (Kontra), 1 por cada umbral que no alcanzan los perdedores (90, 60, 30, ninguna baza) y 1 por cada umbral anunciado. Los extras (zorro, Charlie, Doppelkopf) valen 1 cada uno, salvo en un solo. Solo contra tres, el solista gana o pierde el triple.',
     variants:
       'A 5, quien reparte no juega esa mano y se anota 0. En torneo se juegan 24 manos, con un solo obligatorio por jugador. Muchas mesas tienen sus propias reglas: poneos de acuerdo antes de empezar.',
   },

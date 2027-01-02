@@ -193,7 +193,7 @@ const it: GuideTranslations = {
     summary:
       'Gioco di prese tedesco con 48 carte: i due giocatori che hanno una donna di fiori sono compagni, e gli altri lo scoprono solo giocando. Si gioca il numero di mani stabilito; vince il totale più alto.',
     scoringHelp:
-      'I vincitori segnano il valore della mano, i perdenti lo stesso in negativo: la somma fa sempre 0. Conta 1 per la partita, 1 in più se vince la squadra senza donne di fiori, 2 per ogni annuncio Re o Kontra, 1 per ogni soglia mancata dai perdenti (90, 60, 30, nessuna presa) e 1 per ogni soglia annunciata. I bonus (volpe, Charlie, Doppelkopf) valgono 1 ciascuno, tranne in un solo. Da solo contro tre, il solista vince o perde il triplo.',
+      'I vincitori segnano il valore della mano, i perdenti lo stesso in negativo: la somma fa sempre 0. Conta 1 per la partita, 1 in più se vince la squadra senza donne di fiori, 2 per ogni annuncio Re o Contro (Kontra), 1 per ogni soglia mancata dai perdenti (90, 60, 30, nessuna presa) e 1 per ogni soglia annunciata. I bonus (volpe, Charlie, Doppelkopf) valgono 1 ciascuno, tranne in un solo. Da solo contro tre, il solista vince o perde il triplo.',
     variants:
       'In 5 chi dà le carte salta la mano e segna 0. Nei tornei si giocano 24 mani, con un solo obbligatorio a testa. Molti tavoli hanno regole proprie: mettetevi d’accordo prima di iniziare.',
   },

@@ -44,13 +44,13 @@ describe('Doppelkopf deal sheet', () => {
     expect(screen.getByRole('button', { name: 'Valider la donne' })).toBeDisabled();
 
     for (const name of ['Dan', 'Ana', 'Cléo']) await press('switch', name);
-    await userEvent.clear(screen.getByLabelText('Points de cartes · Kontra'));
-    await userEvent.type(screen.getByLabelText('Points de cartes · Kontra'), '100');
+    await userEvent.clear(screen.getByLabelText('Points de cartes · Contre'));
+    await userEvent.type(screen.getByLabelText('Points de cartes · Contre'), '100');
     await press('button', 'Un point de plus · Re');
     await announce('Re', 'Re');
     await press('button', 'Un bonus de plus · Re');
-    await press('button', 'Un bonus de plus · Kontra');
-    await press('button', 'Un bonus de moins · Kontra');
+    await press('button', 'Un bonus de plus · Contre');
+    await press('button', 'Un bonus de moins · Contre');
 
     expect(await saved()).toEqual({ [ana]: 4, [ben]: -4, [cleo]: 4, [dan]: -4 });
   });
@@ -60,10 +60,10 @@ describe('Doppelkopf deal sheet', () => {
     await press('switch', 'Ana');
     await press('switch', 'Ben');
     await press('switch', 'Ana');
-    await press('togglebutton', 'Schwarz · Kontra');
+    await press('togglebutton', 'Capot · Contre');
 
     expect(screen.queryByRole('button', { name: 'Un bonus de plus · Re' })).toBeNull();
-    expect(screen.getByText(/^Victoire : Kontra\./)).toBeOnTheScreen();
+    expect(screen.getByText(/^Victoire : Contre\./)).toBeOnTheScreen();
     expect(await saved()).toEqual({ [ana]: 5, [ben]: -15, [cleo]: 5, [dan]: 5 });
   });
 
@@ -71,10 +71,10 @@ describe('Doppelkopf deal sheet', () => {
     await openSheet();
     await press('switch', 'Ana');
     await press('switch', 'Ben');
-    await press('togglebutton', 'Schwarz · Re');
-    await press('togglebutton', 'Schwarz · Re');
+    await press('togglebutton', 'Capot · Re');
+    await press('togglebutton', 'Capot · Re');
     await announce('Re', '< 90');
-    await announce('Kontra', '< 90');
+    await announce('Contre', '< 90');
 
     expect(screen.getByText(/^Personne ne gagne/)).toBeOnTheScreen();
   });
