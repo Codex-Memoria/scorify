@@ -60,12 +60,39 @@ const nl: GuideTranslations = {
       'Een spel is 162 punten waard (dix de der inbegrepen), plus 20 voor belote-rebelote. Haalt de nemer minder dan de verdediging, dan is hij „dedans”: de verdediging scoort de 162 punten. Capot (alle slagen): 252 punten. Bij een gelijkspel 81-81 (litige) krijgt de verdediging haar punten en gaan die van de nemer naar het team dat het volgende spel wint. Roem (drie op rij 20, vier op rij 50, vijf op rij 100, vier gelijke 100 tot 200) telt mee om de verdediging te verslaan.',
     variants: 'Velen spelen tot 501 punten in plaats van 1.000. Niet elke tafel speelt met roem; vier zevens of vier achten tellen niet.',
   },
+  briscola: {
+    name: 'Briscola',
+    summary:
+      'Italiaans slagenspel met 40 kaarten en een troefkleur, de briscola, zonder plicht om te bekennen. Er zitten 120 punten in het spel: wie er minstens 61 haalt, wint de ronde. Wie als eerste 3 rondes wint, wint het spel.',
+    scoringHelp:
+      'Tel aan het einde van de ronde je slagen: aas 11, drie 10, heer 4, ruiter 3, boer 2, de andere 0. Voer 1 in voor de winnaar en 0 voor de anderen; bij 60 gelijk scoort niemand.',
+    variants:
+      'Met 4 of 6 speel je in twee teams: zet „Teamspel” aan in de spelinstellingen. Voor een kort spel zet je het doel op 2. Met Franse kaarten vervangt de vrouw de ruiter.',
+  },
+  burraco: {
+    name: 'Burraco',
+    summary:
+      'Italiaanse neef van canasta: in teams leg je kaarten van dezelfde waarde en reeksen neer, en een combinatie van minstens zeven kaarten is een burraco. Wie zijn hand leeg heeft, pakt een pozzetto, een tweede hand van elf kaarten. Het spel eindigt wanneer een team boven 2.000 punten komt; het hoogste totaal wint.',
+    scoringHelp:
+      'Tel de neergelegde kaarten op en trek de kaarten in de hand eraf: joker 30, twee 20, aas 15, acht tot en met heer 10, drie tot en met zeven 5. Daarna +200 per zuivere burraco, +100 per burraco waarin een joker of een twee een kaart vervangt, +100 voor het team dat uitgaat, −100 voor een team dat zijn pozzetto niet heeft gepakt. Een ronde kan dus negatief zijn.',
+    variants:
+      'Sommige tafels geven 150 punten voor een halfzuivere burraco: zeven natuurlijke kaarten plus een joker. Met 2 spelers tel je hetzelfde.',
+  },
   cabanga: {
     name: 'Cabanga',
     summary:
       'Je speelt je hand leeg door kaarten in de gaten tussen de gelegde waarden te spelen; wie een gat opent, laat de anderen kaarten aan hem doorschuiven. Het spel eindigt wanneer een speler 18 bereikt.',
     scoringHelp:
       'Elke kaart die je nog in handen hebt kost 1 punt (waarden 1–3 en 16–18), 2 punten (4–6 en 13–15) of 3 punten (7–12). Het laagste totaal wint.',
+  },
+  canasta: {
+    name: 'Canasta',
+    summary:
+      'Combinatiespel in teams, met twee kaartspellen en vier jokers: je legt kaarten van dezelfde waarde neer, en zeven bij elkaar vormen een canasta. Je hebt er minstens één nodig om uit te gaan. Het spel eindigt wanneer een team 5.000 punten bereikt; het hoogste totaal wint.',
+    scoringHelp:
+      'Tel de neergelegde kaarten op en trek de kaarten in de hand eraf: joker 50, aas en twee 20, acht tot en met heer 10, de andere 5. Daarna +500 per zuivere canasta, +300 per canasta met een joker of een twee, +100 voor wie uitgaat (+200 als de hele hand in één keer op tafel komt) en +100 per rode drie (800 voor alle vier). Een team dat niets heeft neergelegd, trekt zijn rode drieën af.',
+    variants:
+      'Met 2 of 3 speelt iedereen voor zichzelf: zet „Teamspel” uit in de spelinstellingen. De eerste combinaties moeten minstens 50 punten waard zijn, 90 vanaf een totaal van 1.500 en 120 vanaf 3.000. Sommige tafels spelen tot 7.000 punten.',
   },
   carcassonne: {
     name: 'Carcassonne',
@@ -93,6 +120,15 @@ const nl: GuideTranslations = {
       'Je werft personages om een kasteel van 3 × 3 kaarten te bouwen waarvan de effecten elkaar versterken. Alles wordt aan het einde geteld.',
     scoringHelp:
       'Elke kaart in je kasteel levert de punten op die haar effect aangeeft (volgens haar positie, haar buren, de wapenschilden…). Een gedekte kaart levert niets op. Tel ze allemaal op, plus 1 punt per overgebleven sleutel.',
+  },
+  chinchon: {
+    name: 'Chinchón',
+    summary:
+      'Spaans kaartspel: je ruilt je zeven kaarten één voor één om sets en reeksen te vormen, en sluit zodra je weinig punten in je hand hebt. Het spel eindigt wanneer iemand boven 100 punten komt; het laagste totaal wint.',
+    scoringHelp:
+      'Iedereen scoort de waarde van de kaarten die hij niet heeft gecombineerd; in het Spaanse spel van 40 kaarten is de boer 8 waard, de ruiter 9 en de heer 10. Wie sluit met alle zeven kaarten gecombineerd, trekt 10 punten af: voer −10 in.',
+    variants:
+      'Aan veel tafels wint een chinchón, zeven opeenvolgende kaarten van één kleur, meteen het spel, wat de stand ook is. Vaak ligt ook uit wie boven 100 komt, en spelen de anderen door: haal dan het doel weg en beëindig het spel zelf.',
   },
   codenames: {
     name: 'Codenames',
@@ -154,6 +190,15 @@ const nl: GuideTranslations = {
     scoringHelp:
       'Tel de overwinningskaarten in je deck: landgoed 1, hertogdom 3, provincie 6. Elke vloek is −1. Sommige koninkrijkkaarten leveren ook punten op (tuinen…).',
   },
+  doppelkopf: {
+    name: 'Doppelkopf',
+    summary:
+      'Duits slagenspel met 48 kaarten: de twee spelers met een klaverenvrouw spelen samen, en de anderen ontdekken dat pas tijdens het spel. Je speelt het afgesproken aantal rondes; het hoogste totaal wint.',
+    scoringHelp:
+      'De winnaars scoren de waarde van de ronde, de verliezers hetzelfde als negatieve score: samen is het altijd 0. Tel 1 voor het spel, 1 extra als het team zonder klaverenvrouwen wint, 2 per aankondiging Re of Kontra, 1 voor elke grens die de verliezers niet halen (90, 60, 30, geen slag) en 1 per aangekondigde grens. Bonussen (vos, Charlie, Doppelkopf) zijn elk 1 waard. Alleen tegen drie wint of verliest de solist het drievoudige.',
+    variants:
+      'Met 5 spelers slaat de gever de ronde over en scoort hij 0. In toernooien speel je 24 rondes, met één verplichte solo per speler. Veel tafels hebben eigen regels: spreek ze af voor je begint.',
+  },
   'duck-and-cover': {
     name: 'Duck & Cover',
     summary: 'Je verplaatst de omgeroepen eenden om een kaart te bedekken of ernaast te duiken. Drie rondes.',
@@ -199,6 +244,15 @@ const nl: GuideTranslations = {
       'Vermenigvuldig voor elk gebied (verbonden vakken van hetzelfde terrein) het aantal vakken met het aantal kronen; een gebied zonder kroon is 0 waard. Tel al je gebieden op.',
     variants: 'Gevorderde regels: +10 als het kasteel in het midden staat, +5 als het koninkrijk volledig is.',
   },
+  klaverjas: {
+    name: 'Klaverjassen',
+    summary:
+      'Slagenspel met 32 kaarten in twee teams van twee: wie troef maakt, moet meer dan de helft van de punten halen. Je speelt 16 rondes; het hoogste totaal wint.',
+    scoringHelp:
+      'Een ronde is 162 punten waard, waarvan 10 voor de laatste slag, plus roem: driekaart 20, vierkaart 50, stuk 20, vier gelijke kaarten 100 (boeren 200), en 100 voor een pit. Haalt het team dat troef maakte niet meer dan het andere, dan is het nat: het scoort 0 en de tegenstanders krijgen alles, ook de roem.',
+    variants:
+      'Sommige tafels spelen tot 1.500 punten in plaats van 16 rondes: stel het doel in en haal het aantal rondes weg. Wordt er gekraakt, dan tellen de punten van de ronde dubbel.',
+  },
   'le-baron': {
     name: 'Le Baron',
     summary:
@@ -238,6 +292,40 @@ const nl: GuideTranslations = {
     summary: 'Je laat een woord raden met een exact aantal hints van één woord. Iedereen laat twee keer raden.',
     scoringHelp:
       'Precies geraden bij het aangekondigde aantal hints: de rader en de hintgever scoren elk dat aantal. Eerder geraden: alleen de rader scoort. Aan het einde: Pech −1 en Vloek −4.',
+  },
+  rami: {
+    name: 'Rummy',
+    summary:
+      'Combinatiespel met twee kaartspellen: je legt sets en reeksen neer om als eerste je hand leeg te spelen, en dat beëindigt de ronde. Het spel eindigt wanneer iemand 1.000 punten bereikt; het laagste totaal wint.',
+    scoringHelp:
+      'Wie zijn hand leeg heeft, scoort 0. De anderen tellen de kaarten die ze over hebben: twee tot en met tien hun waarde, plaatjes 10, een aas 11, een joker 20.',
+    variants:
+      'Aan sommige tafels scoort wie nog niets heeft neergelegd 100, verdubbelt een hand die in één keer op tafel komt de punten van de anderen, en telt een joker 25 of 50. Ook het doel verschilt: pas het vóór het spel aan, of spreek een aantal rondes af.',
+  },
+  scopa: {
+    name: 'Scopa',
+    summary:
+      'Italiaans kaartspel: met een kaart uit je hand pak je een kaart van dezelfde waarde van tafel, of meerdere die samen zoveel waard zijn. De tafel in één keer leegmaken is een scopa. Het spel eindigt wanneer iemand 11 punten bereikt; het hoogste totaal wint.',
+    scoringHelp:
+      'Elke ronde: 1 punt per scopa, 1 voor de meeste kaarten, 1 voor de meeste munten (of ruiten), 1 voor de munten 7 en 1 voor de beste primiera. Bij een gelijke stand krijgt niemand het punt. Primiera: tel je beste kaart van elke kleur op (7: 21, 6: 18, aas: 16, 5: 15, 4: 14, 3: 13, 2: 12, plaatje: 10).',
+    variants:
+      'Met 4 of 6 speel je in twee teams: zet „Teamspel” aan in de spelinstellingen. Sommige tafels spelen tot 16 of 21 punten. Staat het op het einde gelijk, dan speel je nog een ronde.',
+  },
+  skat: {
+    name: 'Skat',
+    summary:
+      'Het grote Duitse slagenspel, met 32 kaarten: na het bieden speelt één speler alleen een contract tegen de andere twee. Je speelt het afgesproken aantal rondes; het hoogste totaal wint.',
+    scoringHelp:
+      'Alleen de alleenspeler scoort. Waarde van het contract: ruiten 9, harten 10, schoppen 11, klaveren 12 of grand 24, maal het aantal matadors (hoogste troeven op rij, in bezit of afwezig) plus 1, en nog 1 voor elk van deze: hand, Schneider, Schwarz en de aankondiging ervan. Null: 23, hand 35, ouvert 46, ouvert hand 59. Contract verloren: voer het dubbele in als negatieve score.',
+    variants:
+      'Met 4 spelers slaat de gever de ronde over en scoort hij 0. In toernooien speel je 48 rondes met 4 en 36 met 3. Er is geen doel: spreek het aantal rondes vooraf af, of stop wanneer je wilt.',
+  },
+  sueca: {
+    name: 'Sueca',
+    summary:
+      'Het meest gespeelde kaartspel van Portugal, met 40 kaarten en twee teams van twee: haal meer dan 60 van de 120 punten in het spel. Het eerste team met 4 winstpunten wint.',
+    scoringHelp:
+      'Tel je slagen: aas 11, zeven 10, heer 4, boer 3, vrouw 2, de andere 0. Het team boven 60 krijgt 1 winstpunt, 2 vanaf 91 punten, 4 als het alle slagen haalt. Bij 60 gelijk scoort niemand, en is de volgende ronde 1 winstpunt meer waard.',
   },
   triominos: {
     name: 'Triominos',

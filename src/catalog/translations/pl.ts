@@ -59,12 +59,38 @@ const pl: GuideTranslations = {
       'Rozdanie jest warte 162 punkty (wliczając premię za ostatnią lewę, dix de der), plus 20 za belote-rebelote. Jeśli biorący zdobędzie mniej niż obrona, jest „dedans”: obrona dostaje wszystkie 162. Capot (wszystkie lewy): 252 punkty. Przy remisie 81-81 (litige) obrona dostaje swoje punkty, a punkty biorącego trafiają do drużyny, która wygra następne rozdanie. Meldunki (trójka 20, czwórka 50, piątka 100, karety od 100 do 200) liczą się, by pokonać obronę.',
     variants: 'Wielu gra do 501 punktów zamiast 1000. Nie przy każdym stole gra się z meldunkami; karety siódemek i ósemek nie liczą się.',
   },
+  briscola: {
+    name: 'Briscola',
+    summary:
+      'Włoska gra w lewy talią 40 kart, z kolorem atutowym, briscolą, i bez obowiązku dokładania do koloru. W talii jest 120 punktów: kto zdobędzie co najmniej 61, wygrywa rundę. Grę wygrywa, kto pierwszy wygra 3 rundy.',
+    scoringHelp:
+      'Na koniec rundy policz swoje lewy: as 11, trójka 10, król 4, jeździec 3, walet 2, pozostałe 0. Wpisz 1 dla zwycięzcy i 0 dla pozostałych; przy 60 do 60 nikt nie dostaje punktu.',
+    variants:
+      'W 4 lub 6 osób gra się w dwóch drużynach: włącz „Gra drużynowa” w ustawieniach gry. Na krótką grę ustaw cel 2. W kartach francuskich dama zastępuje jeźdźca.',
+  },
+  burraco: {
+    name: 'Burraco',
+    summary:
+      'Włoska krewna kanasty: w drużynach wykładacie karty tej samej wartości i sekwensy, a układ z co najmniej siedmiu kart to burraco. Kto pozbędzie się kart, bierze pozzetto, czyli drugą rękę z jedenastu kart. Gra kończy się, gdy drużyna przekroczy 2000 punktów; wygrywa najwyższy wynik.',
+    scoringHelp:
+      'Dodajcie karty wyłożone i odejmijcie te, które zostały na ręce: joker 30, dwójka 20, as 15, od ósemki do króla 10, od trójki do siódemki 5. Potem +200 za każde czyste burraco, +100 za burraco, w którym joker lub dwójka zastępuje kartę, +100 dla drużyny, która kończy rozdanie, −100 dla tej, która nie wzięła swojego pozzetto. Wynik rundy może więc być ujemny.',
+    variants: 'Niektórzy dają 150 punktów za półczyste burraco, czyli siedem naturalnych kart i dodatkowo joker. We dwoje liczy się tak samo.',
+  },
   cabanga: {
     name: 'Cabanga',
     summary:
       'Pozbądź się kart, zagrywając je w luki między wartościami; otwarcie luki pozwala innym przekazać ci karty. Gra kończy się, gdy ktoś osiągnie 18.',
     scoringHelp:
       'Każda karta pozostała w ręce kosztuje 1 punkt (wartości 1–3 i 16–18), 2 punkty (4–6 i 13–15) lub 3 punkty (7–12). Wygrywa najniższy wynik.',
+  },
+  canasta: {
+    name: 'Kanasta',
+    summary:
+      'Drużynowa gra w układy, dwiema taliami z czterema jokerami: wykładacie karty tej samej wartości, a siedem razem tworzy kanastę. Potrzebna jest co najmniej jedna, żeby zakończyć rozdanie. Gra kończy się, gdy drużyna osiągnie 5000 punktów; wygrywa najwyższy wynik.',
+    scoringHelp:
+      'Dodajcie karty wyłożone i odejmijcie te, które zostały na ręce: joker 50, as i dwójka 20, od ósemki do króla 10, pozostałe 5. Potem +500 za każdą czystą kanastę, +300 za kanastę z jokerem lub dwójką, +100 za zakończenie rozdania (+200, jeśli cała ręka została wyłożona naraz) i +100 za każdą czerwoną trójkę (800 za wszystkie cztery). Drużyna, która nic nie wyłożyła, odejmuje swoje czerwone trójki.',
+    variants:
+      'We dwoje lub troje każdy gra dla siebie: wyłącz „Gra drużynowa” w ustawieniach gry. Pierwsze wyłożenie musi być warte co najmniej 50 punktów, 90 od łącznego wyniku 1500 i 120 od 3000. Niektórzy grają do 7000 punktów.',
   },
   carcassonne: {
     name: 'Carcassonne',
@@ -90,6 +116,15 @@ const pl: GuideTranslations = {
     summary: 'Werbuj postacie, by zbudować zamek 3 × 3 z kart, których efekty się łączą. Wszystko liczy się na końcu.',
     scoringHelp:
       'Każda karta w zamku punktuje zgodnie ze swoim efektem (według pozycji, sąsiadów, herbów…). Zakryta karta nie daje punktów. Zsumuj wszystko i dodaj 1 punkt za każdy pozostały klucz.',
+  },
+  chinchon: {
+    name: 'Chinchón',
+    summary:
+      'Hiszpańska gra karciana: wymieniasz po jednej swoje siedem kart, by ułożyć grupy i sekwensy, i zamykasz, gdy na ręce zostało mało punktów. Gra kończy się, gdy ktoś przekroczy 100 punktów; wygrywa najniższy wynik.',
+    scoringHelp:
+      'Każdy zapisuje wartość kart, których nie ułożył; w hiszpańskiej talii 40 kart walet jest wart 8, jeździec 9, a król 10. Kto zamyka z siedmioma ułożonymi kartami, odejmuje 10 punktów: wpisz −10.',
+    variants:
+      'Przy wielu stołach chinchón, czyli siedem kolejnych kart jednego koloru, od razu wygrywa grę, niezależnie od wyniku. Często też kto przekroczy 100, odpada, a pozostali grają dalej: usuń wtedy cel i samodzielnie zakończ grę.',
   },
   codenames: {
     name: 'Tajniacy',
@@ -150,6 +185,15 @@ const pl: GuideTranslations = {
     scoringHelp:
       'Policz karty zwycięstwa w talii: posiadłość 1, księstwo 3, prowincja 6. Każda klątwa jest warta −1. Niektóre karty królestwa też punktują (ogrody…).',
   },
+  doppelkopf: {
+    name: 'Doppelkopf',
+    summary:
+      'Niemiecka gra w lewy talią 48 kart: dwaj gracze z damami trefl grają razem, a pozostali odkrywają to dopiero w trakcie gry. Gra się ustaloną liczbę rozdań; wygrywa najwyższy wynik.',
+    scoringHelp:
+      'Zwycięzcy dostają wartość rozdania, a przegrani tyle samo na minusie: suma zawsze wynosi 0. Licz 1 za grę, 1 więcej, jeśli wygra drużyna bez dam trefl, 2 za każdą zapowiedź Re lub Kontra, 1 za każdy próg, którego przegrani nie osiągnęli (90, 60, 30, bez lewy) i 1 za każdy zapowiedziany próg. Premie (lis, Charlie, Doppelkopf) są warte po 1. Sam przeciw trzem solista zyskuje lub traci potrójną wartość.',
+    variants:
+      'W pięć osób rozdający pauzuje i dostaje 0. Na turniejach gra się 24 rozdania, w tym jedno obowiązkowe solo na gracza. Wiele stołów ma własne zasady: ustalcie je przed rozpoczęciem.',
+  },
   'duck-and-cover': {
     name: 'Duck & Cover',
     summary: 'Przesuwaj wywołane kaczki, by przykryć kartę albo zanurkować obok niej. Trzy rundy.',
@@ -192,6 +236,15 @@ const pl: GuideTranslations = {
       'Dla każdej krainy (połączone pola jednego terenu) pomnóż liczbę pól przez liczbę koron; kraina bez koron jest warta 0. Zsumuj wszystkie krainy.',
     variants: 'Zasady zaawansowane: +10, jeśli zamek jest w centrum, +5, jeśli królestwo jest kompletne.',
   },
+  klaverjas: {
+    name: 'Klaverjas',
+    summary:
+      'Holenderska krewna belote, talią 32 kart i w dwóch parach: kto wybiera atut, musi zdobyć ponad połowę punktów. Gra się 16 rozdań; wygrywa najwyższy wynik.',
+    scoringHelp:
+      'Rozdanie jest warte 162 punkty, w tym 10 za ostatnią lewę, plus roem: sekwens trzech kart 20, czterech 50, król i dama atutowa 20, cztery jednakowe karty 100 (walety 200) oraz 100 za wszystkie lewy. Jeśli para, która wybrała atut, nie zdobędzie więcej niż druga, dostaje 0, a przeciwnicy biorą wszystko, razem z roem.',
+    variants:
+      'Niektórzy grają do 1500 punktów zamiast 16 rozdań: ustaw cel i usuń liczbę rund. Gdy para kontruje (kraken), punkty rozdania liczą się podwójnie.',
+  },
   'le-baron': {
     name: 'Le Baron',
     summary: 'Zagrywaj karty do pięciu rzędów; szósta karta albo szósta głowa jednego koloru oznacza zabranie rzędu. Wszystko liczy się na końcu.',
@@ -230,6 +283,40 @@ const pl: GuideTranslations = {
     summary: 'Naprowadź na słowo dokładnie zapowiedzianą liczbą jednowyrazowych wskazówek. Każdy podaje wskazówki dwa razy.',
     scoringHelp:
       'Odgadnięte dokładnie przy zapowiedzianej liczbie wskazówek: zgadujący i podający dostają po tyle punktów. Odgadnięte wcześniej: punktuje tylko zgadujący. Na koniec Pech −1 i Klątwa −4.',
+  },
+  rami: {
+    name: 'Remik',
+    summary:
+      'Gra w układy dwiema taliami: wykładasz grupy i sekwensy, żeby pierwszy pozbyć się kart, co kończy rozdanie. Gra kończy się, gdy ktoś osiągnie 1000 punktów; wygrywa najniższy wynik.',
+    scoringHelp:
+      'Kto pozbył się wszystkich kart, dostaje 0. Pozostali liczą karty, które im zostały: od dwójki do dziesiątki według wartości, figury 10, as 11, joker 20.',
+    variants:
+      'Przy niektórych stołach kto nic jeszcze nie wyłożył, dostaje 100, ręka wyłożona w całości naraz podwaja punkty pozostałych, a joker liczy się za 25 lub 50. Cel też bywa inny: zmień go przed grą albo ustal liczbę rund.',
+  },
+  scopa: {
+    name: 'Scopa',
+    summary:
+      'Włoska gra karciana: kartą z ręki zabierasz ze stołu kartę tej samej wartości albo kilka, które razem tyle dają. Opróżnienie stołu jednym ruchem to scopa. Gra kończy się, gdy ktoś osiągnie 11 punktów; wygrywa najwyższy wynik.',
+    scoringHelp:
+      'W każdej rundzie: 1 punkt za każdą scopę, 1 za najwięcej kart, 1 za najwięcej monet (lub kar), 1 za siódemkę monet i 1 za najlepszą primierę. Przy remisie nikt nie dostaje punktu. Primiera: dodaj swoją najlepszą kartę każdego koloru (7: 21, 6: 18, as: 16, 5: 15, 4: 14, 3: 13, 2: 12, figura: 10).',
+    variants:
+      'W 4 lub 6 osób gra się w dwóch drużynach: włącz „Gra drużynowa” w ustawieniach gry. Niektórzy grają do 16 lub 21 punktów. Przy remisie na koniec rozgrywa się jeszcze jedną rundę.',
+  },
+  skat: {
+    name: 'Skat',
+    summary:
+      'Wielka niemiecka gra w lewy talią 32 kart: po licytacji jeden gracz sam rozgrywa kontrakt przeciwko dwóm pozostałym. Gra się ustaloną liczbę rozdań; wygrywa najwyższy wynik.',
+    scoringHelp:
+      'Punkty dostaje tylko rozgrywający. Wartość kontraktu: karo 9, kier 10, pik 11, trefl 12 lub grand 24, razy liczba matadorów (najwyższych kolejnych atutów, posiadanych lub brakujących) plus 1, i jeszcze po 1 za każde z tych: z ręki, Schneider, Schwarz i ich zapowiedzi. Null: 23, z ręki 35, ouvert 46, ouvert z ręki 59. Kontrakt przegrany: wpisz podwójną wartość na minusie.',
+    variants:
+      'We czworo rozdający pauzuje i dostaje 0. Na turniejach gra się 48 rozdań we czworo i 36 we troje. Nie ma celu punktowego: ustal liczbę rund przed grą albo skończ, kiedy chcesz.',
+  },
+  sueca: {
+    name: 'Sueca',
+    summary:
+      'Najpopularniejsza gra karciana w Portugalii, talią 40 kart i w dwóch parach: trzeba zdobyć ponad 60 ze 120 punktów w talii. Wygrywa para, która pierwsza zdobędzie 4 duże punkty.',
+    scoringHelp:
+      'Policzcie swoje lewy: as 11, siódemka 10, król 4, walet 3, dama 2, pozostałe 0. Para, która ma ponad 60, dostaje 1 duży punkt, 2 od 91 punktów, 4 za wszystkie lewy. Przy 60 do 60 nikt nie dostaje punktu, a następna runda jest warta o 1 duży punkt więcej.',
   },
   triominos: {
     name: 'Triominos',

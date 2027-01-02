@@ -61,11 +61,37 @@ const it: GuideTranslations = {
       'Una smazzata vale 162 punti (compreso il dix de der), più 20 per belote-rebelote. Se chi ha preso fa meno della difesa, è « dedans »: la difesa segna tutti i 162. Capot (tutte le prese): 252 punti. In caso di parità 81-81 (litige), la difesa segna i suoi punti e quelli di chi ha preso vanno alla squadra che vince la smazzata successiva. Gli annunci (terza 20, quarta 50, quinta 100, poker da 100 a 200) contano per battere la difesa.',
     variants: 'Molti giocano a 501 punti invece di 1.000. Non tutti i tavoli giocano con gli annunci; i poker di sette e di otto non contano.',
   },
+  briscola: {
+    name: 'Briscola',
+    summary:
+      'Gioco di prese con 40 carte, un seme di briscola e nessun obbligo di rispondere al seme. Nel mazzo ci sono 120 punti: chi ne fa almeno 61 vince la mano. Vince la partita chi arriva per primo a 3 mani.',
+    scoringHelp:
+      'A fine mano conta le tue prese: asso 11, tre 10, re 4, cavallo 3, fante 2, le altre 0. Inserisci 1 per chi vince e 0 per gli altri; sul 60 pari nessuno segna.',
+    variants:
+      'In 4 o 6 si gioca in due squadre: attiva «Gioco a squadre» nelle impostazioni del gioco. Per una partita breve, imposta l’obiettivo a 2. Con le carte francesi la donna sostituisce il cavallo.',
+  },
+  burraco: {
+    name: 'Burraco',
+    summary:
+      'Parente della canasta: a squadre si calano carte dello stesso valore e sequenze, e una combinazione di almeno sette carte è un burraco. Chi resta senza carte prende il pozzetto, una seconda mano di undici carte. La partita finisce quando una squadra supera i 2.000 punti; vince il totale più alto.',
+    scoringHelp:
+      'Somma le carte calate e togli quelle rimaste in mano: jolly 30, due (pinella) 20, asso 15, dall’8 al re 10, dal 3 al 7 5. Poi +200 per ogni burraco pulito, +100 per ogni burraco sporco, +100 per la squadra che chiude, −100 per quella che non ha preso il pozzetto. Una mano può quindi essere negativa.',
+    variants: 'Alcuni tavoli danno 150 punti al burraco semipulito: sette carte naturali più una matta. In 2 il conteggio è lo stesso.',
+  },
   cabanga: {
     name: 'Cabanga',
     summary:
       'Svuota la mano giocando negli spazi tra i valori; aprire uno spazio permette agli altri di passarti carte. La partita finisce quando un giocatore arriva a 18.',
     scoringHelp: 'Ogni carta rimasta in mano costa 1 punto (valori 1–3 e 16–18), 2 punti (4–6 e 13–15) o 3 punti (7–12). Vince il totale più basso.',
+  },
+  canasta: {
+    name: 'Canasta',
+    summary:
+      'Gioco di combinazioni a squadre, con due mazzi e quattro jolly: si calano carte dello stesso valore, e sette insieme fanno una canasta. Ne serve almeno una per chiudere la mano. La partita finisce quando una squadra arriva a 5.000 punti; vince il totale più alto.',
+    scoringHelp:
+      'Somma le carte calate e togli quelle rimaste in mano: jolly 50, asso e due 20, dall’8 al re 10, le altre 5. Poi +500 per ogni canasta pura, +300 per ogni canasta con un jolly o un due, +100 per chi chiude (+200 se cala tutta la mano in una volta) e +100 per ogni tre rosso (800 per tutti e quattro). Una squadra che non ha calato nulla toglie i suoi tre rossi.',
+    variants:
+      'In 2 o 3 ognuno gioca per sé: disattiva «Gioco a squadre» nelle impostazioni del gioco. La prima calata deve valere almeno 50 punti, 90 da un totale di 1.500 e 120 da 3.000. Alcuni tavoli giocano a 7.000 punti.',
   },
   carcassonne: {
     name: 'Carcassonne',
@@ -91,6 +117,15 @@ const it: GuideTranslations = {
     summary: 'Recluta personaggi per costruire un castello di carte 3 × 3 i cui effetti si combinano. Si conta tutto alla fine.',
     scoringHelp:
       'Ogni carta del tuo castello fa punti come indica il suo effetto (posizione, vicine, stemmi…). Una carta coperta non vale nulla. Somma tutto, più 1 punto per ogni chiave rimasta.',
+  },
+  chinchon: {
+    name: 'Chinchón',
+    summary:
+      'Gioco di carte spagnolo: si scambiano le sette carte una alla volta per formare tris, poker e scale, poi si chiude quando restano pochi punti in mano. La partita finisce quando qualcuno supera i 100 punti; vince il totale più basso.',
+    scoringHelp:
+      'Ognuno segna il valore delle carte che non ha combinato; nel mazzo spagnolo da 40 carte il fante vale 8, il cavallo 9 e il re 10. Chi chiude con tutte e sette le carte combinate toglie 10 punti: inserisci −10.',
+    variants:
+      'A molti tavoli un chinchón, sette carte in fila dello stesso seme, vince subito la partita, qualunque sia il totale. Spesso, inoltre, chi supera 100 è eliminato e gli altri continuano: in quel caso togli l’obiettivo e chiudi tu la partita.',
   },
   codenames: {
     name: 'Codenames',
@@ -153,6 +188,15 @@ const it: GuideTranslations = {
     scoringHelp:
       'Conta le carte vittoria nel tuo mazzo: tenuta 1, ducato 3, provincia 6. Ogni maledizione vale −1. Alcune carte regno fanno punti (giardini…).',
   },
+  doppelkopf: {
+    name: 'Doppelkopf',
+    summary:
+      'Gioco di prese tedesco con 48 carte: i due giocatori che hanno una donna di fiori sono compagni, e gli altri lo scoprono solo giocando. Si gioca il numero di mani stabilito; vince il totale più alto.',
+    scoringHelp:
+      'I vincitori segnano il valore della mano, i perdenti lo stesso in negativo: la somma fa sempre 0. Conta 1 per la partita, 1 in più se vince la squadra senza donne di fiori, 2 per ogni annuncio Re o Kontra, 1 per ogni soglia mancata dai perdenti (90, 60, 30, nessuna presa) e 1 per ogni soglia annunciata. I bonus (volpe, Charlie, Doppelkopf) valgono 1 ciascuno. Da solo contro tre, il solista vince o perde il triplo.',
+    variants:
+      'In 5 chi dà le carte salta la mano e segna 0. Nei tornei si giocano 24 mani, con un solo obbligatorio a testa. Molti tavoli hanno regole proprie: mettetevi d’accordo prima di iniziare.',
+  },
   'duck-and-cover': {
     name: 'Duck & Cover',
     summary: 'Sposta le anatre chiamate per coprire una carta o tuffarti accanto. Tre mani.',
@@ -196,6 +240,15 @@ const it: GuideTranslations = {
       'Per ogni territorio (caselle collegate dello stesso terreno), moltiplica il numero di caselle per il numero di corone; un territorio senza corone vale 0. Somma tutti i tuoi territori.',
     variants: 'Regole avanzate: +10 se il castello è al centro, +5 se il regno è completo.',
   },
+  klaverjas: {
+    name: 'Klaverjas',
+    summary:
+      'Il parente olandese della belote, con 32 carte e due squadre da due: chi sceglie la briscola deve fare più della metà dei punti. Si giocano 16 mani; vince il totale più alto.',
+    scoringHelp:
+      'Una mano vale 162 punti, di cui 10 per l’ultima presa, più il roem: scala di tre 20, di quattro 50, re e donna di briscola 20, quattro carte uguali 100 (fanti 200) e 100 per chi fa tutte le prese. Se la squadra che ha scelto la briscola non fa più dell’altra, segna 0 e gli avversari prendono tutto, roem compreso.',
+    variants:
+      'Alcuni tavoli giocano a 1.500 punti invece di 16 mani: imposta l’obiettivo e togli il numero di mani. Quando una squadra contra (kraken), i punti della mano valgono doppio.',
+  },
   'le-baron': {
     name: 'Le Baron',
     summary: 'Gioca le tue carte in cinque file; la sesta carta, o la sesta testa di un colore, ti fa prendere la fila. Si conta tutto alla fine.',
@@ -232,6 +285,40 @@ const it: GuideTranslations = {
     summary: 'Fai indovinare una parola con un numero esatto di indizi di una parola. Ognuno dà indizi due volte.',
     scoringHelp:
       'Indovinata esattamente al numero di indizi annunciato: chi indovina e chi dà gli indizi segnano ciascuno quel numero. Indovinata prima: segna solo chi indovina. Alla fine, Sfortuna −1 e Maledizione −4.',
+  },
+  rami: {
+    name: 'Ramino',
+    summary:
+      'Gioco di combinazioni con due mazzi: si calano tris, poker e scale per restare senza carte per primi, il che chiude la mano. La partita finisce quando qualcuno arriva a 1.000 punti; vince il totale più basso.',
+    scoringHelp:
+      'Chi è rimasto senza carte segna 0. Gli altri contano quelle che hanno ancora: dal 2 al 10 il loro valore, le figure 10, l’asso 11, il jolly 20.',
+    variants:
+      'A seconda dei tavoli, chi non ha ancora calato nulla segna 100, una mano calata tutta in una volta raddoppia i punti degli altri, e il jolly vale 25 o 50. Anche l’obiettivo varia: cambialo prima della partita, oppure fissa un numero di mani.',
+  },
+  scopa: {
+    name: 'Scopa',
+    summary:
+      'Con una carta della mano si prende dal tavolo una carta dello stesso valore, o più carte che insieme lo formano. Chi libera il tavolo in un colpo fa scopa. La partita finisce quando qualcuno arriva a 11 punti; vince il totale più alto.',
+    scoringHelp:
+      'A ogni mano: 1 punto per scopa, 1 per le carte, 1 per i denari (o i quadri), 1 per il settebello e 1 per la primiera. In caso di parità nessuno segna il punto. Primiera: somma la tua carta migliore di ogni seme (7: 21, 6: 18, asso: 16, 5: 15, 4: 14, 3: 13, 2: 12, figura: 10).',
+    variants:
+      'In 4 o 6 si gioca in due squadre: attiva «Gioco a squadre» nelle impostazioni del gioco. Alcuni tavoli giocano a 16 o 21 punti. In caso di parità alla fine, si gioca un’altra mano.',
+  },
+  skat: {
+    name: 'Skat',
+    summary:
+      'Il grande gioco di prese tedesco, con 32 carte: dopo la dichiarazione, un giocatore da solo annuncia il contratto contro gli altri due. Si gioca il numero di mani stabilito; vince il totale più alto.',
+    scoringHelp:
+      'Segna solo il dichiarante. Valore del contratto: quadri 9, cuori 10, picche 11, fiori 12 o grand 24, moltiplicato per il numero di matadores (le briscole più alte in fila, presenti o assenti) più 1, e un altro 1 per ciascuno: mano, Schneider, Schwarz e i loro annunci. Null: 23, mano 35, ouvert 46, ouvert mano 59. Contratto perso: inserisci il doppio in negativo.',
+    variants:
+      'In 4 chi dà le carte salta la mano e segna 0. Nei tornei si giocano 48 mani in 4 e 36 in 3. Non c’è un obiettivo: fissa il numero di mani prima della partita, oppure fermati quando vuoi.',
+  },
+  sueca: {
+    name: 'Sueca',
+    summary:
+      'Il gioco di carte più giocato in Portogallo, con 40 carte e due squadre da due: bisogna prendere più di 60 dei 120 punti del mazzo. Vince la prima squadra che arriva a 4 giochi.',
+    scoringHelp:
+      'Conta le tue prese: asso 11, sette 10, re 4, fante 3, donna 2, le altre 0. La squadra che supera 60 segna 1 gioco, 2 da 91 punti in su, 4 se fa tutte le prese. Sul 60 pari nessuno segna, e la mano successiva vale 1 gioco in più.',
   },
   triominos: {
     name: 'Triominos',

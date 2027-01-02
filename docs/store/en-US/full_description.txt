@@ -1,6 +1,6 @@
 Scorify keeps score for your board and card games, from the first round to the podium.
 
-• 45 games with their scoring rules explained, 19 of them where the app works out the score for you: Belote, Coinche, French Tarot, Manille, Hearts, Skyjo, Uno, Mille Bornes, Yahtzee, Mölkky, Pétanque, Darts, Table football, Table tennis…
+• 55 games with their scoring rules explained, 19 of them where the app works out the score for you: Belote, Coinche, French Tarot, Manille, Hearts, Skyjo, Uno, Mille Bornes, Yahtzee, Mölkky, Pétanque, Darts, Table football, Table tennis…
 • A quick game for anything else, or a game you create.
 • Fix a past round, add or remove a player mid-game.
 • The table of rounds, the game’s chart, the final ranking and a title for those who earned one.

@@ -28,7 +28,7 @@ Free, no ads, no account, works offline.
     <td width="50%" valign="top">
       <img src="../images/en/games.webp" alt="The list of games, with a search field and filters.">
       <h3>1. Pick your game</h3>
-      45 games with their scoring rules: cards, board, dice, outdoor. Yours is missing? Start a quick game, or create it.
+      55 games with their scoring rules: cards, board, dice, outdoor. Yours is missing? Start a quick game, or create it.
     </td>
     <td width="50%" valign="top">
       <img src="../images/en/scores.webp" alt="A game of Skyjo: Léa leads with 46 points, Tom is 18 points from the target.">

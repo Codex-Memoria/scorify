@@ -61,12 +61,38 @@ const pt: GuideTranslations = {
       'Uma mão vale 162 pontos (dix de der incluído), mais 20 pela belote-rebelote. Se quem tomou o trunfo fizer menos do que a defesa, fica «dedans»: a defesa marca os 162 pontos. Capot (todas as vazas): 252 pontos. Em caso de empate 81-81 (litige), a defesa marca os seus pontos e os de quem tomou vão para a equipa que ganhar a mão seguinte. Os anúncios (terça 20, quarta 50, quinta 100, quadras de 100 a 200) contam para superar a defesa.',
     variants: 'Muitos jogam a 501 pontos em vez de 1 000. Nem todas as mesas jogam com anúncios; as quadras de setes e de oitos não contam.',
   },
+  briscola: {
+    name: 'Briscola',
+    summary:
+      'Jogo de vazas italiano, parente da bisca, com 40 cartas, um naipe de trunfo, a briscola, e sem obrigação de assistir. Há 120 pontos no baralho: quem fizer pelo menos 61 ganha a ronda. Ganha o jogo quem chegar primeiro às 3 rondas.',
+    scoringHelp:
+      'No fim da ronda, conta as tuas vazas: ás 11, três 10, rei 4, cavalo 3, valete 2, as outras 0. Introduz 1 para quem ganha e 0 para os outros; com 60 iguais, ninguém marca.',
+    variants:
+      'A 4 ou 6, joga-se em duas equipas: ativa «Jogo de equipas» nas definições do jogo. Para um jogo curto, põe o objetivo em 2. Com cartas francesas, a dama substitui o cavalo.',
+  },
+  burraco: {
+    name: 'Burraco',
+    summary:
+      'Primo italiano da canasta: em equipas, baixam-se cartas do mesmo valor e sequências, e uma combinação de pelo menos sete cartas é um burraco. Quem fica sem cartas pega num pozzetto, uma segunda mão de onze cartas. O jogo termina quando uma equipa passa dos 2 000 pontos; ganha o total mais alto.',
+    scoringHelp:
+      'Soma as cartas baixadas e tira as que ficaram na mão: joker 30, dois 20, ás 15, do 8 ao rei 10, do 3 ao 7 5. Depois, +200 por burraco limpo, +100 por burraco em que um joker ou um dois substitui uma carta, +100 para a equipa que fecha, −100 para a que não pegou no seu pozzetto. Uma ronda pode, portanto, ser negativa.',
+    variants: 'Algumas mesas dão 150 pontos a um burraco semilimpo, ou seja, sete cartas naturais e mais um joker. A 2, a contagem é a mesma.',
+  },
   cabanga: {
     name: 'Cabanga',
     summary:
       'Esvazia-se a mão jogando nos intervalos entre os valores na mesa; abrir um intervalo permite aos outros passarem-lhe cartas. O jogo termina quando um jogador chega a 18.',
     scoringHelp:
       'Cada carta que fica na mão custa 1 ponto (valores 1–3 e 16–18), 2 pontos (4–6 e 13–15) ou 3 pontos (7–12). Ganha o total mais baixo.',
+  },
+  canasta: {
+    name: 'Canasta',
+    summary:
+      'Jogo de combinações em equipas, com dois baralhos e quatro jokers: baixam-se cartas do mesmo valor, e sete juntas fazem uma canasta. É preciso pelo menos uma para fechar a mão. O jogo termina quando uma equipa chega aos 5 000 pontos; ganha o total mais alto.',
+    scoringHelp:
+      'Soma as cartas baixadas e tira as que ficaram na mão: joker 50, ás e dois 20, do 8 ao rei 10, as outras 5. Depois, +500 por canasta limpa, +300 por canasta com joker ou dois, +100 para quem fecha (+200 se baixar a mão toda de uma vez) e +100 por cada três vermelho (800 pelos quatro). Uma equipa que não baixou nada tira os seus três vermelhos.',
+    variants:
+      'A 2 ou 3, cada um joga por si: desativa «Jogo de equipas» nas definições do jogo. A primeira descida tem de valer pelo menos 50 pontos, 90 a partir de um total de 1 500 e 120 a partir de 3 000. Algumas mesas jogam a 7 000 pontos.',
   },
   carcassonne: {
     name: 'Carcassonne',
@@ -93,6 +119,15 @@ const pt: GuideTranslations = {
     summary: 'Recrutam-se personagens para construir um castelo de 3 × 3 cartas cujos efeitos se combinam. Tudo se conta no fim.',
     scoringHelp:
       'Cada carta do seu castelo dá os pontos indicados pelo seu efeito (conforme a posição, as vizinhas, os brasões…). Uma carta virada para baixo não vale nada. Some-as todas, mais 1 ponto por cada chave restante.',
+  },
+  chinchon: {
+    name: 'Chinchón',
+    summary:
+      'Jogo de cartas espanhol: trocam-se as sete cartas uma a uma para formar trios, quadras e sequências, e fecha-se quando restam poucos pontos na mão. O jogo termina quando alguém passa dos 100 pontos; ganha o total mais baixo.',
+    scoringHelp:
+      'Cada um marca o valor das cartas que não combinou; no baralho espanhol de 40 cartas, o valete vale 8, o cavalo 9 e o rei 10. Quem fecha com as sete cartas combinadas tira 10 pontos: introduz −10.',
+    variants:
+      'Em muitas mesas, um chinchón, sete cartas seguidas do mesmo naipe, ganha logo o jogo, seja qual for o total. Muitas vezes também, quem passa dos 100 é eliminado e os outros continuam: tira então o objetivo e termina tu o jogo.',
   },
   codenames: {
     name: 'Código Secreto',
@@ -154,6 +189,15 @@ const pt: GuideTranslations = {
     scoringHelp:
       'Conte as cartas de vitória do seu baralho: propriedade 1, ducado 3, província 6. Cada maldição vale −1. Algumas cartas de Reino também dão pontos (jardins…).',
   },
+  doppelkopf: {
+    name: 'Doppelkopf',
+    summary:
+      'Jogo de vazas alemão com 48 cartas: os dois jogadores com uma dama de paus jogam juntos, e os outros só o descobrem durante o jogo. Joga-se o número de mãos combinado; ganha o total mais alto.',
+    scoringHelp:
+      'Os vencedores marcam o valor da mão e os vencidos o mesmo em negativo: a soma dá sempre 0. Conta 1 pelo jogo, mais 1 se ganhar a equipa sem damas de paus, 2 por cada anúncio Re ou Kontra, 1 por cada patamar que os vencidos falham (90, 60, 30, nenhuma vaza) e 1 por cada patamar anunciado. Os bónus (raposa, Charlie, Doppelkopf) valem 1 cada. Sozinho contra três, o solista ganha ou perde o triplo.',
+    variants:
+      'A 5, quem dá as cartas não joga essa mão e marca 0. Em torneio jogam-se 24 mãos, com um solo obrigatório por jogador. Muitas mesas têm regras próprias: combinem-nas antes de começar.',
+  },
   'duck-and-cover': {
     name: 'Duck & Cover',
     summary: 'Movem-se os patos chamados para cobrir uma carta ou mergulhar ao lado. Três rondas.',
@@ -196,6 +240,15 @@ const pt: GuideTranslations = {
       'Para cada domínio (casas ligadas do mesmo terreno), multiplique o número de casas pelo número de coroas; um domínio sem coroas vale 0. Some todos os seus domínios.',
     variants: 'Regras avançadas: +10 se o castelo estiver no centro, +5 se o reino estiver completo.',
   },
+  klaverjas: {
+    name: 'Klaverjas',
+    summary:
+      'O primo neerlandês da belote, com 32 cartas e duas equipas de dois: quem escolhe o trunfo tem de fazer mais de metade dos pontos. Jogam-se 16 mãos; ganha o total mais alto.',
+    scoringHelp:
+      'Uma mão vale 162 pontos, 10 deles pela última vaza, mais o roem: sequência de três 20, de quatro 50, rei e dama de trunfo 20, quatro cartas iguais 100 (valetes 200) e 100 por fazer todas as vazas. Se a equipa que escolheu o trunfo não fizer mais do que a outra, marca 0 e os adversários ficam com tudo, roem incluído.',
+    variants:
+      'Algumas mesas jogam a 1 500 pontos em vez de 16 mãos: define o objetivo e tira o número de rondas. Quando uma equipa dobra (kraken), os pontos da mão valem o dobro.',
+  },
   'le-baron': {
     name: 'Le Baron',
     summary: 'Jogam-se as cartas em cinco filas; a sexta carta, ou a sexta cabeça da mesma cor, obriga a apanhar a fila. Tudo se conta no fim.',
@@ -233,6 +286,39 @@ const pt: GuideTranslations = {
     summary: 'Faz-se adivinhar uma palavra com um número exato de pistas de uma só palavra. Cada um dá pistas duas vezes.',
     scoringHelp:
       'Adivinhada exatamente no número de pistas anunciado: quem adivinha e quem dá as pistas marcam cada um esse número. Adivinhada antes: só quem adivinha marca. No fim do jogo, Azar −1 e Maldição −4.',
+  },
+  rami: {
+    name: 'Rummy',
+    summary:
+      'Jogo de combinações com dois baralhos: baixam-se trios, quadras e sequências para ser o primeiro a ficar sem cartas, o que termina a ronda. O jogo termina quando alguém chega aos 1 000 pontos; ganha o total mais baixo.',
+    scoringHelp: 'Quem ficou sem cartas marca 0. Os outros contam as que lhes restam: do 2 ao 10 o seu valor, as figuras 10, o ás 11, o joker 20.',
+    variants:
+      'Conforme a mesa, quem ainda não baixou nada marca 100, uma mão baixada toda de uma vez dobra os pontos dos outros, e o joker vale 25 ou 50. O objetivo também varia: muda-o antes do jogo ou fixa um número de rondas.',
+  },
+  scopa: {
+    name: 'Scopa',
+    summary:
+      'Jogo de cartas italiano: com uma carta da mão apanha-se da mesa uma carta do mesmo valor, ou várias que somem o mesmo. Limpar a mesa de uma vez é uma scopa. O jogo termina quando alguém chega aos 11 pontos; ganha o total mais alto.',
+    scoringHelp:
+      'Em cada ronda: 1 ponto por scopa, 1 para quem tem mais cartas, 1 para quem tem mais moedas (ou ouros), 1 pelo 7 de moedas e 1 pela melhor primiera. Em caso de empate, ninguém marca o ponto. Primiera: soma a tua melhor carta de cada naipe (7: 21, 6: 18, ás: 16, 5: 15, 4: 14, 3: 13, 2: 12, figura: 10).',
+    variants:
+      'A 4 ou 6, joga-se em duas equipas: ativa «Jogo de equipas» nas definições do jogo. Algumas mesas jogam a 16 ou 21 pontos. Em caso de empate no fim, joga-se mais uma ronda.',
+  },
+  skat: {
+    name: 'Skat',
+    summary:
+      'O grande jogo de vazas alemão, com 32 cartas: depois do leilão, um jogador sozinho anuncia o seu contrato contra os outros dois. Joga-se o número de mãos combinado; ganha o total mais alto.',
+    scoringHelp:
+      'Só o declarante marca. Valor do contrato: ouros 9, copas 10, espadas 11, paus 12 ou grand 24, a multiplicar pelo número de matadores (trunfos mais altos seguidos, presentes ou ausentes) mais 1, e outro 1 por cada um: mão, Schneider, Schwarz e os seus anúncios. Null: 23, mão 35, ouvert 46, ouvert mão 59. Contrato perdido: introduz o dobro em negativo.',
+    variants:
+      'A 4, quem dá as cartas não joga essa mão e marca 0. Em torneio jogam-se 48 mãos a 4 e 36 a 3. Não há objetivo: fixa o número de rondas antes do jogo ou para quando quiseres.',
+  },
+  sueca: {
+    name: 'Sueca',
+    summary:
+      'O jogo de cartas mais jogado em Portugal, com 40 cartas e duas equipas de dois: é preciso fazer mais de 60 dos 120 pontos do baralho. Ganha a primeira equipa a chegar aos 4 jogos.',
+    scoringHelp:
+      'Conta as tuas vazas: ás 11, sete 10, rei 4, valete 3, dama 2, as outras 0. A equipa que passa dos 60 marca 1 jogo, 2 a partir de 91 pontos e 4 se fizer todas as vazas. Com 60 iguais, ninguém marca, e a mão seguinte vale mais 1 jogo.',
   },
   triominos: {
     name: 'Triominos',
